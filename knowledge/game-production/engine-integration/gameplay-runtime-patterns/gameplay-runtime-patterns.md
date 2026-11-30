@@ -11,6 +11,8 @@ techniques:
   - data-driven-type-objects-over-subclass-growth
   - allocation-discipline-in-the-hot-path
   - spatial-partitioning-threshold
+  - activity-bubble-tiers-with-ordered-partition
+  - closed-schema-for-generated-content
 ---
 
 # Gameplay runtime patterns
@@ -166,6 +168,13 @@ special case*. That field is a subclass in disguise, it will multiply, and it is
 that the variation crossed from data into conduct while nobody was re-deciding the shape.
 `data-driven-type-objects-over-subclass-growth` states the crossing test.
 
+When the rows are written by a machine builder rather than a designer, the load-time check
+that replaces the compiler has to be stricter than for a human author. That decision is made
+where the table's schema is declared, before the first row is generated. A key the runtime
+ignores is an instruction the author believes it gave, an absent value has one spelling, and
+anything countable starts as a list. `closed-schema-for-generated-content` states those rules
+and the narrow case where a reader should accept keys it does not know.
+
 ## The two performance patterns have entry measurements, not entry opinions
 
 Pooling and spatial partitioning are the patterns most often applied on reputation. Both
@@ -195,6 +204,15 @@ Neither pattern may be adopted on an assumption: the population, the query rate 
 measured frame cost are stated, or the adoption is unmeasured and therefore not justified.
 `allocation-discipline-in-the-hot-path` and `spatial-partitioning-threshold` carry the
 thresholds and the measurement obligations.
+
+Once a population is past the threshold, the next decision is usually not about the
+structure. It is about which agents deserve full simulation at all. A bubble around the focus
+gives full contacts to the agents close by and only motion to those farther out, and it
+despawns the rest. The partition is then built over the inner tier only, after the tier pass
+and before any behaviour runs. Its query results feed first-come decisions and summed
+impulses, so their order is part of the step's contract, and a container that returns
+neighbours in an unspecified order makes a replay diverge. `activity-bubble-tiers-with-ordered-partition`
+places the tier boundaries and fixes the query order.
 
 ## Grading a shape that is already written
 

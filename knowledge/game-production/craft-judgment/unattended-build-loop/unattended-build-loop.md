@@ -14,6 +14,8 @@ techniques:
   - verifier-coverage-review-agenda
   - confirmation-inherits-the-gates-limits
   - review-at-the-fan-out-point
+  - merge-candidate-verified-with-control
+  - before-flag-on-the-same-build
 ---
 
 # The unattended build loop
@@ -202,6 +204,15 @@ whether anybody reads the run mid-flight, and put the root at the top of the
 agenda. An unbounded hold is the required gate again, by a longer road. The rule
 is stated in review-at-the-fan-out-point.
 
+Whatever lands on the agenda, the reviewer's verdict is only as good as the comparison
+behind it, and the loop decides that comparison when it builds the item, not when the
+person sits down. Each change judged by look or feel ships with a switch that restores
+the old behaviour in the same build, and with a capture of both arms at the same tick of
+the same seeded run. The person then judges against a control instead of against memory.
+The step that integrates the night's work stops at the first red and has no way to
+publish, and the owner's dated verdict, not the lane's report, decides what stays. The
+rule is stated in before-flag-on-the-same-build.
+
 ## Spend is a shaping instruction, not a fence
 
 A budget handed to an autonomous loop is not only a cap; it is a statement about
@@ -246,6 +257,15 @@ if several workers interleave changes into one tree, there is no coherent point
 to rewind to, so checkpointing forces a concurrency of one. And the ledger of
 green states must survive a restart, or a resumed run rewinds to a baseline taken
 at resume time, which is not green and may be the corrupted tree itself.
+
+A loop that wants width keeps damage out of the shared tree instead of rewinding it. Each
+builder owns a disjoint scope in its own workspace, files that every slice would edit are
+composed by the orchestrator, and a slice joins the integrated state only after the whole
+candidate it would produce has passed verification. When a sibling's test fails on that
+candidate, the same test is run without this slice's files: if that control passes, the
+slice broke it and the merge is refused; if the control fails too, the failure was already
+there. Building is parallel and joining is serial, so the one-writer constraint applies only
+to the merge queue. The rule is stated in merge-candidate-verified-with-control.
 
 ## Check that success is possible before spending anything
 

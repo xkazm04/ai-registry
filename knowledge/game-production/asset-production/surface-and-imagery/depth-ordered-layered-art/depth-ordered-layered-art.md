@@ -10,6 +10,7 @@ techniques:
   - order-across-every-reachable-pose
   - the-record-must-cover-the-drawing
   - texture-ends-on-an-edge-or-fades
+  - one-projection-every-layer-inherits
 ---
 
 # Depth-ordered layered art
@@ -92,6 +93,16 @@ checks every open stroke in the drawn markup for what it ends on. Each instrumen
 it cannot see, a clean run from one is evidence about its own domain only, and the run closes
 with a person looking at close-ups ([structural-proof-is-never-sufficient](../../../_laws.md#structural-proof-is-never-sufficient)).
 The two instruments are a pair because their blind spots do not overlap; neither is a proof.
+
+## A raised camera is one projection
+
+The order problem usually arrives with a camera change: flat art that was drawn straight down is
+tilted toward a raised angle, and bodies that never overlapped on screen now do. That decision comes
+before any order is measured, and it has a shape of its own. The tilt is one transform. Its ground
+term goes to the camera once, so every ground layer inherits it. Its height term is the only
+per-thing code, and input reads the same transform inverted. Depth is bought with heights, not with
+pitch, and the view change is costed per class and per upright card before the angle is chosen. See
+[one-projection-every-layer-inherits](./techniques/one-projection-every-layer-inherits.md).
 
 ## Where this subject stops
 

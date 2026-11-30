@@ -14,6 +14,7 @@ techniques:
   - allocation-gate-on-the-shipped-configuration
   - host-independent-work-counts
   - delivery-bar-at-the-display
+  - tenant-share-frame-budget
 ---
 
 # Performance regression gating
@@ -127,6 +128,16 @@ cannot measure is reported as unmeasured
 And the statistic is the one players feel — a high percentile, a count of hitches, a count
 of missed frames — reported with the distribution beside the verdict
 ([percentile-and-hitch-gate](./techniques/percentile-and-hitch-gate.md)).
+
+Where several independently authored modules tick inside the same stage, the compare stage
+has one more split to make before it reads a number: what one tenant of that stage may
+cost. That share is derived from the tier budget the host's scheduler holds, divided by the
+occupancy the tier is designed for, and the statistic follows the tenant's role — a high
+percentile for the one in focus, whose long frames are the frame's, and the median for one
+of many, whose typical cost is what fills the shared budget and which a loaded machine
+barely moves. A run taken on a busy machine is recorded as not quiet and is never promoted
+to the reference the next comparison reads
+([tenant-share-frame-budget](./techniques/tenant-share-frame-budget.md)).
 
 **Promote** is the question of what the reference is and who may change it. A baseline of
 a noisy quantity is a recorded sample bound to the build, configuration, scenario, run

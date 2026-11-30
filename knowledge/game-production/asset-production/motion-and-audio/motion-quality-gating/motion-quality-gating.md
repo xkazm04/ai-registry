@@ -11,6 +11,7 @@ techniques:
   - genre-response-latency-norms
   - montage-budget-and-root-motion-lint
   - asset-reality-ledger
+  - event-anchored-contact-strips
 ---
 
 # Motion quality gating
@@ -108,6 +109,14 @@ well-argued score of a sequence that never existed. Treat the sampler as the len
 the instrument: version it, state the frame count and the layout alongside every score,
 and re-score when it changes, because a score computed on eight frames and a score
 computed on twenty are not comparable quantities.
+
+When the motion lives inside a long play run rather than a clip, the sampler has a decision
+to make before spacing: where in the run to film. Fixed fractions of the run film quiet
+spells. Film instead the moments the run's scripted player reports, for the kinds of exchange
+the design lists, film the reference at the same kind, and space the tiles about two frames
+apart around a contact so a hold of a few frames can be seen at all. The same strips then
+check the player's own figures, one way only: stillness on film disproves a claimed motion,
+and motion on film proves nothing (event-anchored-contact-strips).
 
 ## A genre norm describes the genre, never your project
 

@@ -14,6 +14,7 @@ techniques:
   - landmark-and-sightline-legibility
   - critical-path-to-optional-branch-ratio
   - gate-and-key-solvability-proof
+  - golden-output-mutation-oracle
 ---
 
 # Procedural level planning
@@ -82,6 +83,15 @@ So state what happens at a version bump — old plans keep their stored output a
 authority, new generations get the new version, and the version field is what tells the
 two apart. A team that instead promises stability across versions ships a silent
 regression the first time it optimises the algorithm.
+
+The stored output a seed pins is also the generator's best test oracle. Unit tests mapped
+to a generator exercise its helpers on small inputs and cannot see a fault that changes
+the world it produces: a placement threshold, a probability bound, a skipped pass. So
+whether the generator's checks bite is measured by planting single-line faults in its
+committed code, in a disposable workspace, and regenerating against the golden output
+hashes. Score killed over killed plus survived, leave mutants that would not compile or
+timed out out of the score, and quote that rate rather than a count of hand-planted
+faults (golden-output-mutation-oracle).
 
 ## The plan is a graph, and a graph can be linted
 

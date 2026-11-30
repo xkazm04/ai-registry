@@ -11,6 +11,8 @@ techniques:
   - observation-spine-contract
   - bounded-evidence-with-provenance
   - unverifiable-is-not-fail
+  - processor-time-watchdog-blame
+  - evidence-from-a-still-tree
 ---
 
 # Runtime observation evidence
@@ -155,6 +157,15 @@ an exit code and one that reports through parseable output, prefer the second ev
 is slower; a status code carries one bit and the failure it names is usually not the one
 you care about.
 
+The run's own limits are where this decision is made first, before any observation is
+judged. A fixed step settles what the content's work *is*; it does not settle whose fault a
+guarded call over its time limit is, because the wall clock also counts every moment the
+machine spent elsewhere. Judge each per-call limit on the content's processor time: a call
+that used its limit ran away and is the content's failure; a call over the limit only in
+wall time was starved, is counted, and a run starved past a cap is re-run and then reported
+as could-not-run — never blamed on the content, and never handed to an automated author as
+something to fix ([processor-time-watchdog-blame](./techniques/processor-time-watchdog-blame.md)).
+
 ## Three outcomes, not two
 
 The subtlest rule in the subject: **an observation that could not be made is not a
@@ -194,6 +205,15 @@ build it was observed under, and a fingerprint of the artifact as it stood. A ve
 bound to the content it judged; when the content changes, the observation becomes evidence
 about the past, and it must be able to say so rather than quietly presenting itself as
 current.
+
+The revision a payload names is the first thing written and the last thing that can be
+trusted, because the run reads a live tree that someone may still be editing. That is
+decided when the run starts and again after each kind of evidence finishes. Name the full
+revision. Refuse to start on uncommitted code. Void any kind whose inputs changed while it
+ran, and name the paths that changed. Leave a skipped kind's old record to read as stale
+rather than rewriting it. Exclude from all of this only a declared set of paths that no
+reader touches, and guard that set with a test
+([evidence-from-a-still-tree](./techniques/evidence-from-a-still-tree.md)).
 
 ## What belongs elsewhere
 

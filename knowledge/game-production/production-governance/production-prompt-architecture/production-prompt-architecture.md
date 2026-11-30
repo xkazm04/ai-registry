@@ -12,6 +12,7 @@ techniques:
   - version-keyed-engine-facts
   - domain-scoped-knowledge-injection
   - platform-shell-conventions-in-the-baseline
+  - advice-card-bound-to-its-worked-example
 ---
 
 # Production prompt architecture
@@ -198,6 +199,14 @@ and more relevant**, because shorter alone is a regression dressed as an optimis
 Measure both halves or you have measured neither — and whether a prompt revision actually
 paid is its own adjacent subject: this one owns the structure, that one owns the
 measurement.
+
+Advice for a kind of build sits beside that routed knowledge and is chosen earlier, at
+planning, when the request is matched to one or two kinds it fits. It does not travel as
+prose. It travels as a versioned record bound to one worked example in the project, every
+part, call and key it names checked on each commit to exist and to be used by that example,
+so a rename turns the gate red where it happens rather than in a builder's output. The job's
+acceptance list and its pass bounds come from the same record, and the bounds only from the
+example's measured runs (advice-card-bound-to-its-worked-example).
 
 ## Failure modes worth naming
 

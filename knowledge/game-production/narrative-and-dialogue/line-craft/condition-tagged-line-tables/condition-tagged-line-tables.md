@@ -11,6 +11,7 @@ techniques:
   - signals-stand-in-for-lines
   - losing-yields-new-story
   - line-table-schema
+  - bark-armed-by-the-beat-that-lists-it
 ---
 
 # Condition-tagged line tables
@@ -177,6 +178,17 @@ not an ungated ending.
 Budget follows frequency, and the most frequent outcome for the player who most needs a
 reason to continue is the one the pool must be deepest for
 ([a-budget-shapes-the-output](../../../_laws.md#a-budget-shapes-the-output)).
+
+## Inside a mission, the beat is the bark's context
+
+Where the table serves a scripted mission of ordered beats, one decision comes before matching. It
+is when a bark may fire at all. Facts say whether a condition holds. They do not say whether the
+player has reached the place or met the person the line names. So a bark is armed by the beat that
+lists it, with its closing edge declared. A voiced line holds the screen for the longer of its text
+time and its voice plus a margin, so no voice is queued behind the text and dropped. The mission
+package is validated at load against one rules table, which is the runtime's whole vocabulary and the
+authoring tool's too. See
+[bark-armed-by-the-beat-that-lists-it](./techniques/bark-armed-by-the-beat-that-lists-it.md).
 
 ## The table is the interface between writers and the game
 
