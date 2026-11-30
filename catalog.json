@@ -26,10 +26,9 @@
       "lessonsHash": "sha256-n1:394e5acdae8502a2",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 8,
+      "runs30d": 3,
       "outcomes30d": {
-        "shipped": 6,
-        "partial": 2
+        "shipped": 3
       },
       "difficulty30d": 3,
       "tokensMedian30d": null,
@@ -83,11 +82,9 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 1,
-      "outcomes30d": {
-        "parked": 1
-      },
-      "difficulty30d": 3,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -191,11 +188,10 @@
       "lessonsHash": "sha256-n1:82c6215f1132d182",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 226,
+      "runs30d": 26,
       "outcomes30d": {
-        "shipped": 165,
-        "partial": 2,
-        "no-op": 59
+        "shipped": 22,
+        "no-op": 4
       },
       "difficulty30d": 2,
       "tokensMedian30d": null,
@@ -222,13 +218,11 @@
       "lessonsHash": "sha256-n1:d38828777c64d209",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 3,
-      "tokensMedian30d": 54897,
-      "tokensBasis30d": "exact"
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
+      "tokensMedian30d": null,
+      "tokensBasis30d": null
     },
     {
       "name": "contest",
@@ -244,13 +238,12 @@
       "lessonsHash": "sha256-n1:379d6ed6280d3542",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 17,
+      "runs30d": 6,
       "outcomes30d": {
-        "shipped": 3,
-        "partial": 8,
-        "parked": 6
+        "shipped": 2,
+        "partial": 4
       },
-      "difficulty30d": 2.9,
+      "difficulty30d": 3.2,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -268,11 +261,9 @@
       "lessonsHash": "sha256-n1:02cc8f1ded3d7ea5",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 3,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -290,13 +281,11 @@
       "lessonsHash": "sha256-n1:364687ee5cf63a39",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 4,
-      "tokensMedian30d": 3172223,
-      "tokensBasis30d": "exact"
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
+      "tokensMedian30d": null,
+      "tokensBasis30d": null
     },
     {
       "name": "daybreak",
@@ -320,10 +309,10 @@
     },
     {
       "name": "demo-film",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "category": "workflow",
       "path": "skills/demo-film/SKILL.md",
-      "contentHash": "sha256-n1:0b86e9ddbd3cad62",
+      "contentHash": "sha256-n1:46d27c648b7c3839",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
@@ -377,11 +366,9 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 3,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -424,11 +411,9 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 3,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -514,11 +499,9 @@
       "lessonsHash": "sha256-n1:e45d765926aeda67",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 1,
-      "outcomes30d": {
-        "partial": 1
-      },
-      "difficulty30d": 3,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -558,14 +541,14 @@
       "lessonsHash": "sha256-n1:cf5ad34ae96d27c2",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 42,
+      "runs30d": 21,
       "outcomes30d": {
-        "shipped": 34,
-        "partial": 7,
+        "shipped": 17,
+        "partial": 3,
         "no-op": 1
       },
       "difficulty30d": 2.7,
-      "tokensMedian30d": 306145,
+      "tokensMedian30d": 254126,
       "tokensBasis30d": "exact"
     },
     {
@@ -764,14 +747,12 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 8,
+      "runs30d": 4,
       "outcomes30d": {
-        "shipped": 6,
-        "partial": 1,
-        "aborted": 1
+        "shipped": 4
       },
-      "difficulty30d": 2.9,
-      "tokensMedian30d": 1864205,
+      "difficulty30d": 3.3,
+      "tokensMedian30d": 1180447,
       "tokensBasis30d": "exact"
     },
     {
@@ -795,11 +776,9 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 2,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -871,14 +850,14 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 22,
+      "runs30d": 8,
       "outcomes30d": {
-        "shipped": 16,
-        "partial": 5,
+        "shipped": 5,
+        "partial": 2,
         "parked": 1
       },
-      "difficulty30d": 3.4,
-      "tokensMedian30d": 2720324,
+      "difficulty30d": 3.3,
+      "tokensMedian30d": 2176619,
       "tokensBasis30d": "exact"
     },
     {
@@ -924,15 +903,14 @@
       "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 103,
+      "runs30d": 53,
       "outcomes30d": {
-        "shipped": 67,
-        "partial": 29,
-        "parked": 6,
-        "failed": 1
+        "shipped": 29,
+        "partial": 21,
+        "parked": 3
       },
-      "difficulty30d": 3.5,
-      "tokensMedian30d": 2148626,
+      "difficulty30d": 3.4,
+      "tokensMedian30d": 2080889,
       "tokensBasis30d": "exact"
     },
     {
@@ -949,11 +927,9 @@
       "lessonsHash": "sha256-n1:d51348635fe6b5eb",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 1,
-      "outcomes30d": {
-        "shipped": 1
-      },
-      "difficulty30d": 3,
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -1017,19 +993,19 @@
       ],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 16,
+      "lessons": 17,
       "lessonsPath": "skills/tiger/LESSONS.md",
-      "lessonsHash": "sha256-n1:a44e336d358438b5",
+      "lessonsHash": "sha256-n1:1c156adb1ce07625",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 6,
+      "runs30d": 4,
       "outcomes30d": {
-        "shipped": 3,
+        "shipped": 2,
         "partial": 1,
-        "parked": 2
+        "parked": 1
       },
-      "difficulty30d": 3.7,
-      "tokensMedian30d": 2588987,
+      "difficulty30d": 3.8,
+      "tokensMedian30d": 2099480,
       "tokensBasis30d": "exact"
     },
     {
@@ -1254,7 +1230,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 405
+    "lessons": 406
   },
   "bundles": [
     {
@@ -1359,7 +1335,7 @@
       "techniques": 355,
       "applications": 214,
       "files": 627,
-      "contentHash": "sha256-b2:95c5191d231736a1"
+      "contentHash": "sha256-b2:00ab8e6d38d45775"
     },
     {
       "name": "recruiting",
