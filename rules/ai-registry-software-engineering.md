@@ -1,13 +1,13 @@
 # Software engineering - the subjects this registry carries
 
-`software-engineering` - 246 subjects, 2011 techniques, 1514 applications.
+`software-engineering` - 248 subjects, 2023 techniques, 1520 applications.
 Slugs only; open one with `registry_subject` (or `node <registry>/scripts/registry-query.mjs --subject <slug>`), never by reading `index.json` - the access rule beside this file describes the loop.
 
 ### ui-surfaces
 - **data-display** - canvas-graph, data-viz, diff-comparison, feed, file-browsing, search, table
 - **feedback-and-style** - accessibility, adaptive-fidelity-tiers, async-ui-states, design-tokens, motion, status-vocabulary, toasts-notifications
 - **input-and-editing** - batch-undo-commit-window, draft-editing, drag-drop, form, keyboard-shortcuts, schema-driven-ui, ui-controls, undo-history, wizard-flows
-- **published-surfaces** - authoring-block-vocabulary, docs-content-model, lazy-section-addressability, long-form-reading-surface, narrative-scroll-surface, public-claim-provenance
+- **published-surfaces** - authoring-block-vocabulary, docs-content-model, lazy-section-addressability, long-form-reading-surface, narrative-scroll-surface, page-transforming-extension, public-claim-provenance
 - **shell-and-navigation** - app-shell, chat-transcript, guided-tours, kept-alive-screen-host, media-playback, modal-stack, session-resume
 
 ### client-architecture
@@ -16,7 +16,7 @@ Slugs only; open one with `registry_subject` (or `node <registry>/scripts/regist
 ### llm-agent
 - **companion** - companion-identity, companion-runtime, conversation-orchestration, talking-avatar
 - **evaluation-and-cost** - cost-metering, eval-harness, judgment-guardbands, model-call-outcome-integrity, probe-confirmed-model-proposals, proof-carrying-agent-actions, time-travel-replay, tracing
-- **experience** - agent-host-experience, model-composed-workspace
+- **experience** - agent-host-experience, device-first-hybrid-inference, model-composed-workspace
 - **orchestration** - agent-chaining, durable-agent-operations, fleet-orchestration, hitl-approval, model-routing, plan-review, proactive-nudges, remediation-handoff, session-continuation, tenant-scoped-agent-runtime
 - **prompt-and-context** - agent-instruction-files, agent-memory, context-hierarchy, llm-extracted-entity-graph, prompt-assembly, prompt-safety, retrieval, structured-output, tool-result-economy
 - **runtime-and-io** - agent-addressable-ui, agent-browser-control, agent-cli-transport, agent-runtime-assembly, mcp-tools, sidecar-provisioning, streaming-output, subprocess-lifecycle, terminal-multiplexing, voice-io
