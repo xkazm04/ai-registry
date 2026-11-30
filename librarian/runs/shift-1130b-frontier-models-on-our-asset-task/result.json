@@ -1,0 +1,50 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-1130b-frontier-models-on-our-asset-task",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "agent-operations",
+  "started_at": "2026-11-30T21:55:00Z",
+  "ended_at": "2026-11-30T22:18:04Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 1,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "software-engineering/agent-cli-transport",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "agent-operations/agent-benchmark-design",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-11-30-frontier-models-on-our-asset-task.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/shift-1130b-frontier-models-on-our-asset-task/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 accepted, 2 currency recorded not landed (11-18 car costs; agy model list moved, /deepen proposed), 1 lead, 3 caught. Held shift-replica-fmat-sorcerer-chest-engines, blocked on run ok, TRELLIS slot, no vision seat. Bar +3."
+}
