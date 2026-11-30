@@ -119,6 +119,58 @@ the cause of each re-characterization beside the spread.
   tolerance — were chosen before any real lane was measured, they are placeholders, and the
   report says so beside the verdict that used them.
 
+## When the per-frame minimum is an estimate, not a selection
+
+Step 9 holds wherever the replicates differ in what they did. There is one boundary at
+which taking the lowest time inverts from selection into estimation, and it is narrow
+enough to state as conditions, all of which must hold:
+
+- **The work is bit-identical across runs, and that is proven, not assumed.** A
+  fixed-step deterministic run with the same content, seed and inputs does the same work in
+  frame *i* of every run. The proof is an equal end-of-run state digest for every run that
+  contributes, checked in the same verdict; an equal seed is a reason to expect it, not
+  evidence of it.
+- **The noise can only add time.** Preemption by other processes, interrupts, a neighbour
+  polluting the cache: each makes a frame slower, never faster. Under that model a frame's
+  observed time is its cost plus a non-negative disturbance.
+- **The minimum is taken per frame, then summarized.** For each frame index, the lowest
+  time any run took; the percentile is computed over that series. A stall the machine
+  caused lands on different frames in different runs and drops out; a cost the content
+  causes is in every run and survives.
+
+When all three hold, the per-frame minimum is an upper bound on the work's cost that only
+tightens as runs are added, so a pass on it is a conservative pass — the inverse of
+selection, whose passes are the unsafe side. A failure on it is still the doubtful side,
+since a disturbance can land on the same frame in every run, and it is retried or routed as
+the rest of this technique says.
+
+The carve-out fails the moment any condition does, and the rule of step 9 returns in full:
+
+- **The work differs between runs.** Unequal digests, an adaptive step, a seed or an input
+  that varies, a cache warmed by the first run and reused by the second, a scenario that is
+  not deterministic at all. The minimum then picks the cheapest work, which is selection.
+- **The noise can subtract.** A processor boosting its clock while the machine is idle, a
+  later run finding caches or files warm that the first had to fill. The minimum is then
+  biased low, and the bias grows with the number of runs. The signature is a minimum that
+  keeps falling as runs are added after the stalls have already dropped out.
+- **The minimum is taken over summaries, not over frames.** The lowest of several runs'
+  percentiles picks a run, and taking the lowest of each metric independently stitches a
+  composite run that never happened. Neither is the per-frame estimator.
+- **The run count differs between the two sides of a comparison.** The per-frame minimum
+  over two runs and over four are different estimators. A baseline and a head compared on
+  different counts are compared on different bases; record the count in the verdict and
+  match it, or the count becomes the effect.
+
+The estimator still has a spread, smaller than a single run's and not zero — timer
+granularity, and disturbances common to every run. Characterize it by the procedure above,
+unchanged against unchanged, before a threshold is derived from it.
+
+A pipeline that re-runs a failure that rests on a clock and records the second run's pass
+as a flaky pass is not exempted by any of this. The retry is recorded: the first failure,
+the label, the count of flaky passes over time. Inside the carve-out the retry's frames are
+more replicates for the per-frame minimum; outside it they join the sample as step 9 says.
+Either way a retry nobody can count is the habit this technique was written against.
+
 ## When not to use
 
 Do not characterize noise for a quantity that is deterministic: a count of operations

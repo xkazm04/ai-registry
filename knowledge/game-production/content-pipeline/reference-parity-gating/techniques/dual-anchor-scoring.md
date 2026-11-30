@@ -124,6 +124,16 @@ process. That anchor costs materially more than a regex, and the cheap substitut
 approximate it. **When the honest second anchor is expensive, a cheap one in the same
 representation is not a down payment on it.**
 
+## Every anchor at every shipped view
+
+A reference measured at one camera is a reference for that camera. When the product shows the
+artifact at more than one fixed view (two camera pitches, a close and a far review scale), the
+reference's own figures differ from view to view, and a bar read at one view is the wrong bar
+at another. So both anchors are measured on the candidate at every view the product ships,
+each against the reference's figure for that same view. A mirrored or flipped view that the
+renderer derives from another is not a second view; a second camera pitch is, and needs its
+own reference measurement.
+
 ## When not to use this
 
 - **When no independent specification exists.** For a wholly invented subject there is no

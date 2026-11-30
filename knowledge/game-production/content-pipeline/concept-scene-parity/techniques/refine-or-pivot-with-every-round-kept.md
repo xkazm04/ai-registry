@@ -77,6 +77,23 @@ standing instruction to refine when scores are trending well, or pivot to an ent
 direction when they are not, produced its strongest results from the pivots. It also showed
 middle iterations that a person preferred over the final one.
 
+## What a refine round works from
+
+A refine round given only the reviewer's words stalls. A sentence about weight or impact is
+an opinion the builder must translate into a change, and it usually translates it into the
+same change again. A refine round reads, before any prose finding:
+
+- **The pair.** The build's capture and the reference's capture of the same moment, side by
+  side, at the same view.
+- **The numeric diff.** The build's governing values (timings, holds, distances, the
+  parameters that define the element) against the reference's values for the same element.
+
+The reviewer's notes come after these, as commentary on a difference the builder can already
+see. One more pivot signal follows from the diff: **when the diff is empty and the gap
+persists, refining those values cannot close it.** The values match, so the difference sits
+in something they do not cover, such as how the values are played, the camera or the
+reaction. The next round changes that, and it is a pivot.
+
 ## Decision rules
 
 - **When a review can only say "again", add the pivot verdict before the next round.**

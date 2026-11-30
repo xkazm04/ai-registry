@@ -15,7 +15,10 @@
         "cross-runtime-rules-conformance",
         "game-economy-tuning",
         "realtime-combat-semantics",
-        "racing-career-economy"
+        "racing-career-economy",
+        "deterministic-simulation-authority",
+        "resource-network-simulation",
+        "shared-field-navigation"
       ]
     },
     {
@@ -28,7 +31,8 @@
         "encounter-balance-simulation",
         "learning-curve-and-teaching-design",
         "procedural-level-planning",
-        "terrain-synthesis-acceptance"
+        "terrain-synthesis-acceptance",
+        "proxy-player-tuning-loop"
       ]
     },
     {
@@ -136,7 +140,8 @@
         "production-coverage-measurement",
         "production-prompt-architecture",
         "production-work-prioritization",
-        "prompt-fitness-and-evolution"
+        "prompt-fitness-and-evolution",
+        "machine-builder-kit"
       ]
     },
     {

@@ -13,6 +13,7 @@ techniques:
   - fail-closed-on-corrupt-gate-config
   - ship-only-what-the-runtime-reads
   - build-secrets-in-an-unstaged-layer
+  - shipped-media-provenance-ledger
 ---
 
 # Ship pipeline gating
@@ -94,6 +95,15 @@ Notice that two of the post-transform gates are cheap and still cannot move earl
 they observe *the artifact*, which does not exist until the transform completes. Cost
 ordering does not mean "cheap first" — it means cheapest **capable** observer first. A
 gate's placement is bounded below by when its evidence comes into existence.
+
+One gate straddles the transform for that reason. Where generative tools made part of the
+content, every shipped image and sound needs a provenance line: an append-only record of
+the file's hash, its producer and model, the prompt reference, the seed, the human edits,
+who accepted it and which package carries it. The storefront's disclosure is derived from
+those lines. Comparing each line's hash against the committed file costs seconds and
+belongs before the transform. Only the package says which files actually ship, so the
+coverage half of the check runs again after packaging
+(`shipped-media-provenance-ledger`).
 
 ## Two judgment modes, and which to prefer
 

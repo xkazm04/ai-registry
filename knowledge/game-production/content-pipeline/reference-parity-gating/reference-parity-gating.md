@@ -222,6 +222,10 @@ remain fully satisfiable, and a waiver claiming any of them is invalid on its fa
 waiver never covers the specification anchor, because no reference defect can excuse a
 published dimension.
 
+The specification wins only when it is an independent authority: when the bound a reference
+falls outside was set by hand for a kind of artifact rather than published for the real
+subject, the gate reports both figures and a person decides which one is wrong.
+
 Two disciplines make waivers survivable. Repairs to a reference are append-only recipes
 over pristine committed bytes, proven byte-idempotent, never flat-assigned over a live
 recipe — a stale duplicate once double-transformed a reference and the recovery came from

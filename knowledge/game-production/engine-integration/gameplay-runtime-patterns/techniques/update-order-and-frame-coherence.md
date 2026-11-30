@@ -93,6 +93,25 @@ Cap the number of steps consumed per frame. Without a cap, a machine that falls 
 consumes more steps to catch up, which takes longer, which puts it further behind — the
 spiral is a hang, and it appears first on exactly the low-end hardware nobody is testing on.
 
+## One reader of the raw interval
+
+The two-clock discipline holds only if exactly one place in the program reads the raw frame
+interval. That place clamps the interval once, feeds the step accumulator, and publishes two
+values: the fixed step for simulation and the clamped interval for presentation. Every other
+reader of the raw interval is a defect, including presentation code. An audio fade or a
+cosmetic timer that runs on the unclamped interval jumps all at once after one long stall. A
+check that fails any other read, with the one allowed site named in the check, enforces this
+as structure. A convention would erode with the first new system.
+
+The same choke point is where a feel effect that stops or slows time belongs. A hit-stop
+withholds the next fraction of a second of frame time from the accumulator. A slow-motion
+effect scales the interval the accumulator receives. In both cases every step that does run
+is unchanged, so a replay, which steps the simulation directly, cannot see the effect, and
+the effect never enters replay state. A freeze flag inside the simulation would make a
+presentation decision part of the recorded state. A freeze applied only to the view would
+let the view and the simulation drift apart. The effect stays outside the simulation only
+while nothing in the simulation reads wall time.
+
 ## Reproducibility as an acceptance condition
 
 A system intended to be replayed, networked deterministically or regression-tested must

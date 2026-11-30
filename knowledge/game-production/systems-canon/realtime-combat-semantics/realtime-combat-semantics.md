@@ -14,6 +14,8 @@ techniques:
   - start-protection-window
   - no-one-shot-ehp-floor-in-racing
   - armor-as-reduction-not-pool
+  - phase-thresholds-hold-overflow-damage
+  - hit-volume-is-the-drawn-volume
 ---
 
 # Real-time combat semantics
@@ -170,6 +172,19 @@ that owns health and is never a second pool** (armor-as-reduction-not-pool). The
 two are the match-level and roster-level forms of the escapable window and the
 survivability floor above; the third is the single-authority rule applied to a defensive
 stat.
+
+## Two more, at the moment of contact and the moment of a phase
+
+Two decisions sit at either end of a hit's life. Before damage exists, the simulation
+decides *whether* a swing touched anything, and that test must be the shape the player
+watched: swept over every tick the weapon is drawn cutting, sized to the drawn weapon for an
+enemy's strike as much as for the player's, computed by the same pure functions the drawing
+uses (hit-volume-is-the-drawn-volume). After damage reaches the one health authority, a
+multi-phase boss decides *what the damage means*: it climbs its phase ladder one rung at a
+time, holds damage past the next rung at the rung, lets an active attack and its recovery
+finish before an invulnerable, visible transition plays, and only ever cuts a tell that had
+not yet locked (phase-thresholds-hold-overflow-damage). The first is the identity rule's
+spatial partner; the second is the escapable window applied to the encounter's own clock.
 
 ## The failure modes of the naive reading
 

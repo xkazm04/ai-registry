@@ -15,6 +15,7 @@ techniques:
   - read-the-priority-before-requesting-one
   - price-the-durable-save-on-the-device
   - price-the-open-audio-stream
+  - simulator-profile-rows-without-the-device
 ---
 
 # Streaming-stick device realities
@@ -142,6 +143,14 @@ trap bites a sibling model, an older revision or a newer platform generation is 
 unmeasured question, and the right way to carry it is as a named assumption, not as a
 generalisation. This subject states most of the traps as properties of a class of device and
 every number as a property of a unit.
+
+The same scoping governs the weeks before there is any unit at all. A port is often planned on the
+development machine first. In that phase each target is a row of data: window, frame cap, threads,
+interface mode, zoom. The default row is the shipped game and applies nothing. Every figure is
+labelled as measured on the simulator, with the direction it errs per axis. Text legibility is
+probed at runtime against the platform's published floor, and every change is one data value back.
+The streaming stick is one such row. See
+[simulator-profile-rows-without-the-device](./techniques/simulator-profile-rows-without-the-device.md).
 
 ## Boundary
 

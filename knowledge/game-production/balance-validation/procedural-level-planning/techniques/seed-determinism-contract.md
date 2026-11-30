@@ -54,6 +54,23 @@ new passes append rather than interleave where that is achievable. And **consume
 only when the outcome depends on it**; a draw taken for a branch that was never in play
 costs nothing in the result and silently shifts every draw after it.
 
+## In a composed host, draw from the owner's stream
+
+When several generated modules run in one process, each with its own seed, "the stream" means
+the stream of the module that owns the thing drawing, not the module currently being
+called. The difference shows up in engine callbacks: a contact, a trigger overlap or a
+fracture arrives from the physics step, outside any call into a module. At that moment a
+"current module" pointer is either another module or nobody. A shared helper that draws from
+the current module's stream then takes another module's entropy, or falls back to an unseeded
+generator. Either way the output is irreproducible in the composed host and still correct
+when the module runs alone, which is the only place it was tested.
+
+The rule: a primitive that draws resolves its stream through ownership, from the node up to
+the module that holds it, never through call context. A primitive that can find no owner
+fails loudly. It does not fall back to a fresh generator, because that fallback is an ambient
+global draw. The test is a module run alone and the same module run beside others: both must
+end in the same state digest.
+
 ## Resolve the seed once, and declare determinism per generator
 
 Two structural rules keep the contract from being re-litigated at every call site.

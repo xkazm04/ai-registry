@@ -12,6 +12,7 @@ techniques:
   - lossy-compression-acceptance-for-flat-art
   - autotile-rule-set-completeness
   - state-roster-costing-for-generated-characters
+  - accent-reserved-by-use-and-layer
 ---
 
 # Sprite and atlas production
@@ -192,6 +193,17 @@ opponent that looked finished covered 4 of about 18 states, at about an hour per
 tens of megabytes of pages for one character, with the rest of the cast still to do. Cost the roster before
 choosing the route. See
 [state-roster-costing-for-generated-characters](./techniques/state-roster-costing-for-generated-characters.md).
+
+## An accent is reserved by use and by layer
+
+The palette says which colours exist. A style built on a restrained baseline also has to say where
+its few accent colours may appear, and that decision is made when the palette is declared, before
+any asset is generated against it. Each accent is a token with its allowed meanings and its allowed
+render layers. An audit renders a fixed scene, counts each accent per layer per frame, and fails any
+accent on a layer its token does not allow. The only tolerance is a debt row that names its payer
+and is deleted when paid. Pixel counts cannot tell whether one hue has quietly taken on two meanings,
+so the uses list is reviewed too, and no meaning rests on hue alone. See
+[accent-reserved-by-use-and-layer](./techniques/accent-reserved-by-use-and-layer.md).
 
 ## Where this subject stops
 

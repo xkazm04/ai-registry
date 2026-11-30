@@ -49,6 +49,38 @@ a comparison sitting on a boundary. Fix it in the rules, by stating which side o
 boundary wins and computing that side in a way both runtimes agree on, such as integer ticks
 or fixed-point. Do not fix it with tolerance.
 
+## Zero tolerance by restricting the operation set
+
+Everything above assumes the two runtimes use unrestricted arithmetic. There is one boundary
+condition under which the declared tolerance becomes exactly zero and floating-point fields
+move into the exact class.
+
+Both runtimes limit the rules to operations that the floating-point standard requires to be
+correctly rounded: addition, subtraction, multiplication, division and square root on one
+width, plus floor and absolute value, which are exact. Both disable fused multiply-add
+contraction and extended intermediate precision. Randomness is an integer generator. Under
+those constraints the same inputs in the same order give the same bits in both runtimes.
+
+The price is real. Every rule the restricted set cannot express directly has to be rewritten:
+
+- a heading becomes a normalised integer vector or a table entry instead of a sine and a
+  cosine;
+- a falloff becomes a polynomial instead of an exponential;
+- a power becomes a repeated product.
+
+The restriction also has to cover the inputs. A value computed with an unrestricted function
+before it enters either runtime, such as a spawn heading from the host's trigonometry,
+reaches both sides as the same bits, so the cross-runtime comparison stays exact and cannot
+see it. The same value can still differ between machines. Cross-runtime exactness and
+cross-machine exactness are two claims, and only the first is tested by comparing the
+runtimes on one machine.
+
+When this boundary holds, compare every field exactly. Prove that the comparison can detect a
+difference far smaller than any tolerance would have allowed, by planting one and watching
+it fail. Keep the rest of this technique for the first rule that cannot be expressed in the
+restricted set. That rule either moves to integer or fixed-point arithmetic, or brings a
+declared tolerance back for its own fields only.
+
 ## Procedure
 
 1. Classify every compared field as exact or toleranced, in the replayer, by type.
