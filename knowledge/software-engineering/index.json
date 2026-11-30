@@ -5,7 +5,7 @@
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 246,
   "techniques": 2011,
-  "applications": 1508,
+  "applications": 1514,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -1311,9 +1311,9 @@
    "subcategory": "runtime-and-io",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/agent-cli-transport.md",
-   "digest": "sha256-b2:1b1b52b557d2a624",
-   "revision": 14,
-   "changedAt": "2026-11-10",
+   "digest": "sha256-b2:75305e592863efd7",
+   "revision": 15,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "availability-probe",
@@ -1549,6 +1549,13 @@
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/applications/gemini-cli--permission-stance-enforcement.md",
      "verified_on": "2026-08-30",
      "verified_against": "gemini-cli@0.42.0"
+    },
+    {
+     "stack": "node",
+     "technique": "derived-bash-allowlist",
+     "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/applications/node--derived-bash-allowlist.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "node@24"
     },
     {
      "stack": "python",
@@ -23071,9 +23078,9 @@
    "subcategory": "standards-and-gates",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/standards-and-gates/metric-gates/metric-gates.md",
-   "digest": "sha256-b2:a673c17a2c4ddcea",
-   "revision": 3,
-   "changedAt": "2026-09-23",
+   "digest": "sha256-b2:3944525f66186dd9",
+   "revision": 4,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "counted-set-snapshot",
@@ -23181,9 +23188,22 @@
     {
      "stack": "node",
      "technique": "ratchet-design",
+     "file": "knowledge/software-engineering/engineering-process/standards-and-gates/metric-gates/applications/node--ratchet-design--third-life.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "ratchet-design",
      "file": "knowledge/software-engineering/engineering-process/standards-and-gates/metric-gates/applications/node--ratchet-design.md",
      "verified_on": "2026-09-01",
      "verified_against": "node@24"
+    },
+    {
+     "stack": "process",
+     "technique": "ratchet-design",
+     "file": "knowledge/software-engineering/engineering-process/standards-and-gates/metric-gates/applications/process--ratchet-design--gtai.md",
+     "verified_on": "2026-11-30"
     },
     {
      "stack": "python",
@@ -30030,9 +30050,9 @@
    "subcategory": "standards-and-gates",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/standards-and-gates/quality-gates/quality-gates.md",
-   "digest": "sha256-b2:8a91e64d2ae59483",
-   "revision": 57,
-   "changedAt": "2026-11-09",
+   "digest": "sha256-b2:1c4c662d19c3f2fb",
+   "revision": 58,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "advancement-evidence-fields",
@@ -30580,6 +30600,13 @@
      "technique": "excess-indicts-the-instrument",
      "file": "knowledge/software-engineering/engineering-process/standards-and-gates/quality-gates/applications/node--excess-indicts-the-instrument.md",
      "verified_on": "2026-08-31",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "gate-liveness",
+     "file": "knowledge/software-engineering/engineering-process/standards-and-gates/quality-gates/applications/node--gate-liveness--third-life.md",
+     "verified_on": "2026-11-30",
      "verified_against": "node@24"
     },
     {
@@ -32486,9 +32513,9 @@
    "subcategory": "standards-and-gates",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/standards-and-gates/repo-manifest-standard/repo-manifest-standard.md",
-   "digest": "sha256-b2:ae86d5eb87b1c37f",
-   "revision": 11,
-   "changedAt": "2026-09-23",
+   "digest": "sha256-b2:5949b85f02d25685",
+   "revision": 12,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "capability-not-tool-vocabulary",
@@ -32643,6 +32670,12 @@
      "file": "knowledge/software-engineering/engineering-process/standards-and-gates/repo-manifest-standard/applications/node--version-gate-precedes-schema-gate.md",
      "verified_on": "2026-09-04",
      "verified_against": "node@20"
+    },
+    {
+     "stack": "process",
+     "technique": "semver-additive-evolution",
+     "file": "knowledge/software-engineering/engineering-process/standards-and-gates/repo-manifest-standard/applications/process--semver-additive-evolution.md",
+     "verified_on": "2026-11-30"
     },
     {
      "stack": "process",
@@ -41154,9 +41187,9 @@
    "subcategory": "extension-trust",
    "status": "forged",
    "file": "knowledge/software-engineering/security/extension-trust/untrusted-extension-host/untrusted-extension-host.md",
-   "digest": "sha256-b2:a23407994bc4b9db",
-   "revision": 6,
-   "changedAt": "2026-10-05",
+   "digest": "sha256-b2:9734f4c869780cb0",
+   "revision": 7,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "canonicalizable-privilege-declaration",
@@ -41372,6 +41405,12 @@
      "file": "knowledge/software-engineering/security/extension-trust/untrusted-extension-host/applications/node--pluggable-isolation-runner.md",
      "verified_on": "2026-09-03",
      "verified_against": "node@22.16"
+    },
+    {
+     "stack": "process",
+     "technique": "two-tier-extension-format",
+     "file": "knowledge/software-engineering/security/extension-trust/untrusted-extension-host/applications/process--two-tier-extension-format.md",
+     "verified_on": "2026-11-30"
     },
     {
      "stack": "rust",

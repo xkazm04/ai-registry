@@ -3,9 +3,9 @@
   "generated_by": "scripts/build-index.mjs",
   "bundle": "game-production",
   "source": "knowledge/game-production/ (frontmatter only)",
-  "subjects": 90,
-  "techniques": 599,
-  "applications": 362,
+  "subjects": 95,
+  "techniques": 644,
+  "applications": 399,
   "laws": 16,
   "categories": [
    "systems-canon",
@@ -20,7 +20,7 @@
    "narrative-and-dialogue"
   ],
   "layout": "nested",
-  "use_when_coverage": "599/599",
+  "use_when_coverage": "644/644",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -1481,9 +1481,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/balance-validation/combat-pacing-and-dramatic-arc/combat-pacing-and-dramatic-arc.md",
-   "digest": "sha256-b2:3d4a9be63146f2ed",
-   "revision": 5,
-   "changedAt": "2026-10-01",
+   "digest": "sha256-b2:f252e6cbe9ed7569",
+   "revision": 6,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "beat-taxonomy-climax-comeback-deadzone",
@@ -1618,6 +1618,12 @@
      "technique": "plain-language-fight-report",
      "file": "knowledge/game-production/balance-validation/combat-pacing-and-dramatic-arc/applications/process--plain-language-fight-report.md",
      "verified_on": "2026-08-20"
+    },
+    {
+     "stack": "process",
+     "technique": "proxy-driver-limit-declaration",
+     "file": "knowledge/game-production/balance-validation/combat-pacing-and-dramatic-arc/applications/process--proxy-driver-limit-declaration.md",
+     "verified_on": "2026-11-30"
     }
    ]
   },
@@ -1626,9 +1632,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/content-pipeline/concept-scene-parity/concept-scene-parity.md",
-   "digest": "sha256-b2:89508a335bb70197",
-   "revision": 6,
-   "changedAt": "2026-10-29",
+   "digest": "sha256-b2:1c413f29dcdb1f7a",
+   "revision": 7,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "blind-panel-with-a-control-frame",
@@ -1842,6 +1848,12 @@
     {
      "stack": "process",
      "technique": "refine-or-pivot-with-every-round-kept",
+     "file": "knowledge/game-production/content-pipeline/concept-scene-parity/applications/process--refine-or-pivot-with-every-round-kept--third-life.md",
+     "verified_on": "2026-11-30"
+    },
+    {
+     "stack": "process",
+     "technique": "refine-or-pivot-with-every-round-kept",
      "file": "knowledge/game-production/content-pipeline/concept-scene-parity/applications/process--refine-or-pivot-with-every-round-kept.md",
      "verified_on": "2026-10-29"
     },
@@ -1889,10 +1901,26 @@
    "subcategory": "line-craft",
    "status": "forged",
    "file": "knowledge/game-production/narrative-and-dialogue/line-craft/condition-tagged-line-tables/condition-tagged-line-tables.md",
-   "digest": "sha256-b2:c2ce9d61f6567e46",
-   "revision": 4,
-   "changedAt": "2026-10-16",
+   "digest": "sha256-b2:c0f89b077745d5cd",
+   "revision": 5,
+   "changedAt": "2026-11-30",
    "techniques": [
+    {
+     "slug": "bark-armed-by-the-beat-that-lists-it",
+     "status": "forged",
+     "laws": [
+      "law-and-check-share-one-source",
+      "one-authority-per-quantity",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "reactive lines live inside a scripted mission made of ordered beats",
+      "a bark fires before the thing it talks about has been introduced",
+      "voiced lines are cut off or never heard",
+      "mission packages are written by a tool or model and loaded by the runtime"
+     ]
+    },
     {
      "slug": "line-table-schema",
      "status": "forged",
@@ -2501,9 +2529,9 @@
    "subcategory": null,
    "status": "draft",
    "file": "knowledge/game-production/systems-canon/cross-runtime-rules-conformance/cross-runtime-rules-conformance.md",
-   "digest": "sha256-b2:d3f37f0cc44ed59e",
-   "revision": 3,
-   "changedAt": "2026-10-21",
+   "digest": "sha256-b2:54da5f9d00d1412f",
+   "revision": 4,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "declared-numeric-tolerance",
@@ -2602,6 +2630,13 @@
      "file": "knowledge/game-production/systems-canon/cross-runtime-rules-conformance/applications/cpp--pinned-rules-data-across-runtimes.md",
      "verified_on": "2026-10-16",
      "verified_against": "cpp@20"
+    },
+    {
+     "stack": "cpp",
+     "technique": "planted-mutation-proves-the-suite",
+     "file": "knowledge/game-production/systems-canon/cross-runtime-rules-conformance/applications/cpp--planted-mutation-proves-the-suite--gtai.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "cpp@17"
     },
     {
      "stack": "cpp",
@@ -2747,9 +2782,9 @@
    "subcategory": "surface-and-imagery",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/surface-and-imagery/depth-ordered-layered-art/depth-ordered-layered-art.md",
-   "digest": "sha256-b2:45512ccbfc8ce00e",
-   "revision": 2,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:fa68c8bee42c3298",
+   "revision": 3,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "measured-draw-order",
@@ -2762,6 +2797,20 @@
       "a layered picture has more than a few dozen overlapping parts",
       "a draw-order fix in one view breaks another",
       "deciding whether an overlap needs a different key or different geometry"
+     ]
+    },
+    {
+     "slug": "one-projection-every-layer-inherits",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "a-budget-shapes-the-output"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "tilting a straight-down flat-art camera toward a raised angle without a three-dimensional runtime",
+      "aiming or throwing lands short or off-angle after a camera change",
+      "costing what a new viewing angle will need from the art"
      ]
     },
     {
@@ -2823,6 +2872,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "measured-draw-order",
+     "file": "knowledge/game-production/asset-production/surface-and-imagery/depth-ordered-layered-art/applications/gdscript--measured-draw-order.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
     {
      "stack": "node",
      "technique": "measured-draw-order",
@@ -3079,6 +3135,173 @@
      "technique": "declared-mapping-is-terminal",
      "file": "knowledge/game-production/craft-judgment/design-doc-compliance-scoring/applications/process--declared-mapping-is-terminal.md",
      "verified_on": "2026-08-20"
+    }
+   ]
+  },
+  "deterministic-simulation-authority": {
+   "category": "systems-canon",
+   "subcategory": null,
+   "status": "forged",
+   "file": "knowledge/game-production/systems-canon/deterministic-simulation-authority/deterministic-simulation-authority.md",
+   "digest": "sha256-b2:34a3984c3185c147",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "admit-to-the-core-only-what-stopped-moving",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a rule is proposed for the fast or parity-locked simulation core",
+      "a tuning pass keeps forcing core rebuilds and parity re-runs",
+      "a new feature needs the core to react to something it does not own"
+     ]
+    },
+    {
+     "slug": "behaviour-ships-flagged-off-then-one-re-pin",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a change to the rules will move replay or parity goldens",
+      "several behaviour changes are queued against the same recorded runs",
+      "a golden digest changed and nobody can say which change moved it"
+     ]
+    },
+    {
+     "slug": "composed-simulations-hash-as-alone",
+     "status": "forged",
+     "laws": [
+      "structural-proof-is-never-sufficient"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "several self-contained simulations run inside one shared world",
+      "a module's digest changes when a neighbour is added or moved",
+      "a scheduler pauses or slices some modules while others run"
+     ]
+    },
+    {
+     "slug": "presentation-reads-never-writes-the-sim",
+     "status": "forged",
+     "laws": [
+      "every-effect-on-the-rules-is-visible"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "adding sound",
+      "camera",
+      "effects or text timing to a game that replays",
+      "a recording made with presentation on diverges when replayed headless",
+      "a replay differs between players with different language settings"
+     ]
+    },
+    {
+     "slug": "residency-as-a-pure-function-of-focus",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "a streamed world feeds a deterministic simulation",
+      "a replay diverges only on slower disks or busier machines",
+      "background loading is being added to a simulation that already replays"
+     ]
+    },
+    {
+     "slug": "rules-outside-feed-the-core-as-derived-inputs",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a game-side rule must change how the locked core behaves",
+      "someone proposes recording a computed value on the input tape",
+      "a mode-specific rule is about to become a flag in the core"
+     ]
+    },
+    {
+     "slug": "save-as-seed-tape-and-hash",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "designing saves or checkpoints for a game whose simulation already replays",
+      "a save format would have to serialise many systems that are still changing",
+      "deciding whether a save can travel between devices or survive an update"
+     ]
+    },
+    {
+     "slug": "snapshot-saves-that-survive-a-changing-game",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "saves must load after content is added",
+      "removed or renamed",
+      "or after extensions come and go",
+      "a seed-and-tape save cannot survive the next rules change and a snapshot must",
+      "designing the record layout and the old-save tests of a long-lived save format"
+     ]
+    },
+    {
+     "slug": "state-digest-scope-and-first-divergence",
+     "status": "forged",
+     "laws": [
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "defining the state hash a replay or determinism check compares",
+      "two runs hash differently and the report names only a checkpoint window",
+      "a determinism check passes while runs visibly diverge later"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "composed-simulations-hash-as-alone",
+     "file": "knowledge/game-production/systems-canon/deterministic-simulation-authority/applications/gdscript--composed-simulations-hash-as-alone.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "presentation-reads-never-writes-the-sim",
+     "file": "knowledge/game-production/systems-canon/deterministic-simulation-authority/applications/gdscript--presentation-reads-never-writes-the-sim.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "save-as-seed-tape-and-hash",
+     "file": "knowledge/game-production/systems-canon/deterministic-simulation-authority/applications/gdscript--save-as-seed-tape-and-hash.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "state-digest-scope-and-first-divergence",
+     "file": "knowledge/game-production/systems-canon/deterministic-simulation-authority/applications/gdscript--state-digest-scope-and-first-divergence.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "java",
+     "technique": "snapshot-saves-that-survive-a-changing-game",
+     "file": "knowledge/game-production/systems-canon/deterministic-simulation-authority/applications/java--snapshot-saves-that-survive-a-changing-game.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "java@17"
     }
    ]
   },
@@ -4030,9 +4253,9 @@
    "subcategory": "couch-and-tv",
    "status": "forged",
    "file": "knowledge/game-production/couch-and-tv-play/couch-and-tv/fire-tv-device-realities/fire-tv-device-realities.md",
-   "digest": "sha256-b2:fc37d71f0a5437da",
-   "revision": 2,
-   "changedAt": "2026-10-23",
+   "digest": "sha256-b2:639ffb9fd27b2eba",
+   "revision": 3,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "abi-inspect-the-apk",
@@ -4133,6 +4356,21 @@
      ]
     },
     {
+     "slug": "simulator-profile-rows-without-the-device",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass",
+      "a-number-carries-its-unit-and-basis",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a port to a constrained living-room or portable device is planned before anyone owns the device",
+      "a frame time measured on the development machine is about to be quoted as the device's",
+      "a presentation change for one target must not move the shipped game"
+     ]
+    },
+    {
      "slug": "startup-work-belongs-at-first-use",
      "status": "forged",
      "laws": [
@@ -4176,6 +4414,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "simulator-profile-rows-without-the-device",
+     "file": "knowledge/game-production/couch-and-tv-play/couch-and-tv/fire-tv-device-realities/applications/gdscript--simulator-profile-rows-without-the-device.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
     {
      "stack": "kotlin",
      "technique": "price-the-durable-save-on-the-device",
@@ -4556,10 +4801,25 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/gameplay-runtime-patterns/gameplay-runtime-patterns.md",
-   "digest": "sha256-b2:3a3f807b1eee2ce2",
-   "revision": 1,
-   "changedAt": "2026-09-02",
+   "digest": "sha256-b2:6f5073170d022010",
+   "revision": 2,
+   "changedAt": "2026-11-30",
    "techniques": [
+    {
+     "slug": "activity-bubble-tiers-with-ordered-partition",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a world holds more simulated agents than can run at full fidelity",
+      "deciding which agents get contact resolution and which only move",
+      "a crowd or traffic simulation must replay identically",
+      "a neighbour query feeds a decision where the first answer wins"
+     ]
+    },
     {
      "slug": "allocation-discipline-in-the-hot-path",
      "status": "forged",
@@ -4573,6 +4833,22 @@
       "deciding whether a pool has earned itself",
       "diagnosing an intermittent frame spike",
       "setting the runtime budget an author is briefed with"
+     ]
+    },
+    {
+     "slug": "closed-schema-for-generated-content",
+     "status": "forged",
+     "laws": [
+      "declaring-an-input-is-not-consuming-it",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a machine builder writes content files that one runtime reads",
+      "deciding whether a reader should reject or ignore an unknown key",
+      "a generated content file validated but the game did not do what it said",
+      "choosing between null",
+      "zero and an omitted key for a value that is not set"
      ]
     },
     {
@@ -4650,6 +4926,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "update-order-and-frame-coherence",
+     "file": "knowledge/game-production/engine-integration/gameplay-runtime-patterns/applications/gdscript--update-order-and-frame-coherence.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
     {
      "stack": "node",
      "technique": "allocation-discipline-in-the-hot-path",
@@ -6195,6 +6478,135 @@
     }
    ]
   },
+  "machine-builder-kit": {
+   "category": "production-governance",
+   "subcategory": null,
+   "status": "forged",
+   "file": "knowledge/game-production/production-governance/machine-builder-kit/machine-builder-kit.md",
+   "digest": "sha256-b2:b5e37c6fbf24203b",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "closed-vocabulary-module-wall",
+     "status": "forged",
+     "laws": [
+      "law-and-check-share-one-source",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "splitting the part kit rigs and style from the simulation",
+      "the vocabulary starts importing simulation internals",
+      "the simulation must run and be tested without the vocabulary present"
+     ]
+    },
+    {
+     "slug": "constructed-entries-share-the-asset-manifest",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "the first foreign file is about to enter an engine whose parts are all constructed",
+      "deciding how constructed parts and imported files are inventoried",
+      "foreign art may be sitting outside the asset directory"
+     ]
+    },
+    {
+     "slug": "counted-bypass-as-drift-figure",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "no-gate-self-certifies"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "measuring whether machine builders use the engine vocabulary or work around it",
+      "deciding whether a hand-made pattern should fail a build",
+      "a feedback round may have made builders use the kit less"
+     ]
+    },
+    {
+     "slug": "geometry-tags-material-simulation-owns-bodies",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding where friction bounce and contact sound live for kit geometry",
+      "a part or a builder package creates its own physics body",
+      "retuning a material forces geometry to be rebuilt"
+     ]
+    },
+    {
+     "slug": "one-look-authority",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "law-and-check-share-one-source"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "builder-made packages do not look like one game",
+      "a builder creates its own materials lights or environment",
+      "deciding how an imported mesh takes on the house look"
+     ]
+    },
+    {
+     "slug": "procedural-part-vocabulary",
+     "status": "forged",
+     "laws": [
+      "declaring-an-input-is-not-consuming-it",
+      "a-verdict-is-bound-to-its-content"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding what a part is in an engine that machine builders compose from",
+      "builders pass parameters a part silently ignores",
+      "a part's identity must survive a generator change"
+     ]
+    },
+    {
+     "slug": "visual-only-rig-ticked-by-frame",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "giving machine builders characters or vehicles to animate",
+      "a rig and a controller disagree about where a character is",
+      "replays of the same input show different poses"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "counted-bypass-as-drift-figure",
+     "file": "knowledge/game-production/production-governance/machine-builder-kit/applications/gdscript--counted-bypass-as-drift-figure.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "procedural-part-vocabulary",
+     "file": "knowledge/game-production/production-governance/machine-builder-kit/applications/gdscript--procedural-part-vocabulary.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "process",
+     "technique": "constructed-entries-share-the-asset-manifest",
+     "file": "knowledge/game-production/production-governance/machine-builder-kit/applications/process--constructed-entries-share-the-asset-manifest.md",
+     "verified_on": "2026-11-30"
+    }
+   ]
+  },
   "mass-based-arcade-collision": {
    "category": "racing-vehicles",
    "subcategory": null,
@@ -6529,9 +6941,9 @@
    "subcategory": "motion-and-audio",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/motion-and-audio/motion-quality-gating/motion-quality-gating.md",
-   "digest": "sha256-b2:0ebafe81da11dcde",
-   "revision": 3,
-   "changedAt": "2026-11-16",
+   "digest": "sha256-b2:7934e7a852ae6285",
+   "revision": 4,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "absolute-not-curved-judgment",
@@ -6560,6 +6972,21 @@
       "reconciling what a project references against what is on disk",
       "an asset exists and the character does nothing",
       "auditing a generated content set before a build"
+     ]
+    },
+    {
+     "slug": "event-anchored-contact-strips",
+     "status": "forged",
+     "laws": [
+      "no-gate-self-certifies",
+      "unmeasured-is-not-a-pass",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "filming a long play run for a motion critic",
+      "a critic reports no impact or hit-stop that the game does have",
+      "a scripted player's metrics say the motion happened and nobody has seen it"
      ]
     },
     {
@@ -6842,9 +7269,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/perf-regression-gating/perf-regression-gating.md",
-   "digest": "sha256-b2:173f001a43e00fb7",
-   "revision": 5,
-   "changedAt": "2026-10-16",
+   "digest": "sha256-b2:016973a104fdbf8a",
+   "revision": 6,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "allocation-gate-on-the-shipped-configuration",
@@ -6984,6 +7411,22 @@
       "a worst-frame number keeps changing between identical runs",
       "reporting a performance verdict beside the distribution it came from"
      ]
+    },
+    {
+     "slug": "tenant-share-frame-budget",
+     "status": "forged",
+     "laws": [
+      "a-budget-shapes-the-output",
+      "a-number-carries-its-unit-and-basis",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "several independently authored games or modules tick inside one shared frame",
+      "a per-module frame budget was set for a world of one",
+      "choosing the percentile a per-module cost gate reads",
+      "a cost run was taken on a busy machine"
+     ]
     }
    ],
    "applications": [
@@ -7006,6 +7449,13 @@
      "technique": "baseline-bound-to-build-and-machine",
      "file": "knowledge/game-production/engine-integration/perf-regression-gating/applications/node--baseline-bound-to-build-and-machine.md",
      "verified_on": "2026-10-01",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "noise-floor-before-the-threshold",
+     "file": "knowledge/game-production/engine-integration/perf-regression-gating/applications/node--noise-floor-before-the-threshold--gtai.md",
+     "verified_on": "2026-11-30",
      "verified_against": "node@24"
     },
     {
@@ -7039,6 +7489,12 @@
      "technique": "percentile-and-hitch-gate",
      "file": "knowledge/game-production/engine-integration/perf-regression-gating/applications/process--percentile-and-hitch-gate.md",
      "verified_on": "2026-10-07"
+    },
+    {
+     "stack": "process",
+     "technique": "tenant-share-frame-budget",
+     "file": "knowledge/game-production/engine-integration/perf-regression-gating/applications/process--tenant-share-frame-budget.md",
+     "verified_on": "2026-11-30"
     }
    ]
   },
@@ -7330,9 +7786,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/balance-validation/procedural-level-planning/procedural-level-planning.md",
-   "digest": "sha256-b2:94d17312c8f8a3c9",
-   "revision": 7,
-   "changedAt": "2026-09-23",
+   "digest": "sha256-b2:270f9445e38dabfb",
+   "revision": 8,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "algorithm-parameter-support-matrix",
@@ -7393,6 +7849,20 @@
       "gates or prerequisites of any kind",
       "proving a generated progression can be completed before anything is built from it",
       "a generated space is reported as impossible and nobody can say which lock is at fault"
+     ]
+    },
+    {
+     "slug": "golden-output-mutation-oracle",
+     "status": "forged",
+     "laws": [
+      "an-instrument-proves-it-had-input",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "asking whether a generator's checks would notice a fault in it",
+      "a generator has stored golden outputs and thin unit tests",
+      "quoting how well a generator is tested"
      ]
     },
     {
@@ -7469,6 +7939,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "seed-determinism-contract",
+     "file": "knowledge/game-production/balance-validation/procedural-level-planning/applications/gdscript--seed-determinism-contract.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
     {
      "stack": "node",
      "technique": "declare-what-each-engine-ignores",
@@ -7624,9 +8101,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/production-governance/production-prompt-architecture/production-prompt-architecture.md",
-   "digest": "sha256-b2:feb2460a10b6cf60",
-   "revision": 4,
-   "changedAt": "2026-10-09",
+   "digest": "sha256-b2:362452d77ed8b45b",
+   "revision": 5,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "acceptance-criteria-appended-not-replaced",
@@ -7641,6 +8118,21 @@
       "a producer is graded against criteria it was never shown",
       "composing per-step criteria on top of a pipeline baseline",
       "criteria seeded upstream keep disappearing from prompts"
+     ]
+    },
+    {
+     "slug": "advice-card-bound-to-its-worked-example",
+     "status": "forged",
+     "laws": [
+      "law-and-check-share-one-source",
+      "declaring-an-input-is-not-consuming-it",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a builder is given advice for a kind of game or artifact",
+      "prose build advice names calls or parts that were renamed",
+      "deciding where a brief's acceptance thresholds come from"
      ]
     },
     {
@@ -8029,6 +8521,98 @@
      "technique": "mutation-taxonomy",
      "file": "knowledge/game-production/production-governance/prompt-fitness-and-evolution/applications/process--mutation-taxonomy.md",
      "verified_on": "2026-08-20"
+    }
+   ]
+  },
+  "proxy-player-tuning-loop": {
+   "category": "balance-validation",
+   "subcategory": null,
+   "status": "forged",
+   "file": "knowledge/game-production/balance-validation/proxy-player-tuning-loop/proxy-player-tuning-loop.md",
+   "digest": "sha256-b2:5c145382dd05f128",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "agent-salt-null-floor",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass",
+      "a-number-carries-its-unit-and-basis",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether a balance edit measured by bots is real",
+      "choosing the noise floor of a bot-driven tuning loop",
+      "bot runs survive to the cap and the comparison reads zero"
+     ]
+    },
+    {
+     "slug": "bounded-knob-authority",
+     "status": "forged",
+     "laws": [
+      "no-gate-self-certifies",
+      "refuse-rather-than-destroy"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "letting an unattended process change balance numbers",
+      "deciding which tables an automatic tuner may write",
+      "reviewing a tuning branch after a night of runs"
+     ]
+    },
+    {
+     "slug": "copy-the-proven-core-kill-the-greybox",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass",
+      "grade-against-what-ships-not-on-a-curve",
+      "no-gate-self-certifies"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "starting a new or machine-generated game",
+      "deciding whether a core loop is worth art",
+      "a generated game passes its build checks and plays like the genre average"
+     ]
+    },
+    {
+     "slug": "human-hand-skill-brackets",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "building test players of graded skill",
+      "a difficulty ladder was set through bots and feels wrong to a person",
+      "deciding whether a bad balance figure is the game's fault or the bot's"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "human-hand-skill-brackets",
+     "file": "knowledge/game-production/balance-validation/proxy-player-tuning-loop/applications/gdscript--human-hand-skill-brackets.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "node",
+     "technique": "agent-salt-null-floor",
+     "file": "knowledge/game-production/balance-validation/proxy-player-tuning-loop/applications/node--agent-salt-null-floor.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "bounded-knob-authority",
+     "file": "knowledge/game-production/balance-validation/proxy-player-tuning-loop/applications/node--bounded-knob-authority.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "node@24"
     }
    ]
   },
@@ -8629,9 +9213,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/systems-canon/realtime-combat-semantics/realtime-combat-semantics.md",
-   "digest": "sha256-b2:aa744914205e9faf",
-   "revision": 4,
-   "changedAt": "2026-10-07",
+   "digest": "sha256-b2:63ab4b80276b7af4",
+   "revision": 5,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "active-defense-two-axis-split",
@@ -8690,6 +9274,20 @@
      ]
     },
     {
+     "slug": "hit-volume-is-the-drawn-volume",
+     "status": "forged",
+     "laws": [
+      "every-effect-on-the-rules-is-visible",
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a melee weapon is seen passing through an enemy and nothing happens",
+      "a player is hit by a strike that visibly missed them",
+      "choosing between an angle sector and a drawn-shape test for melee contact"
+     ]
+    },
+    {
      "slug": "no-one-shot-ehp-floor-in-racing",
      "status": "forged",
      "laws": [
@@ -8701,6 +9299,20 @@
       "authoring the weapon roster of a vehicular combat game",
       "deciding whether a heavy weapon may kill from full health",
       "writing the rule a balance harness will later check"
+     ]
+    },
+    {
+     "slug": "phase-thresholds-hold-overflow-damage",
+     "status": "forged",
+     "laws": [
+      "every-effect-on-the-rules-is-visible",
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "building a multi-phase boss or elite encounter",
+      "burst damage skips a boss phase or its signature move",
+      "a phase change interrupts an attack mid-swing or lands a hit after the boss has visibly reset"
      ]
     },
     {
@@ -8762,6 +9374,34 @@
    ],
    "applications": [
     {
+     "stack": "gdscript",
+     "technique": "armor-as-reduction-not-pool",
+     "file": "knowledge/game-production/systems-canon/realtime-combat-semantics/applications/gdscript--armor-as-reduction-not-pool.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "hit-volume-is-the-drawn-volume",
+     "file": "knowledge/game-production/systems-canon/realtime-combat-semantics/applications/gdscript--hit-volume-is-the-drawn-volume.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "phase-thresholds-hold-overflow-damage",
+     "file": "knowledge/game-production/systems-canon/realtime-combat-semantics/applications/gdscript--phase-thresholds-hold-overflow-damage.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "gdscript",
+     "technique": "telegraph-or-homing-for-area-effects",
+     "file": "knowledge/game-production/systems-canon/realtime-combat-semantics/applications/gdscript--telegraph-or-homing-for-area-effects.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
      "stack": "node",
      "technique": "real-time-timers-with-an-escapable-window",
      "file": "knowledge/game-production/systems-canon/realtime-combat-semantics/applications/node--real-time-timers-with-an-escapable-window.md",
@@ -8793,9 +9433,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/content-pipeline/reference-parity-gating/reference-parity-gating.md",
-   "digest": "sha256-b2:a18e94679e7706ee",
-   "revision": 1,
-   "changedAt": "2026-08-31",
+   "digest": "sha256-b2:e8c099f314151079",
+   "revision": 2,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "defect-cap-bounded-to-its-reach",
@@ -8895,6 +9535,12 @@
      "file": "knowledge/game-production/content-pipeline/reference-parity-gating/applications/node--dual-anchor-scoring.md",
      "verified_on": "2026-08-31",
      "verified_against": "node@24"
+    },
+    {
+     "stack": "process",
+     "technique": "dual-anchor-scoring",
+     "file": "knowledge/game-production/content-pipeline/reference-parity-gating/applications/process--dual-anchor-scoring--gtai.md",
+     "verified_on": "2026-11-30"
     },
     {
      "stack": "process",
@@ -9316,6 +9962,102 @@
     }
    ]
   },
+  "resource-network-simulation": {
+   "category": "systems-canon",
+   "subcategory": null,
+   "status": "forged",
+   "file": "knowledge/game-production/systems-canon/resource-network-simulation/resource-network-simulation.md",
+   "digest": "sha256-b2:b845eac60889c041",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "accept-before-handoff",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "items move between player-built holders such as belts sorters and machines",
+      "items duplicate or vanish when a receiver fills",
+      "a jam should propagate backward through a chain without a global solver"
+     ]
+    },
+    {
+     "slug": "due-time-stamp-over-countdown",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "many queued items or entities wait a fixed delay before they may act",
+      "a timer must keep its meaning across sleep save and load",
+      "delayed items release early or late after loading a save"
+     ]
+    },
+    {
+     "slug": "efficiency-is-the-scarcest-input",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a machine needs several inputs including energy and must slow down rather than stop when one runs short",
+      "a full output should throttle a production chain back to its generators",
+      "machine status shown to the player disagrees with what the machine is doing"
+     ]
+    },
+    {
+     "slug": "idle-entities-sleep-until-an-event",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "per-tick cost grows with everything the player has built rather than with what is active",
+      "most placed pieces of a large base are idle at any moment",
+      "deciding which events must wake a sleeping entity"
+     ]
+    },
+    {
+     "slug": "merged-network-one-satisfaction-ratio",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "many machines draw a fungible resource such as energy through player-built connections",
+      "consumers on one network are fed unequally depending on where they sit or when they update",
+      "network upkeep cost grows with the number of wires or nodes"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "idle-entities-sleep-until-an-event",
+     "file": "knowledge/game-production/systems-canon/resource-network-simulation/applications/gdscript--idle-entities-sleep-until-an-event.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
+     "stack": "java",
+     "technique": "idle-entities-sleep-until-an-event",
+     "file": "knowledge/game-production/systems-canon/resource-network-simulation/applications/java--idle-entities-sleep-until-an-event.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "java@17"
+    },
+    {
+     "stack": "java",
+     "technique": "merged-network-one-satisfaction-ratio",
+     "file": "knowledge/game-production/systems-canon/resource-network-simulation/applications/java--merged-network-one-satisfaction-ratio.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "java@17"
+    }
+   ]
+  },
   "rigid-body-simulation-stability": {
    "category": "engine-integration",
    "subcategory": null,
@@ -9544,9 +10286,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/runtime-observation-evidence.md",
-   "digest": "sha256-b2:336e809d69d5be3a",
-   "revision": 4,
-   "changedAt": "2026-10-16",
+   "digest": "sha256-b2:6f066b903ec8b2a3",
+   "revision": 5,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "behavioural-discriminators-over-symbolic-pass",
@@ -9593,6 +10335,21 @@
      ]
     },
     {
+     "slug": "evidence-from-a-still-tree",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content",
+      "unmeasured-is-not-a-pass",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a consumer reads evidence as a statement about one commit",
+      "an evidence run takes long enough for someone to keep editing",
+      "deciding what a skipped evidence kind leaves behind"
+     ]
+    },
+    {
      "slug": "observation-spine-contract",
      "status": "forged",
      "laws": [
@@ -9605,6 +10362,20 @@
       "designing the loop an agent follows when it changes a live runtime",
       "two verification paths have drifted apart",
       "deciding what verbs an observation layer exposes"
+     ]
+    },
+    {
+     "slug": "processor-time-watchdog-blame",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass",
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a watchdog limit on guest code trips healthy content on a loaded machine",
+      "deciding whose fault a timed-out script call is",
+      "a timeout verdict is about to be sent back to an automated author"
      ]
     },
     {
@@ -9639,10 +10410,31 @@
    ],
    "applications": [
     {
+     "stack": "gdscript",
+     "technique": "processor-time-watchdog-blame",
+     "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/applications/gdscript--processor-time-watchdog-blame.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
+    {
      "stack": "node",
      "technique": "behavioural-discriminators-over-symbolic-pass",
      "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/applications/node--behavioural-discriminators-over-symbolic-pass.md",
      "verified_on": "2026-08-30",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "evidence-from-a-still-tree",
+     "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/applications/node--evidence-from-a-still-tree.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "unverifiable-is-not-fail",
+     "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/applications/node--unverifiable-is-not-fail--gtai.md",
+     "verified_on": "2026-11-30",
      "verified_against": "node@24"
     },
     {
@@ -9881,14 +10673,88 @@
     }
    ]
   },
+  "shared-field-navigation": {
+   "category": "systems-canon",
+   "subcategory": null,
+   "status": "forged",
+   "file": "knowledge/game-production/systems-canon/shared-field-navigation/shared-field-navigation.md",
+   "digest": "sha256-b2:b415bd932e9a4eed",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "cost-layers-over-one-cell-word",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "several movement kinds must path over one grid map",
+      "the world is edited during play and fields must stay correct without stalling",
+      "a new movement kind or terrain fact is being added to a navigation grid"
+     ]
+    },
+    {
+     "slug": "obstacle-cost-by-controller",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "attackers can break the obstacles that block them",
+      "player-commanded units and autonomous attackers path over the same map",
+      "a siege wave mills along a wall or commanded units start digging through one"
+     ]
+    },
+    {
+     "slug": "one-field-per-goal-and-movement-kind",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "many agents walk toward the same goals and per-agent search cost grows with their number",
+      "deciding how distance fields are keyed",
+      "built off the hot path and handed to agents",
+      "a field build must stay inside a replayed or hashed simulation"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "cpp",
+     "technique": "cost-layers-over-one-cell-word",
+     "file": "knowledge/game-production/systems-canon/shared-field-navigation/applications/cpp--cost-layers-over-one-cell-word.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "cpp@17"
+    },
+    {
+     "stack": "java",
+     "technique": "cost-layers-over-one-cell-word",
+     "file": "knowledge/game-production/systems-canon/shared-field-navigation/applications/java--cost-layers-over-one-cell-word.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "java@17"
+    },
+    {
+     "stack": "java",
+     "technique": "one-field-per-goal-and-movement-kind",
+     "file": "knowledge/game-production/systems-canon/shared-field-navigation/applications/java--one-field-per-goal-and-movement-kind.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "java@17"
+    }
+   ]
+  },
   "ship-pipeline-gating": {
    "category": "engine-integration",
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/ship-pipeline-gating/ship-pipeline-gating.md",
-   "digest": "sha256-b2:05583eabf0c7143f",
-   "revision": 5,
-   "changedAt": "2026-11-18",
+   "digest": "sha256-b2:2d7fb155f28466c2",
+   "revision": 6,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "build-secrets-in-an-unstaged-layer",
@@ -9981,6 +10847,21 @@
      ]
     },
     {
+     "slug": "shipped-media-provenance-ledger",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content",
+      "one-authority-per-quantity",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "shipping image or audio content that a generative model made or assisted",
+      "answering a storefront's generative-content disclosure",
+      "deciding what proof a release needs about where its media came from"
+     ]
+    },
+    {
      "slug": "size-budget-and-growth-baseline",
      "status": "forged",
      "laws": [
@@ -10045,6 +10926,12 @@
      "technique": "build-secrets-in-an-unstaged-layer",
      "file": "knowledge/game-production/engine-integration/ship-pipeline-gating/applications/process--build-secrets-in-an-unstaged-layer.md",
      "verified_on": "2026-11-18"
+    },
+    {
+     "stack": "process",
+     "technique": "shipped-media-provenance-ledger",
+     "file": "knowledge/game-production/engine-integration/ship-pipeline-gating/applications/process--shipped-media-provenance-ledger.md",
+     "verified_on": "2026-11-30"
     },
     {
      "stack": "process",
@@ -10192,9 +11079,9 @@
    "subcategory": "motion-and-audio",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/motion-and-audio/spatial-audio-scene-authoring/spatial-audio-scene-authoring.md",
-   "digest": "sha256-b2:0d2b9b42f9ee07bb",
-   "revision": 1,
-   "changedAt": "2026-09-02",
+   "digest": "sha256-b2:251a6f7ff1ae873f",
+   "revision": 2,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "attenuation-falloff-and-distance-filtering",
@@ -10283,6 +11170,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "event-priority-concurrency-cooldown",
+     "file": "knowledge/game-production/asset-production/motion-and-audio/spatial-audio-scene-authoring/applications/gdscript--event-priority-concurrency-cooldown.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "gdscript@4.7"
+    },
     {
      "stack": "node",
      "technique": "room-type-to-acoustic-profile",
@@ -10437,10 +11331,25 @@
    "subcategory": "surface-and-imagery",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/surface-and-imagery/sprite-and-atlas-production/sprite-and-atlas-production.md",
-   "digest": "sha256-b2:ec73167420ee1e8f",
-   "revision": 2,
-   "changedAt": "2026-10-29",
+   "digest": "sha256-b2:73c3f634222ee252",
+   "revision": 3,
+   "changedAt": "2026-11-30",
    "techniques": [
+    {
+     "slug": "accent-reserved-by-use-and-layer",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "law-and-check-share-one-source",
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a style rests on a restrained baseline with a few accent colours that must stay rare",
+      "an accent colour is spreading onto assets nobody meant it for",
+      "deciding what a colour audit may tolerate and for how long"
+     ]
+    },
     {
      "slug": "atlas-packing-and-bleed-margins",
      "status": "forged",
@@ -11659,10 +12568,25 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/craft-judgment/unattended-build-loop/unattended-build-loop.md",
-   "digest": "sha256-b2:9206627385bc870d",
-   "revision": 5,
-   "changedAt": "2026-09-29",
+   "digest": "sha256-b2:1786f46b0a8f4ba7",
+   "revision": 6,
+   "changedAt": "2026-11-30",
    "techniques": [
+    {
+     "slug": "before-flag-on-the-same-build",
+     "status": "forged",
+     "laws": [
+      "no-gate-self-certifies",
+      "structural-proof-is-never-sufficient",
+      "refuse-rather-than-destroy"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an unattended lane makes changes a person will judge by look or feel",
+      "the owner reviews a night's work in one sitting",
+      "deciding what an integration step may do without a person present"
+     ]
+    },
     {
      "slug": "budget-reservation-and-drain-not-kill",
      "status": "forged",
@@ -11705,6 +12629,21 @@
       "a loop re-runs a failed check to confirm a repair",
       "a repair path spawns its own command runner",
       "a retry is spent on a check that reported a failure it never observed"
+     ]
+    },
+    {
+     "slug": "merge-candidate-verified-with-control",
+     "status": "forged",
+     "laws": [
+      "no-gate-self-certifies",
+      "one-authority-per-quantity",
+      "refuse-rather-than-destroy"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "several builders work in parallel on slices of one product",
+      "a slice passes its own checks and breaks a sibling after it lands",
+      "deciding whether a failing test after a merge is this slice's fault"
      ]
     },
     {
@@ -11826,6 +12765,12 @@
      "file": "knowledge/game-production/craft-judgment/unattended-build-loop/applications/node--verifier-coverage-review-agenda.md",
      "verified_on": "2026-08-30",
      "verified_against": "node@24"
+    },
+    {
+     "stack": "process",
+     "technique": "no-gate-self-certifies",
+     "file": "knowledge/game-production/craft-judgment/unattended-build-loop/applications/process--no-gate-self-certifies--third-life.md",
+     "verified_on": "2026-11-30"
     },
     {
      "stack": "process",
@@ -12218,6 +13163,7 @@
     "production-coverage-measurement/craft-ladder-and-medium-ceilings",
     "production-work-prioritization/declared-scope-as-a-shaping-budget",
     "prompt-fitness-and-evolution/exclude-synthetic-fixtures-from-fitness",
+    "proxy-player-tuning-loop/copy-the-proven-core-kill-the-greybox",
     "quality-verdict-integrity/sibling-context-projection",
     "reference-parity-gating/no-average-hides-a-failure",
     "short-form-cards-and-barks/three-line-card-image-trade-turn",
@@ -12269,6 +13215,7 @@
     "concept-scene-parity/frame-the-judged-shot-from-a-play-trace",
     "concept-scene-parity/isolate-the-light-before-the-surface",
     "concept-scene-parity/toolkit-fit-slice-before-the-look-is-chosen",
+    "condition-tagged-line-tables/bark-armed-by-the-beat-that-lists-it",
     "condition-tagged-line-tables/most-specific-match-wins",
     "content-acceptance-tiering/deferred-as-honest-progress",
     "content-acceptance-tiering/derived-vs-toggled-acceptance",
@@ -12322,6 +13269,7 @@
     "fire-tv-device-realities/price-the-open-audio-stream",
     "fire-tv-device-realities/read-the-priority-before-requesting-one",
     "fire-tv-device-realities/server-socket-portability-hedge",
+    "fire-tv-device-realities/simulator-profile-rows-without-the-device",
     "fire-tv-device-realities/startup-work-belongs-at-first-use",
     "fire-tv-device-realities/wake-before-launch",
     "game-dialogue-voice-pipeline/bake-versus-runtime-speech",
@@ -12337,6 +13285,7 @@
     "game-economy-tuning/tornado-sensitivity-sweeps",
     "game-economy-tuning/wealth-concentration-and-price-imbalance-alerts",
     "gameplay-runtime-patterns/allocation-discipline-in-the-hot-path",
+    "gameplay-runtime-patterns/closed-schema-for-generated-content",
     "gameplay-runtime-patterns/spatial-partitioning-threshold",
     "generated-asset-world-scale/generator-normalization-band",
     "generated-asset-world-scale/import-scale-derivation",
@@ -12379,6 +13328,7 @@
     "mesh-finishing-for-engine-readiness/high-to-low-bake-coverage",
     "mesh-finishing-for-engine-readiness/pack-existing-vs-smart-unwrap",
     "motion-quality-gating/asset-reality-ledger",
+    "motion-quality-gating/event-anchored-contact-strips",
     "motion-quality-gating/genre-response-latency-norms",
     "motion-quality-gating/join-seam-continuity",
     "motion-quality-gating/six-dimension-motion-rubric",
@@ -12393,6 +13343,7 @@
     "perf-regression-gating/host-independent-work-counts",
     "perf-regression-gating/noise-floor-before-the-threshold",
     "perf-regression-gating/per-thread-budgets-not-one-frame-time",
+    "perf-regression-gating/tenant-share-frame-budget",
     "phone-controller-input-protocol/link-rate-follows-the-phase",
     "playtest-signal-to-defect/complaint-to-owning-subject-routing",
     "playtest-signal-to-defect/frequency-and-severity-as-separate-axes",
@@ -12402,6 +13353,7 @@
     "procedural-level-planning/critical-path-to-optional-branch-ratio",
     "procedural-level-planning/declare-what-each-engine-ignores",
     "procedural-level-planning/gate-and-key-solvability-proof",
+    "procedural-level-planning/golden-output-mutation-oracle",
     "procedural-level-planning/landmark-and-sightline-legibility",
     "procedural-level-planning/pacing-linter-rules",
     "procedural-level-planning/zone-progression-linting",
@@ -12409,6 +13361,7 @@
     "production-coverage-measurement/engine-credibility-classes",
     "production-coverage-measurement/headless-operability-gate",
     "production-coverage-measurement/readiness-ladder",
+    "production-prompt-architecture/advice-card-bound-to-its-worked-example",
     "production-prompt-architecture/domain-scoped-knowledge-injection",
     "production-prompt-architecture/platform-shell-conventions-in-the-baseline",
     "production-prompt-architecture/scanned-project-state-do-not-recreate",
@@ -12418,6 +13371,8 @@
     "production-work-prioritization/urgency-ladder-for-what-next",
     "prompt-fitness-and-evolution/min-trials-and-confidence-banded-conclusion",
     "prompt-fitness-and-evolution/unjudged-is-null-not-zero",
+    "proxy-player-tuning-loop/agent-salt-null-floor",
+    "proxy-player-tuning-loop/copy-the-proven-core-kill-the-greybox",
     "quality-verdict-integrity/calibration-against-confirmed-labels-only",
     "quality-verdict-integrity/condemn-vs-elevate-asymmetry",
     "quality-verdict-integrity/stale-superseded-unknown-classification",
@@ -12439,6 +13394,8 @@
     "rigid-body-simulation-stability/instability-triage-by-stiffness-source",
     "runtime-observation-evidence/behavioural-discriminators-over-symbolic-pass",
     "runtime-observation-evidence/deterministic-headless-timestep",
+    "runtime-observation-evidence/evidence-from-a-still-tree",
+    "runtime-observation-evidence/processor-time-watchdog-blame",
     "runtime-observation-evidence/tiers-of-truth",
     "runtime-observation-evidence/unverifiable-is-not-fail",
     "seated-in-world-reading/angular-legibility-floor",
@@ -12446,6 +13403,7 @@
     "seated-in-world-reading/panel-placement-in-the-view-band",
     "shader-budget-authoring/forbidden-feature-combinations",
     "shader-budget-authoring/sampler-hard-and-soft-caps",
+    "shared-field-navigation/one-field-per-goal-and-movement-kind",
     "ship-pipeline-gating/build-secrets-in-an-unstaged-layer",
     "ship-pipeline-gating/editor-only-api-audit-for-shipping",
     "ship-pipeline-gating/fail-closed-on-corrupt-gate-config",
@@ -12534,6 +13492,7 @@
     "concept-scene-parity/grade-only-the-excess",
     "concept-scene-parity/isolate-the-light-before-the-surface",
     "concept-scene-parity/judge-in-the-destination-light",
+    "condition-tagged-line-tables/bark-armed-by-the-beat-that-lists-it",
     "condition-tagged-line-tables/react-to-what-the-player-caused",
     "condition-tagged-line-tables/signals-stand-in-for-lines",
     "content-drift-and-revision/content-hash-vs-status-drift",
@@ -12547,9 +13506,12 @@
     "cross-runtime-rules-conformance/pinned-rules-data-across-runtimes",
     "debt-and-loss-stakes-staging/ledger-after-every-event",
     "debt-and-loss-stakes-staging/the-leash-can-be-rewritten",
+    "depth-ordered-layered-art/one-projection-every-layer-inherits",
     "design-canon-as-executable-law/canon-as-single-source-of-thresholds",
     "design-canon-as-executable-law/self-declared-budget-enforcement",
     "design-doc-compliance-scoring/declared-mapping-is-terminal",
+    "deterministic-simulation-authority/admit-to-the-core-only-what-stopped-moving",
+    "deterministic-simulation-authority/rules-outside-feed-the-core-as-derived-inputs",
     "difficulty-design-and-adaptation/setting-bounded-overlapping-bands",
     "distance-tiered-stand-ins/tier-chain-from-play-distances",
     "drawn-gesture-command-recognition/stroke-plane-projection",
@@ -12565,6 +13527,7 @@
     "game-economy-tuning/cost-curve-object-audit",
     "game-economy-tuning/economy-philosophy-multipliers",
     "game-economy-tuning/source-drain-converter-trader-vocabulary",
+    "gameplay-runtime-patterns/activity-bubble-tiers-with-ordered-partition",
     "gameplay-runtime-patterns/data-driven-type-objects-over-subclass-growth",
     "gameplay-runtime-patterns/update-order-and-frame-coherence",
     "generated-asset-world-scale/import-scale-derivation",
@@ -12592,6 +13555,9 @@
     "judgeable-spec-authoring/quantity-ownership-and-the-bindable-row",
     "learning-curve-and-teaching-design/skill-atom-inventory",
     "llm-dialogue-quality-control/voice-bible-in-every-prompt",
+    "machine-builder-kit/geometry-tags-material-simulation-owns-bodies",
+    "machine-builder-kit/one-look-authority",
+    "machine-builder-kit/visual-only-rig-ticked-by-frame",
     "mass-based-arcade-collision/bounded-collision-spin",
     "mass-based-arcade-collision/min-restitution-pairing",
     "mass-based-arcade-collision/ram-energy-accumulate-once-per-step",
@@ -12630,6 +13596,8 @@
     "realtime-combat-semantics/armor-as-reduction-not-pool",
     "realtime-combat-semantics/death-via-state-tag-not-input-disable",
     "realtime-combat-semantics/hit-dedup-per-swing",
+    "realtime-combat-semantics/hit-volume-is-the-drawn-volume",
+    "realtime-combat-semantics/phase-thresholds-hold-overflow-damage",
     "realtime-combat-semantics/single-source-of-health-truth",
     "realtime-combat-semantics/start-protection-window",
     "reference-parity-gating/defect-cap-bounded-to-its-reach",
@@ -12639,6 +13607,8 @@
     "render-submission-economy/prepare-off-the-render-thread-commit-on-it",
     "render-submission-economy/retain-what-did-not-change",
     "render-submission-economy/spread-periodic-render-thread-bursts",
+    "resource-network-simulation/efficiency-is-the-scarcest-input",
+    "resource-network-simulation/merged-network-one-satisfaction-ratio",
     "rigid-body-simulation-stability/bound-actuation-by-the-lightest-coupled-body",
     "runtime-observation-evidence/observation-spine-contract",
     "seated-in-world-reading/angular-legibility-floor",
@@ -12646,6 +13616,8 @@
     "shader-budget-authoring/channel-packing",
     "shader-budget-authoring/hardware-tier-lighting-presets",
     "shader-budget-authoring/surface-to-shading-model-map",
+    "shared-field-navigation/cost-layers-over-one-cell-word",
+    "ship-pipeline-gating/shipped-media-provenance-ledger",
     "spatial-audio-scene-authoring/attenuation-falloff-and-distance-filtering",
     "spatial-audio-scene-authoring/event-priority-concurrency-cooldown",
     "spatial-audio-scene-authoring/occlusion-to-volume-and-filter",
@@ -12653,6 +13625,7 @@
     "spatial-audio-scene-authoring/room-type-to-acoustic-profile",
     "spatial-audio-scene-authoring/two-d-vs-three-d-spatialization-choice",
     "speech-synthesis-script-writing/text-carries-the-emotion-not-the-settings",
+    "sprite-and-atlas-production/accent-reserved-by-use-and-layer",
     "sprite-and-atlas-production/palette-discipline-across-frames",
     "sprite-and-atlas-production/pixel-grid-and-resolution-contract",
     "standalone-headset-frame-budgets/forward-path-feature-allowance",
@@ -12673,6 +13646,7 @@
     "top-down-vehicle-handling-model/surface-grip-drag-ladder",
     "two-thumb-touch-layout-design/relative-anchor-steering",
     "unattended-build-loop/confirmation-inherits-the-gates-limits",
+    "unattended-build-loop/merge-candidate-verified-with-control",
     "unattended-build-loop/rollback-to-last-green",
     "vehicle-archetype-balance/power-rating-single-function",
     "vehicle-archetype-balance/sidegrade-two-per-tier",
@@ -12761,6 +13735,7 @@
     "engine-pitfall-corpus/provenance-on-every-entry",
     "fire-tv-device-realities/price-the-durable-save-on-the-device",
     "fire-tv-device-realities/price-the-open-audio-stream",
+    "fire-tv-device-realities/simulator-profile-rows-without-the-device",
     "fire-tv-device-realities/startup-work-belongs-at-first-use",
     "game-dialogue-voice-pipeline/localized-voice-timing-budget",
     "game-economy-tuning/cost-curve-object-audit",
@@ -12771,6 +13746,7 @@
     "game-economy-tuning/structural-economy-simulation-before-numbers",
     "game-economy-tuning/tornado-sensitivity-sweeps",
     "game-economy-tuning/wealth-concentration-and-price-imbalance-alerts",
+    "gameplay-runtime-patterns/activity-bubble-tiers-with-ordered-partition",
     "gameplay-runtime-patterns/data-driven-type-objects-over-subclass-growth",
     "gameplay-runtime-patterns/spatial-partitioning-threshold",
     "gameplay-runtime-patterns/update-order-and-frame-coherence",
@@ -12799,6 +13775,7 @@
     "learning-curve-and-teaching-design/time-to-competence-measurement",
     "llm-dialogue-quality-control/blind-rubric-scoring-by-another-family",
     "llm-dialogue-quality-control/measured-banned-pattern-list",
+    "machine-builder-kit/counted-bypass-as-drift-figure",
     "mass-based-arcade-collision/bounded-collision-spin",
     "mass-based-arcade-collision/inverse-mass-impulse-split",
     "mass-based-arcade-collision/min-restitution-pairing",
@@ -12823,6 +13800,7 @@
     "perf-regression-gating/noise-floor-before-the-threshold",
     "perf-regression-gating/per-thread-budgets-not-one-frame-time",
     "perf-regression-gating/percentile-and-hitch-gate",
+    "perf-regression-gating/tenant-share-frame-budget",
     "phone-controller-input-protocol/absolute-state-over-event-frames",
     "phone-controller-input-protocol/link-rate-follows-the-phase",
     "phone-controller-input-protocol/send-on-change-with-a-heartbeat-floor",
@@ -12846,6 +13824,8 @@
     "prompt-fitness-and-evolution/join-judge-verdicts-to-prompt-version",
     "prompt-fitness-and-evolution/min-trials-and-confidence-banded-conclusion",
     "prompt-fitness-and-evolution/unjudged-is-null-not-zero",
+    "proxy-player-tuning-loop/agent-salt-null-floor",
+    "proxy-player-tuning-loop/human-hand-skill-brackets",
     "quality-verdict-integrity/calibration-against-confirmed-labels-only",
     "race-event-as-story-beat/twenty-second-story-budget",
     "racing-career-economy/finite-garage-end-state-honesty",
@@ -12872,17 +13852,21 @@
     "render-submission-economy/residency-budget-checked-before-decode",
     "render-submission-economy/retain-what-did-not-change",
     "render-submission-economy/spread-periodic-render-thread-bursts",
+    "resource-network-simulation/due-time-stamp-over-countdown",
+    "resource-network-simulation/efficiency-is-the-scarcest-input",
     "rigid-body-simulation-stability/bound-actuation-by-the-lightest-coupled-body",
     "rigid-body-simulation-stability/spring-by-frequency-and-damping-ratio",
     "runtime-observation-evidence/behavioural-discriminators-over-symbolic-pass",
     "runtime-observation-evidence/bounded-evidence-with-provenance",
     "runtime-observation-evidence/deterministic-headless-timestep",
+    "runtime-observation-evidence/processor-time-watchdog-blame",
     "seated-in-world-reading/angular-legibility-floor",
     "seated-in-world-reading/one-reading-depth-in-the-comfort-zone",
     "seated-in-world-reading/panel-placement-in-the-view-band",
     "shader-budget-authoring/channel-packing",
     "shader-budget-authoring/feature-cost-with-a-cheaper-swap",
     "shader-budget-authoring/sampler-hard-and-soft-caps",
+    "shared-field-navigation/obstacle-cost-by-controller",
     "ship-pipeline-gating/ship-only-what-the-runtime-reads",
     "ship-pipeline-gating/size-budget-and-growth-baseline",
     "short-form-cards-and-barks/barks-that-survive-repetition",
@@ -12893,6 +13877,7 @@
     "spatial-audio-scene-authoring/room-type-to-acoustic-profile",
     "speech-synthesis-script-writing/hesitation-marks-can-silence-a-line",
     "speech-synthesis-script-writing/length-and-breath-budget",
+    "sprite-and-atlas-production/accent-reserved-by-use-and-layer",
     "sprite-and-atlas-production/atlas-packing-and-bleed-margins",
     "sprite-and-atlas-production/pixel-grid-and-resolution-contract",
     "sprite-and-atlas-production/sprite-sequence-timing-and-pivot-stability",
@@ -12965,7 +13950,9 @@
     "learning-curve-and-teaching-design/teaching-escalation-ladder",
     "llm-dialogue-quality-control/blind-rubric-scoring-by-another-family",
     "llm-dialogue-quality-control/critique-and-revise-with-human-checkpoints",
+    "machine-builder-kit/counted-bypass-as-drift-figure",
     "mesh-finishing-for-engine-readiness/export-proven-by-read-back",
+    "motion-quality-gating/event-anchored-contact-strips",
     "on-device-verification-harness/attribute-every-stall-before-judging-it",
     "on-device-verification-harness/emulated-touch-is-not-physical-touch",
     "on-device-verification-harness/keep-the-failed-baseline",
@@ -12980,6 +13967,8 @@
     "production-coverage-measurement/source-provenance-marks",
     "production-prompt-architecture/acceptance-criteria-appended-not-replaced",
     "prompt-fitness-and-evolution/min-trials-and-confidence-banded-conclusion",
+    "proxy-player-tuning-loop/bounded-knob-authority",
+    "proxy-player-tuning-loop/copy-the-proven-core-kill-the-greybox",
     "quality-verdict-integrity/calibration-against-confirmed-labels-only",
     "quality-verdict-integrity/condemn-vs-elevate-asymmetry",
     "reference-parity-gating/dual-anchor-scoring",
@@ -12997,7 +13986,9 @@
     "subsystem-review-doctrine/ground-truth-pass-before-proposals",
     "tiling-texture-acceptance/derive-only-what-the-source-encodes",
     "tracked-input-record-and-replay/headless-replay-against-the-rules",
+    "unattended-build-loop/before-flag-on-the-same-build",
     "unattended-build-loop/confirmation-inherits-the-gates-limits",
+    "unattended-build-loop/merge-candidate-verified-with-control",
     "unattended-build-loop/no-gate-self-certifies",
     "unattended-build-loop/review-at-the-fan-out-point",
     "unattended-build-loop/verified-vs-self-reported-pass-rate",
@@ -13032,6 +14023,7 @@
     "depth-ordered-layered-art/texture-ends-on-an-edge-or-fades",
     "design-canon-as-executable-law/shape-check-vs-content-invariant",
     "design-doc-compliance-scoring/no-neutral-constant-for-unmeasured",
+    "deterministic-simulation-authority/composed-simulations-hash-as-alone",
     "difficulty-design-and-adaptation/equal-skill-straight-time-loss",
     "difficulty-design-and-adaptation/skill-scaling-versus-power-scaling",
     "difficulty-design-and-adaptation/skill-swap-cross-tier-test",
@@ -13129,6 +14121,7 @@
     "top-down-vehicle-handling-model/kerb-verge-inside-hard-wall",
     "tracked-input-record-and-replay/headless-replay-against-the-rules",
     "two-thumb-touch-layout-design/pointer-capture-per-control",
+    "unattended-build-loop/before-flag-on-the-same-build",
     "unattended-build-loop/no-gate-self-certifies",
     "unattended-build-loop/verifier-coverage-review-agenda",
     "vehicle-archetype-balance/weights-fit-to-sim-with-published-residuals",
@@ -13151,6 +14144,7 @@
     "catalog-pipeline-authoring/archetype-view-coherence-ratchet",
     "catalog-pipeline-authoring/packaging-exempt-two-state-rule",
     "catalog-pipeline-authoring/view-produce-accept-triad",
+    "condition-tagged-line-tables/bark-armed-by-the-beat-that-lists-it",
     "condition-tagged-line-tables/line-table-schema",
     "content-acceptance-tiering/never-fail-silently-reason-strings",
     "content-acceptance-tiering/plain-language-tier-glossary",
@@ -13168,10 +14162,13 @@
     "imported-material-conformance/surface-conformance-swatch",
     "judgeable-spec-authoring/quantity-ownership-and-the-bindable-row",
     "llm-dialogue-quality-control/measured-banned-pattern-list",
+    "machine-builder-kit/closed-vocabulary-module-wall",
+    "machine-builder-kit/one-look-authority",
     "procedural-level-planning/algorithm-parameter-support-matrix",
     "procedural-level-planning/pacing-linter-rules",
     "production-coverage-measurement/audited-fact-drift-detection",
     "production-prompt-architecture/acceptance-criteria-appended-not-replaced",
+    "production-prompt-architecture/advice-card-bound-to-its-worked-example",
     "production-prompt-architecture/fixed-section-order",
     "production-prompt-architecture/platform-shell-conventions-in-the-baseline",
     "production-prompt-architecture/version-keyed-engine-facts",
@@ -13185,6 +14182,7 @@
     "shader-budget-authoring/surface-to-shading-model-map",
     "ship-pipeline-gating/fail-closed-on-corrupt-gate-config",
     "short-form-cards-and-barks/three-line-card-image-trade-turn",
+    "sprite-and-atlas-production/accent-reserved-by-use-and-layer",
     "sprite-and-atlas-production/autotile-rule-set-completeness",
     "steering-feel-profile-shaping/five-profile-trace-bands",
     "subsystem-review-doctrine/per-subsystem-check-sets",
@@ -13211,6 +14209,7 @@
     "cross-runtime-rules-conformance/planted-mutation-proves-the-suite",
     "depth-ordered-layered-art/order-across-every-reachable-pose",
     "depth-ordered-layered-art/the-record-must-cover-the-drawing",
+    "deterministic-simulation-authority/state-digest-scope-and-first-divergence",
     "difficulty-design-and-adaptation/skill-swap-cross-tier-test",
     "distance-tiered-stand-ins/visible-count-per-distance-band",
     "drawn-gesture-command-recognition/pen-down-stroke-segmentation",
@@ -13219,6 +14218,7 @@
     "encounter-balance-simulation/rotation-confound-cross-check",
     "engine-integration-safety/crash-truncated-batch-resume",
     "fire-tv-device-realities/dhcp-scan-for-device",
+    "fire-tv-device-realities/simulator-profile-rows-without-the-device",
     "fire-tv-device-realities/wake-before-launch",
     "generated-video-motion-extraction/panel-sync-gate",
     "hand-tracked-timing-windows/confidence-gated-detection",
@@ -13226,7 +14226,10 @@
     "image-to-3d-input-gating/scene-partition-is-the-gated-unit",
     "imported-material-conformance/surface-conformance-swatch",
     "llm-dialogue-quality-control/measured-banned-pattern-list",
+    "machine-builder-kit/closed-vocabulary-module-wall",
+    "machine-builder-kit/constructed-entries-share-the-asset-manifest",
     "mesh-finishing-for-engine-readiness/export-proven-by-read-back",
+    "motion-quality-gating/event-anchored-contact-strips",
     "on-device-verification-harness/attribute-every-stall-before-judging-it",
     "on-device-verification-harness/borrow-and-return-the-shared-device",
     "on-device-verification-harness/meminfo-local-to-avoid-forced-gc",
@@ -13241,12 +14244,17 @@
     "playtest-signal-to-defect/repro-minimization-protocol",
     "playtest-signal-to-defect/session-instrumentation-contract",
     "playtest-signal-to-defect/unreproducible-is-a-state-not-a-dismissal",
+    "procedural-level-planning/golden-output-mutation-oracle",
+    "proxy-player-tuning-loop/agent-salt-null-floor",
+    "proxy-player-tuning-loop/human-hand-skill-brackets",
     "racing-track-authoring-and-lint/corner-radius-in-longest-car-lengths",
     "racing-track-authoring-and-lint/mutate-good-track-to-prove-linter",
     "render-submission-economy/batch-by-page-where-order-is-invisible",
     "render-submission-economy/cull-before-submission",
     "rigid-body-simulation-stability/filter-the-pair-after-proving-the-class",
     "rigid-body-simulation-stability/replicated-environments-share-unbounded-geometry",
+    "runtime-observation-evidence/evidence-from-a-still-tree",
+    "ship-pipeline-gating/shipped-media-provenance-ledger",
     "speech-synthesis-script-writing/hesitation-marks-can-silence-a-line",
     "sprite-and-atlas-production/autotile-rule-set-completeness",
     "standalone-headset-frame-budgets/stereo-draw-call-budget",
@@ -13271,6 +14279,9 @@
     "crash-forensics-attribution/crash-signature-over-id-equality",
     "cross-runtime-rules-conformance/pinned-rules-data-across-runtimes",
     "design-doc-compliance-scoring/evidence-age-envelope",
+    "deterministic-simulation-authority/behaviour-ships-flagged-off-then-one-re-pin",
+    "deterministic-simulation-authority/save-as-seed-tape-and-hash",
+    "deterministic-simulation-authority/snapshot-saves-that-survive-a-changing-game",
     "distance-tiered-stand-ins/haze-set-before-the-tiers",
     "encounter-balance-simulation/per-cell-seed-derivation-for-order-independence",
     "engine-integration-safety/transport-failure-taxonomy",
@@ -13286,6 +14297,8 @@
     "image-to-3d-input-gating/scene-partition-is-the-gated-unit",
     "learning-curve-and-teaching-design/time-to-competence-measurement",
     "llm-dialogue-quality-control/blind-rubric-scoring-by-another-family",
+    "machine-builder-kit/constructed-entries-share-the-asset-manifest",
+    "machine-builder-kit/procedural-part-vocabulary",
     "motion-quality-gating/filmstrip-sampling-discipline",
     "on-device-verification-harness/fresh-state-per-check",
     "on-device-verification-harness/keep-the-failed-baseline",
@@ -13304,7 +14317,9 @@
     "racing-track-authoring-and-lint/shape-contract-above-the-linter",
     "reference-parity-gating/defect-cap-bounded-to-its-reach",
     "runtime-observation-evidence/bounded-evidence-with-provenance",
+    "runtime-observation-evidence/evidence-from-a-still-tree",
     "runtime-observation-evidence/unverifiable-is-not-fail",
+    "ship-pipeline-gating/shipped-media-provenance-ledger",
     "ship-pipeline-gating/validator-log-classification",
     "speech-synthesis-script-writing/change-the-text-before-the-settings",
     "speech-synthesis-script-writing/tags-depend-on-the-model-generation",
@@ -13367,12 +14382,15 @@
     "ending-first-narrative-structure/back-planned-beat-sheet",
     "ending-first-narrative-structure/cut-the-thread-that-cannot-pay-off",
     "game-dialogue-voice-pipeline/cast-ledger-with-consent",
+    "gameplay-runtime-patterns/closed-schema-for-generated-content",
     "llm-dialogue-quality-control/voice-bible-in-every-prompt",
+    "machine-builder-kit/procedural-part-vocabulary",
     "mesh-finishing-for-engine-readiness/conform-target-is-not-a-remap-row",
     "mesh-finishing-for-engine-readiness/texture-pass-must-consume-the-bake",
     "phone-controller-input-protocol/indexed-not-toggled-commands",
     "phone-controller-input-protocol/send-on-change-with-a-heartbeat-floor",
     "procedural-level-planning/declare-what-each-engine-ignores",
+    "production-prompt-architecture/advice-card-bound-to-its-worked-example",
     "race-event-as-story-beat/rule-variants-carry-story",
     "racing-career-economy/rival-shopping-windows-no-player-read",
     "racing-track-authoring-and-lint/px-per-metre-scale-contract",
@@ -13426,12 +14444,15 @@
     "mesh-finishing-for-engine-readiness/unwrap-only-the-low-poly",
     "on-device-verification-harness/borrow-and-return-the-shared-device",
     "phone-controller-input-protocol/answer-the-open-ask-by-id",
+    "proxy-player-tuning-loop/bounded-knob-authority",
     "regeneration-vs-repair-economics/refuse-the-fix-that-cannot-help",
     "shader-budget-authoring/forbidden-feature-combinations",
     "ship-pipeline-gating/post-cook-process-liveness-smoke",
     "subsystem-review-doctrine/ground-truth-pass-before-proposals",
     "tiling-texture-acceptance/derive-only-what-the-source-encodes",
+    "unattended-build-loop/before-flag-on-the-same-build",
     "unattended-build-loop/budget-reservation-and-drain-not-kill",
+    "unattended-build-loop/merge-candidate-verified-with-control",
     "unattended-build-loop/rollback-to-last-green",
     "visual-script-to-code-transpilation/graph-type-to-code-type-mapping"
    ]
@@ -13450,6 +14471,7 @@
     "condition-tagged-line-tables/losing-yields-new-story",
     "condition-tagged-line-tables/repeat-avoidance-by-recency-and-cooldown",
     "content-drift-and-revision/batch-lease-on-a-non-reentrant-resource",
+    "depth-ordered-layered-art/one-projection-every-layer-inherits",
     "design-canon-as-executable-law/self-declared-budget-enforcement",
     "distance-tiered-stand-ins/tier-chain-from-play-distances",
     "ending-first-narrative-structure/one-major-reveal-per-unit",
@@ -13468,6 +14490,7 @@
     "motion-quality-gating/montage-budget-and-root-motion-lint",
     "perf-regression-gating/allocation-gate-on-the-shipped-configuration",
     "perf-regression-gating/per-thread-budgets-not-one-frame-time",
+    "perf-regression-gating/tenant-share-frame-budget",
     "procedural-level-planning/critical-path-to-optional-branch-ratio",
     "production-prompt-architecture/acceptance-criteria-appended-not-replaced",
     "production-prompt-architecture/domain-scoped-knowledge-injection",
@@ -13514,8 +14537,11 @@
    "statement": "Anything that changes what the player can do, what an opponent can do, or what an outcome costs is shown, whether it helps or hurts. A handicap, a boost, a stake that drains, a rubber band, a hidden bias in who is targeted: if it alters the rules it is either disclosed where the player can see it or it is presentation only and demonstrably cannot reach the simulation. There is no third category. An invisible help is the same fault as an invisible penalty, because the player's model of the game is wrong either way and every later decision inherits the error. A presentation layer that merely looks as though it affects play is held to the same standard from the other side: it must never seem to.",
    "techniques": [
     "cross-runtime-rules-conformance/divergence-log-not-silent-correction",
+    "deterministic-simulation-authority/presentation-reads-never-writes-the-sim",
     "hand-tracked-timing-windows/tracking-loss-as-a-game-state",
     "phone-controller-input-protocol/answer-the-open-ask-by-id",
+    "realtime-combat-semantics/hit-volume-is-the-drawn-volume",
+    "realtime-combat-semantics/phase-thresholds-hold-overflow-damage",
     "render-submission-economy/cull-before-submission"
    ]
   },
