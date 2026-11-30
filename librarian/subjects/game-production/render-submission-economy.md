@@ -125,3 +125,23 @@ control-polygon box also held but over-drew by 33% at zoom 16, against 2% for th
 - **A cull result that sets a style.** The wheel's chord opacity is read off the culled count (600 threshold), so a
   cull change can retint every chord. **Return:** when a project asks whether density-driven styling belongs on the
   cull side of the line the technique draws for rules of play.
+
+## 2026-11-30 - intake-gta6re-1130: swap-a-level-only-when-its-replacement-is-resident
+
+New technique from a reference index of a console game's community tools
+([source note](../../sources/2026-11-30-awesome-gta6-reverse-engineering.md)). Two independent viewers that
+re-implement the game's level-of-detail streaming reached one rule: distance says which level is wanted, readiness
+decides which level is drawn. A coarse level stays until every finer piece replacing it is resident, and retiring
+uses a wider threshold than requesting. One viewer's code was re-opened by the director at its pinned commit. The
+subject had no technique for a streamed hierarchy: `prepare-off-the-render-thread-commit-on-it` owns one-off
+transitions, and this is a continuous, distance-driven swap over many items.
+
+**Applied.** gdscript application against a public open-world sandbox, simulation, `better` (predicted). The seam
+was chosen to falsify the technique, and it held: the picture layer switches on distance to the edge with a band
+both ways and falls back to any built picture. Three real incidents in that tree's history were each a missing rule.
+
+**Open, with return conditions.**
+- **The all-children form is untested in a consumer.** The only consumer swaps whole venues. **Return:** when a
+  consuming world streams one area as several separately loaded pieces.
+- **Step 9's counts were not run by this intake.** **Return:** a scripted flight with the consumer's blink detector,
+  with the number of swaps crossed stated beside the hole count.

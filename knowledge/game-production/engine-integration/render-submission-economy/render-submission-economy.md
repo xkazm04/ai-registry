@@ -12,6 +12,7 @@ techniques:
   - spread-periodic-render-thread-bursts
   - residency-budget-checked-before-decode
   - prepare-off-the-render-thread-commit-on-it
+  - swap-a-level-only-when-its-replacement-is-resident
 ---
 
 # Render submission economy
@@ -115,6 +116,10 @@ Residency runs alongside the order rather than inside it, because it is decided 
 first frame: a declared budget per allocation class, checked before an image is decoded, with
 a fallback for whatever the budget refuses
 ([residency-budget-checked-before-decode](./techniques/residency-budget-checked-before-decode.md)).
+In a world streamed as a hierarchy of levels, residency also decides what is drawn: distance says
+which level is wanted, and a coarse level stays on screen until every finer piece replacing it is
+resident, with a wider threshold for retiring a level than for requesting it
+([swap-a-level-only-when-its-replacement-is-resident](./techniques/swap-a-level-only-when-its-replacement-is-resident.md)).
 
 ## Measuring a submission change off the device
 

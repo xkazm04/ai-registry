@@ -1,0 +1,51 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "intake-gta6re-1130",
+  "skill": "intake",
+  "skill_version": "2.22.0",
+  "mode": "source",
+  "domain": "game-production",
+  "started_at": "2026-11-30T15:40:00Z",
+  "ended_at": "2026-11-30T17:30:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0
+  },
+  "subjects": [
+    {
+      "id": "game-production/render-submission-economy",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "render-submission-economy",
+      "technique": "swap-a-level-only-when-its-replacement-is-resident",
+      "verdict": "better",
+      "mode": "simulation"
+    }
+  ],
+  "files": [
+    "knowledge/game-production/engine-integration/render-submission-economy/techniques/swap-a-level-only-when-its-replacement-is-resident.md",
+    "knowledge/game-production/engine-integration/render-submission-economy/applications/gdscript--swap-a-level-only-when-its-replacement-is-resident.md",
+    "knowledge/game-production/engine-integration/render-submission-economy/render-submission-economy.md",
+    "librarian/sources/2026-11-30-awesome-gta6-reverse-engineering.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    "librarian/subjects/game-production/render-submission-economy.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Second apply row (noise-floor vs the consumer wall-clock gate) is a task, a mode not in this schema: planned, unmeasurable. Index not regenerated: the bundle gate was red on a live sibling taxonomy."
+}
