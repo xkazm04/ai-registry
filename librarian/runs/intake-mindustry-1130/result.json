@@ -1,0 +1,182 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "intake-mindustry-1130",
+  "skill": "intake",
+  "skill_version": "2.22.0",
+  "mode": "source",
+  "domain": "game-production",
+  "started_at": "2026-11-30T14:45:00Z",
+  "ended_at": "2026-11-30T18:30:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 3,
+    "landed": 41,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0
+  },
+  "subjects": [
+    {
+      "id": "game-production/deterministic-simulation-authority",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/proxy-player-tuning-loop",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/machine-builder-kit",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/resource-network-simulation",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/shared-field-navigation",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/realtime-combat-semantics",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/gameplay-runtime-patterns",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/runtime-observation-evidence",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/perf-regression-gating",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/unattended-build-loop",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/procedural-level-planning",
+      "at": "2026-11-30",
+      "engine": "intake",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "proxy-player-tuning-loop",
+      "technique": "agent-salt-null-floor",
+      "verdict": "better",
+      "mode": "code"
+    },
+    {
+      "subject": "deterministic-simulation-authority",
+      "technique": "snapshot-saves-that-survive-a-changing-game",
+      "verdict": "better",
+      "mode": "code"
+    },
+    {
+      "subject": "resource-network-simulation",
+      "technique": "idle-entities-sleep-until-an-event",
+      "verdict": "not-better",
+      "mode": "simulation"
+    },
+    {
+      "subject": "shared-field-navigation",
+      "technique": "one-field-per-goal-and-movement-kind",
+      "verdict": "unmeasurable",
+      "mode": "simulation"
+    },
+    {
+      "subject": "shared-field-navigation",
+      "technique": "cost-layers-over-one-cell-word",
+      "verdict": "unmeasurable",
+      "mode": "simulation"
+    }
+  ],
+  "files": [
+    "knowledge/game-production/systems-canon/resource-network-simulation",
+    "knowledge/game-production/systems-canon/shared-field-navigation",
+    "knowledge/game-production/systems-canon/deterministic-simulation-authority",
+    "knowledge/game-production/balance-validation/proxy-player-tuning-loop",
+    "knowledge/game-production/production-governance/machine-builder-kit",
+    "knowledge/game-production/taxonomy.json",
+    "librarian/sources/2026-11-30-mindustry.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    "librarian/projects.md",
+    "projects.json",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [
+    {
+      "sha": "a35d9f5c8",
+      "pathspec": [
+        "knowledge/game-production",
+        "knowledge/software-engineering"
+      ],
+      "branch": "main"
+    },
+    {
+      "sha": "8b3d2546b",
+      "pathspec": [
+        "rules"
+      ],
+      "branch": "main"
+    },
+    {
+      "sha": "83ffc50a3",
+      "pathspec": [
+        "catalog.json"
+      ],
+      "branch": "main"
+    }
+  ],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Pre-step onboarded gtai and third-life: 3 subjects, 22 techniques, 41 apps. Mindustry: 2 subjects forged, 1 technique, 8 apps, 16 untriaged. Shipped 2 gtai fixes (merged, pushed); third-life push refused by its drop gate."
+}
