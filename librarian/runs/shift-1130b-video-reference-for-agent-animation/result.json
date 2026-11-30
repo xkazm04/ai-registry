@@ -1,0 +1,50 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-1130b-video-reference-for-agent-animation",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "game-production",
+  "started_at": "2026-11-30T21:40:00Z",
+  "ended_at": "2026-11-30T22:05:46Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 1,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "game-production/generated-video-motion-extraction",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/motion-quality-gating",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-11-30-video-reference-for-agent-animation.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/shift-1130b-video-reference-for-agent-animation/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 accepted, 2 leads, 3 caught, 3 untriaged. Held replica shift-replica-mage-water-reference-animation blocked on the owner word on mage-arena-pc (or the PoF fallback), the unattended Fable spend and the R6 distinction. Bar +3."
+}
