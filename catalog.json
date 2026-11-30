@@ -1,7 +1,7 @@
 {
   "schema": "ascent-registry-catalog",
   "schemaVersion": "1.0.0",
-  "_note": "GENERATED FILE — scripts/build-catalog.mjs reads every lane (skills, practices, memory, knowledge, usage) and rewrites this file; --check fails CI when it is stale. Per skill, `adopters` is carried forward untouched (the registry cannot see installations; an operator's scripts/fleet-audit.mjs --write-adopters maintains it) and `invokes30d` + `usageContributors` are DERIVED from the usage/ lane; `runs30d`, `outcomes30d`, `difficulty30d`, `tokensMedian30d` and `tokensBasis30d` are DERIVED from the usage/runs/ run log (30 days ending at the newest logged run; tokens are the measured median when at least half the runs are measured, else the agents' estimate, and tokensBasis30d says which). `generatedAt` is the newest instant in the committed data this catalog reads (a subject changedAt, a usage report generatedAt, a run row ts, a LESSONS heading date), ISO 8601 UTC: the date of the newest evidence in the registry, not the wall-clock time of the build, so --check stays a pure function of the tree. Hand-edits to anything else are overwritten on the next build. A second producer (e.g. Ascent's indexer) may rewrite the envelope from the same files; two producers computing one truth from one source is not a conflict.",
+  "_note": "GENERATED FILE — scripts/build-catalog.mjs reads every lane (skills, practices, memory, knowledge, usage) and rewrites this file; --check fails CI when it is stale. Per skill, `adopters` is carried forward untouched (the registry cannot see installations; an operator's scripts/fleet-audit.mjs --write-adopters maintains it) and `invokes30d` + `usageContributors` + `usageStaleContributors` + `reportedInvokes` are DERIVED from the usage/ lane (a report is current while its whole-day age against `generatedAt` is at most its windowDays; only current reports reach `invokes30d` and `usageContributors`, stale ones are named in `usageStaleContributors`, every report reaches `reportedInvokes`); `runs30d`, `outcomes30d`, `difficulty30d`, `tokensMedian30d` and `tokensBasis30d` are DERIVED from the usage/runs/ run log (30 days ending at the newest logged run; tokens are the measured median when at least half the runs are measured, else the agents' estimate, and tokensBasis30d says which). `generatedAt` is the newest instant in the committed data this catalog reads (a subject changedAt, a usage report generatedAt, a run row ts, a LESSONS heading date), ISO 8601 UTC: the date of the newest evidence in the registry, not the wall-clock time of the build, so --check stays a pure function of the tree. Hand-edits to anything else are overwritten on the next build. A second producer (e.g. Ascent's indexer) may rewrite the envelope from the same files; two producers computing one truth from one source is not a conflict.",
   "generatedAt": "2026-11-30T00:00:00Z",
   "generatedBy": "scripts/build-catalog.mjs",
   "registry": {
@@ -14,20 +14,21 @@
   "skills": [
     {
       "name": "adopt-bp",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "workflow",
       "path": "skills/adopt-bp/SKILL.md",
-      "contentHash": "sha256-n1:66930d4a99c1dc4b",
+      "contentHash": "sha256-n1:c8aeb8ea3d50264a",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 8,
+      "lessons": 11,
       "lessonsPath": "skills/adopt-bp/LESSONS.md",
-      "lessonsHash": "sha256-n1:dc376cd4eda8a130",
+      "lessonsHash": "sha256-n1:394e5acdae8502a2",
       "usageContributors": [],
-      "runs30d": 3,
+      "usageStaleContributors": [],
+      "runs30d": 8,
       "outcomes30d": {
-        "shipped": 1,
+        "shipped": 6,
         "partial": 2
       },
       "difficulty30d": 3,
@@ -56,6 +57,7 @@
       "lessonsPath": "skills/agent-guidance-bootstrap/LESSONS.md",
       "lessonsHash": "sha256-n1:b44daa5b70043dc4",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -72,12 +74,13 @@
         "personas-web@plugin:1.0.0",
         "personas@plugin:1.0.0"
       ],
-      "invokes30d": 2,
+      "invokes30d": 0,
       "reportedInvokes": 2,
       "lessons": 17,
       "lessonsPath": "skills/architect/LESSONS.md",
       "lessonsHash": "sha256-n1:780e3e6ff510aab7",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 1,
@@ -101,6 +104,7 @@
       "lessonsPath": "skills/ci-bootstrap/LESSONS.md",
       "lessonsHash": "sha256-n1:872a975d22a1be94",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -126,6 +130,7 @@
       "lessonsPath": "skills/ci-gate-check/LESSONS.md",
       "lessonsHash": "sha256-n1:8b6b7e8163fe00a6",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -145,6 +150,7 @@
       "lessonsPath": "skills/ci-triage/LESSONS.md",
       "lessonsHash": "sha256-n1:30f2131a9244734d",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -164,6 +170,7 @@
       "lessonsPath": "skills/cloud-dispatch/LESSONS.md",
       "lessonsHash": "sha256-n1:7e3954999f2686a9",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -183,6 +190,7 @@
       "lessonsPath": "skills/conform/LESSONS.md",
       "lessonsHash": "sha256-n1:82c6215f1132d182",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 226,
       "outcomes30d": {
         "shipped": 165,
@@ -213,6 +221,7 @@
       "lessonsPath": "skills/consult/LESSONS.md",
       "lessonsHash": "sha256-n1:d38828777c64d209",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 1,
       "outcomes30d": {
         "shipped": 1
@@ -223,17 +232,18 @@
     },
     {
       "name": "contest",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "workflow",
       "path": "skills/contest/SKILL.md",
-      "contentHash": "sha256-n1:167abaadf2bbe616",
+      "contentHash": "sha256-n1:13dfa881a99c249f",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 21,
+      "lessons": 23,
       "lessonsPath": "skills/contest/LESSONS.md",
-      "lessonsHash": "sha256-n1:77ea47e035a36a0e",
+      "lessonsHash": "sha256-n1:379d6ed6280d3542",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 17,
       "outcomes30d": {
         "shipped": 3,
@@ -257,6 +267,7 @@
       "lessonsPath": "skills/council/LESSONS.md",
       "lessonsHash": "sha256-n1:02cc8f1ded3d7ea5",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 1,
       "outcomes30d": {
         "shipped": 1
@@ -278,6 +289,7 @@
       "lessonsPath": "skills/cx/LESSONS.md",
       "lessonsHash": "sha256-n1:364687ee5cf63a39",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 1,
       "outcomes30d": {
         "shipped": 1
@@ -285,6 +297,26 @@
       "difficulty30d": 4,
       "tokensMedian30d": 3172223,
       "tokensBasis30d": "exact"
+    },
+    {
+      "name": "daybreak",
+      "version": "1.5.2",
+      "category": "workflow",
+      "path": "skills/daybreak/SKILL.md",
+      "contentHash": "sha256-n1:10af160be847a5dd",
+      "adopters": [],
+      "invokes30d": 0,
+      "reportedInvokes": 0,
+      "lessons": 7,
+      "lessonsPath": "skills/daybreak/LESSONS.md",
+      "lessonsHash": "sha256-n1:bc2559c98b0e56d5",
+      "usageContributors": [],
+      "usageStaleContributors": [],
+      "runs30d": 0,
+      "outcomes30d": {},
+      "difficulty30d": null,
+      "tokensMedian30d": null,
+      "tokensBasis30d": null
     },
     {
       "name": "demo-film",
@@ -299,6 +331,7 @@
       "lessonsPath": "skills/demo-film/LESSONS.md",
       "lessonsHash": "sha256-n1:aaa5416430590c0a",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -318,6 +351,7 @@
       "lessonsPath": "skills/dojo/LESSONS.md",
       "lessonsHash": "sha256-n1:b51d4c77bd00160b",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -334,12 +368,13 @@
         "personas-web@plugin:1.0.0",
         "personas@plugin:1.0.0"
       ],
-      "invokes30d": 2,
+      "invokes30d": 0,
       "reportedInvokes": 2,
       "lessons": 22,
       "lessonsPath": "skills/explorer/LESSONS.md",
       "lessonsHash": "sha256-n1:fdb867b75f816ad4",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 1,
@@ -363,6 +398,7 @@
       "lessonsPath": "skills/flake-register/LESSONS.md",
       "lessonsHash": "sha256-n1:2a336a1a26a1b4cd",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -379,12 +415,13 @@
         "personas-web@plugin:1.0.0",
         "personas@plugin:1.0.0"
       ],
-      "invokes30d": 2,
+      "invokes30d": 0,
       "reportedInvokes": 2,
       "lessons": 8,
       "lessonsPath": "skills/friend/LESSONS.md",
       "lessonsHash": "sha256-n1:8d895fce5912982d",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 1,
@@ -408,11 +445,12 @@
       "lessonsPath": "skills/hackathon/LESSONS.md",
       "lessonsHash": "sha256-n1:df895531967afa14",
       "usageContributors": [],
-      "runs30d": 1,
+      "usageStaleContributors": [],
+      "runs30d": 2,
       "outcomes30d": {
-        "shipped": 1
+        "shipped": 2
       },
-      "difficulty30d": 4,
+      "difficulty30d": 3.5,
       "tokensMedian30d": null,
       "tokensBasis30d": null
     },
@@ -427,12 +465,13 @@
         "personas@plugin:1.1.0",
         "systedo-case@plugin:1.1.0"
       ],
-      "invokes30d": 2,
+      "invokes30d": 0,
       "reportedInvokes": 2,
       "lessons": 5,
       "lessonsPath": "skills/i18n-translate/LESSONS.md",
       "lessonsHash": "sha256-n1:e149e415195c07d9",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 0,
@@ -454,6 +493,7 @@
       "lessonsPath": "skills/illustrate/LESSONS.md",
       "lessonsHash": "sha256-n1:eaf181c8146f2367",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -473,6 +513,7 @@
       "lessonsPath": "skills/kit/LESSONS.md",
       "lessonsHash": "sha256-n1:e45d765926aeda67",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 1,
       "outcomes30d": {
         "partial": 1
@@ -496,6 +537,7 @@
       "lessonsPath": "skills/kpi-sim/LESSONS.md",
       "lessonsHash": "sha256-n1:020535bead762f72",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -504,24 +546,26 @@
     },
     {
       "name": "lens-scan",
-      "version": "1.15.0",
+      "version": "1.17.0",
       "category": "workflow",
       "path": "skills/lens-scan/SKILL.md",
-      "contentHash": "sha256-n1:186307a2abebf74b",
+      "contentHash": "sha256-n1:889e430d7616d2ea",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 23,
+      "lessons": 25,
       "lessonsPath": "skills/lens-scan/LESSONS.md",
-      "lessonsHash": "sha256-n1:86c6cb50f380a999",
+      "lessonsHash": "sha256-n1:cf5ad34ae96d27c2",
       "usageContributors": [],
-      "runs30d": 21,
+      "usageStaleContributors": [],
+      "runs30d": 42,
       "outcomes30d": {
-        "shipped": 17,
-        "partial": 4
+        "shipped": 34,
+        "partial": 7,
+        "no-op": 1
       },
       "difficulty30d": 2.7,
-      "tokensMedian30d": 385775,
+      "tokensMedian30d": 306145,
       "tokensBasis30d": "exact"
     },
     {
@@ -540,6 +584,7 @@
       "lessonsPath": "skills/leonardo/LESSONS.md",
       "lessonsHash": "sha256-n1:ef77c0d3bdd70ba8",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -557,6 +602,7 @@
       "reportedInvokes": 0,
       "lessons": 0,
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -576,6 +622,7 @@
       "lessonsPath": "skills/maintain/LESSONS.md",
       "lessonsHash": "sha256-n1:95f58bd4deec8862",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -592,12 +639,13 @@
         "kp@1.0",
         "personas@plugin:1.0.0"
       ],
-      "invokes30d": 2,
+      "invokes30d": 0,
       "reportedInvokes": 2,
       "lessons": 3,
       "lessonsPath": "skills/motionize/LESSONS.md",
       "lessonsHash": "sha256-n1:6a06fa50ac55cc6a",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 0,
@@ -621,6 +669,7 @@
       "lessonsPath": "skills/mvp/LESSONS.md",
       "lessonsHash": "sha256-n1:578e84995ac9b915",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -640,6 +689,7 @@
       "lessonsPath": "skills/native-copy/LESSONS.md",
       "lessonsHash": "sha256-n1:b31c7179b6de6e4a",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -656,12 +706,13 @@
         "personas-web@plugin:1.0.0",
         "pof@plugin:1.0.0"
       ],
-      "invokes30d": 1,
+      "invokes30d": 0,
       "reportedInvokes": 1,
       "lessons": 1,
       "lessonsPath": "skills/npm-updates/LESSONS.md",
       "lessonsHash": "sha256-n1:e459c2ad1e0bd9be",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 0,
@@ -683,6 +734,7 @@
       "lessonsPath": "skills/onboarding/LESSONS.md",
       "lessonsHash": "sha256-n1:7ba45372672d3d5c",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -691,10 +743,10 @@
     },
     {
       "name": "perfect",
-      "version": "2.10.0",
+      "version": "2.11.0",
       "category": "workflow",
       "path": "skills/perfect/SKILL.md",
-      "contentHash": "sha256-n1:a1eb68d3c07cb96f",
+      "contentHash": "sha256-n1:c06fc2863fc3aaaa",
       "adopters": [
         "ascent@plugin:2.3.0",
         "kp@plugin:2.3.0",
@@ -703,22 +755,23 @@
         "pof@plugin:2.3.0",
         "systedo-case@plugin:2.3.0"
       ],
-      "invokes30d": 46,
+      "invokes30d": 0,
       "reportedInvokes": 46,
       "lessons": 29,
       "lessonsPath": "skills/perfect/LESSONS.md",
       "lessonsHash": "sha256-n1:5ed601e0b90ff8ca",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 6,
+      "runs30d": 8,
       "outcomes30d": {
-        "shipped": 4,
+        "shipped": 6,
         "partial": 1,
         "aborted": 1
       },
-      "difficulty30d": 2.7,
-      "tokensMedian30d": 1522326,
+      "difficulty30d": 2.9,
+      "tokensMedian30d": 1864205,
       "tokensBasis30d": "exact"
     },
     {
@@ -733,12 +786,13 @@
         "personas@plugin:1.0.0",
         "systedo-case@plugin:1.0.0"
       ],
-      "invokes30d": 5,
+      "invokes30d": 0,
       "reportedInvokes": 5,
       "lessons": 2,
       "lessonsPath": "skills/project-populate/LESSONS.md",
       "lessonsHash": "sha256-n1:163ba9ce0d337cdb",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 1,
@@ -764,6 +818,7 @@
       "lessonsPath": "skills/promote/LESSONS.md",
       "lessonsHash": "sha256-n1:665376a2c45ad625",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -780,12 +835,13 @@
         "personas@plugin:1.5.0",
         "pof@1.7"
       ],
-      "invokes30d": 20,
+      "invokes30d": 0,
       "reportedInvokes": 20,
       "lessons": 15,
       "lessonsPath": "skills/research/LESSONS.md",
       "lessonsHash": "sha256-n1:1cb9d762bd230ee0",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 0,
@@ -806,21 +862,23 @@
         "personas@plugin:1.0.0",
         "systedo-case@plugin:1.0.0"
       ],
-      "invokes30d": 15,
+      "invokes30d": 0,
       "reportedInvokes": 15,
       "lessons": 70,
       "lessonsPath": "skills/scan-sweep/LESSONS.md",
       "lessonsHash": "sha256-n1:16961571b5e49ebc",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 12,
+      "runs30d": 22,
       "outcomes30d": {
-        "shipped": 9,
-        "partial": 3
+        "shipped": 16,
+        "partial": 5,
+        "parked": 1
       },
       "difficulty30d": 3.4,
-      "tokensMedian30d": 12668284,
+      "tokensMedian30d": 2720324,
       "tokensBasis30d": "exact"
     },
     {
@@ -841,6 +899,7 @@
       "lessonsPath": "skills/ship-loop/LESSONS.md",
       "lessonsHash": "sha256-n1:f6bb23103330320c",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -856,23 +915,24 @@
       "adopters": [
         "personas@plugin:1.0.0"
       ],
-      "invokes30d": 6,
+      "invokes30d": 0,
       "reportedInvokes": 6,
-      "lessons": 38,
+      "lessons": 39,
       "lessonsPath": "skills/spark/LESSONS.md",
-      "lessonsHash": "sha256-n1:39b310a8c9c6fc0e",
-      "usageContributors": [
+      "lessonsHash": "sha256-n1:e01d30fafa107038",
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
-      "runs30d": 68,
+      "runs30d": 103,
       "outcomes30d": {
-        "shipped": 44,
-        "partial": 20,
-        "parked": 3,
+        "shipped": 67,
+        "partial": 29,
+        "parked": 6,
         "failed": 1
       },
       "difficulty30d": 3.5,
-      "tokensMedian30d": 2340135,
+      "tokensMedian30d": 2148626,
       "tokensBasis30d": "exact"
     },
     {
@@ -888,6 +948,7 @@
       "lessonsPath": "skills/straighten/LESSONS.md",
       "lessonsHash": "sha256-n1:d51348635fe6b5eb",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 1,
       "outcomes30d": {
         "shipped": 1
@@ -909,6 +970,7 @@
       "lessonsPath": "skills/takeover-app/LESSONS.md",
       "lessonsHash": "sha256-n1:54a2780a62f477e0",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -934,6 +996,7 @@
       "lessonsPath": "skills/test-before-commit/LESSONS.md",
       "lessonsHash": "sha256-n1:73db2a47c3ee6b25",
       "usageContributors": [],
+      "usageStaleContributors": [],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -942,10 +1005,10 @@
     },
     {
       "name": "tiger",
-      "version": "3.5.0",
+      "version": "3.6.0",
       "category": "workflow",
       "path": "skills/tiger/SKILL.md",
-      "contentHash": "sha256-n1:bc68dcc95e92f011",
+      "contentHash": "sha256-n1:8e6e86fa29aa8ab8",
       "adopters": [
         "ascent@plugin:2.1.0",
         "kp@plugin:2.1.0",
@@ -954,19 +1017,20 @@
       ],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 14,
+      "lessons": 16,
       "lessonsPath": "skills/tiger/LESSONS.md",
-      "lessonsHash": "sha256-n1:eff6a68dd1f15720",
+      "lessonsHash": "sha256-n1:a44e336d358438b5",
       "usageContributors": [],
-      "runs30d": 4,
+      "usageStaleContributors": [],
+      "runs30d": 6,
       "outcomes30d": {
-        "shipped": 1,
+        "shipped": 3,
         "partial": 1,
         "parked": 2
       },
-      "difficulty30d": 3.5,
-      "tokensMedian30d": null,
-      "tokensBasis30d": null
+      "difficulty30d": 3.7,
+      "tokensMedian30d": 2588987,
+      "tokensBasis30d": "exact"
     },
     {
       "name": "uat",
@@ -980,12 +1044,13 @@
         "personas@plugin:1.7.0",
         "systedo-case@plugin:1.7.0"
       ],
-      "invokes30d": 2,
+      "invokes30d": 0,
       "reportedInvokes": 2,
       "lessons": 16,
       "lessonsPath": "skills/uat/LESSONS.md",
       "lessonsHash": "sha256-n1:d8a10db02cfb595d",
-      "usageContributors": [
+      "usageContributors": [],
+      "usageStaleContributors": [
         "wolf"
       ],
       "runs30d": 0,
@@ -1006,25 +1071,6 @@
       "lessons": 1,
       "lessonsPath": "skills/value-ledger/LESSONS.md",
       "lessonsHash": "sha256-n1:ef153cce1b287a9b",
-      "usageContributors": [],
-      "runs30d": 0,
-      "outcomes30d": {},
-      "difficulty30d": null,
-      "tokensMedian30d": null,
-      "tokensBasis30d": null
-    },
-    {
-      "name": "daybreak",
-      "version": "1.5.2",
-      "category": "workflow",
-      "path": "skills/daybreak/SKILL.md",
-      "contentHash": "sha256-n1:10af160be847a5dd",
-      "adopters": [],
-      "invokes30d": 0,
-      "reportedInvokes": 0,
-      "lessons": 7,
-      "lessonsPath": "skills/daybreak/LESSONS.md",
-      "lessonsHash": "sha256-n1:bc2559c98b0e56d5",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -1205,10 +1251,10 @@
     }
   ],
   "counts": {
-    "skills": 44,
+    "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 388
+    "lessons": 405
   },
   "bundles": [
     {
@@ -1244,11 +1290,11 @@
       "okfVersion": "0.1",
       "profile": "rkb/0.1",
       "purity": "game",
-      "subjects": 94,
-      "techniques": 636,
-      "applications": 392,
-      "files": 1126,
-      "contentHash": "sha256-b2:387b466aa183d195"
+      "subjects": 95,
+      "techniques": 645,
+      "applications": 400,
+      "files": 1144,
+      "contentHash": "sha256-b2:dfcf2f5a67353078"
     },
     {
       "name": "grant-funding",
@@ -1271,10 +1317,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 19,
-      "techniques": 134,
+      "techniques": 135,
       "applications": 100,
-      "files": 258,
-      "contentHash": "sha256-b2:84b3be37cf9fe8e1"
+      "files": 259,
+      "contentHash": "sha256-b2:32fddfa31f6d1246"
     },
     {
       "name": "localization",
@@ -1310,10 +1356,10 @@
       "profile": "rkb/0.1",
       "purity": "media",
       "subjects": 53,
-      "techniques": 352,
-      "applications": 209,
-      "files": 619,
-      "contentHash": "sha256-b2:03922dfd0a87106c"
+      "techniques": 355,
+      "applications": 214,
+      "files": 627,
+      "contentHash": "sha256-b2:95c5191d231736a1"
     },
     {
       "name": "recruiting",
@@ -1335,11 +1381,11 @@
       "okfVersion": "0.1",
       "profile": "rkb/0.1",
       "purity": "software",
-      "subjects": 245,
-      "techniques": 1983,
-      "applications": 1503,
-      "files": 3736,
-      "contentHash": "sha256-b2:949ba3347484be35"
+      "subjects": 246,
+      "techniques": 2011,
+      "applications": 1514,
+      "files": 3776,
+      "contentHash": "sha256-b2:f34b63fbf2949749"
     },
     {
       "name": "technical-writing",
@@ -1360,7 +1406,9 @@
       {
         "contributor": "wolf",
         "generatedAt": "2026-08-22T17:24:57Z",
-        "windowDays": 30
+        "windowDays": 30,
+        "state": "stale",
+        "ageDays": 99
       }
     ],
     "unresolved": [
@@ -1407,6 +1455,6 @@
         "lastUsed": "2026-08-06T07:08:55Z"
       }
     ],
-    "interpretation": "invokes30d includes only reported 30-day windows ending at each report date; reportedInvokes includes all reported windows. Neither is a live rolling count. Unresolved names retain counts here."
+    "interpretation": "invokes30d includes only CURRENT reported 30-day windows ending at each report date; reportedInvokes includes all reported windows, any age. Each report carries state (current when its whole-day ageDays against the catalog generatedAt, the evidence date, is at most its windowDays, else stale) and ageDays. Neither count is a live rolling count. Unresolved names retain counts here."
   }
 }

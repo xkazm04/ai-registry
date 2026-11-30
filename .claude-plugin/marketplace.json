@@ -14,7 +14,7 @@
       "name": "adopt-bp",
       "source": "./skills/adopt-bp",
       "description": "Onboard any codebase into the bp product blueprint. Checks which artifacts the repo already has (context map, app-structure v3 map, events, lens-scan store, registration) and produces only what is missing: a v3 map with domains, capabilities, features and evidence-based stages; an events log from git history; static metrics in the lens-scan store; LLM judgement facets for every lens a judge can…",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "workflow",
       "tags": [
         "onboarding",
@@ -134,7 +134,7 @@
       "name": "contest",
       "source": "./skills/contest",
       "description": "Blind design contest between CLI agent seats (Claude Code, Codex CLI, Grok CLI, Antigravity agy, Muse). Each participant you name - engine:model@effort - builds three genuinely different prototype variants of one idea in its own workspace; a cross-family panel scores every variant blind on seven dimensions (wow, clarity at scale, wayfinding, interaction, craft, concept, utility); the host adds a…",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "workflow",
       "tags": [
         "contest",
@@ -181,6 +181,22 @@
         "autonomous",
         "diff",
         "obsidian"
+      ]
+    },
+    {
+      "name": "daybreak",
+      "source": "./skills/daybreak",
+      "description": "Spend a ChatGPT/Codex plan on daily fleet hardening under Claude review. Use for a recurring stabilize or optimize pass across the connected projects, when Codex tokens are plentiful and Codex builders alone are not trusted. After one handshake with the operator (projects, strategy, hours, RAM, push consent, focus), Codex gpt-6.1-sol at medium effort surveys each context read-only; the Director…",
+      "version": "1.5.2",
+      "category": "workflow",
+      "tags": [
+        "codex",
+        "fleet",
+        "stabilize",
+        "optimize",
+        "census",
+        "orchestration",
+        "daily"
       ]
     },
     {
@@ -302,7 +318,7 @@
       "name": "lens-scan",
       "source": "./skills/lens-scan",
       "description": "Measure a product feature by feature through one lens or all of them in one read - development, security, design, or any lens whose manifest declares a scan block (judgement, or composed script / conform / judgement steps) - and record hard numbers over time in a local store inside the repo, then propose backlog items scored by the shared scan-finding/1 contract that each name the metric they…",
-      "version": "1.15.0",
+      "version": "1.17.0",
       "category": "workflow",
       "tags": [
         "measure",
@@ -408,7 +424,7 @@
       "name": "perfect",
       "source": "./skills/perfect",
       "description": "Session-after-session product perfection loop. The strongest available model at xhigh reasoning (currently Sonnet 5.5) directs - it walks the repo's context map context-by-context, proposes up to 5 challenged, high-value directions per context (features, design elevations, significant optimizations), gates them with the user until the pool is full, then orchestrates Sonnet-class builder subagents…",
-      "version": "2.10.0",
+      "version": "2.11.0",
       "category": "workflow",
       "tags": [
         "loop",
@@ -529,7 +545,7 @@
       "name": "tiger",
       "source": "./skills/tiger",
       "description": "Hunt a codebase's most valuable feature area and evolve it with a cross-vendor council. Use when you want the product's strongest part made markedly more valuable - not swept for defects - and a person to choose what gets built. tiger ranks feature areas by value evidence (context-map groups and the use cases they serve, git heat, product docs, the bp product tree), writes a territory dossier for…",
-      "version": "3.5.0",
+      "version": "3.6.0",
       "category": "workflow",
       "tags": [
         "value",

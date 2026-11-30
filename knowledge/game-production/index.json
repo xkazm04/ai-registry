@@ -3,9 +3,9 @@
   "generated_by": "scripts/build-index.mjs",
   "bundle": "game-production",
   "source": "knowledge/game-production/ (frontmatter only)",
-  "subjects": 94,
-  "techniques": 636,
-  "applications": 392,
+  "subjects": 95,
+  "techniques": 645,
+  "applications": 400,
   "laws": 16,
   "categories": [
    "systems-canon",
@@ -20,7 +20,7 @@
    "narrative-and-dialogue"
   ],
   "layout": "nested",
-  "use_when_coverage": "636/636",
+  "use_when_coverage": "645/645",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -3454,6 +3454,114 @@
     }
    ]
   },
+  "distance-tiered-stand-ins": {
+   "category": "asset-production",
+   "subcategory": "geometry",
+   "status": "forged",
+   "file": "knowledge/game-production/asset-production/geometry/distance-tiered-stand-ins/distance-tiered-stand-ins.md",
+   "digest": "sha256-b2:659b9b25cbf9be3c",
+   "revision": 1,
+   "changedAt": "2026-11-11",
+   "techniques": [
+    {
+     "slug": "ground-detail-falloff",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "grass or pebbles end in a visible ring around the player",
+      "ground detail pops in groups as the camera moves",
+      "setting quality tiers for scattered ground detail",
+      "a scatter density overruns the frame on a wide view"
+     ]
+    },
+    {
+     "slug": "haze-set-before-the-tiers",
+     "status": "forged",
+     "laws": [
+      "a-verdict-is-bound-to-its-content"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "fog or haze is proposed to hide pop-in or lower draw distance",
+      "tier distances were tuned and then the atmosphere changed",
+      "two look rounds differ in haze and are being compared"
+     ]
+    },
+    {
+     "slug": "merged-cluster-proxy",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a distant village or ruin of many distinct objects costs one draw per object however far each is reduced",
+      "a far area is unloaded and must still be visible",
+      "choosing between a card per object and one proxy per group"
+     ]
+    },
+    {
+     "slug": "multi-angle-card-stand-in",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-a-pass",
+      "grade-against-what-ships-not-on-a-curve"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a repeated object such as a tree or rock needs a stand-in beyond its last reduced mesh",
+      "choosing how many angles to capture for a card",
+      "a far card reads flat or swims as the camera moves"
+     ]
+    },
+    {
+     "slug": "tier-chain-from-play-distances",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "one-authority-per-quantity",
+      "a-budget-shapes-the-output"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "setting where each level of detail of an asset class takes over",
+      "an asset class has generated reductions with default switch points",
+      "the same scene switches detail at different distances on two targets"
+     ]
+    },
+    {
+     "slug": "visible-count-per-distance-band",
+     "status": "forged",
+     "laws": [
+      "an-instrument-proves-it-had-input",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an open scene overruns its geometry budget although every asset passes its class ceiling",
+      "building a gate or capture that sums visible triangles",
+      "deciding how many instances of a class may draw at full detail"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "cpp",
+     "technique": "tier-chain-from-play-distances",
+     "file": "knowledge/game-production/asset-production/geometry/distance-tiered-stand-ins/applications/cpp--tier-chain-from-play-distances.md",
+     "verified_on": "2026-11-11"
+    },
+    {
+     "stack": "cpp",
+     "technique": "visible-count-per-distance-band",
+     "file": "knowledge/game-production/asset-production/geometry/distance-tiered-stand-ins/applications/cpp--visible-count-per-distance-band.md",
+     "verified_on": "2026-11-11"
+    }
+   ]
+  },
   "drawn-gesture-command-recognition": {
    "category": "couch-and-tv-play",
    "subcategory": "immersive-interaction",
@@ -4352,9 +4460,9 @@
    "subcategory": "motion-and-audio",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/game-dialogue-voice-pipeline.md",
-   "digest": "sha256-b2:2b9fce8d0d8cbaed",
-   "revision": 1,
-   "changedAt": "2026-09-30",
+   "digest": "sha256-b2:afb55344082b4c1f",
+   "revision": 2,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "bake-versus-runtime-speech",
@@ -4382,7 +4490,9 @@
      "use_when": [
       "creating or importing a synthesized or cloned voice for a game role",
       "a legal or platform review asks whose voice this is",
-      "a provider cannot serve the speech modality the pipeline declares"
+      "a provider cannot serve the speech modality the pipeline declares",
+      "a performer's replicated voice is about to speak lines generated in play",
+      "a usage report per performer is owed after release"
      ]
     },
     {
@@ -4412,7 +4522,8 @@
      "use_when": [
       "a spoken line is tied to a fixed-length animation or cutscene beat",
       "a translated line overruns its clip",
-      "choosing between re-wording and speeding up a render"
+      "choosing between re-wording and speeding up a render",
+      "deciding how strictly a locale take must match the source take"
      ]
     },
     {
@@ -4433,6 +4544,13 @@
    ],
    "applications": [
     {
+     "stack": "cpp",
+     "technique": "line-id-catalog-and-revision-diff",
+     "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/cpp--line-id-catalog-and-revision-diff.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "cpp@20"
+    },
+    {
      "stack": "node",
      "technique": "cast-ledger-with-consent",
      "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/node--cast-ledger-with-consent.md",
@@ -4452,6 +4570,32 @@
      "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/node--localized-voice-timing-budget.md",
      "verified_on": "2026-09-30",
      "verified_against": "node@24"
+    },
+    {
+     "stack": "process",
+     "technique": "bake-versus-runtime-speech",
+     "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/process--bake-versus-runtime-speech.md",
+     "verified_on": "2026-11-16",
+     "refresh_by": "2027-05-16"
+    },
+    {
+     "stack": "process",
+     "technique": "cast-ledger-with-consent",
+     "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/process--cast-ledger-with-consent.md",
+     "verified_on": "2026-11-16",
+     "refresh_by": "2027-05-16"
+    },
+    {
+     "stack": "process",
+     "technique": "line-id-catalog-and-revision-diff",
+     "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/process--line-id-catalog-and-revision-diff.md",
+     "verified_on": "2026-11-16"
+    },
+    {
+     "stack": "process",
+     "technique": "localized-voice-timing-budget",
+     "file": "knowledge/game-production/asset-production/motion-and-audio/game-dialogue-voice-pipeline/applications/process--localized-voice-timing-budget.md",
+     "verified_on": "2026-11-16"
     }
    ]
   },
@@ -5356,9 +5500,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/production-governance/generative-provider-auditing/generative-provider-auditing.md",
-   "digest": "sha256-b2:0f247756551c6777",
-   "revision": 3,
-   "changedAt": "2026-09-01",
+   "digest": "sha256-b2:a82c6d393c3e7c03",
+   "revision": 4,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "arena-benchmark-protocol",
@@ -5372,7 +5516,9 @@
      "use_when": [
       "comparing generative model variants",
       "selecting a critic or grader model",
-      "a provider released a new version worth evaluating"
+      "a provider released a new version worth evaluating",
+      "choosing a service that takes a mesh or part and returns it",
+      "generated parts must be assembled or bound where the input sat"
      ]
     },
     {
@@ -6606,9 +6752,9 @@
    "subcategory": "geometry",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/geometry/mesh-finishing-for-engine-readiness/mesh-finishing-for-engine-readiness.md",
-   "digest": "sha256-b2:17c31fab45fb59f0",
-   "revision": 4,
-   "changedAt": "2026-10-05",
+   "digest": "sha256-b2:bd6e6c12a4bcea7a",
+   "revision": 5,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "conform-target-is-not-a-remap-row",
@@ -6772,8 +6918,8 @@
      "stack": "node",
      "technique": "texture-pass-must-consume-the-bake",
      "file": "knowledge/game-production/asset-production/geometry/mesh-finishing-for-engine-readiness/applications/node--texture-pass-must-consume-the-bake.md",
-     "verified_on": "2026-09-07",
-     "verified_against": "node@24"
+     "verified_on": "2026-11-10",
+     "verified_against": "node@26"
     },
     {
      "stack": "node",
@@ -6795,8 +6941,8 @@
    "subcategory": "motion-and-audio",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/motion-and-audio/motion-quality-gating/motion-quality-gating.md",
-   "digest": "sha256-b2:143967944f10d10c",
-   "revision": 2,
+   "digest": "sha256-b2:7934e7a852ae6285",
+   "revision": 4,
    "changedAt": "2026-11-30",
    "techniques": [
     {
@@ -6844,6 +6990,20 @@
      ]
     },
     {
+     "slug": "exaggerate-at-the-contact-frames",
+     "status": "forged",
+     "laws": [
+      "grade-against-what-ships-not-on-a-curve"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an attack or impact reads in a close-up and not at gameplay size",
+      "a unit is small on screen and players cannot tell when its hit lands",
+      "a fix for an unreadable strike proposes slowing or lengthening it",
+      "animation keyframed from a reference video or capture at true proportion"
+     ]
+    },
+    {
      "slug": "filmstrip-sampling-discipline",
      "status": "forged",
      "laws": [
@@ -6871,6 +7031,23 @@
       "setting responsiveness budgets per action class",
       "publishing a norm table next to project data",
       "a clip cannot be mapped to an action class"
+     ]
+    },
+    {
+     "slug": "join-seam-continuity",
+     "status": "forged",
+     "laws": [
+      "structural-proof-is-never-sufficient",
+      "a-number-carries-its-unit-and-basis",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "accepting a looping clip whose first and last poses already match",
+      "concatenating clips into one motion or a sectioned montage",
+      "a generated in-between or regenerated join is offered as fixed",
+      "a loop or splice hitches although a pose check passes",
+      "choosing how to join motions that came from different producers"
      ]
     },
     {
@@ -10598,10 +10775,26 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/ship-pipeline-gating/ship-pipeline-gating.md",
-   "digest": "sha256-b2:ad2ec9529a56d771",
-   "revision": 5,
+   "digest": "sha256-b2:2d7fb155f28466c2",
+   "revision": 6,
    "changedAt": "2026-11-30",
    "techniques": [
+    {
+     "slug": "build-secrets-in-an-unstaged-layer",
+     "status": "forged",
+     "laws": [
+      "structural-proof-is-never-sufficient",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a release build needs a signing password",
+      "a store credential or a server token",
+      "choosing which configuration file holds a build-only secret",
+      "the packager stages project configuration into the distributable",
+      "adding a secret check to a packaging pipeline"
+     ]
+    },
     {
      "slug": "editor-only-api-audit-for-shipping",
      "status": "forged",
@@ -10750,6 +10943,12 @@
      "file": "knowledge/game-production/engine-integration/ship-pipeline-gating/applications/node--preflight-before-an-expensive-cook.md",
      "verified_on": "2026-08-30",
      "verified_against": "node@24"
+    },
+    {
+     "stack": "process",
+     "technique": "build-secrets-in-an-unstaged-layer",
+     "file": "knowledge/game-production/engine-integration/ship-pipeline-gating/applications/process--build-secrets-in-an-unstaged-layer.md",
+     "verified_on": "2026-11-18"
     },
     {
      "stack": "process",
@@ -12970,6 +13169,7 @@
     "concept-scene-parity/toolkit-fit-slice-before-the-look-is-chosen",
     "design-canon-as-executable-law/archetype-aware-envelopes",
     "design-doc-compliance-scoring/severity-weighted-scale-free-damping",
+    "distance-tiered-stand-ins/multi-angle-card-stand-in",
     "game-dialogue-voice-pipeline/localized-voice-timing-budget",
     "generated-mesh-acceptance/stage-declared-grading",
     "generative-artifact-gating/declare-the-producer-per-asset-class",
@@ -12980,6 +13180,7 @@
     "llm-dialogue-quality-control/candidates-under-rotating-constraints",
     "llm-dialogue-quality-control/critique-and-revise-with-human-checkpoints",
     "motion-quality-gating/absolute-not-curved-judgment",
+    "motion-quality-gating/exaggerate-at-the-contact-frames",
     "motion-quality-gating/six-dimension-motion-rubric",
     "playtest-signal-to-defect/frequency-and-severity-as-separate-axes",
     "production-coverage-measurement/craft-ladder-and-medium-ceilings",
@@ -13065,6 +13266,9 @@
     "difficulty-design-and-adaptation/player-chosen-challenge-and-adjustment-hazards",
     "difficulty-design-and-adaptation/reward-cadence-first-diagnosis",
     "difficulty-design-and-adaptation/setting-bounded-overlapping-bands",
+    "distance-tiered-stand-ins/merged-cluster-proxy",
+    "distance-tiered-stand-ins/multi-angle-card-stand-in",
+    "distance-tiered-stand-ins/visible-count-per-distance-band",
     "drawn-gesture-command-recognition/held-out-cross-user-acceptance",
     "drawn-gesture-command-recognition/reject-class-recognition",
     "drawn-gesture-command-recognition/vocabulary-distinctiveness-audit",
@@ -13149,6 +13353,7 @@
     "motion-quality-gating/asset-reality-ledger",
     "motion-quality-gating/event-anchored-contact-strips",
     "motion-quality-gating/genre-response-latency-norms",
+    "motion-quality-gating/join-seam-continuity",
     "motion-quality-gating/six-dimension-motion-rubric",
     "on-device-verification-harness/absolute-due-time-load-pump",
     "on-device-verification-harness/attribute-every-stall-before-judging-it",
@@ -13222,6 +13427,7 @@
     "shader-budget-authoring/forbidden-feature-combinations",
     "shader-budget-authoring/sampler-hard-and-soft-caps",
     "shared-field-navigation/one-field-per-goal-and-movement-kind",
+    "ship-pipeline-gating/build-secrets-in-an-unstaged-layer",
     "ship-pipeline-gating/editor-only-api-audit-for-shipping",
     "ship-pipeline-gating/fail-closed-on-corrupt-gate-config",
     "ship-pipeline-gating/post-cook-process-liveness-smoke",
@@ -13330,6 +13536,7 @@
     "deterministic-simulation-authority/admit-to-the-core-only-what-stopped-moving",
     "deterministic-simulation-authority/rules-outside-feed-the-core-as-derived-inputs",
     "difficulty-design-and-adaptation/setting-bounded-overlapping-bands",
+    "distance-tiered-stand-ins/tier-chain-from-play-distances",
     "drawn-gesture-command-recognition/stroke-plane-projection",
     "encounter-balance-simulation/monte-carlo-scenario-presets",
     "encounter-balance-simulation/rotation-confound-cross-check",
@@ -13538,6 +13745,8 @@
     "difficulty-design-and-adaptation/setting-bounded-overlapping-bands",
     "difficulty-design-and-adaptation/skill-scaling-versus-power-scaling",
     "difficulty-design-and-adaptation/skill-swap-cross-tier-test",
+    "distance-tiered-stand-ins/ground-detail-falloff",
+    "distance-tiered-stand-ins/tier-chain-from-play-distances",
     "drawn-gesture-command-recognition/held-out-cross-user-acceptance",
     "drawn-gesture-command-recognition/reject-class-recognition",
     "encounter-balance-simulation/entry-vs-winner-share-threshold-check",
@@ -13601,6 +13810,7 @@
     "motion-quality-gating/absolute-not-curved-judgment",
     "motion-quality-gating/filmstrip-sampling-discipline",
     "motion-quality-gating/genre-response-latency-norms",
+    "motion-quality-gating/join-seam-continuity",
     "motion-quality-gating/montage-budget-and-root-motion-lint",
     "motion-quality-gating/six-dimension-motion-rubric",
     "on-device-verification-harness/absolute-due-time-load-pump",
@@ -13882,6 +14092,7 @@
     "mesh-finishing-for-engine-readiness/rig-preset-and-bone-remap-binding",
     "motion-quality-gating/asset-reality-ledger",
     "motion-quality-gating/filmstrip-sampling-discipline",
+    "motion-quality-gating/join-seam-continuity",
     "motion-quality-gating/montage-budget-and-root-motion-lint",
     "on-device-verification-harness/emulated-touch-is-not-physical-touch",
     "on-device-verification-harness/fresh-state-per-check",
@@ -13914,6 +14125,7 @@
     "render-submission-economy/retain-what-did-not-change",
     "render-submission-economy/swap-a-level-only-when-its-replacement-is-resident",
     "runtime-observation-evidence/tiers-of-truth",
+    "ship-pipeline-gating/build-secrets-in-an-unstaged-layer",
     "ship-pipeline-gating/editor-only-api-audit-for-shipping",
     "ship-pipeline-gating/post-cook-process-liveness-smoke",
     "ship-pipeline-gating/preflight-before-an-expensive-cook",
@@ -14023,6 +14235,7 @@
     "depth-ordered-layered-art/the-record-must-cover-the-drawing",
     "deterministic-simulation-authority/state-digest-scope-and-first-divergence",
     "difficulty-design-and-adaptation/skill-swap-cross-tier-test",
+    "distance-tiered-stand-ins/visible-count-per-distance-band",
     "drawn-gesture-command-recognition/pen-down-stroke-segmentation",
     "encounter-balance-simulation/distinct-hash-seed-diversity-alarm",
     "encounter-balance-simulation/entry-vs-winner-share-threshold-check",
@@ -14094,6 +14307,7 @@
     "deterministic-simulation-authority/behaviour-ships-flagged-off-then-one-re-pin",
     "deterministic-simulation-authority/save-as-seed-tape-and-hash",
     "deterministic-simulation-authority/snapshot-saves-that-survive-a-changing-game",
+    "distance-tiered-stand-ins/haze-set-before-the-tiers",
     "encounter-balance-simulation/per-cell-seed-derivation-for-order-independence",
     "engine-integration-safety/transport-failure-taxonomy",
     "engine-pitfall-corpus/provenance-on-every-entry",
@@ -14284,6 +14498,7 @@
     "content-drift-and-revision/batch-lease-on-a-non-reentrant-resource",
     "depth-ordered-layered-art/one-projection-every-layer-inherits",
     "design-canon-as-executable-law/self-declared-budget-enforcement",
+    "distance-tiered-stand-ins/tier-chain-from-play-distances",
     "ending-first-narrative-structure/one-major-reveal-per-unit",
     "engine-integration-safety/editor-thread-timeout-budgeting",
     "game-dialogue-voice-pipeline/bake-versus-runtime-speech",

@@ -3,9 +3,9 @@
   "generated_by": "scripts/build-index.mjs",
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
-  "subjects": 245,
-  "techniques": 1983,
-  "applications": 1503,
+  "subjects": 246,
+  "techniques": 2011,
+  "applications": 1514,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "1983/1983",
+  "use_when_coverage": "2011/2011",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -418,9 +418,9 @@
    "subcategory": "work-execution",
    "status": "reconciled",
    "file": "knowledge/software-engineering/backend-platform/work-execution/admission-queue/admission-queue.md",
-   "digest": "sha256-b2:56e509787bc708cd",
-   "revision": 15,
-   "changedAt": "2026-09-17",
+   "digest": "sha256-b2:0a2589f6573a67a7",
+   "revision": 17,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "admission-vocabulary",
@@ -486,7 +486,8 @@
       "deriving how deep the queue may grow",
       "picking which arrivals to shed at the bound",
       "bound keeps getting raised under pressure",
-      "urgent work is refused while bulk work waits in the queue"
+      "urgent work is refused while bulk work waits in the queue",
+      "the line stays full under sustained overload and promoted work finishes after its caller left"
      ]
     },
     {
@@ -501,7 +502,8 @@
      "use_when": [
       "deciding what happens to queued work at shutdown",
       "shutdown blocks behind the backlog",
-      "distinguishing parked from abandoned entries"
+      "distinguishing parked from abandoned entries",
+      "a draining instance refuses arrivals its router still sends"
      ]
     },
     {
@@ -619,7 +621,8 @@
      "use_when": [
       "admitting work whose result may never be needed",
       "a redundant fan-out target finds the gate full",
-      "deciding whether a speculative request may wait in line"
+      "deciding whether a speculative request may wait in line",
+      "two copies of one request could wait on separate servers"
      ]
     },
     {
@@ -679,21 +682,21 @@
      "stack": "next",
      "technique": "admit-on-the-expanded-cost",
      "file": "knowledge/software-engineering/backend-platform/work-execution/admission-queue/applications/next--admit-on-the-expanded-cost.md",
-     "verified_on": "2026-09-17",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "priority-and-fairness",
      "file": "knowledge/software-engineering/backend-platform/work-execution/admission-queue/applications/next--priority-and-fairness.md",
-     "verified_on": "2026-08-31",
-     "verified_against": "next@15"
+     "verified_on": "2026-11-16",
+     "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "speculative-work-admission",
      "file": "knowledge/software-engineering/backend-platform/work-execution/admission-queue/applications/next--speculative-work-admission.md",
-     "verified_on": "2026-08-31"
+     "verified_on": "2026-11-16"
     },
     {
      "stack": "python",
@@ -1308,8 +1311,8 @@
    "subcategory": "runtime-and-io",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/agent-cli-transport.md",
-   "digest": "sha256-b2:e820b46b0b1ec6da",
-   "revision": 11,
+   "digest": "sha256-b2:75305e592863efd7",
+   "revision": 15,
    "changedAt": "2026-11-30",
    "techniques": [
     {
@@ -1515,6 +1518,13 @@
     },
     {
      "stack": "claude-code",
+     "technique": "permission-stance-enforcement",
+     "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/applications/claude-code--permission-stance-enforcement.md",
+     "verified_on": "2026-11-09",
+     "verified_against": "claude-code@2.1.319"
+    },
+    {
+     "stack": "claude-code",
      "technique": "subscription-auth-selection",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/applications/claude-code--subscription-auth-selection.md",
      "verified_on": "2026-08-30",
@@ -1531,7 +1541,7 @@
      "stack": "cursor-cli",
      "technique": "permission-stance-enforcement",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-cli-transport/applications/cursor-cli--permission-stance-enforcement.md",
-     "verified_on": "2026-08-30"
+     "verified_on": "2026-11-10"
     },
     {
      "stack": "gemini-cli",
@@ -1568,9 +1578,9 @@
    "subcategory": "experience",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/experience/agent-host-experience/agent-host-experience.md",
-   "digest": "sha256-b2:1ba6c714c7d9ee8c",
-   "revision": 2,
-   "changedAt": "2026-11-03",
+   "digest": "sha256-b2:8e5002ae7c0b93d6",
+   "revision": 3,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "agent-ui-event-stream",
@@ -1674,7 +1684,7 @@
      "stack": "rust",
      "technique": "journey-shaped-tool-surface",
      "file": "knowledge/software-engineering/llm-agent/experience/agent-host-experience/applications/rust--journey-shaped-tool-surface.md",
-     "verified_on": "2026-11-03",
+     "verified_on": "2026-11-16",
      "verified_against": "rust@1.97"
     }
    ]
@@ -1684,9 +1694,9 @@
    "subcategory": "prompt-and-context",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/prompt-and-context/agent-instruction-files/agent-instruction-files.md",
-   "digest": "sha256-b2:9b02cf004a7ce444",
-   "revision": 32,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:b8c8de663e610a6c",
+   "revision": 33,
+   "changedAt": "2026-11-08",
    "techniques": [
     {
      "slug": "capability-before-steering",
@@ -1751,6 +1761,23 @@
       "the file claims a rule is enforced and the claim has not been verified",
       "a hook reaches its verdict by asking a model",
       "choosing between prose and a verifier hook for a rule that needs judgment"
+     ]
+    },
+    {
+     "slug": "friction-on-a-passing-run",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding what an agent must report at the end of a job",
+      "an unattended agent finishes and its report says only what it did",
+      "a loop improves its environment only from failed runs",
+      "the same workaround keeps reappearing across agent sessions",
+      "a learnings file keeps growing with notes on how to get around the tooling",
+      "choosing what a fixer agent may change without a person"
      ]
     },
     {
@@ -2118,9 +2145,9 @@
    "subcategory": "prompt-and-context",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/prompt-and-context/agent-memory/agent-memory.md",
-   "digest": "sha256-b2:2b62b4004acc600d",
-   "revision": 53,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:59fe7694e2a4517a",
+   "revision": 54,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "addresses-before-compression",
@@ -2663,8 +2690,8 @@
      "stack": "claude-code",
      "technique": "memory-governance",
      "file": "knowledge/software-engineering/llm-agent/prompt-and-context/agent-memory/applications/claude-code--memory-governance.md",
-     "verified_on": "2026-09-04",
-     "verified_against": "claude-code@2.1.261"
+     "verified_on": "2026-11-11",
+     "verified_against": "claude-code@2.1.322"
     },
     {
      "stack": "claude-code",
@@ -2944,9 +2971,9 @@
    "subcategory": "runtime-and-io",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/agent-runtime-assembly.md",
-   "digest": "sha256-b2:c29c78bbbf9eb4fe",
-   "revision": 29,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:69e6a577cd9d0447",
+   "revision": 31,
+   "changedAt": "2026-11-18",
    "techniques": [
     {
      "slug": "activation-is-a-separate-mutation",
@@ -3029,6 +3056,22 @@
       "a resumed conversation comes back empty or replays a superseded answer",
       "deciding whether a resume may fork the thread",
       "more than one process opens the same durable thread store"
+     ]
+    },
+    {
+     "slug": "command-guard-judges-command-positions",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "unknown-is-not-a-value"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "writing a pre-tool hook that refuses dangerous shell commands",
+      "a guard refuses a search",
+      "an echo or a commit message that only names a dangerous command",
+      "agents rephrase commands to get past a guard",
+      "enabling a new command rule on a machine several agent sessions share"
      ]
     },
     {
@@ -3248,14 +3291,14 @@
      "stack": "next",
      "technique": "additive-input-at-the-call-boundary",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/applications/next--additive-input-at-the-call-boundary.md",
-     "verified_on": "2026-09-04",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "bounded-projection-of-external-work",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/applications/next--bounded-projection-of-external-work.md",
-     "verified_on": "2026-09-04",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16.3.3"
     },
     {
@@ -3267,16 +3310,22 @@
     },
     {
      "stack": "node",
+     "technique": "command-guard-judges-command-positions",
+     "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/applications/node--command-guard-judges-command-positions.md",
+     "verified_on": "2026-11-18"
+    },
+    {
+     "stack": "node",
      "technique": "guard-input-custody",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/applications/node--guard-input-custody.md",
-     "verified_on": "2026-09-04",
-     "verified_against": "node@20"
+     "verified_on": "2026-11-16",
+     "verified_against": "node@24"
     },
     {
      "stack": "node",
      "technique": "indeterminate-closure-on-interruption",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/applications/node--indeterminate-closure-on-interruption.md",
-     "verified_on": "2026-09-04",
+     "verified_on": "2026-11-16",
      "verified_against": "node@22.15"
     },
     {
@@ -3310,9 +3359,9 @@
      "stack": "python",
      "technique": "rewrite-before-the-gate",
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/agent-runtime-assembly/applications/python--rewrite-before-the-gate.md",
-     "verified_on": "2026-09-23",
-     "verified_against": "python@3.12",
-     "refresh_by": "2026-11-05"
+     "verified_on": "2026-11-16",
+     "verified_against": "python@3.14",
+     "refresh_by": "2026-12-28"
     },
     {
      "stack": "python",
@@ -3669,9 +3718,9 @@
    "subcategory": "shell-and-navigation",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/app-shell/app-shell.md",
-   "digest": "sha256-b2:b55c5172e3d9fac0",
-   "revision": 8,
-   "changedAt": "2026-10-27",
+   "digest": "sha256-b2:e3c9560f7464f60f",
+   "revision": 9,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "badge-and-attention",
@@ -3765,7 +3814,8 @@
      "use_when": [
       "deciding whether a candidate earns shell residency",
       "everything works except the first second",
-      "a side effect stops when an unrelated page unmounts"
+      "a side effect stops when an unrelated page unmounts",
+      "a different user signs in over a lapsed session or switches team in the same tab"
      ]
     }
    ],
@@ -3774,7 +3824,7 @@
      "stack": "next",
      "technique": "badge-and-attention",
      "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/app-shell/applications/next--badge-and-attention.md",
-     "verified_on": "2026-08-30",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
@@ -3788,7 +3838,7 @@
      "stack": "next",
      "technique": "nav-hierarchy",
      "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/app-shell/applications/next--nav-hierarchy.md",
-     "verified_on": "2026-08-30",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
@@ -3802,7 +3852,7 @@
      "stack": "next",
      "technique": "shell-hosted-services",
      "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/app-shell/applications/next--shell-hosted-services.md",
-     "verified_on": "2026-08-30",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
@@ -6243,9 +6293,9 @@
    "subcategory": null,
    "status": "reconciled",
    "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/client-fetch-cache.md",
-   "digest": "sha256-b2:20824426732ffb6a",
-   "revision": 15,
-   "changedAt": "2026-09-25",
+   "digest": "sha256-b2:ff9f0ac50886464e",
+   "revision": 17,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "admission-hypothesis",
@@ -6287,6 +6337,22 @@
       "two identical requests firing at once",
       "a settled failure still answers new callers",
       "choosing between dedup and latest-wins"
+     ]
+    },
+    {
+     "slug": "one-owner-per-datum",
+     "status": "forged",
+     "laws": [
+      "unknown-is-not-a-value"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a router preload store and the fetch cache both hold the same response",
+      "a store or context keeps a copy of a list the fetch layer already caches",
+      "two lifetimes are being tuned to agree for one datum",
+      "a refresh control clears one cache while the screen reads another",
+      "a field documented as cached is never written",
+      "deciding which of two client caches owns a datum"
      ]
     },
     {
@@ -6412,28 +6478,28 @@
      "stack": "next",
      "technique": "admission-hypothesis",
      "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/applications/next--admission-hypothesis.md",
-     "verified_on": "2026-08-31",
-     "verified_against": "next@15"
+     "verified_on": "2026-11-16",
+     "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "in-flight-dedup",
      "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/applications/next--in-flight-dedup.md",
-     "verified_on": "2026-09-01",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "plural-policy-claims",
      "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/applications/next--plural-policy-claims.md",
-     "verified_on": "2026-08-31",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "portable-read-definitions",
      "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/applications/next--portable-read-definitions.md",
-     "verified_on": "2026-08-31",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
@@ -6447,6 +6513,13 @@
      "technique": "swr-design",
      "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/applications/node--swr-design.md",
      "verified_on": "2026-09-08"
+    },
+    {
+     "stack": "react",
+     "technique": "one-owner-per-datum",
+     "file": "knowledge/software-engineering/client-architecture/client-fetch-cache/applications/react--one-owner-per-datum--context-copy.md",
+     "verified_on": "2026-11-10",
+     "verified_against": "react@19"
     },
     {
      "stack": "react",
@@ -6467,9 +6540,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/software-engineering/client-architecture/client-state/client-state.md",
-   "digest": "sha256-b2:b667f5c1f4abdd9d",
-   "revision": 15,
-   "changedAt": "2026-09-05",
+   "digest": "sha256-b2:5331b14c6002da44",
+   "revision": 16,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "async-race-guards",
@@ -6573,7 +6646,10 @@
      "use_when": [
       "deciding whether a value earns persistence",
       "appending a step to a shipped migration chain",
-      "corrupt payload keeps the app from launching"
+      "corrupt payload keeps the app from launching",
+      "persisting a fetch cache across reloads",
+      "writing a custom persist filter for a cache library",
+      "a persisted cache restores from asynchronous storage"
      ]
     },
     {
@@ -6749,9 +6825,9 @@
    "subcategory": "codebase-stewardship",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/codebase-stewardship/codebase-scanning/codebase-scanning.md",
-   "digest": "sha256-b2:06416fce13bc2342",
-   "revision": 12,
-   "changedAt": "2026-09-23",
+   "digest": "sha256-b2:0858a7691384180c",
+   "revision": 16,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "causes-beside-the-finding-count",
@@ -6862,6 +6938,23 @@
      ]
     },
     {
+     "slug": "mismatch-vetoes-the-merge",
+     "status": "forged",
+     "laws": [
+      "unknown-is-not-a-value",
+      "identity-survives-reuse",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a similarity score decides that a new item is the same as an existing one",
+      "a dedup pass only counts what two items share",
+      "a near-duplicate check folds a new filing into an old row",
+      "raising a similarity threshold is proposed to stop wrong merges",
+      "deciding what a field present on both sides and different must do to a match"
+     ]
+    },
+    {
      "slug": "precision-trades-have-a-direction",
      "status": "forged",
      "laws": [
@@ -6875,6 +6968,22 @@
       "stating what a reported speedup cost",
       "a scanner's recall has never been measured",
       "deciding which precision loss to announce and where"
+     ]
+    },
+    {
+     "slug": "reconcile-before-the-cut",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "identity-survives-reuse"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a periodic sweep hands its top few findings to fix workers or a human",
+      "a worker fixed something a branch or open PR already fixed",
+      "errors keep arriving after the fix merged",
+      "a sweep's top three came back with nothing left to do",
+      "designing the triage step of an unattended start-of-day sweep"
      ]
     },
     {
@@ -6904,7 +7013,8 @@
       "one broken sensor is crashing the whole sweep",
       "deciding whether a rule may read during emission",
       "cap survivors change from run to run",
-      "a failed read is scored as a missing control"
+      "a failed read is scored as a missing control",
+      "replacing an all-or-nothing combinator with a settle-all one"
      ]
     },
     {
@@ -6995,6 +7105,13 @@
      "technique": "rule-precision-discipline",
      "file": "knowledge/software-engineering/engineering-process/codebase-stewardship/codebase-scanning/applications/node--rule-precision-discipline.md",
      "verified_on": "2026-08-18"
+    },
+    {
+     "stack": "node",
+     "technique": "sensor-pipeline",
+     "file": "knowledge/software-engineering/engineering-process/codebase-stewardship/codebase-scanning/applications/node--sensor-pipeline--per-task-fanout.md",
+     "verified_on": "2026-11-10",
+     "verified_against": "node@24"
     },
     {
      "stack": "node",
@@ -7506,6 +7623,124 @@
      "technique": "metered-llm-seam",
      "file": "knowledge/software-engineering/llm-agent/companion/companion-runtime/applications/rust--metered-llm-seam.md",
      "verified_on": "2026-08-23"
+    }
+   ]
+  },
+  "compile-time-code-emission": {
+   "category": "engineering-process",
+   "subcategory": "build-and-release",
+   "status": "forged",
+   "file": "knowledge/software-engineering/engineering-process/build-and-release/compile-time-code-emission/compile-time-code-emission.md",
+   "digest": "sha256-b2:024cd779c233b87c",
+   "revision": 1,
+   "changedAt": "2026-11-11",
+   "techniques": [
+    {
+     "slug": "additive-expansion-with-declared-names",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "an emitter replaces or rewrites the declaration it is attached to",
+      "a reader cannot tell what names a declaration has without expanding it",
+      "a module or item emitted by a macro is skipped by the formatter or the navigator",
+      "deciding what a generator should emit and what the author should keep in source"
+     ]
+    },
+    {
+     "slug": "call-site-diagnostics",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "verdict-survives-boundary"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an emitter rejects input by panicking or throwing",
+      "a macro error points at the invocation as a whole or into generated code",
+      "a user fixes one macro error per build because only the first is reported",
+      "an expansion depends on a caller-side name and fails with the compiler's generic message"
+     ]
+    },
+    {
+     "slug": "expansion-tests",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an emitter is tested only by the code that uses it",
+      "a refactor moved a macro diagnostic to the wrong token without failing a test",
+      "an exported generator compiles at every call site in its own package",
+      "setting up tests for a new macro or source generator"
+     ]
+    },
+    {
+     "slug": "lossless-tree-codemods",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "planning an automated rewrite across many authored files",
+      "a codemod diff reformats lines it never meant to change",
+      "deciding between text replacement and a tree-based rewrite",
+      "a migration must match calls by what they refer to rather than by their spelling"
+     ]
+    },
+    {
+     "slug": "pure-expansion",
+     "status": "forged",
+     "laws": [
+      "derivation-names-recomputation"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an emitter reads a file",
+      "an environment variable or the clock",
+      "generated output differs between machines or between two clean builds",
+      "an editor re-runs a source generator on every keystroke",
+      "adding an emitter that pulls a large dependency into the build"
+     ]
+    },
+    {
+     "slug": "representation-strength-from-input-contract",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether an emitter parses its input as raw tokens or as a full syntax tree",
+      "an embedded little language is rejected with a host-syntax error",
+      "a generator re-implements the host grammar with hand-written token matching",
+      "choosing a tree for a tool that writes back into authored files"
+     ]
+    },
+    {
+     "slug": "target-syntax-templates",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "an emitter builds its output by concatenating or formatting strings",
+      "a generated identifier is assembled by pasting text fragments together",
+      "choosing between a template system and a text writer for a generator"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "rust",
+     "technique": "call-site-diagnostics",
+     "file": "knowledge/software-engineering/engineering-process/build-and-release/compile-time-code-emission/applications/rust--call-site-diagnostics.md",
+     "verified_on": "2026-11-11",
+     "verified_against": "rust@1.96.1"
+    },
+    {
+     "stack": "rust",
+     "technique": "representation-strength-from-input-contract",
+     "file": "knowledge/software-engineering/engineering-process/build-and-release/compile-time-code-emission/applications/rust--representation-strength-from-input-contract.md",
+     "verified_on": "2026-11-11",
+     "verified_against": "rust@1.96.1"
     }
    ]
   },
@@ -8936,9 +9171,9 @@
    "subcategory": "companion",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/conversation-orchestration.md",
-   "digest": "sha256-b2:f3ecee1630629b34",
-   "revision": 6,
-   "changedAt": "2026-09-29",
+   "digest": "sha256-b2:6adeade41fe5a96c",
+   "revision": 7,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "layered-avatar-state-machine",
@@ -9061,35 +9296,35 @@
      "stack": "node",
      "technique": "structured-visual-replies",
      "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/applications/node--structured-visual-replies.md",
-     "verified_on": "2026-09-29",
+     "verified_on": "2026-11-16",
      "verified_against": "node@24"
     },
     {
      "stack": "react",
      "technique": "narration-promote-on-finish",
      "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/applications/react--narration-promote-on-finish.md",
-     "verified_on": "2026-09-29",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "structured-visual-replies",
      "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/applications/react--structured-visual-replies.md",
-     "verified_on": "2026-09-29",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "two-surface-doctrine",
      "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/applications/react--two-surface-doctrine.md",
-     "verified_on": "2026-08-29",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19"
     },
     {
      "stack": "rust",
      "technique": "progress-beat-grammar",
      "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/applications/rust--progress-beat-grammar.md",
-     "verified_on": "2026-09-29",
+     "verified_on": "2026-11-16",
      "verified_against": "rust@1.96"
     }
    ]
@@ -9240,9 +9475,9 @@
    "subcategory": "evaluation-and-cost",
    "status": "reconciled",
    "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/cost-metering/cost-metering.md",
-   "digest": "sha256-b2:7247db31eb8f3dce",
-   "revision": 15,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:be9fa9fe82d34120",
+   "revision": 19,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "budget-enforcement",
@@ -9359,7 +9594,8 @@
      "use_when": [
       "deciding which axes every call must carry",
       "unattributed spend keeps growing",
-      "rollup slices that never sum to the total"
+      "rollup slices that never sum to the total",
+      "joining spend to work items after the fact from evidence around a session"
      ]
     },
     {
@@ -12928,9 +13164,9 @@
    "subcategory": "published-surfaces",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/published-surfaces/docs-content-model/docs-content-model.md",
-   "digest": "sha256-b2:74839e7c9eeb3728",
-   "revision": 4,
-   "changedAt": "2026-10-22",
+   "digest": "sha256-b2:2a90f386b9d98604",
+   "revision": 6,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "catalog-referential-invariants",
@@ -13003,6 +13239,34 @@
       "prose navigation instructions going stale after a rename",
       "linking a product surface to the topic that explains it"
      ]
+    },
+    {
+     "slug": "reference-integrity-is-per-edition",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "failure-not-empty-success"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "one source document is cut into several audience editions",
+      "a link check runs over the source and every edition ships unchecked",
+      "an edition drops the section that defines a term the kept text uses",
+      "deciding what a per-span inclusion marker owes the references around it"
+     ]
+    },
+    {
+     "slug": "relationship-fields-stay-empty",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "adding a related or see-also field to a record schema",
+      "a read-next panel or graph view built on author-filled metadata",
+      "predicting which optional fields of a record will be filled"
+     ]
     }
    ],
    "applications": [
@@ -13048,9 +13312,9 @@
    "subcategory": "codebase-stewardship",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/codebase-stewardship/docs-sync/docs-sync.md",
-   "digest": "sha256-b2:fd96220db75846a1",
-   "revision": 14,
-   "changedAt": "2026-09-25",
+   "digest": "sha256-b2:efeeafbec8ac057d",
+   "revision": 15,
+   "changedAt": "2026-11-09",
    "techniques": [
     {
      "slug": "catch-up-markers",
@@ -13198,6 +13462,7 @@
      "shared_with": [],
      "use_when": [
       "a document contains a command a reader will paste",
+      "a fenced command uses a variable the document never sets",
       "deciding whether a prose gate is a style check or a safety check",
       "an install line names a package the project does not own",
       "the program prints setup instructions of its own",
@@ -13369,9 +13634,9 @@
    "subcategory": "acquisition-and-ingest",
    "status": "forged",
    "file": "knowledge/software-engineering/integration/acquisition-and-ingest/document-text-extraction/document-text-extraction.md",
-   "digest": "sha256-b2:ee97c74f3f5e0c28",
-   "revision": 2,
-   "changedAt": "2026-09-25",
+   "digest": "sha256-b2:5089be20d4d757b0",
+   "revision": 3,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "band-calibration-by-construction",
@@ -13536,9 +13801,9 @@
    "subcategory": "input-and-editing",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/draft-editing/draft-editing.md",
-   "digest": "sha256-b2:79771a6adb7936e5",
-   "revision": 3,
-   "changedAt": "2026-08-29",
+   "digest": "sha256-b2:ba00db841d27d558",
+   "revision": 4,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "completeness-derivation",
@@ -13626,22 +13891,31 @@
    ],
    "applications": [
     {
+     "stack": "python",
+     "technique": "draft-model",
+     "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/draft-editing/applications/python--draft-model--conditional-autosave.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "python@3"
+    },
+    {
      "stack": "react",
      "technique": "debounced-save-groups",
      "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/draft-editing/applications/react--debounced-save-groups.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "draft-model",
      "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/draft-editing/applications/react--draft-model.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "field-defaults-and-bounds",
      "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/draft-editing/applications/react--field-defaults-and-bounds.md",
-     "verified_on": "2026-08-29",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19"
     }
    ]
@@ -14268,9 +14542,9 @@
    "subcategory": "data-layer",
    "status": "reconciled",
    "file": "knowledge/software-engineering/backend-platform/data-layer/embedded-db/embedded-db.md",
-   "digest": "sha256-b2:0722fec97cff5b66",
-   "revision": 15,
-   "changedAt": "2026-09-23",
+   "digest": "sha256-b2:0f07d2577043dabb",
+   "revision": 16,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "analytical-reads-off-the-serving-store",
@@ -14451,9 +14725,9 @@
      "stack": "python",
      "technique": "corruption-class-response",
      "file": "knowledge/software-engineering/backend-platform/data-layer/embedded-db/applications/python--corruption-class-response.md",
-     "verified_on": "2026-09-23",
-     "verified_against": "python@3.12",
-     "refresh_by": "2026-11-05"
+     "verified_on": "2026-11-16",
+     "verified_against": "python@3.14",
+     "refresh_by": "2026-12-29"
     },
     {
      "stack": "rust",
@@ -15512,9 +15786,9 @@
    "subcategory": "evaluation-and-cost",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/eval-harness.md",
-   "digest": "sha256-b2:85554b740461b19e",
-   "revision": 39,
-   "changedAt": "2026-11-07",
+   "digest": "sha256-b2:fde9b0a89e3b5c4c",
+   "revision": 42,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "assertion-vs-judgment",
@@ -16877,9 +17151,9 @@
    "subcategory": "orchestration",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/orchestration/fleet-orchestration/fleet-orchestration.md",
-   "digest": "sha256-b2:93bd71853ab468b1",
-   "revision": 28,
-   "changedAt": "2026-10-15",
+   "digest": "sha256-b2:571162970ab74420",
+   "revision": 29,
+   "changedAt": "2026-11-08",
    "techniques": [
     {
      "slug": "absent-status-passthrough",
@@ -16944,6 +17218,20 @@
       "budgeting design effort between specification",
       "coordination and verification",
       "a proposed fix adds more agents or more rounds"
+     ]
+    },
+    {
+     "slug": "delegate-by-net-benefit",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether to hand a step to a worker or do it in the current session",
+      "a plan splits work into one worker per item by habit",
+      "workers fanned out on a contract or schema that turned out incomplete",
+      "two delegates were given the same tree or the same file",
+      "writing a supervisor's policy for when it may spawn",
+      "a long-running director is filling its own context with work a worker could carry"
      ]
     },
     {
@@ -20061,9 +20349,9 @@
    "subcategory": "shell-and-navigation",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/kept-alive-screen-host/kept-alive-screen-host.md",
-   "digest": "sha256-b2:bd3b786f76a63215",
-   "revision": 1,
-   "changedAt": "2026-10-27",
+   "digest": "sha256-b2:b8a47db4a92345eb",
+   "revision": 2,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "frame-first-no-skeleton",
@@ -20101,7 +20389,8 @@
      "use_when": [
       "some links route through the host and others do not",
       "back stops going back after redirects or restores",
-      "a hard load wipes the query a bookmark carried"
+      "a hard load wipes the query a bookmark carried",
+      "a screen reader says nothing when the host switches screens"
      ]
     },
     {
@@ -20135,14 +20424,14 @@
      "stack": "next",
      "technique": "sliced-screen-stream",
      "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/kept-alive-screen-host/applications/next--sliced-screen-stream.md",
-     "verified_on": "2026-10-27",
+     "verified_on": "2026-11-16",
      "verified_against": "next@16"
     },
     {
      "stack": "react",
      "technique": "hidden-but-alive-screens",
      "file": "knowledge/software-engineering/ui-surfaces/shell-and-navigation/kept-alive-screen-host/applications/react--hidden-but-alive-screens.md",
-     "verified_on": "2026-10-27",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19"
     }
    ]
@@ -21634,9 +21923,9 @@
    "subcategory": "runtime-and-io",
    "status": "reconciled",
    "file": "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/mcp-tools.md",
-   "digest": "sha256-b2:cb2b1c9f6fef5eb9",
-   "revision": 35,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:142248a0a41f2e44",
+   "revision": 36,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "ambient-selection-is-not-an-argument",
@@ -21723,7 +22012,10 @@
       "a model knows a compressed operation name but not its arguments",
       "deciding whether a description-only catalog may be selected per request",
       "a per-request selector is proposed to reclaim standing prompt tokens",
-      "an operator switch withholds whole tool groups from an unattended caller"
+      "an operator switch withholds whole tool groups from an unattended caller",
+      "an agent chains dozens of calls whose count depends on the data it reads",
+      "a program-execution tool is proposed beside or instead of schema tools",
+      "a shorter roster is proposed to make generation faster"
      ]
     },
     {
@@ -23638,9 +23930,9 @@
    "subcategory": "experience",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/experience/model-composed-workspace/model-composed-workspace.md",
-   "digest": "sha256-b2:7c6aa8f4a4d53a56",
-   "revision": 3,
-   "changedAt": "2026-11-03",
+   "digest": "sha256-b2:d0cc9f6913679801",
+   "revision": 4,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "answer-form-routing",
@@ -23748,21 +24040,21 @@
      "stack": "python",
      "technique": "arrangement-memory",
      "file": "knowledge/software-engineering/llm-agent/experience/model-composed-workspace/applications/python--arrangement-memory.md",
-     "verified_on": "2026-11-03",
+     "verified_on": "2026-11-16",
      "verified_against": "python@3.12"
     },
     {
      "stack": "react",
      "technique": "reversible-screen-ops",
      "file": "knowledge/software-engineering/llm-agent/experience/model-composed-workspace/applications/react--reversible-screen-ops.md",
-     "verified_on": "2026-11-03",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19.3"
     },
     {
      "stack": "react",
      "technique": "view-choice-evaluation",
      "file": "knowledge/software-engineering/llm-agent/experience/model-composed-workspace/applications/react--view-choice-evaluation.md",
-     "verified_on": "2026-11-03",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19.3"
     }
    ]
@@ -23772,9 +24064,9 @@
    "subcategory": "orchestration",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/orchestration/model-routing/model-routing.md",
-   "digest": "sha256-b2:8fe2a6e953da885e",
-   "revision": 22,
-   "changedAt": "2026-11-07",
+   "digest": "sha256-b2:815b015f0e7b6570",
+   "revision": 23,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "admission-is-not-a-tier",
@@ -24000,14 +24292,15 @@
      "stack": "next",
      "technique": "quality-axis-separation",
      "file": "knowledge/software-engineering/llm-agent/orchestration/model-routing/applications/next--quality-axis-separation.md",
-     "verified_on": "2026-08-31"
+     "verified_on": "2026-11-16",
+     "verified_against": "next@16"
     },
     {
      "stack": "next",
      "technique": "turn-classification",
      "file": "knowledge/software-engineering/llm-agent/orchestration/model-routing/applications/next--turn-classification.md",
-     "verified_on": "2026-09-04",
-     "verified_against": "next@16.3"
+     "verified_on": "2026-11-16",
+     "verified_against": "next@16"
     },
     {
      "stack": "node",
@@ -24027,8 +24320,8 @@
      "stack": "process",
      "technique": "candidate-ranking",
      "file": "knowledge/software-engineering/llm-agent/orchestration/model-routing/applications/process--candidate-ranking.md",
-     "verified_on": "2026-08-20",
-     "refresh_by": "2026-11-20"
+     "verified_on": "2026-11-16",
+     "refresh_by": "2027-02-16"
     },
     {
      "stack": "process",
@@ -24054,7 +24347,7 @@
      "stack": "rust",
      "technique": "cache-continuity",
      "file": "knowledge/software-engineering/llm-agent/orchestration/model-routing/applications/rust--cache-continuity.md",
-     "verified_on": "2026-08-25",
+     "verified_on": "2026-11-16",
      "verified_against": "rust@1.96"
     },
     {
@@ -24171,9 +24464,9 @@
    "subcategory": "codebase-stewardship",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/codebase-stewardship/module-design/module-design.md",
-   "digest": "sha256-b2:7c8008f2207b1946",
-   "revision": 18,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:94aa8f425b49ea54",
+   "revision": 19,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "borrowed-surface",
@@ -24413,6 +24706,21 @@
       "granting standing approval over an automated flow",
       "arguing about which decisions should move onto the agent as capability rises"
      ]
+    },
+    {
+     "slug": "value-before-the-sink",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "fixing a defect in a line that is built inside a print or log or write call",
+      "a formatted row or message has branches and no test",
+      "deciding whether to capture output or spy on the console to test a report",
+      "a report script prints a table from a loop and the columns misalign for some rows",
+      "adding a regression test for a printed value"
+     ]
     }
    ],
    "applications": [
@@ -24511,9 +24819,9 @@
    "subcategory": "feedback-and-style",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/feedback-and-style/motion/motion.md",
-   "digest": "sha256-b2:8d9b3eabe2f3b534",
-   "revision": 10,
-   "changedAt": "2026-09-24",
+   "digest": "sha256-b2:d647323edc9a2cb4",
+   "revision": 12,
+   "changedAt": "2026-11-09",
    "techniques": [
     {
      "slug": "content-bearing-degradation",
@@ -24541,6 +24849,18 @@
       "a pending marker and the result it becomes are separate components",
       "deciding whether an update animates the whole surface or only what changed",
       "an update flickers at the moment the reader engages"
+     ]
+    },
+    {
+     "slug": "direction-from-the-cause",
+     "status": "forged",
+     "laws": [],
+     "shared_with": [],
+     "use_when": [
+      "a carousel pager or stepper slides content left or right",
+      "the direction of a transition is computed from the previous and next index",
+      "a list that wraps around animates the wrong way at its ends",
+      "deciding where a slide transition learns which way to travel"
      ]
     },
     {
@@ -24682,6 +25002,13 @@
     },
     {
      "stack": "react",
+     "technique": "engine-selection",
+     "file": "knowledge/software-engineering/ui-surfaces/feedback-and-style/motion/applications/react--engine-selection.md",
+     "verified_on": "2026-11-09",
+     "verified_against": "react@19.3.1"
+    },
+    {
+     "stack": "react",
      "technique": "performance-discipline",
      "file": "knowledge/software-engineering/ui-surfaces/feedback-and-style/motion/applications/react--performance-discipline.md",
      "verified_on": "2026-08-18"
@@ -24705,9 +25032,9 @@
    "subcategory": "standards-and-gates",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/standards-and-gates/multi-project/multi-project.md",
-   "digest": "sha256-b2:07b32de44fd25fc6",
-   "revision": 3,
-   "changedAt": "2026-08-29",
+   "digest": "sha256-b2:ae616152ff04f5b0",
+   "revision": 4,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "cross-project-comparison",
@@ -24737,7 +25064,8 @@
      "use_when": [
       "deciding where a project view's freshness comes from",
       "two surfaces disagree about what happened",
-      "a quiet project may just be unwatched"
+      "a quiet project may just be unwatched",
+      "choosing what an incremental watcher stores as its position"
      ]
     },
     {
@@ -24781,7 +25109,8 @@
      "use_when": [
       "choosing what identifies a project",
       "history vanishes after a rename",
-      "one real project admitted twice"
+      "one real project admitted twice",
+      "writing an identity marker into the working copy"
      ]
     },
     {
@@ -24806,19 +25135,21 @@
      "stack": "react",
      "technique": "portfolio-drill-hierarchy",
      "file": "knowledge/software-engineering/engineering-process/standards-and-gates/multi-project/applications/react--portfolio-drill-hierarchy.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     },
     {
      "stack": "rust",
      "technique": "passive-signal-ingestion",
      "file": "knowledge/software-engineering/engineering-process/standards-and-gates/multi-project/applications/rust--passive-signal-ingestion.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "rust@1.96"
     },
     {
      "stack": "rust",
      "technique": "project-identity-and-joins",
      "file": "knowledge/software-engineering/engineering-process/standards-and-gates/multi-project/applications/rust--project-identity-and-joins.md",
-     "verified_on": "2026-08-29",
+     "verified_on": "2026-11-16",
      "verified_against": "rust@1.96"
     }
    ]
@@ -26651,9 +26982,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/software-engineering/client-architecture/page-load-pipeline/page-load-pipeline.md",
-   "digest": "sha256-b2:6eb078a45499ad8a",
-   "revision": 5,
-   "changedAt": "2026-10-31",
+   "digest": "sha256-b2:e9b9567f650fb477",
+   "revision": 6,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "discoverable-critical-resources",
@@ -26689,7 +27020,9 @@
      "use_when": [
       "adding a web font family or weight",
       "text flashes invisible or reflows when a font arrives",
-      "loading fonts for several writing systems or locales"
+      "loading fonts for several writing systems or locales",
+      "showing Chinese",
+      "Japanese or Korean text the page did not author"
      ]
     },
     {
@@ -28353,9 +28686,9 @@
    "subcategory": "prompt-and-context",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/prompt-and-context/prompt-assembly/prompt-assembly.md",
-   "digest": "sha256-b2:ad13b2ee69c25e8d",
-   "revision": 44,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:806973b2fe361d03",
+   "revision": 47,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "amortized-compaction-cadence",
@@ -28741,6 +29074,25 @@
      ]
     },
     {
+     "slug": "model-curated-context",
+     "status": "forged",
+     "laws": [
+      "one-validation-door",
+      "count-carries-predicate",
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether the model should edit its own context instead of the client compacting it",
+      "a harness exposes the context as a file or document the model can rewrite with its ordinary tools",
+      "a self-editing run shows the overflow fallback doing the work",
+      "the model is asked to manage its context and rarely does",
+      "a self-editing agent's cache bill rises although its context stays small",
+      "choosing between a summary and self-editing at a given context budget",
+      "text from a tool result reappears in the agent's own notes on later turns"
+     ]
+    },
+    {
      "slug": "pinned-prompt-clock",
      "status": "forged",
      "laws": [
@@ -28873,7 +29225,7 @@
      "stack": "claude-code",
      "technique": "compaction-horizon-breakeven",
      "file": "knowledge/software-engineering/llm-agent/prompt-and-context/prompt-assembly/applications/claude-code--compaction-horizon-breakeven.md",
-     "verified_on": "2026-10-02",
+     "verified_on": "2026-11-10",
      "verified_against": "claude-code@2.1.287"
     },
     {
@@ -28985,9 +29337,9 @@
      "stack": "python",
      "technique": "amortized-compaction-cadence",
      "file": "knowledge/software-engineering/llm-agent/prompt-and-context/prompt-assembly/applications/python--amortized-compaction-cadence.md",
-     "verified_on": "2026-09-23",
+     "verified_on": "2026-11-10",
      "verified_against": "python@3.12",
-     "refresh_by": "2026-11-05"
+     "refresh_by": "2026-12-22"
     },
     {
      "stack": "python",
@@ -29698,8 +30050,8 @@
    "subcategory": "standards-and-gates",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/standards-and-gates/quality-gates/quality-gates.md",
-   "digest": "sha256-b2:29d1b3efa8b9d3ca",
-   "revision": 57,
+   "digest": "sha256-b2:1c4c662d19c3f2fb",
+   "revision": 58,
    "changedAt": "2026-11-30",
    "techniques": [
     {
@@ -29748,7 +30100,9 @@
       "reviewers keep approving work that belongs to another proposal",
       "a contributor branches from their own previous branch by habit",
       "deciding what a push-stage gate can check that a content gate cannot",
-      "a merged proposal silently delivered a second unreviewed change"
+      "a merged proposal silently delivered a second unreviewed change",
+      "a review or gate lists what a branch changed while the integration branch has moved on",
+      "squashing a branch that was never rebased"
      ]
     },
     {
@@ -30544,9 +30898,9 @@
    "subcategory": "resilience",
    "status": "forged",
    "file": "knowledge/software-engineering/backend-platform/resilience/rate-limiting/rate-limiting.md",
-   "digest": "sha256-b2:c1ab95c98c885951",
-   "revision": 8,
-   "changedAt": "2026-09-03",
+   "digest": "sha256-b2:a96e34cd5524fc02",
+   "revision": 10,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "algorithm-selection",
@@ -30557,6 +30911,25 @@
       "naming the burst semantic before picking a family",
       "a one-second spike becomes a self-renewing lockout",
       "clock sync steps backward and tokens get minted"
+     ]
+    },
+    {
+     "slug": "failure-reserved-counting",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "count-carries-predicate",
+      "one-validation-door"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "limiting guesses at a password or verification code or recovery token",
+      "a login limit punishes a busy shared address for its successful requests",
+      "a burst of concurrent wrong guesses gets past a failed-attempt limit",
+      "a successful login resets the failed-attempt counter",
+      "an address over its own cap keeps locking other people's accounts",
+      "deciding whether trusted callers skip a limit that guards a secret",
+      "one limiter store serves several tenants and keys on an email or account id"
      ]
     },
     {
@@ -30668,6 +31041,24 @@
       "no trusted identity source for a request",
       "a shared unknown bucket locking out ordinary traffic",
       "deciding whether a client fingerprint may be reused elsewhere"
+     ]
+    },
+    {
+     "slug": "unpublished-behaviour-limit",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "limits-are-derived",
+      "failure-not-empty-success"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an agent or batch job writes to a hosted service it does not own",
+      "several workers share one account on a third-party platform",
+      "a run creates issues comments messages or other objects other people will see",
+      "a refusal arrives while the published quota still shows headroom",
+      "deciding what an egress limiter does when it cannot count",
+      "choosing between pacing a batch of creates and merging them"
      ]
     },
     {
@@ -31012,9 +31403,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/software-engineering/client-architecture/realtime-events/realtime-events.md",
-   "digest": "sha256-b2:a0685592373df03f",
-   "revision": 6,
-   "changedAt": "2026-09-03",
+   "digest": "sha256-b2:5210b89cea2917f5",
+   "revision": 7,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "capacity-packed-subscription-pool",
@@ -31057,6 +31448,20 @@
       "deciding whether an event can be superseded",
       "a counter fires twice but applies once",
       "one burst causing three separate renders"
+     ]
+    },
+    {
+     "slug": "encode-once-fan-out",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "one event is pushed to many open connections",
+      "every recipient's frame differs only in a sequence number or another envelope field",
+      "serialization dominates the cost of a broadcast",
+      "deciding whether a broadcast path should cache the encoded body"
      ]
     },
     {
@@ -31320,9 +31725,9 @@
    "subcategory": "build-and-release",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/build-and-release/release-pipeline/release-pipeline.md",
-   "digest": "sha256-b2:faf052699c35ced4",
-   "revision": 11,
-   "changedAt": "2026-09-20",
+   "digest": "sha256-b2:b12e4d6cc5ca7bcc",
+   "revision": 12,
+   "changedAt": "2026-11-08",
    "techniques": [
     {
      "slug": "announcing-versus-silent-breakage",
@@ -31435,6 +31840,23 @@
       "a one-line change quietly adds megabytes",
       "deciding whether a size win should stick",
       "raising a budget after a failed gate"
+     ]
+    },
+    {
+     "slug": "skippable-release",
+     "status": "forged",
+     "laws": [
+      "identity-survives-reuse"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a change feels like it must make this release",
+      "release day arriving with work still landing",
+      "deciding whether to cut a release this week at all",
+      "a burst of merges on the day of a version bump",
+      "a release candidate abandoned after its number was stamped",
+      "choosing what to give up when the date and the change collide",
+      "an unreleased section that has grown for months"
      ]
     },
     {
@@ -32773,9 +33195,9 @@
    "subcategory": "resilience",
    "status": "reconciled",
    "file": "knowledge/software-engineering/backend-platform/resilience/retry-backoff/retry-backoff.md",
-   "digest": "sha256-b2:0ff53fb3a87ad13c",
-   "revision": 14,
-   "changedAt": "2026-10-27",
+   "digest": "sha256-b2:acfc1b912ac6bb2b",
+   "revision": 15,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "backoff-design",
@@ -32910,6 +33332,21 @@
       "deciding whether a blocked attempt counts against the budget",
       "work resumes in a backgrounded tab and nobody wanted it to",
       "distinguishing \"the dependency failed\" from \"we could not reach it to ask\""
+     ]
+    },
+    {
+     "slug": "wrapper-option-names-its-half",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-vocabulary",
+      "silent-state-is-ungoverned"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "designing the options of a poller retryer rate limiter debouncer or breaker that wraps a function",
+      "a wrapper has an enabled disabled or skip flag",
+      "a caller turned a wrapper off and the wrapped call stopped too",
+      "a status field reads the same for off and healthy"
      ]
     }
    ],
@@ -33436,9 +33873,9 @@
    "subcategory": "input-and-editing",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/schema-driven-ui/schema-driven-ui.md",
-   "digest": "sha256-b2:3a801e8a0fefc717",
-   "revision": 2,
-   "changedAt": "2026-08-21",
+   "digest": "sha256-b2:fc758da7342f63ea",
+   "revision": 3,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "action-consent-wiring",
@@ -33529,16 +33966,32 @@
    ],
    "applications": [
     {
+     "stack": "python",
+     "technique": "spec-validation-and-repair",
+     "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/schema-driven-ui/applications/python--spec-validation-and-repair--load-time-filter.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "python@3"
+    },
+    {
+     "stack": "react",
+     "technique": "action-consent-wiring",
+     "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/schema-driven-ui/applications/react--action-consent-wiring.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
+    },
+    {
      "stack": "react",
      "technique": "registry-mapping",
      "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/schema-driven-ui/applications/react--registry-mapping.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "spec-validation-and-repair",
      "file": "knowledge/software-engineering/ui-surfaces/input-and-editing/schema-driven-ui/applications/react--spec-validation-and-repair.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     }
    ]
   },
@@ -36597,9 +37050,9 @@
    "subcategory": "runtime-and-io",
    "status": "reconciled",
    "file": "knowledge/software-engineering/llm-agent/runtime-and-io/subprocess-lifecycle/subprocess-lifecycle.md",
-   "digest": "sha256-b2:73d266b807387855",
-   "revision": 18,
-   "changedAt": "2026-11-07",
+   "digest": "sha256-b2:1220b3efdfac5988",
+   "revision": 19,
+   "changedAt": "2026-11-09",
    "techniques": [
     {
      "slug": "agent-editable-children-get-no-secrets",
@@ -36662,6 +37115,23 @@
       "child output shows replacement characters or box-drawing garbage where letters belong",
       "one captured stream mixes tools that write different encodings",
       "a parser or a model reads text decoded from a console program"
+     ]
+    },
+    {
+     "slug": "enrichment-wait-excludes-cold-start",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "unknown-is-not-a-value"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a tool result waits on a helper process for extra information",
+      "an edit tool blocks for diagnostics from a language server",
+      "the first call in a session is much slower than later ones",
+      "choosing a timeout for optional enrichment on a tool result",
+      "deciding when to start a helper that takes seconds to load",
+      "a capped wait returned nothing and the result read as clean"
      ]
     },
     {
@@ -37529,9 +37999,9 @@
    "subcategory": "data-display",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/data-display/table/table.md",
-   "digest": "sha256-b2:c587a204413d5373",
-   "revision": 14,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:3571c4c1ca5ef902",
+   "revision": 16,
+   "changedAt": "2026-11-10",
    "techniques": [
     {
      "slug": "client-server-split",
@@ -38242,9 +38712,9 @@
    "subcategory": "orchestration",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/orchestration/tenant-scoped-agent-runtime/tenant-scoped-agent-runtime.md",
-   "digest": "sha256-b2:e25b75ee0d820e2b",
-   "revision": 7,
-   "changedAt": "2026-10-10",
+   "digest": "sha256-b2:51afd9ce67471c55",
+   "revision": 8,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "fail-direction-follows-deployment-mode",
@@ -38350,7 +38820,7 @@
      "stack": "node",
      "technique": "fail-direction-follows-deployment-mode",
      "file": "knowledge/software-engineering/llm-agent/orchestration/tenant-scoped-agent-runtime/applications/node--fail-direction-follows-deployment-mode.md",
-     "verified_on": "2026-10-10",
+     "verified_on": "2026-11-16",
      "verified_against": "node@18",
      "refresh_by": "2027-01-10"
     },
@@ -38358,9 +38828,9 @@
      "stack": "python",
      "technique": "task-local-tenant-scope",
      "file": "knowledge/software-engineering/llm-agent/orchestration/tenant-scoped-agent-runtime/applications/python--task-local-tenant-scope.md",
-     "verified_on": "2026-09-23",
-     "verified_against": "python@3.12",
-     "refresh_by": "2026-11-05"
+     "verified_on": "2026-11-16",
+     "verified_against": "python@3.14",
+     "refresh_by": "2026-12-28"
     }
    ]
   },
@@ -38590,9 +39060,9 @@
    "subcategory": "build-and-release",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/build-and-release/test-harness/test-harness.md",
-   "digest": "sha256-b2:a3c517733d58374b",
-   "revision": 29,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:eed5647affa1a8bd",
+   "revision": 34,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "a-test-helper-is-a-fork-of-the-driver",
@@ -38658,6 +39128,23 @@
       "a write succeeded and the effect never appeared",
       "deciding whether a rendering or clipboard assertion covers a generated command",
       "a product reconstructs a tool's file layout instead of asking it"
+     ]
+    },
+    {
+     "slug": "capture-contract",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "failure-not-empty-success",
+      "absent-guard-is-loud"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a screenshot or capture tool is the only way a gate or critic sees the product",
+      "a visual gate or vision-model critic judges captured frames",
+      "a capture step waits a fixed delay before the shot",
+      "pixel baselines flake on an unchanged build",
+      "console errors are recorded but do not fail the capture run"
      ]
     },
     {
@@ -39030,6 +39517,22 @@
       "a verifier reports clean and the team concludes the code is sound",
       "deciding what a green dynamic-analysis run is allowed to claim",
       "pairing a coverage number with a verification result"
+     ]
+    },
+    {
+     "slug": "viable-rate-belongs-to-the-target",
+     "status": "forged",
+     "laws": [
+      "count-carries-predicate",
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether to adopt a test generator from a pilot's numbers",
+      "a generator's success rate was measured on a different language or repository",
+      "budgeting reviewer time for generated tests",
+      "a vendor or sibling team quotes a viable-test percentage",
+      "extending a generator that worked on one part of a repository to another"
      ]
     }
    ],
@@ -40084,9 +40587,9 @@
    "subcategory": "service-operations",
    "status": "forged",
    "file": "knowledge/software-engineering/operations/service-operations/triage-queues/triage-queues.md",
-   "digest": "sha256-b2:70c2c3ebc5f18a8f",
-   "revision": 3,
-   "changedAt": "2026-08-29",
+   "digest": "sha256-b2:bd537b8a197d0498",
+   "revision": 4,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "bulk-triage",
@@ -40175,23 +40678,32 @@
    ],
    "applications": [
     {
+     "stack": "python",
+     "technique": "queue-lifecycle",
+     "file": "knowledge/software-engineering/operations/service-operations/triage-queues/applications/python--queue-lifecycle--regression-reopen.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "python@3"
+    },
+    {
      "stack": "react",
      "technique": "focus-mode",
      "file": "knowledge/software-engineering/operations/service-operations/triage-queues/applications/react--focus-mode.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "queue-ordering-and-identity",
      "file": "knowledge/software-engineering/operations/service-operations/triage-queues/applications/react--queue-ordering-and-identity.md",
-     "verified_on": "2026-08-29",
+     "verified_on": "2026-11-16",
      "verified_against": "react@19"
     },
     {
      "stack": "react",
      "technique": "source-normalization",
      "file": "knowledge/software-engineering/operations/service-operations/triage-queues/applications/react--source-normalization.md",
-     "verified_on": "2026-08-18"
+     "verified_on": "2026-11-16",
+     "verified_against": "react@19"
     }
    ]
   },
@@ -42259,9 +42771,9 @@
    "subcategory": "acquisition-and-ingest",
    "status": "forged",
    "file": "knowledge/software-engineering/integration/acquisition-and-ingest/web-scraping/web-scraping.md",
-   "digest": "sha256-b2:19cc38b48911ea64",
-   "revision": 1,
-   "changedAt": "2026-09-05",
+   "digest": "sha256-b2:ec95d5fb60d31515",
+   "revision": 2,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "dedup-and-datasets",
@@ -42381,6 +42893,20 @@
       "deciding whether enforcement is safe to turn on",
       "a source has too little history to be judged"
      ]
+    },
+    {
+     "slug": "status-is-part-of-the-change",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "unknown-is-not-a-value"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a poller or watcher decides \"changed\" by hashing the response body",
+      "a watched URL went away and nothing fired",
+      "a non-success response is being skipped or hashed as content"
+     ]
     }
    ],
    "applications": [
@@ -42416,9 +42942,9 @@
    "subcategory": "resilience",
    "status": "reconciled",
    "file": "knowledge/software-engineering/backend-platform/resilience/webhook-ingestion/webhook-ingestion.md",
-   "digest": "sha256-b2:42ae9b9486b8352d",
-   "revision": 11,
-   "changedAt": "2026-09-03",
+   "digest": "sha256-b2:b54f3db9c0aff661",
+   "revision": 12,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "delivery-logging-and-replay",
@@ -42506,6 +43032,20 @@
       "verifying a digest over raw request bytes",
       "a captured delivery replays with valid signature",
       "rotating a shared secret without an outage"
+     ]
+    },
+    {
+     "slug": "signature-names-the-relay",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a signed webhook wakes an agent or starts a run",
+      "an inbox or comment or form service relays events written by other people",
+      "deciding who may cause a run",
+      "a per-endpoint rate limit sits after the signature check"
      ]
     }
    ],
@@ -42960,6 +43500,7 @@
     "agent-memory/probe-without-write-back",
     "agent-runtime-assembly/assembly-identity",
     "agent-runtime-assembly/checkpoint-mode-custody",
+    "agent-runtime-assembly/command-guard-judges-command-positions",
     "agent-runtime-assembly/guard-input-custody",
     "agent-runtime-assembly/host-routes-win",
     "agent-runtime-assembly/rewrite-before-the-gate",
@@ -43020,6 +43561,7 @@
     "companion-runtime/action-catalog-single-source",
     "companion-runtime/host-seam-contracts",
     "companion-runtime/metered-llm-seam",
+    "compile-time-code-emission/expansion-tests",
     "concurrency-guards/cap-predicate-on-the-locked-row",
     "concurrency-guards/critical-section-across-a-suspension",
     "concurrency-guards/cross-process-exclusion",
@@ -43091,6 +43633,7 @@
     "digest-bound-operator-writes/plan-twice-run-if-unchanged",
     "digest-bound-operator-writes/precondition-token-on-every-write",
     "docs-content-model/catalog-referential-invariants",
+    "docs-content-model/reference-integrity-is-per-edition",
     "docs-sync/coupled-surface-inventory",
     "docs-sync/cross-repo-drift-detection",
     "docs-sync/named-duplication-points",
@@ -43278,6 +43821,7 @@
     "module-design/scoreable-designs-are-built-not-argued",
     "module-design/seams-and-adapters",
     "module-design/structural-improvement-loop",
+    "module-design/value-before-the-sink",
     "multi-project/project-identity-and-joins",
     "multi-provider-gateway-plane/exclusive-authorship-of-a-measured-decision",
     "multi-provider-gateway-plane/upstream-identity-before-inventory",
@@ -43327,6 +43871,7 @@
     "prompt-assembly/consumer-coupled-decoration",
     "prompt-assembly/contributed-document-admission",
     "prompt-assembly/fingerprinting-and-cache-keys",
+    "prompt-assembly/model-curated-context",
     "prompt-assembly/recovery-path-as-loss-signal",
     "prompt-assembly/task-envelope",
     "prompt-safety/canary-tripwires",
@@ -43366,14 +43911,17 @@
     "quorum-and-recovery-procedures/migration-lock-in-source",
     "quorum-and-recovery-procedures/nonce-progress-verify",
     "quorum-and-recovery-procedures/pick-highest-applied-index",
+    "rate-limiting/failure-reserved-counting",
     "rate-limiting/limiter-topology",
     "rate-limiting/metered-step-selection",
+    "rate-limiting/unpublished-behaviour-limit",
     "rate-limiting/untrusted-key-derivation",
     "read-serving-replicas/client-carried-index",
     "read-serving-replicas/evict-not-update-on-commit",
     "read-serving-replicas/forward-on-storage-error",
     "read-serving-replicas/preemptive-forward-for-known-writes",
     "readiness-passports/audit-the-live-system-not-the-plan",
+    "realtime-events/encode-once-fan-out",
     "realtime-events/event-registry",
     "register-bytecode-execution/dce-refuses-hoisted-declarations",
     "release-pipeline/deprecation-by-version-arithmetic",
@@ -43471,6 +44019,7 @@
     "test-harness/approval-snapshots-with-guarded-update",
     "test-harness/assert-the-schedule-not-the-stopwatch",
     "test-harness/assert-through-the-reader",
+    "test-harness/capture-contract",
     "test-harness/configuration-axes-cross-the-ladder",
     "test-harness/constraint-injection-for-unreachable-tiers",
     "test-harness/context-starved-executor",
@@ -43488,6 +44037,7 @@
     "test-harness/suite-partitioning",
     "test-harness/unreached-decisions-pin-nothing",
     "test-harness/verification-inherits-driver-reach",
+    "test-harness/viable-rate-belongs-to-the-target",
     "test-input-generation/field-captured-operation-traces",
     "test-input-generation/generator-bounds-the-space",
     "test-input-generation/inside-out-invariants",
@@ -43530,6 +44080,7 @@
     "webhook-ingestion/ingress-topology",
     "webhook-ingestion/payload-bounds",
     "webhook-ingestion/sender-authentication",
+    "webhook-ingestion/signature-names-the-relay",
     "windowed-inference-over-oversized-inputs/resolution-decoupled-window-mapping",
     "wizard-flows/ai-driven-elicitation",
     "wizard-flows/commit-boundary",
@@ -43568,6 +44119,7 @@
     "agent-cli-transport/thread-custody-across-resume",
     "agent-host-experience/in-host-views",
     "agent-instruction-files/capability-before-steering",
+    "agent-instruction-files/friction-on-a-passing-run",
     "agent-memory/coverage-instrumentation",
     "agent-memory/durable-store-failure-posture",
     "agent-memory/filter-at-the-id-door",
@@ -43633,6 +44185,7 @@
     "codebase-scanning/ingestion-budget",
     "codebase-scanning/llm-assisted-scanning",
     "codebase-scanning/precision-trades-have-a-direction",
+    "codebase-scanning/reconcile-before-the-cut",
     "codebase-scanning/rule-precision-discipline",
     "codebase-scanning/sensor-pipeline",
     "codebase-scanning/the-broad-root-is-the-unaudited-one",
@@ -43645,6 +44198,7 @@
     "companion-identity/capability-exercise-ledger",
     "companion-runtime/autonomous-cycle-hosting",
     "companion-runtime/signal-economy-contract",
+    "compile-time-code-emission/call-site-diagnostics",
     "concurrency-guards/atomic-file-publish",
     "concurrency-guards/cross-process-exclusion",
     "concurrency-guards/release-guarantees",
@@ -43727,6 +44281,8 @@
     "digest-bound-operator-writes/unretried-write-unknown-outcome",
     "docs-content-model/catalog-referential-invariants",
     "docs-content-model/per-topic-freshness-metadata",
+    "docs-content-model/reference-integrity-is-per-edition",
+    "docs-content-model/relationship-fields-stay-empty",
     "docs-sync/catch-up-markers",
     "docs-sync/checked-vs-skipped-denominators",
     "docs-sync/doc-rot-detection",
@@ -43995,6 +44551,7 @@
     "quality-gates/unparseable-form-is-a-finding",
     "quality-gates/vacuous-by-evaluation",
     "rate-limiting/refusal-contract",
+    "rate-limiting/unpublished-behaviour-limit",
     "read-serving-replicas/fairshare-invalidation-queues",
     "readiness-passports/blocker-rollups",
     "readiness-passports/declined-by-choice",
@@ -44096,6 +44653,7 @@
     "structured-output/schema-validation-and-repair",
     "subprocess-lifecycle/cancellation-needs-a-terminable-unit",
     "subprocess-lifecycle/decode-child-output-per-line",
+    "subprocess-lifecycle/enrichment-wait-excludes-cold-start",
     "subprocess-lifecycle/liveness-and-heartbeats",
     "subprocess-lifecycle/session-reuse",
     "subprocess-lifecycle/termination-and-reaping",
@@ -44125,6 +44683,7 @@
     "terminal-multiplexing/pty-management",
     "test-harness/approval-snapshots-with-guarded-update",
     "test-harness/assert-through-the-reader",
+    "test-harness/capture-contract",
     "test-harness/constraint-injection-for-unreachable-tiers",
     "test-harness/context-starved-executor",
     "test-harness/derived-selection-must-be-measured",
@@ -44198,6 +44757,7 @@
     "web-scraping/negotiated-representation-probe",
     "web-scraping/scrape-scheduling",
     "web-scraping/shape-change-detection",
+    "web-scraping/status-is-part-of-the-change",
     "webhook-ingestion/delivery-logging-and-replay",
     "webhook-ingestion/ingress-topology",
     "webhook-ingestion/listener-lifecycle",
@@ -44345,6 +44905,7 @@
     "agent-chaining/handoff-figures-carry-their-population",
     "agent-chaining/handoff-payload-contracts",
     "agent-chaining/stop-reason-ledgers",
+    "agent-instruction-files/friction-on-a-passing-run",
     "agent-instruction-files/instruction-freshness",
     "agent-instruction-files/line-earning",
     "agent-instruction-files/listing-tier-by-initiator",
@@ -44396,6 +44957,7 @@
     "codebase-scanning/dead-code-detection",
     "codebase-scanning/evidence-scoping",
     "codebase-scanning/ingestion-budget",
+    "codebase-scanning/mismatch-vetoes-the-merge",
     "codebase-scanning/precision-trades-have-a-direction",
     "codebase-scanning/rule-precision-discipline",
     "codebase-scanning/sensor-pipeline",
@@ -44670,6 +45232,7 @@
     "prompt-assembly/context-budgeting",
     "prompt-assembly/context-reachability",
     "prompt-assembly/history-compaction",
+    "prompt-assembly/model-curated-context",
     "prompt-assembly/pinned-prompt-clock",
     "prompt-assembly/recovery-path-as-loss-signal",
     "prompt-assembly/response-reservation-sizing",
@@ -44695,6 +45258,7 @@
     "quality-gates/vacuous-by-evaluation",
     "quality-gates/waiver-names-its-finding",
     "quorum-and-recovery-procedures/pick-highest-applied-index",
+    "rate-limiting/failure-reserved-counting",
     "rate-limiting/limit-derivation",
     "rate-limiting/limit-observability",
     "rate-limiting/metered-step-selection",
@@ -44795,6 +45359,7 @@
     "test-harness/suite-partitioning",
     "test-harness/unreached-decisions-pin-nothing",
     "test-harness/verification-inherits-driver-reach",
+    "test-harness/viable-rate-belongs-to-the-target",
     "test-input-generation/exhaustive-when-bounded",
     "test-input-generation/negative-space-generation",
     "test-input-generation/proof-cost-follows-the-circuit",
@@ -44868,6 +45433,7 @@
     "agent-memory/self-trained-capture-filter",
     "agent-runtime-assembly/additive-input-at-the-call-boundary",
     "agent-runtime-assembly/checkpoint-mode-custody",
+    "agent-runtime-assembly/command-guard-judges-command-positions",
     "agent-runtime-assembly/host-routes-win",
     "agent-runtime-assembly/indeterminate-closure-on-interruption",
     "agent-runtime-assembly/nested-run-is-not-its-parent",
@@ -44886,9 +45452,11 @@
     "ci-execution-trust/self-edited-ci-forfeits-evidence",
     "claimed-improvement-remeasurement/three-way-verdict-over-raw-samples",
     "claimed-improvement-remeasurement/watermark-halts-at-unfinished",
+    "client-fetch-cache/one-owner-per-datum",
     "client-fetch-cache/sibling-entry-warmth",
     "client-state/observed-read-subscription",
     "client-state/store-dependency-topology",
+    "codebase-scanning/mismatch-vetoes-the-merge",
     "companion-identity/brain-adoption-consent",
     "companion-identity/operator-profile-synthesis",
     "companion-runtime/metered-llm-seam",
@@ -45101,6 +45669,7 @@
     "structured-output/enumerable-domain-decoding",
     "structured-output/graded-span-grounding",
     "structured-output/schema-validation-and-repair",
+    "subprocess-lifecycle/enrichment-wait-excludes-cold-start",
     "subscription-billing-periods/boundary-stitch-on-timezone-change",
     "subscription-billing-periods/timezone-anchored-period-dates",
     "supply-chain/license-reach-follows-integration-form",
@@ -45140,6 +45709,7 @@
     "watch-cache-and-resync/read-phase-before-write-transaction",
     "web-scraping/negotiated-representation-probe",
     "web-scraping/soak-mode-and-verdict-replay",
+    "web-scraping/status-is-part-of-the-change",
     "windowed-inference-over-oversized-inputs/axis-buffered-writeback",
     "workflow-property-contracts/wiring-location-checks"
    ]
@@ -45321,6 +45891,7 @@
     "priced-authority/approver-not-requester",
     "probe-confirmed-model-proposals/probe-per-proposed-line",
     "prompt-assembly/layered-composition",
+    "prompt-assembly/model-curated-context",
     "prompt-assembly/summary-evidence-gate",
     "prompt-safety/input-caps-and-clamps",
     "prompt-safety/model-output-as-untrusted",
@@ -45329,6 +45900,7 @@
     "public-verdict-badge/customization-scope-guard",
     "public-verdict-badge/embed-reach-attribution",
     "quorum-and-recovery-procedures/unauthenticated-ritual-is-a-vulnerability",
+    "rate-limiting/failure-reserved-counting",
     "rate-limiting/limiter-topology",
     "readiness-passports/declined-by-choice",
     "realtime-events/change-data-capture",
@@ -45455,6 +46027,8 @@
     "client-state/singleton-lifecycle",
     "client-state/status-fsms",
     "codebase-scanning/finding-lifecycle",
+    "codebase-scanning/mismatch-vetoes-the-merge",
+    "codebase-scanning/reconcile-before-the-cut",
     "companion-identity/anchored-identity-diffs",
     "companion-identity/disk-truth-db-index",
     "companion-identity/one-mind-many-mouths",
@@ -45622,6 +46196,7 @@
     "realtime-events/subscription-lifecycle",
     "register-bytecode-execution/resume-by-frame-repush",
     "release-pipeline/pipeline-staging",
+    "release-pipeline/skippable-release",
     "remediation-handoff/claim-carry-forward-rules",
     "remediation-handoff/handoff-tenancy-and-idempotence",
     "remediation-handoff/resolution-trailers",
@@ -46366,6 +46941,7 @@
     "retrieval/query-decomposition-before-the-lanes",
     "retrieval/retrieval-triggering",
     "retry-backoff/error-classification-for-retry",
+    "retry-backoff/wrapper-option-names-its-half",
     "reversible-transform-pipelines/journal-entry-shape-invariance",
     "runner-fleet/capability-typed-queues",
     "scheduling/trigger-matching",
@@ -46529,6 +47105,7 @@
     "companion-identity/capability-exercise-ledger",
     "companion-identity/disk-truth-db-index",
     "companion-runtime/action-catalog-single-source",
+    "compile-time-code-emission/pure-expansion",
     "conditional-service-composition/specificity-ordered-layering",
     "conformance-checking/claim-write-back",
     "conformance-checking/edition-stratified-conformance",
@@ -46817,6 +47394,7 @@
     "prompt-assembly/context-ownership-regimes",
     "prompt-assembly/elision-to-a-refetch-pointer",
     "prompt-assembly/response-reservation-sizing",
+    "rate-limiting/unpublished-behaviour-limit",
     "register-bytecode-execution/instruction-format-follows-program-lifetime",
     "remote-capability-probing/buffer-by-access-latency-class",
     "remote-capability-probing/degraded-rung-refusal-ceiling",
@@ -46863,6 +47441,7 @@
     "claimed-improvement-remeasurement/claimant-figure-never-decides",
     "companion-runtime/headless-turn-stream",
     "companion-runtime/signal-economy-contract",
+    "compile-time-code-emission/call-site-diagnostics",
     "contested-acquisition/classify-before-you-respond",
     "contested-acquisition/rung-trust-does-not-promote",
     "convergence-loop-and-requeue/error-policy-as-a-separate-function",
@@ -47162,6 +47741,7 @@
     "tenant-scoped-agent-runtime/written-inventory-of-what-stays-global",
     "terminal-multiplexing/injected-hook-reconvergence",
     "test-harness/approval-snapshots-with-guarded-update",
+    "test-harness/capture-contract",
     "test-harness/recorded-interaction-fixtures",
     "tool-result-economy/escape-hatch-usage-as-the-safety-metric",
     "tracing/cross-boundary-propagation",
@@ -47263,6 +47843,7 @@
     "quality-gates/prose-rule-drift",
     "quorum-and-recovery-procedures/single-node-recovery-resize",
     "retrieval/query-decomposition-before-the-lanes",
+    "retry-backoff/wrapper-option-names-its-half",
     "session-continuation/compaction-checkpoint",
     "subscription-proration/upgrade-immediate-downgrade-deferred",
     "tenant-scoped-agent-runtime/written-inventory-of-what-stays-global",
