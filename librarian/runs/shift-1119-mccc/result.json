@@ -1,0 +1,80 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-1119-mccc",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-11-19T07:30:00Z",
+  "ended_at": "2026-11-19T11:30:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 2,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-11-19",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/image-prompt-composition",
+      "at": "2026-11-19",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/character-identity-continuity",
+      "at": "2026-11-19",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/visual-style-locking",
+      "at": "2026-11-19",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-11-19-multi-clip-continuity-carry.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/shift-1119-mccc/result.json",
+    "knowledge/media-generation/production-ops/video-assembly/applications/process--generated-shot-sourcing.md",
+    "librarian/subjects/media-generation/video-assembly.md"
+  ],
+  "commits": [
+    {
+      "sha": "946943e79",
+      "branch": "main",
+      "pathspec": [
+        "librarian/sources/2026-11-19-multi-clip-continuity-carry.md",
+        "librarian/sources/index.md",
+        ".claude/skills/intake/SCORECARD.md",
+        "librarian/harvest/backlog.jsonl",
+        "librarian/runs/shift-1119-mccc/result.json"
+      ]
+    }
+  ],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "2 application bullets accepted, deferred behind shift-1119-bmvr, then landed verbatim in a follow-up after a re-read at ComfyUI 63be2f9. 15 leads, 30 covered, 10 untriaged, 6 currency, 1 held replica (8 clips, 25 GPU min). Bar +3, 18 Phase 5 rows, none cleared."
+}

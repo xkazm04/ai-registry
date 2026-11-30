@@ -15,6 +15,7 @@ techniques:
   - plural-policy-claims
   - portable-read-definitions
   - sibling-entry-warmth
+  - one-owner-per-datum
 ---
 
 # Client data fetching & caching
@@ -106,10 +107,14 @@ policies, and a cache missing any one of them is either a leak or a lie:
   available: because it was read recently (recency of access), because it was
   created recently (recency of creation — often the stronger signal, since new
   rows churn and old rows go stable), because something near it was read
-  (proximity), or because it was written at the same time as something being
-  read now (co-writing). A cache that admits everything has bet on all four at
-  once, which is the same as having no reason to expect reuse from any of them.
-  The four bets, why eviction's axis must match admission's, and the check that
+  (proximity), because it was written at the same time as something being
+  read now (co-writing), or because it has been read often (frequency). The
+  last is the one judged against the entry it would displace rather than on its
+  own, so it decides only when the cache is full, and it is what turns "do not
+  admit a one-off" into a mechanism. A cache that admits everything has bet on
+  all five at once, which is the same as having no reason to expect reuse from
+  any of them. The five bets, why eviction's axis must match admission's, and
+  the check that
   a stated rule can still fire are
   [admission-hypothesis](./techniques/admission-hypothesis.md).
 
@@ -151,6 +156,15 @@ members. Where more than one primitive legitimately exists, each declares
 its **seam** (transport-level burst collapse, fetch-level keyed sharing,
 value-holding module cache) and how it composes with the others; two
 primitives at one seam is one too many.
+
+The same holds one level down, for the data. When two caches hold one datum,
+such as a router's loader store and the fetch cache, or a store field kept
+beside the fetch cache's list, do not tune the two lifetimes to agree. Pick
+the layer that owns the key and the invalidation surface, and set the other
+to zero. Where the second copy is your own code, delete its field: a copy
+that is kept but never filled reads as a real empty list, and the next
+consumer ships that as a defect. That is
+[one-owner-per-datum](./techniques/one-owner-per-datum.md).
 
 ## Duplicate in-flight requests join, not race
 
@@ -273,3 +287,6 @@ The shape is [parse-and-derive-caches](./techniques/parse-and-derive-caches.md).
   borrowed from a list entry already in the cache: summary typed as a
   summary, found by id across the key family, seeding dependent keys,
   never a substitute for the detail read; the deep-link cold twin.
+- [one-owner-per-datum](./techniques/one-owner-per-datum.md) — two caches
+  over one datum: one owns the four policies, the other goes to zero, and a
+  copy that is your own code is removed rather than left empty.

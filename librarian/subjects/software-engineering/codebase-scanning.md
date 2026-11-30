@@ -1,8 +1,8 @@
 ---
 subject: codebase-scanning
 domain: software-engineering
-last_touched: 2026-09-23
-touched_by: intake
+last_touched: 2026-11-10
+touched_by: harvest
 dry_streak: 0
 ---
 
@@ -150,3 +150,53 @@ immediately.
 Lead drain (run lib-0923), L147 AMEND + APPLICATION. **Correction** to `sensor-pipeline`: the skip lived only in the report, so rules still scored the degraded empty value as a missing control; the failure now travels in the snapshot and absence rules it could have refuted return unknown. The acceptance test gains its other direction: never a louder report either.
 
 **Impact** (stale verdicts before this landing, from the map rebuilt at the run start): personas 2, ascent 3.
+
+## 2026-11-08 - /harvest backlog 1-107 ([[2026-08-27-managing-15-agents-solo-founder]], /shift filler)
+
+New technique `reconcile-before-the-cut`. The unit's home guess was fleet-orchestration; the
+owner is this subject, because `finding-lifecycle` verifies a candidate against the current tree
+only, and the tree on the default branch does not show work already moving. Before a sweep hands
+its top few to workers, each candidate is checked against open change requests, unmerged
+branches, unpushed work on live checkouts and session claims, and fixes merged but not yet in
+effect. The check runs before truncation, so the slots go to unhandled work. A reconciled item
+stays in the report attached to its claimant, with a reopen condition. A failed listing is not
+an empty one. Residual beyond the source: the source ranks the top three and then checks, which
+can leave fewer than three. Blind-ab, better: one probe at a real start-of-day fleet sweep's
+triage step (live primaries holding unpushed commits, dependency-bot PRs, desktop apps that ship
+only on release). Both arms had `finding-lifecycle`. The draft arm scored 10 of 10 against 7. It
+won on in-flight reconciliation, ordering, and attach-not-drop with absence versus failure. It
+tied on merged-but-not-in-effect, which the baseline already derived from finding-lifecycle's
+"no verdict until shipped". Weakest point: one draw per arm and a judge from the arms' own family,
+so the verdict is provisional.
+
+## 2026-11-09 - /harvest backlog 3-020 ([[2026-08-31-semantica]], /shift filler)
+
+New technique `mismatch-vetoes-the-merge`, split verdict, experiment. The unit's home guess was
+generator-uncertainty-scoring; the owner is this subject, whose dedup is where a filing is folded
+into an old row. Replay of a real agreement-only near-duplicate rule over real commit subjects,
+target written first. Opposed action words, the first reading, separated 1 of 972 merges and missed
+the target, so that half did not land. The merges were differing on a number on each side about
+75% of the time; that reading came from looking, so it was re-measured on a held-out set of five
+repositories: 607 of 977 merges, 30 of 30 read as different work, and a raised threshold separated
+318 of those while losing 218 merges with no mismatch. Weakest points: commit subjects stand in for
+filings, one reader, and a labelled duplicate set the scorer never merged, so recall is bounded by
+the read alone. Not applied at a seam: the project holding the rule is read-only in this pass.
+Return: the near-duplicate door in that project, on its own filings.
+
+## 2026-11-10 - /harvest backlog 6-021a ([[2026-09-01-openwiki-v050]], /shift filler)
+
+Amended `sensor-pipeline` and added application `node--sensor-pipeline--per-task-fanout`, better, code:
+isolation sits on the task, not on the fan-out. A settle-all over a bounded pool settles the
+workers, so the queue behind a failed job is never read and an all-failed batch reads as an empty
+success; catch per job, record the failure beside the readings, fail only when nothing was read,
+and rethrow a required branch. Measured on a clone of a fleet project's public origin: 59 fan-outs,
+0 settle-all, 57 correctly all-or-nothing (required render inputs, loaders already isolated inside
+the branch, same-store reads composing one view, required script pairs, per-item skip pools,
+deliberate concurrent tests). Two real seams, a town-year harvest pool and a catalog context read.
+The seam was picked to falsify the row's literal repair, and it did: settle-all at the combinator
+27 of 31 against as-is 28 of 31, the per-task boundary 31 of 31; floor 26 of 26 on every arm and
+red in both floor suites under a deliberate break. The row's note was wrong (the claim descends from
+the openwiki run via cluster c05, not from the aider note) and its 16/0 count was stale. Not
+shipped: the project has no checkout on this machine. Lint and the full typecheck were not run.
+Return: ship the per-task change on a machine holding the project, after its typecheck, lint and
+the two module suites.

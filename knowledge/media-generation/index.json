@@ -4,8 +4,8 @@
   "bundle": "media-generation",
   "source": "knowledge/media-generation/ (frontmatter only)",
   "subjects": 53,
-  "techniques": 352,
-  "applications": 209,
+  "techniques": 355,
+  "applications": 214,
   "laws": 9,
   "categories": [
    "narrative-craft",
@@ -16,7 +16,7 @@
    "streaming"
   ],
   "layout": "nested",
-  "use_when_coverage": "352/352",
+  "use_when_coverage": "355/355",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -25,9 +25,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/narrative-craft/ad-concept-development/ad-concept-development.md",
-   "digest": "sha256-b2:58a150de2683c915",
-   "revision": 3,
-   "changedAt": "2026-10-21",
+   "digest": "sha256-b2:a53b0d596564f6fc",
+   "revision": 4,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "agency-preserving-premise",
@@ -120,8 +120,8 @@
      "stack": "process",
      "technique": "rubric-as-spine",
      "file": "knowledge/media-generation/narrative-craft/ad-concept-development/applications/process--rubric-as-spine.md",
-     "verified_on": "2026-10-15",
-     "refresh_by": "2026-11-10"
+     "verified_on": "2026-11-16",
+     "refresh_by": "2026-12-16"
     }
    ]
   },
@@ -1370,9 +1370,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/narrative-craft/creator-voice-and-tone/creator-voice-and-tone.md",
-   "digest": "sha256-b2:750a2ae7e033a1e6",
-   "revision": 5,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:fcebacfd9c016c12",
+   "revision": 6,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "delivery-rate-budgeting",
@@ -2295,9 +2295,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/audio-generation/generated-music-acceptance/generated-music-acceptance.md",
-   "digest": "sha256-b2:3f9de82f80a6905a",
-   "revision": 2,
-   "changedAt": "2026-08-29",
+   "digest": "sha256-b2:762e676c68b2eba5",
+   "revision": 3,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "brief-conformance-listen",
@@ -2375,11 +2375,25 @@
    ],
    "applications": [
     {
+     "stack": "node",
+     "technique": "loudness-and-peak-acceptance",
+     "file": "knowledge/media-generation/audio-generation/generated-music-acceptance/applications/node--loudness-and-peak-acceptance.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "rights-and-provenance-record",
+     "file": "knowledge/media-generation/audio-generation/generated-music-acceptance/applications/node--rights-and-provenance-record.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "node@24"
+    },
+    {
      "stack": "process",
      "technique": "rights-and-provenance-record",
      "file": "knowledge/media-generation/audio-generation/generated-music-acceptance/applications/process--rights-and-provenance-record.md",
-     "verified_on": "2026-08-26",
-     "refresh_by": "2026-11-26"
+     "verified_on": "2026-11-16",
+     "refresh_by": "2027-02-16"
     }
    ]
   },
@@ -2707,9 +2721,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/visual-generation/generative-provider-routing/generative-provider-routing.md",
-   "digest": "sha256-b2:9ca2c31dc87ce079",
-   "revision": 12,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:42c6611d20c497e1",
+   "revision": 15,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "capability-to-vendor-plan",
@@ -2837,24 +2851,31 @@
     },
     {
      "stack": "node",
+     "technique": "capability-to-vendor-plan",
+     "file": "knowledge/media-generation/visual-generation/generative-provider-routing/applications/node--capability-to-vendor-plan.md",
+     "verified_on": "2026-11-16",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
      "technique": "non-silent-elimination",
      "file": "knowledge/media-generation/visual-generation/generative-provider-routing/applications/node--non-silent-elimination.md",
-     "verified_on": "2026-08-27",
+     "verified_on": "2026-11-16",
      "verified_against": "node@24"
     },
     {
      "stack": "node",
      "technique": "refusal-reroute-hop",
      "file": "knowledge/media-generation/visual-generation/generative-provider-routing/applications/node--refusal-reroute-hop.md",
-     "verified_on": "2026-08-27",
+     "verified_on": "2026-11-16",
      "verified_against": "node@24"
     },
     {
      "stack": "node",
      "technique": "unspent-budget-is-a-defect",
      "file": "knowledge/media-generation/visual-generation/generative-provider-routing/applications/node--unspent-budget-is-a-defect.md",
-     "verified_on": "2026-09-07",
-     "verified_against": "node@22"
+     "verified_on": "2026-11-16",
+     "verified_against": "node@24"
     },
     {
      "stack": "process",
@@ -3715,9 +3736,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/live-system-demo-film/live-system-demo-film.md",
-   "digest": "sha256-b2:e3bb8c209c3765f1",
-   "revision": 3,
-   "changedAt": "2026-10-29",
+   "digest": "sha256-b2:62c6f36e20d2efbd",
+   "revision": 4,
+   "changedAt": "2026-11-18",
    "techniques": [
     {
      "slug": "audio-first-beat-pacing",
@@ -3749,6 +3770,22 @@
      ]
     },
     {
+     "slug": "frame-stepped-page-capture",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-pass",
+      "output-never-outruns-evidence"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "recording a browser page for a demo film",
+      "a page recording stutters or drops frames during a camera move or a transition",
+      "a cut needs the exact frame an on-screen action happened",
+      "the recorder's frame rate differs from the film's",
+      "a stepped capture is not identical between two runs"
+     ]
+    },
+    {
      "slug": "music-bed-sized-to-the-finished-cut",
      "status": "forged",
      "laws": [
@@ -3760,7 +3797,8 @@
       "adding a background music bed to a narrated demo film",
       "choosing between several generated music candidates",
       "deciding how loud a bed sits under a voice",
-      "a script change moved the length of the film"
+      "a script change moved the length of the film",
+      "a demo film is cut to a chosen featured track rather than a bed"
      ]
     },
     {
@@ -3918,6 +3956,12 @@
      "verified_on": "2026-09-27",
      "verified_against": "node@24",
      "refresh_by": "2026-12-28"
+    },
+    {
+     "stack": "python",
+     "technique": "frame-stepped-page-capture",
+     "file": "knowledge/media-generation/production-ops/live-system-demo-film/applications/python--frame-stepped-page-capture.md",
+     "verified_on": "2026-11-18"
     }
    ]
   },
@@ -4463,9 +4507,9 @@
    "subcategory": "broadcast-integration",
    "status": "forged",
    "file": "knowledge/media-generation/streaming/broadcast-integration/on-stream-overlay-delivery/on-stream-overlay-delivery.md",
-   "digest": "sha256-b2:6650d0214c15ff60",
-   "revision": 2,
-   "changedAt": "2026-11-03",
+   "digest": "sha256-b2:a5df6c07bef0ee15",
+   "revision": 3,
+   "changedAt": "2026-11-16",
    "techniques": [
     {
      "slug": "aggregate-only-payloads",
@@ -4531,7 +4575,8 @@
      "use_when": [
       "showing the streamer an address to paste into the broadcasting software",
       "provisioning a browser source automatically",
-      "an overlay that loaded blank on stream"
+      "an overlay that loaded blank on stream",
+      "what the page route answers when its state cannot be read"
      ]
     },
     {
@@ -4542,7 +4587,8 @@
      "use_when": [
       "standing up the server that serves browser-source pages",
       "adding a route next to an overlay page",
-      "reviewing the headers an overlay page ships with"
+      "reviewing the headers an overlay page ships with",
+      "an overlay that never connects once several are live"
      ]
     }
    ],
@@ -4551,14 +4597,14 @@
      "stack": "rust",
      "technique": "read-only-overlay-origin",
      "file": "knowledge/media-generation/streaming/broadcast-integration/on-stream-overlay-delivery/applications/rust--read-only-overlay-origin.md",
-     "verified_on": "2026-11-02",
+     "verified_on": "2026-11-16",
      "verified_against": "rust@1.97"
     },
     {
      "stack": "typescript",
      "technique": "clear-on-disconnect",
      "file": "knowledge/media-generation/streaming/broadcast-integration/on-stream-overlay-delivery/applications/typescript--clear-on-disconnect.md",
-     "verified_on": "2026-11-02",
+     "verified_on": "2026-11-16",
      "verified_against": "typescript@6.0.3"
     }
    ]
@@ -5018,9 +5064,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/production-pipeline-phasing/production-pipeline-phasing.md",
-   "digest": "sha256-b2:dec058ddd3d55a4c",
-   "revision": 6,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:995f86f45457f789",
+   "revision": 7,
+   "changedAt": "2026-11-11",
    "techniques": [
     {
      "slug": "approval-reads-forward",
@@ -5097,6 +5143,21 @@
       "sequencing the phases of a production pipeline",
       "deciding when work may graduate to the next phase",
       "merging or retiring a phase without corrupting existing projects"
+     ]
+    },
+    {
+     "slug": "plan-checks-predict-the-expensive-failure",
+     "status": "forged",
+     "laws": [
+      "cost-per-usable-output",
+      "unmeasured-is-not-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "designing the gate between a cheap plan and an expensive render",
+      "a plan gate passes plans whose renders get thrown away",
+      "choosing what a plan-stage score measures",
+      "a proposal to fix a plan gate by raising its threshold or adding judge dimensions"
      ]
     },
     {
@@ -6462,9 +6523,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/video-assembly/video-assembly.md",
-   "digest": "sha256-b2:b47fafe05146f90b",
-   "revision": 23,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:0b580453fabab423",
+   "revision": 26,
+   "changedAt": "2026-11-19",
    "techniques": [
     {
      "slug": "alignment-names-its-text",
@@ -6700,6 +6761,19 @@
       "a person is in the loop and will judge the result by watching it",
       "a composition renders without error and the output is blank, black or wrong"
      ]
+    },
+    {
+     "slug": "window-plan-validation-is-asymmetric",
+     "status": "forged",
+     "laws": [
+      "refusal-is-a-state"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "validating a plan of generation windows or segments against a target length",
+      "a planner trims or drops trailing windows to make a plan fit",
+      "deciding whether a too-long or too-short generation plan should fail"
+     ]
     }
    ],
    "applications": [
@@ -6749,6 +6823,12 @@
      "technique": "generated-shot-sourcing",
      "file": "knowledge/media-generation/production-ops/video-assembly/applications/process--generated-shot-sourcing.md",
      "verified_on": "2026-09-08"
+    },
+    {
+     "stack": "process",
+     "technique": "motion-plate-library",
+     "file": "knowledge/media-generation/production-ops/video-assembly/applications/process--motion-plate-library.md",
+     "verified_on": "2026-11-08"
     },
     {
      "stack": "python",
@@ -7028,6 +7108,7 @@
     "live-safety-rails/no-crowd-action",
     "live-system-demo-film/audio-first-beat-pacing",
     "live-system-demo-film/figures-lifted-with-declared-fallback",
+    "live-system-demo-film/frame-stepped-page-capture",
     "live-system-demo-film/native-window-grab-with-measured-clock",
     "live-system-demo-film/recording-that-asserts-its-claims",
     "live-system-demo-film/script-as-single-source",
@@ -7057,6 +7138,7 @@
     "production-pipeline-phasing/delivery-promise-lock",
     "production-pipeline-phasing/long-run-as-background-job",
     "production-pipeline-phasing/phase-order-and-graduation",
+    "production-pipeline-phasing/plan-checks-predict-the-expensive-failure",
     "production-pipeline-phasing/shared-clock-across-phases",
     "production-pipeline-phasing/worst-news-first-progress",
     "review-iteration-loops/anchored-variation-slate",
@@ -7130,6 +7212,7 @@
     "production-pipeline-phasing/asset-vs-disposable-render",
     "production-pipeline-phasing/delivery-promise-lock",
     "production-pipeline-phasing/phase-order-and-graduation",
+    "production-pipeline-phasing/plan-checks-predict-the-expensive-failure",
     "review-iteration-loops/partial-regeneration-seams",
     "simulated-audience-testing/cheapest-passing-tier-selection",
     "sound-effect-generation/layered-element-assembly",
@@ -7180,7 +7263,8 @@
     "streaming-platform-api-custody/revoke-then-purge-then-stop",
     "verifiable-giveaway-draws/single-attempt-no-reroll",
     "video-assembly/gap-and-refusal-honesty",
-    "video-assembly/generated-shot-sourcing"
+    "video-assembly/generated-shot-sourcing",
+    "video-assembly/window-plan-validation-is-asymmetric"
    ]
   },
   "edit-do-not-regenerate": {
@@ -7276,6 +7360,7 @@
     "giveaway-legal-guardrails/platform-non-sponsorship-disclaimer",
     "live-safety-rails/real-people-boundary",
     "live-system-demo-film/figures-lifted-with-declared-fallback",
+    "live-system-demo-film/frame-stepped-page-capture",
     "live-system-demo-film/music-bed-sized-to-the-finished-cut",
     "live-system-demo-film/narrator-chosen-by-audition",
     "live-system-demo-film/native-window-grab-with-measured-clock",

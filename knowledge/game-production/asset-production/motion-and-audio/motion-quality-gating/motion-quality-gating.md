@@ -11,6 +11,8 @@ techniques:
   - genre-response-latency-norms
   - montage-budget-and-root-motion-lint
   - asset-reality-ledger
+  - exaggerate-at-the-contact-frames
+  - join-seam-continuity
   - event-anchored-contact-strips
 ---
 
@@ -48,7 +50,9 @@ slow one.
 
 **Integrity.** Is the clip structurally correct — does it carry root motion where its
 category requires it, does it sit inside its memory allowance, does the file it names
-actually exist and hold real data.
+actually exist and hold real data. Where a clip is made of joined motions, does each join hold
+on velocity as well as pose
+([join-seam-continuity](./techniques/join-seam-continuity.md)).
 
 These three fail independently and their fixes are performed by different people. A
 clip can score at the top of the craft ruler and be unusable because it has no root
@@ -93,6 +97,11 @@ The published animation principles are the right source for the dimensions — t
 audience is unconsciously calibrated to them — but they are principles for *authoring*,
 and converting each into a checkable observation is work the rubric author does once and
 everyone else inherits.
+
+When a small unit's hit does not read, the fix is a pose, not a duration: push the part
+that carries the read past plausibility on the contact frames only, and keep the strike's
+length and its contact frame where the responsiveness budget put them
+([exaggerate-at-the-contact-frames](./techniques/exaggerate-at-the-contact-frames.md)).
 
 ## The sampling is part of the instrument
 

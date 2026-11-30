@@ -189,10 +189,15 @@ through *after* the incident, serving no one, before it can serve anyone.
 Depth is bounded by design, and what happens at the bound is a **chosen shed
 policy**, not an accident: refuse the newest arrival, evict the oldest
 waiter, or reject by class — each is correct for a different workload, and
-the choice is stated where operators can read it. The
+the choice is stated where operators can read it. A bound is not the whole
+answer under overload that outlasts the burst: a line that stays full is a
+standing queue, every entry promoted from it has waited the full depth, and
+work starts that will finish after its caller has gone. So the deadline is
+checked twice — at the door, and again at promotion, where an entry with less
+time left than its service needs is refused instead of started. The
 [depth-bounds-and-shed](./techniques/depth-bounds-and-shed.md) technique owns
-the bound, the shed policies, and the backpressure signal that makes
-producers participate instead of retry-hammering.
+the bound, the shed policies, the promotion check, and the backpressure signal
+that makes producers participate instead of retry-hammering.
 
 ## A refusal decides something else: whether the caller is released
 
@@ -303,9 +308,13 @@ taken from work someone is actually waiting for — during exactly the congestio
 the bound exists to relieve. Speculative work is therefore probed non-blocking
 and **skipped** when capacity is short, never queued; the skip resolves to
 whatever was going to serve instead, and it is counted separately because it
-appears in none of this subject's other measurements.
+appears in none of this subject's other measurements. One shape is exempt.
+Copies of one request may wait in separate lines when the first copy to start
+withdraws the others, because then the capacity is spent once and only a
+position is queued.
 [speculative-work-admission](./techniques/speculative-work-admission.md) owns
-the probe, the release-on-admit rule, and the knob that must not be added.
+the probe, the release-on-admit rule, the cancel-on-start exception, and the
+knob that must not be added.
 
 ## Admission watches the host
 
@@ -346,7 +355,8 @@ decided what happens to them decides by accident: entries vanish on restart
 (a silent broken promise), or shutdown blocks indefinitely behind a backlog
 (a hang wearing a queue's clothes). Drain is an explicit mode with an
 explicit disposition for every entry: stop admitting (new arrivals get
-*refused: draining*, not queued into a dying process), then for the waiting
+*refused: draining*, not queued into a dying process, and behind a router only
+after the router has stopped sending them), then for the waiting
 entries either **finish** them under a deadline, **park** them durably for
 the next incarnation, or **revoke** them with notice — per class, chosen in
 advance. The complementary startup question — what does the next incarnation
@@ -369,7 +379,7 @@ and each transition is owned by named code:
 | **shed** | was queued, then removed by policy | requester notified with reason; distinct from cancelled-by-requester |
 | **parked** | held durably across a shutdown | next incarnation re-admits or revokes, explicitly |
 
-Two rules fall out of the table:
+Three rules fall out of the table:
 
 1. **Every entry names its exit.** A queued entry leaves by promotion, by
    requester cancellation, by shed, by drain disposition — never by being
@@ -404,7 +414,8 @@ Two rules fall out of the table:
   three-way verdict, refusal reasons as data, the caller contract per
   outcome.
 - [depth-bounds-and-shed](./techniques/depth-bounds-and-shed.md) — bounded
-  depth, shed policy selection, backpressure to producers.
+  depth, shed policy selection, the time check at promotion, backpressure to
+  producers.
 - [refusal-without-release](./techniques/refusal-without-release.md) — refusals
   correlated by a server-side cause, terminal versus transient classification,
   the bounded hold, and the saturation signal that replaces a refusal rate.
@@ -423,10 +434,13 @@ Two rules fall out of the table:
   rather than commented, and the inversion reachable from either knob.
 - [speculative-work-admission](./techniques/speculative-work-admission.md) —
   probe-and-skip for work nobody is waiting on, release-on-admit, the wait knob
-  that must not exist, and skip accounting.
+  that must not exist, the tied-copy exception, and skip accounting.
 - [load-aware-admission](./techniques/load-aware-admission.md) — host
   pressure gates, asymmetric thresholds, hysteresis, probe honesty.
 - [wait-telemetry](./techniques/wait-telemetry.md) — queue-time as its own
   measurement, depth with predicates, oldest-wait, wait objectives.
 - [drain-and-shutdown](./techniques/drain-and-shutdown.md) — drain mode,
   finish/park/revoke dispositions, restart recovery of parked work.
+- [budget-includes-the-callers-own-cache](./techniques/budget-includes-the-callers-own-cache.md) —
+  which free-capacity figure a resource bound reads when a pooling allocator
+  holds reserved-but-unused capacity between the process and the resource.

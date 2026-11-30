@@ -18,6 +18,8 @@ techniques:
   - causes-beside-the-finding-count
   - the-narrowest-view-owns-the-number
   - the-broad-root-is-the-unaudited-one
+  - reconcile-before-the-cut
+  - mismatch-vetoes-the-merge
 ---
 
 # Codebase scanning & triage
@@ -335,7 +337,8 @@ nowhere ([causes-beside-the-finding-count](./techniques/causes-beside-the-findin
 
 - [sensor-pipeline](./techniques/sensor-pipeline.md) — tolerant gather, pure
   emission, per-sensor isolation and skip reporting, dedup, disclosed caps,
-  persistence.
+  persistence. Isolation sits on the task: a settle-all over pool workers
+  strands the queue and turns an outage into an empty success.
 - [rule-precision-discipline](./techniques/rule-precision-discipline.md) —
   population-first rule writing, hand-verified precision samples, positive
   controls, zero-match refusal, independent cross-checks for counts.
@@ -346,6 +349,15 @@ nowhere ([causes-beside-the-finding-count](./techniques/causes-beside-the-findin
 - [finding-lifecycle](./techniques/finding-lifecycle.md) — stable finding
   identity and dedup keys, impact-per-effort ordering, verify-then-file,
   post-fix cleared/regressed/persisted verdicts, recorded suppression.
+- [mismatch-vetoes-the-merge](./techniques/mismatch-vetoes-the-merge.md) — a
+  scorer that only counts agreement merges on the absence of a reason not to; a
+  field present on both sides and different vetoes before the score is read, one
+  side's silence does not, and a raised threshold is not the same repair.
+- [reconcile-before-the-cut](./techniques/reconcile-before-the-cut.md) — before a
+  sweep hands its top few to workers, check each candidate against work in flight
+  (open change requests, unmerged branches, unpushed work on live checkouts, merged
+  but not yet in effect); reconcile before truncation, attach rather than drop, and
+  never read a failed listing as an empty one.
 - [llm-assisted-scanning](./techniques/llm-assisted-scanning.md) — the model
   as unreliable sensor: adapted rulesets, protocol-line streaming, candidates
   never verdicts, evidence quoted against the actual target.

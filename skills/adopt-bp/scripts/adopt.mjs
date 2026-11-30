@@ -541,7 +541,8 @@ async function judge() {
   const JL = judgementLenses(LS, map);
   // 1. validate everything first: a refused file writes nothing
   const metrics = { development: [], security: [], design: [], ...Object.fromEntries(Object.keys(JL).map((l) => [l, []])) };
-  const cov = { development: [], security: [], design: [] }, props = [], fields = [], na = [];
+  // every lens a judgement measures can carry coverage rows (judgement.md: one row per technique touching a lens you judged)
+  const cov = Object.fromEntries(Object.keys(metrics).map((l) => [l, []])), props = [], fields = [], na = [];
   const evidenceOf = (v, k) => String((typeof v?.evidence === 'object' && v.evidence ? v.evidence[k] : v?.evidence) ?? '').slice(0, 2000) || undefined;
   for (const file of files) {
     let j;
@@ -579,7 +580,7 @@ async function judge() {
       }
     }
     for (const c of j.coverage ?? []) {
-      if (!slugs.has(c.feature) || !RANGES[c.lens] || !STANDARD_RE.test(c.standard ?? '') || !['conformant', 'deviation', 'not-applicable', 'unknown'].includes(c.state)) { err(`${file}: coverage row refused (feature, lens, standard '<subject>/<technique>' or 'house:...', state): ${JSON.stringify(c).slice(0, 140)}`); continue; }
+      if (!slugs.has(c.feature) || !(RANGES[c.lens] || JL[c.lens]) || !STANDARD_RE.test(c.standard ?? '') || !['conformant', 'deviation', 'not-applicable', 'unknown'].includes(c.state)) { err(`${file}: coverage row refused (feature, lens, standard '<subject>/<technique>' or 'house:...', state): ${JSON.stringify(c).slice(0, 140)}`); continue; }
       cov[c.lens].push(c);
     }
     for (const p of j.proposals ?? []) {
@@ -604,14 +605,16 @@ async function judge() {
     runs.push(run);
     if (metrics[lens].length) { LS.store.measure(db, run, metrics[lens]); written += metrics[lens].length; }
     for (const c of cov[lens]) LS.store.coverage(db, { run, feature: c.feature, standard: c.standard, state: c.state, evidence: c.evidence });
-    // standardsPct = conformant / (conformant + deviation) over this run's rows for the feature (lens-scan metrics.md)
+    // standardsPct = conformant / (conformant + deviation) over this run's rows for the feature (lens-scan metrics.md),
+    // derived only for a lens whose manifest declares the key (lenses are data): the rows are stored either way.
+    const derives = Boolean(RANGES[lens]) || Boolean(JL[lens] && 'standardsPct' in JL[lens]);
     const per = new Map();
     for (const c of cov[lens]) { const r = per.get(c.feature) ?? { ok: 0, dev: 0 }; if (c.state === 'conformant') r.ok += 1; if (c.state === 'deviation') r.dev += 1; per.set(c.feature, r); }
     const rows = [...per].filter(([, r]) => r.ok + r.dev > 0).map(([feature, r]) => ({ feature, lens, metric: 'standardsPct', value: Math.round((r.ok / (r.ok + r.dev)) * 1000) / 10, unit: '%', method: 'judgement', evidence: `coverage: ${r.ok} conformant / ${r.dev} deviation (run ${run})` }));
-    if (rows.length) { LS.store.measure(db, run, rows); derived += rows.length; }
+    if (derives && rows.length) { LS.store.measure(db, run, rows); derived += rows.length; }
     LS.store.runEnd(db, { run, status: 'done' });
   }
-  let proposed = 0, skipped = 0;
+  let proposed = 0, skipped = 0, banded = null;
   if (props.length) {
     const open = LS.store.proposals(db).filter((x) => ['proposed', 'approved', 'executing', 'declined'].includes(x.status));
     const { id: run } = LS.store.runStart(db, { phase: 'propose', lenses: [...new Set(props.map((p) => p.lens))], scope: { tool: 'adopt-bp' }, model, note: `adopt-bp ${SKILL_VERSION} proposals` });
@@ -623,6 +626,9 @@ async function judge() {
       LS.store.activity(db, { run, kind: 'proposed', feature: p.feature, lens: p.lens, text: String(p.title).slice(0, 200) });
       proposed += 1;
     }
+    // every verified finding is filed; the store bands them (lens-scan's rule): each lens's top item and the next by
+    // score are `ranked`, the rest `reserve` - the review queue stays short and nothing verified is dropped
+    if (proposed) banded = LS.store.allocate(db, { run });
     LS.store.runEnd(db, { run, status: 'done' });
   }
   for (const [slug, lens, reason] of na) upsertFacet(map, slug, lens, {}, { applicable: false, ...(reason ? { reason } : {}) });
@@ -637,7 +643,7 @@ async function judge() {
   const gaps = all.map((l) => [l, lensCov(l)]).filter(([, n]) => n < active.length);
   console.log(`coverage: ${all.map((l) => `${l} ${lensCov(l)}/${active.length}`).join(', ')}`);
   if (gaps.length) warn(`judgement gaps: ${gaps.map(([l, n]) => `${l} missing on ${active.length - n}`).join('; ')} - judge them or mark the lens applicable:false (with a reason for a judgement lens)`);
-  console.log(`judgement through lens-scan store: ${written} metric rows, ${derived} standardsPct derived from ${Object.values(cov).flat().length} coverage rows, ${proposed} proposals${skipped ? ` (${skipped} already open or declined, not re-proposed)` : ''} -> runs ${runs.join(', ')}`);
+  console.log(`judgement through lens-scan store: ${written} metric rows, ${derived} standardsPct derived from ${Object.values(cov).flat().length} coverage rows, ${proposed} proposals${banded ? ` (${banded.ranked ?? '?'} ranked, ${banded.reserve ?? '?'} reserve)` : ''}${skipped ? ` (${skipped} already open or declined, not re-proposed)` : ''} -> runs ${runs.join(', ')}`);
 }
 
 // =================================================================================== validate
