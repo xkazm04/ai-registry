@@ -309,16 +309,16 @@
     },
     {
       "name": "demo-film",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "category": "workflow",
       "path": "skills/demo-film/SKILL.md",
-      "contentHash": "sha256-n1:46d27c648b7c3839",
+      "contentHash": "sha256-n1:d7f2c7bed6b5f6b2",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 3,
+      "lessons": 4,
       "lessonsPath": "skills/demo-film/LESSONS.md",
-      "lessonsHash": "sha256-n1:aaa5416430590c0a",
+      "lessonsHash": "sha256-n1:f3153fb4240dae8f",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -1230,7 +1230,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 406
+    "lessons": 407
   },
   "bundles": [
     {
@@ -1357,11 +1357,11 @@
       "okfVersion": "0.1",
       "profile": "rkb/0.1",
       "purity": "software",
-      "subjects": 246,
-      "techniques": 2011,
-      "applications": 1514,
-      "files": 3776,
-      "contentHash": "sha256-b2:f34b63fbf2949749"
+      "subjects": 248,
+      "techniques": 2023,
+      "applications": 1520,
+      "files": 3796,
+      "contentHash": "sha256-b2:f4dfdc152292ccf5"
     },
     {
       "name": "technical-writing",

@@ -3,9 +3,9 @@
   "generated_by": "scripts/build-index.mjs",
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
-  "subjects": 246,
-  "techniques": 2011,
-  "applications": 1514,
+  "subjects": 248,
+  "techniques": 2023,
+  "applications": 1520,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2011/2011",
+  "use_when_coverage": "2023/2023",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -12723,6 +12723,128 @@
      "file": "knowledge/software-engineering/backend-platform/data-pipeline-semantics/deterministic-prefix-caching/applications/rust--enumerate-the-non-working-cases.md",
      "verified_on": "2026-10-14",
      "verified_against": "rust@1"
+    }
+   ]
+  },
+  "device-first-hybrid-inference": {
+   "category": "llm-agent",
+   "subcategory": "experience",
+   "status": "forged",
+   "file": "knowledge/software-engineering/llm-agent/experience/device-first-hybrid-inference/device-first-hybrid-inference.md",
+   "digest": "sha256-b2:d100a7dfc3a6ebdc",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "consented-cloud-escalation",
+     "status": "forged",
+     "laws": [
+      "record-precedes-effect",
+      "absent-guard-is-loud"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a task can only run in the cloud",
+      "sending a photo or document the person owns to a cloud model",
+      "deciding what a cloud consent prompt says"
+     ]
+    },
+    {
+     "slug": "failure-words-and-retry",
+     "status": "forged",
+     "laws": [
+      "verdict-survives-boundary",
+      "one-authority-per-vocabulary",
+      "failure-not-empty-success"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "turning hybrid inference errors into words a person reads",
+      "deciding which AI failures offer try again",
+      "a cloud service returns busy for every request"
+     ]
+    },
+    {
+     "slug": "inference-provenance-display",
+     "status": "forged",
+     "laws": [
+      "unknown-is-not-a-value",
+      "verdict-survives-boundary"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "labelling where an AI result was made",
+      "a status line says on this device but the call fell back to the cloud",
+      "deciding where the place shown to the person comes from"
+     ]
+    },
+    {
+     "slug": "local-model-lifecycle",
+     "status": "forged",
+     "laws": [
+      "unknown-is-not-a-value",
+      "gate-sees-target",
+      "creation-names-reaper"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "showing whether an on-device model is ready",
+      "deciding when and how the local model download starts",
+      "later model tasks hang while another task holds the device model"
+     ]
+    },
+    {
+     "slug": "privacy-class-routing",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-vocabulary",
+      "absent-guard-is-loud",
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a hybrid runtime's configured mode would send a person's values to the cloud",
+      "deciding which tasks may run in the cloud at all",
+      "proving that no typed value reaches a cloud prompt"
+     ]
+    },
+    {
+     "slug": "small-model-output-discipline",
+     "status": "forged",
+     "laws": [
+      "one-validation-door",
+      "failure-not-empty-success",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a small on-device model returns malformed or invented structure",
+      "deciding what to show when the model returns nothing usable",
+      "figures read from a photo will be acted on"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "react",
+     "technique": "consented-cloud-escalation",
+     "file": "knowledge/software-engineering/llm-agent/experience/device-first-hybrid-inference/applications/react--consented-cloud-escalation.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "react@19.3"
+    },
+    {
+     "stack": "react",
+     "technique": "inference-provenance-display",
+     "file": "knowledge/software-engineering/llm-agent/experience/device-first-hybrid-inference/applications/react--inference-provenance-display.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "react@19.3"
+    },
+    {
+     "stack": "react",
+     "technique": "privacy-class-routing",
+     "file": "knowledge/software-engineering/llm-agent/experience/device-first-hybrid-inference/applications/react--privacy-class-routing.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "react@19.3"
     }
    ]
   },
@@ -27127,6 +27249,125 @@
      "file": "knowledge/software-engineering/client-architecture/page-load-pipeline/applications/next--navigation-reuse.md",
      "verified_on": "2026-10-31",
      "verified_against": "next@16.3.8"
+    }
+   ]
+  },
+  "page-transforming-extension": {
+   "category": "ui-surfaces",
+   "subcategory": "published-surfaces",
+   "status": "forged",
+   "file": "knowledge/software-engineering/ui-surfaces/published-surfaces/page-transforming-extension/page-transforming-extension.md",
+   "digest": "sha256-b2:660b7e4abbfddfcc",
+   "revision": 1,
+   "changedAt": "2026-11-30",
+   "techniques": [
+    {
+     "slug": "in-place-translation-with-restore",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "translating a live page where it stands",
+      "a translation must keep links",
+      "lists and form fields working",
+      "showing the source language again without reloading"
+     ]
+    },
+    {
+     "slug": "isolated-control-frame",
+     "status": "forged",
+     "laws": [
+      "limits-are-derived",
+      "one-authority-per-vocabulary"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "placing an extension's own controls on a third-party page",
+      "the extension's bar looks different on every site",
+      "deciding how the in-page controls talk to the page side"
+     ]
+    },
+    {
+     "slug": "main-content-isolation",
+     "status": "forged",
+     "laws": [
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "cleaning a live page down to its main text",
+      "removing ads",
+      "consent walls and navigation without losing content",
+      "widening or restyling the reading column of a page you do not own"
+     ]
+    },
+    {
+     "slug": "on-demand-page-marks",
+     "status": "forged",
+     "laws": [
+      "creation-names-reaper"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "highlighting claims",
+      "actions or dates on a page you do not own",
+      "deciding when annotations appear and disappear",
+      "a note or highlight lands under the extension's own bar"
+     ]
+    },
+    {
+     "slug": "real-browser-extension-testing",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "absent-guard-is-loud"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "writing end-to-end tests for a browser extension",
+      "a test cannot click the toolbar button or grant a permission prompt",
+      "recording a demo of an extension and frames come out stale or blank"
+     ]
+    },
+    {
+     "slug": "reversible-page-overlay",
+     "status": "forged",
+     "laws": [
+      "record-precedes-effect",
+      "creation-names-reaper"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an extension changes a page someone else published",
+      "adding a show-the-original control",
+      "closing the extension must leave the page exactly as it was"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "node",
+     "technique": "real-browser-extension-testing",
+     "file": "knowledge/software-engineering/ui-surfaces/published-surfaces/page-transforming-extension/applications/node--real-browser-extension-testing.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "node@22"
+    },
+    {
+     "stack": "react",
+     "technique": "in-place-translation-with-restore",
+     "file": "knowledge/software-engineering/ui-surfaces/published-surfaces/page-transforming-extension/applications/react--in-place-translation-with-restore.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "react@19"
+    },
+    {
+     "stack": "react",
+     "technique": "reversible-page-overlay",
+     "file": "knowledge/software-engineering/ui-surfaces/published-surfaces/page-transforming-extension/applications/react--reversible-page-overlay.md",
+     "verified_on": "2026-11-30",
+     "verified_against": "react@19"
     }
    ]
   },
@@ -43626,6 +43867,8 @@
     "design-tokens/token-enforcement",
     "deterministic-prefix-caching/capability-marker-boundary-scan",
     "deterministic-prefix-caching/hash-inputs-and-pipeline",
+    "device-first-hybrid-inference/local-model-lifecycle",
+    "device-first-hybrid-inference/privacy-class-routing",
     "device-pairing/admission-scoping",
     "device-pairing/revocation-and-expiry",
     "diff-comparison/drift-against-declared",
@@ -43848,6 +44091,7 @@
     "packaging/signing-and-trust",
     "packaging/variant-config-parity",
     "page-load-pipeline/field-measured-load-budget",
+    "page-transforming-extension/real-browser-extension-testing",
     "perf-instrumentation/in-flight-visibility",
     "perf-instrumentation/semantic-flags-over-heuristics",
     "persistent-batch-mutation/identity-reference-alignment-check",
@@ -44274,6 +44518,8 @@
     "deployment-contract/public-build-inert-by-mode",
     "design-tokens/token-enforcement",
     "deterministic-prefix-caching/atomic-write-then-move",
+    "device-first-hybrid-inference/failure-words-and-retry",
+    "device-first-hybrid-inference/small-model-output-discipline",
     "device-pairing/timing-defenses",
     "diff-comparison/baseline-species-degradation",
     "diff-comparison/computation-offload",
@@ -44490,6 +44736,7 @@
     "packaging/native-payload-verification",
     "packaging/signing-and-trust",
     "page-load-pipeline/field-measured-load-budget",
+    "page-transforming-extension/in-place-translation-with-restore",
     "peer-benchmarking/basis-disclosure",
     "peer-benchmarking/cohort-minimum-size",
     "people-analytics-ethics/producer-enforced-suppression",
@@ -45017,6 +45264,7 @@
     "demo-data-plane/fake-surface-honesty-contract",
     "demo-data-plane/mixed-plane-coexistence",
     "dependency-declaration/declaration-cost-floor",
+    "device-first-hybrid-inference/small-model-output-discipline",
     "device-pairing/verb-allowlists",
     "diff-comparison/baseline-species-degradation",
     "diff-comparison/diff-honesty",
@@ -45200,6 +45448,8 @@
     "p2p-networking/peer-state-honesty",
     "packaging/os-arch-matrix",
     "page-load-pipeline/field-measured-load-budget",
+    "page-transforming-extension/in-place-translation-with-restore",
+    "page-transforming-extension/main-content-isolation",
     "paged-block-cache/one-page-size-bought-with-padding",
     "peer-benchmarking/basis-disclosure",
     "peer-benchmarking/comparability-filters",
@@ -45496,6 +45746,8 @@
     "dependency-declaration/progressive-resolution",
     "deployment-contract/public-build-inert-by-mode",
     "deterministic-prefix-caching/unknown-callable-is-nondeterministic",
+    "device-first-hybrid-inference/inference-provenance-display",
+    "device-first-hybrid-inference/local-model-lifecycle",
     "digest-bound-operator-writes/preview-id-claim-and-recall",
     "digest-bound-operator-writes/record-before-each-command",
     "digest-bound-operator-writes/unretried-write-unknown-outcome",
@@ -45801,6 +46053,7 @@
     "declared-process-graph/composite-expansion-contract",
     "deferred-operation-fusion/single-flush-decision-point",
     "demo-data-plane/network-faithful-mocks",
+    "device-first-hybrid-inference/small-model-output-discipline",
     "device-pairing/admission-scoping",
     "device-pairing/pairing-ceremony",
     "docs-content-model/draft-visibility-gating",
@@ -46381,6 +46634,7 @@
     "deployment-contract/replace-before-retire",
     "deterministic-prefix-caching/atomic-write-then-move",
     "deterministic-prefix-caching/running-window-replacement",
+    "device-first-hybrid-inference/local-model-lifecycle",
     "device-pairing/pairing-ceremony",
     "device-pairing/revocation-and-expiry",
     "device-pairing/token-binding-and-transport",
@@ -46481,6 +46735,8 @@
     "p2p-networking/resilience-and-reconnection",
     "packaging/installer-authoring",
     "page-load-pipeline/navigation-reuse",
+    "page-transforming-extension/on-demand-page-marks",
+    "page-transforming-extension/reversible-page-overlay",
     "paged-block-cache/release-order-is-the-eviction-policy",
     "perf-instrumentation/continuous-monitors",
     "perf-instrumentation/perf-data-lifecycle",
@@ -46739,6 +46995,8 @@
     "design-tokens/theme-architecture",
     "design-tokens/token-taxonomy",
     "deterministic-prefix-caching/capability-marker-boundary-scan",
+    "device-first-hybrid-inference/failure-words-and-retry",
+    "device-first-hybrid-inference/privacy-class-routing",
     "device-pairing/verb-allowlists",
     "diff-comparison/invisible-differences",
     "diff-comparison/presentation-modes",
@@ -46887,6 +47145,7 @@
     "packaging/native-payload-verification",
     "packaging/variant-config-parity",
     "page-load-pipeline/layout-stability-by-reservation",
+    "page-transforming-extension/isolated-control-frame",
     "peer-benchmarking/cohort-minimum-size",
     "peer-benchmarking/comparability-filters",
     "people-analytics-ethics/contribution-eligibility-floors",
@@ -47386,6 +47645,7 @@
     "object-shape-representation/dictionary-mode-fallback",
     "object-shape-representation/weak-forward-transitions-with-counted-prune",
     "page-load-pipeline/script-cost-is-main-thread-time",
+    "page-transforming-extension/isolated-control-frame",
     "paged-block-cache/one-page-size-bought-with-padding",
     "paged-block-cache/release-order-is-the-eviction-policy",
     "probe-confirmed-model-proposals/deterministic-capped-fact-pack",
@@ -47460,6 +47720,8 @@
     "declared-process-graph/additive-live-mutation",
     "deployment-contract/deploy-gate-coupling",
     "deployment-contract/environment-promotion",
+    "device-first-hybrid-inference/failure-words-and-retry",
+    "device-first-hybrid-inference/inference-provenance-display",
     "document-text-extraction/extraction-yield-bands",
     "document-text-extraction/recognition-boundary-and-escalation",
     "edge-queue-policy/control-channel-headroom",
@@ -47607,6 +47869,8 @@
     "deployment-contract/public-build-inert-by-mode",
     "deterministic-prefix-caching/enumerate-the-non-working-cases",
     "deterministic-prefix-caching/unknown-callable-is-nondeterministic",
+    "device-first-hybrid-inference/consented-cloud-escalation",
+    "device-first-hybrid-inference/privacy-class-routing",
     "digest-bound-operator-writes/precondition-token-on-every-write",
     "docs-sync/negative-claims-are-pinned",
     "docs-sync/prose-as-an-execution-surface",
@@ -47689,6 +47953,7 @@
     "optional-dependency-degradation/minimal-install-test-lane",
     "optional-dependency-degradation/misconfiguration-never-reaches-a-fallback",
     "optional-dependency-degradation/refusal-is-not-failure",
+    "page-transforming-extension/real-browser-extension-testing",
     "paged-block-cache/salt-as-a-cache-partition",
     "pipeline-authoring/foreign-config-replay",
     "plan-review/informational-fold-in",
@@ -47866,6 +48131,7 @@
     "deferred-finalization/void-then-regenerate",
     "delivery-guarantees/co-transactional-consume",
     "delivery-guarantees/marker-certifies-what-was-done",
+    "device-first-hybrid-inference/consented-cloud-escalation",
     "digest-bound-operator-writes/preview-id-claim-and-recall",
     "digest-bound-operator-writes/record-before-each-command",
     "durable-agent-operations/intent-mints-the-identity",
@@ -47884,6 +48150,7 @@
     "model-call-outcome-integrity/one-deadline-across-attempts",
     "model-call-outcome-integrity/spend-precedes-the-error",
     "model-composed-workspace/reversible-screen-ops",
+    "page-transforming-extension/reversible-page-overlay",
     "prompt-assembly/fold-only-acknowledged-evidence",
     "prompt-assembly/speculative-compaction-splice",
     "self-healing/consume-once-mode-handoff",

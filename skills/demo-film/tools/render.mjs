@@ -266,6 +266,10 @@ async function main() {
     // ARM64); every Remotion call below gets it, and ensureBrowser downloads nothing
     const browser = process.env.REMOTION_BROWSER_EXECUTABLE ? { browserExecutable: process.env.REMOTION_BROWSER_EXECUTABLE } : {};
     await ensureBrowser(browser);
+    // REMOTION_COMPOSITOR_DIR: the folder of a compositor package (remotion.exe, ffmpeg, ffprobe) where Remotion ships
+    // none for this machine (Windows on ARM64 has no win32-arm64 compositor; the x64 one runs under emulation). Install it
+    // apart with `npm i --no-save --force --cpu=x64 --os=win32 @remotion/compositor-win32-x64-msvc@<pinned version>`.
+    if (process.env.REMOTION_COMPOSITOR_DIR) browser.binariesDirectory = process.env.REMOTION_COMPOSITOR_DIR;
     const serveUrl = await getBundle(entry, log);
     const inputProps = { script: inlineOutsideMedia(film.script, film.dir), manifest: film.manifest, ...(film.take ? { take: film.take } : {}), balance: o.balance, baseDir: url, ...(fx ? { fx } : {}) };
     const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, logLevel: 'warn', ...browser });

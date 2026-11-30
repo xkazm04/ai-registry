@@ -72,7 +72,8 @@
             "narrative-scroll-surface",
             "docs-content-model",
             "authoring-block-vocabulary",
-            "public-claim-provenance"
+            "public-claim-provenance",
+            "page-transforming-extension"
           ]
         }
       ]
@@ -175,7 +176,8 @@
           "title": "Agent experience",
           "subjects": [
             "agent-host-experience",
-            "model-composed-workspace"
+            "model-composed-workspace",
+            "device-first-hybrid-inference"
           ]
         }
       ]
