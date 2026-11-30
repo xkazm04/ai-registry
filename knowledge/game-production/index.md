@@ -4,7 +4,7 @@ okf_bundle_name: game-production
 okf_bundle_title: Game production
 profile: rkb/0.1
 purity: game
-stacks: [kotlin, cpp, python, next, dotnet]
+stacks: [kotlin, cpp, python, next, dotnet, gdscript, java]
 ---
 
 # Game production
