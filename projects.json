@@ -141,6 +141,16 @@
       "checkouts": {
         "Wolf": "kiro/athena-meta"
       }
+    },
+    "gtai": {
+      "checkouts": {
+        "Wolf": "kiro/gtai"
+      }
+    },
+    "third-life": {
+      "checkouts": {
+        "Wolf": "kiro/third-life"
+      }
     }
   }
 }
