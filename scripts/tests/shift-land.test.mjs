@@ -6,12 +6,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { EXIT } from '../lib/exit-codes.mjs';
 import { FragmentRefusal, applyFragment, ledgerRule, main } from '../shift-land.mjs';
+import { tmpDir } from '../lib/tmp-cleanup.mjs';
 
 const SCRIPTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NOW = Date.parse('2026-11-06T12:00:00Z');
@@ -42,7 +42,7 @@ function run(cwd, ...args) {
 
 /** tmp/<unique>/repo, so whatever the door leaves beside the repo is visible in tmp/<unique>. */
 function makeRepo() {
-  const outer = fs.mkdtempSync(path.join(os.tmpdir(), 'sland-'));
+  const outer = tmpDir('sland-');
   const root = path.join(outer, 'repo');
   const write = (p, text) => {
     fs.mkdirSync(path.dirname(path.join(root, p)), { recursive: true });

@@ -48,7 +48,9 @@ guard, not a confirmation round trip. So never stop mid-run to ask "may I merge 
 What the authorization does NOT cover, for the director and every worker:
 
 - `--no-verify`, `*_SKIP_GATE=1`, `LEFTHOOK=0`, `HUSKY=0`, or force-pushing a default
-  branch. A gate that blocks is an answer. `--force-with-lease` on a feature branch is fine.
+  branch. A gate that blocks is an answer. The long-term route to the default branch is a
+  push that passes the real hook, or a green-checked PR (merge-commit method for a
+  baseline); no route needs a bypass flag (`references/worker-brief.md`, rule 4). `--force-with-lease` on a feature branch is fine.
 - Discarding uncommitted changes anywhere, ever. Stale WIP goes to the operator list.
 - Touching a worktree under `AppData/Roaming/com.personas.desktop/worktrees/`. The
   Personas app created it, tracks it, and finalizes it itself.

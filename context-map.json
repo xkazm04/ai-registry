@@ -328,6 +328,7 @@
         "scripts/lib/shift-review-state.mjs",
         "scripts/lib/shift-running.mjs",
         "scripts/lib/shift-source-ledger.mjs",
+        "scripts/lib/tmp-cleanup.mjs",
         "scripts/merge-generated.mjs",
         "scripts/merge-ledger.mjs",
         "scripts/regen-generated.mjs",

@@ -53,6 +53,14 @@ primary's local default branch.
    entry - `deny.toml` advisories, event allowlists, census upward moves) to get green,
    unless your project block's director addendum authorizes that specific one. Without it,
    the located cause goes in your `operator` list.
+   **No bypass flag is ever the way to reach the default branch.** The routes that do: a
+   direct push that passes the real pre-push hook, or - when the gate is red on a clean
+   `origin/<default>`, or the repo denies direct pushes - a PR from a `hyg/<slug>/...` branch
+   merged once the PR checks are green. A PR-branch push needs no flag at all (the hook
+   gates `refs/heads/<default>` only), so a worker that reaches for `--no-verify` there has
+   misread the situation (gravitone 2026-11-16). When both squash and merge are allowed, a
+   baseline PR uses the **merge-commit** method so the primary's local shas stay ancestors of
+   origin and the director's fast-forward still works.
 5. **A blocking gate is an answer.** If the pre-push hook or CI fails, find the first
    cause. Fix it if it is yours or bounded (below). If it fails identically on a clean
    worktree of `origin/<default>`, it is pre-existing: ship through a PR instead of a
@@ -231,7 +239,8 @@ director fast-forwards it afterwards.
    by keeping both sides' entries. Run the gate.
 4. `git push origin HEAD:<default>`. Rejected because origin moved again: fetch, merge, retry.
    Red gate that also fails on a clean `origin/<default>`: hard rule 5 (ship via a PR from
-   `hyg/<slug>/baseline`). Watch CI as for any push.
+   `hyg/<slug>/baseline`, merged with the merge-commit method, never squash - and without
+   any bypass flag). Watch CI as for any push.
 5. Report the push with every commit sha it carried. Never touch the primary checkout.
 
 ### triage-branch / triage-worktree-branch

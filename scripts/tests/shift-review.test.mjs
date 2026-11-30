@@ -3,7 +3,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -11,13 +10,14 @@ import vm from 'node:vm';
 import { EXIT } from '../lib/exit-codes.mjs';
 import { pendingRuns, reviewDir, reviewSize, treeBytes } from '../lib/shift-review-state.mjs';
 import { blindSection, buildPage, main, verdictLine } from '../shift-review.mjs';
+import { tmpDir } from '../lib/tmp-cleanup.mjs';
 
 const TRIAGE = fileURLToPath(new URL('../render-triage.mjs', import.meta.url));
 const SECRET_A = 'the candidate prompt nobody may read before a verdict';
 const SECRET_B = 'the control prompt that is also different in its own words';
 
 function tmpRoot(backlogRows = []) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shift-review-'));
+  const root = tmpDir('shift-review-');
   fs.mkdirSync(path.join(root, 'librarian', 'harvest'), { recursive: true });
   fs.writeFileSync(path.join(root, 'librarian', 'harvest', 'backlog.jsonl'), backlogRows.map((r) => `${JSON.stringify(r)}\n`).join(''));
   return root;
@@ -373,7 +373,7 @@ test('size takes the cap from config, reports over cap, and refuses a broken con
 });
 
 test('a hard-linked output counts once, or proofs would pause at half the cap', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shift-bytes-'));
+  const dir = tmpDir('shift-bytes-');
   fs.writeFileSync(path.join(dir, 'a.bin'), Buffer.alloc(1000));
   fs.linkSync(path.join(dir, 'a.bin'), path.join(dir, 'b.bin'));
   fs.mkdirSync(path.join(dir, 'sub'));

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { boardLock, buildUnits, foldHome, markLedger, MODE, parseLedger, pickWave, writeLedgerAtomic } from './backlog-wave.mjs';
 import { EXIT } from './lib/exit-codes.mjs';
+import { tmpDir } from './lib/tmp-cleanup.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./backlog-wave.mjs', import.meta.url));
 const cli = (...args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
@@ -180,7 +180,7 @@ test('simulation: the tracked backlog ledger, drained read-only, yields no wave 
 /* ---- mark: atomic, under the lock. All on a temp ledger; the real one is not an instrument's fixture. */
 
 const tmpLedger = (rows) => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'backlog-mark-')), 'backlog.jsonl');
+  const file = path.join(tmpDir('backlog-mark-'), 'backlog.jsonl');
   fs.writeFileSync(file, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
   return file;
 };

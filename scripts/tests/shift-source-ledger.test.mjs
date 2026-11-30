@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { extractVideoIds, frontmatterOf, minedVideoIds } from '../lib/shift-source-ledger.mjs';
 import { normSource } from '../run-board.mjs';
+import { tmpDir } from '../lib/tmp-cleanup.mjs';
 
 function fixture(index, notes = {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shift-ledger-'));
+  const root = tmpDir('shift-ledger-');
   const dir = path.join(root, 'librarian', 'sources');
   fs.mkdirSync(dir, { recursive: true });
   if (index !== null) fs.writeFileSync(path.join(dir, 'index.md'), index);

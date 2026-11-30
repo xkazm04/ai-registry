@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { EXIT } from '../lib/exit-codes.mjs';
 import { pruneList, applySync, classifyUrl, isThrottled, LIST_FILE, main, PACE_MS, parseList, renderPlanHtml, transcriptOutcome, validatePlan } from '../shift-plan.mjs';
 import { planDigest, queuePath, readPlans, readQueue } from '../shift-queue.mjs';
+import { tmpDir } from '../lib/tmp-cleanup.mjs';
 
 const NOW = Date.parse('2026-11-06T12:00:00Z');
 const ISO = new Date(NOW).toISOString();
@@ -17,7 +17,7 @@ const url = (id) => `https://www.youtube.com/watch?v=${id}`;
 const HOME = 'knowledge/dom/cat/subj/subj.md';
 
 function tmpRoot(listText) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shift-plan-'));
+  const root = tmpDir('shift-plan-');
   const sources = path.join(root, 'librarian', 'sources');
   fs.mkdirSync(sources, { recursive: true });
   fs.writeFileSync(path.join(sources, 'index.md'), `\`youtube:${MINED}\`\n`);

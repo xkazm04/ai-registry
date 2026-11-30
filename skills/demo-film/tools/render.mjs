@@ -262,10 +262,13 @@ async function main() {
   const { server, url } = await serveDir(film.dir);
   try {
     const { ensureBrowser, renderMedia, renderStill, selectComposition } = req('@remotion/renderer');
-    await ensureBrowser();
+    // REMOTION_BROWSER_EXECUTABLE: a Chromium to render with where Remotion publishes no headless shell (Windows on
+    // ARM64); every Remotion call below gets it, and ensureBrowser downloads nothing
+    const browser = process.env.REMOTION_BROWSER_EXECUTABLE ? { browserExecutable: process.env.REMOTION_BROWSER_EXECUTABLE } : {};
+    await ensureBrowser(browser);
     const serveUrl = await getBundle(entry, log);
     const inputProps = { script: inlineOutsideMedia(film.script, film.dir), manifest: film.manifest, ...(film.take ? { take: film.take } : {}), balance: o.balance, baseDir: url, ...(fx ? { fx } : {}) };
-    const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, logLevel: 'warn' });
+    const composition = await selectComposition({ serveUrl, id: 'Film', inputProps, logLevel: 'warn', ...browser });
     if (composition.durationInFrames !== timeline.totalFrames) throw new Error(`composition ${composition.durationInFrames} frames != timeline ${timeline.totalFrames}`);
 
     if (o.stills) {
@@ -274,7 +277,7 @@ async function main() {
       for (const sec of o.stills.split(',').map(Number)) {
         const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(sec * composition.fps)));
         const output = path.join(dir, `f${String(frame).padStart(5, '0')}.png`);
-        await renderStill({ composition, serveUrl, inputProps, frame, output, logLevel: 'warn' });
+        await renderStill({ composition, serveUrl, inputProps, frame, output, logLevel: 'warn', ...browser });
         log(`still ${output}`);
       }
       return 0;
@@ -285,7 +288,7 @@ async function main() {
     const t0 = process.hrtime.bigint();
     await renderMedia({
       composition, serveUrl, inputProps, outputLocation: raw,
-      codec: 'h264', crf: 18, pixelFormat: 'yuv420p', colorSpace: 'bt709', audioCodec: 'aac', audioBitrate: '192k', logLevel: 'warn',
+      codec: 'h264', crf: 18, pixelFormat: 'yuv420p', colorSpace: 'bt709', audioCodec: 'aac', audioBitrate: '192k', logLevel: 'warn', ...browser,
       onProgress: ({ progress }) => {
         const p = Math.floor(progress * 10);
         if (p !== last) {

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { EXIT } from '../lib/exit-codes.mjs';
 import { RUNNING_STALE_MS, atomicWrite, evaluationDebt, freeSlots, main, nextPlan, parseQueue, queuePath, readQueue, readReports, resolveTargets, seatsMb, senseProblems, STATUSES, withQueue, withRunning } from '../shift-queue.mjs';
 import { readRunning, splitRunning } from '../lib/shift-running.mjs';
+import { tmpDir } from '../lib/tmp-cleanup.mjs';
 
 const NOW = Date.parse('2026-11-06T12:00:00Z');
 const FRESH = '2026-11-06T11:00:00Z';
@@ -24,7 +24,7 @@ const live = (key, kind, startedAt = FRESH) => ({ key, kind, cluster: null, star
 const did = (p, name) => p.actions.filter((a) => a.action === name);
 
 function tmpRoot() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shift-queue-'));
+  const root = tmpDir('shift-queue-');
   fs.mkdirSync(path.join(root, 'librarian', 'harvest'), { recursive: true });
   fs.writeFileSync(path.join(root, 'librarian', 'harvest', 'backlog.jsonl'), '');
   fs.writeFileSync(path.join(root, 'librarian', 'harvest', 'evaluations.md'), '| date | verdict | note |\n| --- | --- | --- |\n');
@@ -359,7 +359,7 @@ test('a crash between temp and rename leaves the temp behind and the original in
 });
 
 test('an old temp is swept by the next write; a young one is left for its writer', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shift-atomic-'));
+  const dir = tmpDir('shift-atomic-');
   const file = path.join(dir, 'q.jsonl');
   const old = `${file}.1.1.tmp`;
   const young = `${file}.2.1.tmp`;
