@@ -1,0 +1,60 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "agent-as-editor",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-11-30T13:46:20Z",
+  "ended_at": "2026-11-30T14:17:46Z",
+  "exit": 2,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 1,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "media-generation/platform-format-adaptation",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/live-system-demo-film",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "knowledge/media-generation/production-ops/platform-format-adaptation/applications/process--sound-off-first-design.md",
+    "librarian/subjects/media-generation/platform-format-adaptation.md",
+    "librarian/sources/2026-11-30-agent-as-editor.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/agent-as-editor/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": "door-refused gate-red check-coverage-age calendar",
+  "notes": "Door refused, HEAD unmoved: only check-coverage-age red (inherited calendar). Note, one currency row, fragments and held CPU replica shift-replica-aae-agent-edit-front-row-job wait in the checkout. 0 accepted, 5 leads, 7 currency, 21 caught, 7 untriaged."
+}

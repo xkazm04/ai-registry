@@ -1,8 +1,8 @@
 ---
 domain: media-generation
 subject: platform-format-adaptation
-last_touched: 2026-09-26
-touched_by: deepen
+last_touched: 2026-11-30
+touched_by: intake
 dry_streak: 0
 ---
 
@@ -11,6 +11,20 @@ dry_streak: 0
 Subject note. Part of [[index]]; graded against [[standard]].
 
 ## Touch log
+
+### 2026-11-30 - `/intake` under `/shift`, currency row (run `agent-as-editor`)
+
+One row added to `process--sound-off-first-design`'s "YouTube Shorts money lines"
+table: the program-wide "inauthentic content" line (renamed from "repetitious
+content" on 2025-07-15), quoted from the platform's monetization-policy page, read
+by the miner and re-read by the lander on 2026-11-30, plus one paragraph that keeps
+it apart from the threshold rows. Source: a vendor-affiliated tour of one-prompt
+short presets, which warned that the platform stops paying mass-produced template
+channels (note `2026-11-30-agent-as-editor`, row Z-C1). Only this citation was
+re-checked, so the file's `verified_on` stays 2026-09-26. No technique changed.
+The boundary the miner proposed for `data-video-virality/series-repeatability`
+(repeat the component and the data shape, never the storyline) stays untriaged in
+that note at +1.
 
 ### 2026-09-26 - `/deepen`, first pass (run `deepen-pfa-0926`)
 

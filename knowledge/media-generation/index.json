@@ -4947,9 +4947,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/platform-format-adaptation/platform-format-adaptation.md",
-   "digest": "sha256-b2:14fcb9b8c64f1b8b",
-   "revision": 3,
-   "changedAt": "2026-09-26",
+   "digest": "sha256-b2:3e17033cb9401c56",
+   "revision": 4,
+   "changedAt": "2026-11-30",
    "techniques": [
     {
      "slug": "derived-short-contract",

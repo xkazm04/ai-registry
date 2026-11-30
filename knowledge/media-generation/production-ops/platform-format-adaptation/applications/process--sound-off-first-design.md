@@ -85,7 +85,13 @@ not the craft column. A template must hold them apart.
 | YouTube Partner Program entry, long-form route | 1k subs + 4k watch hours in 12 months | 1k subs + **8k** watch hours in 365 days |
 | Shorts revenue share, for *any* member | membership suffices | an **ongoing** condition: 10 M qualified Shorts views in the trailing 90 days. Below it a channel keeps the program for long-form but loses Shorts revenue share. |
 | Expanded program (fan funding, Shopping; no ad revenue) | 500 subs, 3 uploads in 90 days, 3 M Shorts views or 3k watch hours | unchanged, per its help page |
+| Content line, every route: "inauthentic content" (renamed from "repetitious content" on 2025-07-15; page accessed 2026-11-30) | Not monetized, among others: "Image slideshows, templated storylines, or scrolling text with minimal or no narrative, commentary, or educational value" and "AI-generated content made with generic or unoriginal templates giving the impression of mass production". Tools are allowed: the page asks that a product made with automated tools or templates "still demonstrate" the creator's own work. The reused-content policy did not change. | unchanged, per the same page |
 | Shorts RPM vs long-form (vendor-grade; YouTube publishes none) | Shorts ≈3–14% of long-form RPM in a 274-channel vendor sample (2026-06), a ≈7–33× gap; wider vendor ranges quote ≈$0.01–$0.10 for Shorts against ≈$2–$12 long-form. Carry it as **≈10–100×, unaudited**. | — |
+
+**The content line is not a threshold.** It applies whatever a channel's numbers,
+and it names templated storylines and template-made AI content outright. A brief
+that plans a batch of shorts from one preset is citing the threshold rows and
+skipping this one.
 
 **"Views" changed meaning on 2025-03-31.** The public Shorts view counter now
 counts every start and replay. The older metric survives as *engaged views*, and
@@ -152,6 +158,7 @@ Platform-published:
 - https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ (2026-08-10, the 2027 thresholds)
 - https://support.google.com/youtube/answer/72851 (program eligibility)
 - https://support.google.com/youtube/answer/13429240 (expanded program)
+- https://support.google.com/youtube/answer/1311392 (monetization policies; the 2025-07-15 "inauthentic content" rename, accessed 2026-11-30)
 - https://about.instagram.com/features/reels (3-min recommendation line)
 - https://www.tiktok.com/creator-academy/en/article/creator-rewards-program (over 1 minute)
 - https://ads.tiktok.com/business/en-US/blog/kantar-report-how-brands-are-making-noise-and-driving-impact-with-sound-on-tiktok (88%, attitude survey)
