@@ -15,7 +15,7 @@ words: 35740
 extracted: 22
 accepted: 0
 declined: 0
-leads: 5
+leads: 3
 already_covered: 9
 untriaged: 6
 currency: 2
@@ -106,14 +106,14 @@ G/R/C per Phase 5; a render-bound row cannot land before its pair, whatever it s
 | # | Voice | Candidate | Anchor | Outcome | G/R/C | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | F | A seamless take continues from a span of overlap frames, never from one last frame | [00:20:06]-[00:20:32], [00:34:50]-[00:35:16] | Already covered; **applied** | catch | § The moving reference, continuity carry. Applied below on Glass |
-| 2 | F | Each continuation degrades because the overlap frames outnumber the references; pin a full-quality keyframe as the last frame of every second extension | [00:56:35]-[00:58:18] | Lead | 2/2/2 | Corpus says re-supply what scrolled out; the end-pin reset is new. Return: a local chain of three extensions, with and without the reset |
+| 2 | F | Each continuation degrades because the overlap frames outnumber the references; pin a full-quality keyframe as the last frame of every second extension | [00:56:35]-[00:58:18] | Lead; **closed against 2026-11-30** | 2/2/2 | Corpus says re-supply what scrolled out; the end-pin reset is new. Return: a local chain of three extensions, with and without the reset. **Closed by [2026-11-30-seamless-continuation-workshop-remine](2026-11-30-seamless-continuation-workshop-remine.md) row 14:** never shown on stream; the quest's 3-17-link chains with pinned destinations hardened anyway; the shape is closed by the operator (11-19, 11-30) |
 | 3 | F | Never grade a clip that a later clip continues from: the grade compounds down the chain | [00:32:43]-[00:33:08] | Untriaged | 1/2/1 | Boundary on § The anchor imports its maker's texture ("the import is also the lever"). Source prose only |
-| 4 | F | A timed beat at the head of a continuation is ignored; force the audio with leading silence | [01:33:54]-[01:34:45], [02:02:56]-[02:04:14] | Lead | n/a | One model, one session. Return: a local continuation with dialogue |
+| 4 | F | A timed beat at the head of a continuation is ignored; force the audio with leading silence | [01:33:54]-[01:34:45], [02:02:56]-[02:04:14] | Lead | n/a | One model, one session. Return: a local continuation with dialogue. **2026-11-30:** mechanism named (audio-latent noise-mask lock, bypassed in his shipped workflow); still unshown, see the re-mine note rows 1-2 |
 | 5 | F | Block a 12 s generation into three cuts, render it three times, cut from the best of each | [01:05:25]-[01:06:17] | Untriaged | 1/2/1 | In-clip cuts and the beat floor are covered; picking per cut across takes is not |
 | 6 | F | A generated frame of a place becomes the reference for every later angle of it; low resolution is fine | [00:46:24]-[00:48:37] | Already covered | catch | § pinned bank; § angle library |
 | 7 | F | Across a cut, the previous shot's last frame is a blocking reference, not a first frame | [00:20:06]-[00:21:23] | Untriaged | 1/2/1 | "Prefer references over frame anchors" covers the rule, not this use |
 | 8 | F | Test a hard prompt at low resolution before the full render | [01:01:30]-[01:01:55] | Already covered | catch | `resolution-as-stage-property`; draft mode closed by the operator |
-| 9 | F | A turbo adapter at full strength cooks skin; realism wants more steps and less adapter | [00:03:54]-[00:04:19], [00:09:07]-[00:10:23] | Lead | n/a | Our routes run 4 and 6 steps on pruned int8 weights. Return: a steps and adapter-strength pair on one Glass shot |
+| 9 | F | A turbo adapter at full strength cooks skin; realism wants more steps and less adapter | [00:03:54]-[00:04:19], [00:09:07]-[00:10:23] | Lead; **resolved 2026-11-30** | n/a | Our routes run 4 and 6 steps on pruned int8 weights. Return: a steps and adapter-strength pair on one Glass shot. **Resolved by the re-mine note row 15:** under-drive the adapter (0.6-0.75, er_sde, beta), never drop it for more steps; two external voices (F, RuneXX) plus our lab's 100-take measure; the skin claim stays unmeasured |
 | 10 | F | Half the work is finishing: room tone, a warm grade, glow, hand shake | [00:25:17]-[00:27:01], [01:23:26]-[01:25:38] | Already covered | catch | 2026-11-05 finishing pairs came back ties; Front Row Job shipped with a dub and bed |
 | 11 | F | A bad seam cannot be hidden by blur, zoom and retime; regenerate | [01:46:35]-[02:02:56] | Already covered | catch | § Clip caps: a seam nobody chose |
 | 12 | S | A reference clip carries the camera and the body motion alike; replace figures with limbless pills that mark place, facing and path | [00:15:52]-[00:19:19] | Untriaged, convergence | 3/1/2 | Second voice on 2026-11-19 row S1/D2, and film 5's capsule body agrees. Scores +2. Render-bound: owed a pair |
@@ -153,8 +153,9 @@ Auto: 0 accepted, 6 untriaged, 0 escalated. Row 12 is the nearest to the bar and
 
 ## Leads
 
-- Row 2, the quality reset. Row 4, forced audio at a continuation head. Row 9, steps against adapter
-  strength. Row 16, words from the built scene.
+- Row 4, forced audio at a continuation head. Row 16, words from the built scene. (Row 2, the
+  quality reset, closed against and row 9, steps against adapter strength, resolved on
+  2026-11-30: see [2026-11-30-seamless-continuation-workshop-remine](2026-11-30-seamless-continuation-workshop-remine.md).)
 - **A geometry-true keyframe set.** Draw every keyframe of a scene over one 3D blockout so two angles
   cannot disagree about the room. Return: the next scene with more than one camera position.
 

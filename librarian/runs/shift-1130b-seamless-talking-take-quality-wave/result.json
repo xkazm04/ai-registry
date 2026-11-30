@@ -1,0 +1,60 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-1130b-seamless-talking-take-quality-wave",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-11-30T22:20:00Z",
+  "ended_at": "2026-11-30T22:36:13Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 2,
+    "idled": 1,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "media-generation/music-video-production",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-11-30",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-11-30-seamless-continuation-workshop-remine.md",
+    "librarian/sources/2026-11-22-composing-continuity-batch.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/shift-1130b-seamless-talking-take-quality-wave/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [
+    {
+      "subject": "media-generation/video-assembly",
+      "reason": "end-pin quality wave (11-22 row 2): never shown on stream; our quest chains with pinned destinations hardened anyway; shape closed by the operator 11-19 and 11-30"
+    },
+    {
+      "subject": "media-generation/video-assembly",
+      "reason": "VRAM headroom while rendering: a machine setting with no use on Lynx, not a technique"
+    }
+  ],
+  "failure_signature": null,
+  "notes": "Re-mine of wuH3UNajxXI: 0 accepted, 5 leads, 2 caught, 4 untriaged, 3 currency, 2 declined. 11-22 row 2 closed, row 9 resolved. Long talking take not banked. Held replica shift-replica-1130b-top-physics-plate. Bar +3."
+}
