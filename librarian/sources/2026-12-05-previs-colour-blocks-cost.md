@@ -80,7 +80,7 @@ full, colour buys nothing on stills.
 
 Codex CLI 0.172.0, 1672x941. Counts are the director's pre-read (opinion).
 
-**Verdict: not-better (pre-read).** Both arms bound every figure correctly; no swap, no stray coat,
+**Verdict: not-better (operator, 2026-12-05: "no difference"; scratch deleted on sign-off).** Both arms bound every figure correctly; no swap, no stray coat,
 no colour leak. On stills, words address a block fine when pose and position already distinguish
 it. Colour's remaining job is where words cannot address a block: same-pose figures, crowds, or
 figures crossing in motion. That is the video route, closed. And under our depth-controlled camera
