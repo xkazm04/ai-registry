@@ -1,8 +1,8 @@
 ---
 subject: agent-host-experience
 domain: software-engineering
-last_touched: 2026-11-16
-touched_by: deepen
+last_touched: 2026-12-08
+touched_by: intake
 dry_streak: 1
 ---
 
@@ -55,8 +55,22 @@ role-scoped tool server). The librarian had not swept it before this run.
 - the companion's "about sixty data points" deviation against the amended density
   ceiling. It still stands.
 
+## 2026-12-08 - /intake under /shift ([[2026-12-08-500-ai-agents-projects]])
+
+One bullet appended to `agent-ui-event-stream`: text deltas fill their own ceiling, not the run's.
+The technique asked only for a bound and a count, and its model was the companion's one-ceiling
+buffer, which dropped a long reply's card, error and finish. Code, better: fixed in `athena-muse`
+at `ddb9455` and re-run at both commits. The class ladder was already in `eviction-priority-classes`
+(edge-queue-policy); this subject did not link to it and now does.
+
+- Correction: the companion's code has a checkout on Lynx as `athena-muse`, and the commit the
+  application cites is in its history. The re-check of both applications no longer needs Wolf.
+- Open: a failed run's dropped text is lost, the overflow is one count for all classes, and the
+  desktop message box does not repair from the finish.
+
 ## Ledger
 
+- 2026-12-08 agent-ui-event-stream amendment: code, better on athena-muse.
 - 2026-11-16 peer-agent-delegation amendment: simulation, not-better on the wallet
   (the four-condition conjunction already routed all three cases to tools).
 - 2026-11-16 portable-view-spec flip: unapplied. No project the applications cite

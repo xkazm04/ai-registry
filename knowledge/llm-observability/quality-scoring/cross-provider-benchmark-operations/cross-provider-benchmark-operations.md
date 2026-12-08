@@ -19,6 +19,7 @@ techniques:
   - entitlement-exhaustion-is-not-ill-health
   - self-hosted-residency-is-part-of-the-target
   - reconstructed-method-before-a-published-comparison
+  - score-a-router-on-the-calls-it-diverts
 ---
 
 # Cross-provider benchmark operations
@@ -87,7 +88,9 @@ honest. Run it out of order and the failure is silent, which is the worst kind.
    footnote (failure-clustering-recommendations). Where the program is ready to
    name one configuration, "cheapest not significantly worse than the best" is
    the primitive, and both halves are tested rather than eyeballed
-   (cheapest-sufficient-configuration).
+   (cheapest-sufficient-configuration). Where the candidate is a routing policy
+   rather than one configuration, its result is split by what the policy diverted
+   before a saving is quoted (score-a-router-on-the-calls-it-diverts).
 
 Every link in that chain has two outward faces — the declaration a caller writes
 against, and the artifact a reader sees — and a field that exists in the run but

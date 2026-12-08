@@ -1,0 +1,76 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-agent-projects-index",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "llm-observability",
+  "started_at": "2026-12-08T08:58:56Z",
+  "ended_at": "2026-12-08T09:23:58Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 2,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 0
+  },
+  "subjects": [
+    {
+      "id": "llm-observability/cross-provider-benchmark-operations",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/agent-host-experience",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "cross-provider-benchmark-operations",
+      "technique": "score-a-router-on-the-calls-it-diverts",
+      "verdict": "better",
+      "mode": "experiment"
+    },
+    {
+      "subject": "cross-provider-benchmark-operations",
+      "technique": "score-a-router-on-the-calls-it-diverts",
+      "verdict": "unmeasurable",
+      "mode": "experiment"
+    },
+    {
+      "subject": "agent-host-experience",
+      "technique": "agent-ui-event-stream",
+      "verdict": "better",
+      "mode": "code"
+    }
+  ],
+  "files": [
+    "knowledge/llm-observability/quality-scoring/cross-provider-benchmark-operations/cross-provider-benchmark-operations.md",
+    "knowledge/llm-observability/quality-scoring/cross-provider-benchmark-operations/techniques/score-a-router-on-the-calls-it-diverts.md",
+    "knowledge/llm-observability/quality-scoring/cross-provider-benchmark-operations/applications/node--score-a-router-on-the-calls-it-diverts.md",
+    "knowledge/software-engineering/llm-agent/experience/agent-host-experience/techniques/agent-ui-event-stream.md",
+    "knowledge/software-engineering/llm-agent/experience/agent-host-experience/applications/python--agent-ui-event-stream.md",
+    "librarian/subjects/llm-observability/cross-provider-benchmark-operations.md",
+    "librarian/subjects/software-engineering/agent-host-experience.md",
+    "librarian/sources/2026-12-08-500-ai-agents-projects.md",
+    "librarian/runs/shift-agent-projects-index/result.json",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "1 technique, 1 external application, 1 amendment, 1 application corrected. 4 leads, 6 catches, 10 untriaged. One project fix shipped by a builder seat. Builder spec for a second project in the source note."
+}

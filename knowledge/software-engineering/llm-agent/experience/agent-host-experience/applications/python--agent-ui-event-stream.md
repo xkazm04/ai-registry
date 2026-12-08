@@ -137,7 +137,7 @@ filed.
 numbers every event, resumes from the count the reader has, bounds the buffer and counts
 the overflow, and ends a quiet stream with an instruction to come back. The technique's
 three joinability rules are these lines generalized; the desktop window should get the
-same treatment.
+same treatment. The bound itself was faulty at this commit; see the next entry.
 
 - `src/athena/peer/remote.py:17 "are kept;"`
 - `src/athena/peer/remote.py:18 "the rest are counted."`
@@ -146,6 +146,37 @@ same treatment.
 - `src/athena/peer/remote.py:94 "MAX_EVENTS = 2000"`
 - `src/athena/peer/remote.py:96 "STREAM_QUIET_S = 15.0"`
 - `src/athena/peer/remote.py:368 "A turn's stream is the asker's alone"`
+
+**Closed deviation (2026-12-08) — one ceiling for every kind dropped the run's outcome.**
+This application used to hold the buffer up as a model. It kept the first 2,000 events
+whatever their kind, so a long reply pushed out its own consent card, error and finish, and
+the finish is what the phone page repairs a short message from. The closing frame still
+arrived and still counted the loss. `athena-muse`, the repository that carries this code on,
+fixed it in `ddb9455b9b7a154a1b2f11d753ba829123294a66`: deltas and other events have a
+ceiling of 2,000 each, the first finish and the first error are always kept, and the
+finish's text is bounded.
+
+Proof (code, before and after): the same synthetic events through the real drain function
+at `13977cd` and at the fix, re-run for this entry.
+
+| Deltas before the card and finish | Before: card / finish / final text | After |
+|---|---|---|
+| 1,500 | kept / kept / 2,999 characters | the same |
+| 1,998 | kept / lost / 0 | kept / kept / 3,995 |
+| 2,500 | lost / lost / 0 | kept / kept / 4,999 |
+| 6,000 | lost / lost / 0 | kept / kept / 11,999 |
+
+The old cap test sent only deltas, so it passed with the fault in place. How often a real
+reply passes 2,000 deltas is not known, because event counts are not stored. A long reply
+that ends in an error keeps the error and still loses its later text. The desktop message
+box does not read the finish's text, so it still shows such a reply cut. The overflow is one
+count, not one per class. The anchors below are at the fix; the rest of this document was
+not re-checked, and `verified_on` was not moved.
+
+- `src/athena/peer/remote.py:97 "MAX_DELTAS = 2000"`
+- `src/athena/peer/remote.py:100 "MAX_STEPS = 2000"`
+- `src/athena/peer/remote.py:273 "def _has_room(turn: RemoteTurn, kind: str)"`
+- `tests/test_peer_remote.py:295 "def test_a_long_reply_keeps_its_card_and_its_finish_with_the_whole_text"`
 
 **Deviation (worse since the proof) — the phone's projection launders the tool outcome
 and drops kinds silently.** The phone vocabulary is built by one projection function

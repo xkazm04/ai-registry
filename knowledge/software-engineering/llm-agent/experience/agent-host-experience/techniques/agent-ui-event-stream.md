@@ -6,7 +6,7 @@ technique: agent-ui-event-stream
 status: forged
 laws: [verdict-survives-boundary, unknown-is-not-a-value]
 shared_with: []
-use_when: [the product hosts its own agent front end across several windows or devices, designing the event contract between an agent backend and its interface, a second window or a phone shows a different story of the same run]
+use_when: [the product hosts its own agent front end across several windows or devices, designing the event contract between an agent backend and its interface, a second window or a phone shows a different story of the same run, a long reply makes a reader miss the error or the finish]
 ---
 
 # Agent-to-interface event stream
@@ -73,6 +73,18 @@ consent request that just arrived. Make the stream joinable instead:
   ahead.
 - **Bound the buffer and count the overflow.** A run's retained events have a ceiling;
   past it the rest are counted, and the reader is told how many it cannot replay.
+- **Let text deltas fill their own ceiling, not the run's.** Deltas are nearly all of a
+  run's events and the cheapest to lose, because the settled message repeats them. Under
+  one ceiling for every kind they decide what else survives: refusing new events when full
+  loses the consent request, the error and the finish, and evicting the oldest loses the
+  early tool calls. One measured multi-agent run was about 99% message chunks by count, and
+  its capped log had trimmed the first subagents' tool events. Cap deltas separately, give
+  lifecycle, tool and consent events their own generous ceiling, and reserve room for the
+  terminal event. Let the finish carry the full text, itself bounded; a run that fails has
+  no settled message, so its dropped deltas stay lost and the count must say so. The
+  classes and their order are
+  [eviction-priority-classes](../../../../backend-platform/process-graph-runtime/edge-queue-policy/techniques/eviction-priority-classes.md);
+  test the buffer full and mixed, because a test that sends only deltas passes either way.
 - **End a quiet stream deliberately.** A stream that has carried nothing for a set
   interval closes with an instruction to come back from its count, so idle connections
   do not accumulate and a dead reader is distinguishable from a quiet run.

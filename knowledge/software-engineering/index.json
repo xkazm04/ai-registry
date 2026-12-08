@@ -1578,9 +1578,9 @@
    "subcategory": "experience",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/experience/agent-host-experience/agent-host-experience.md",
-   "digest": "sha256-b2:8e5002ae7c0b93d6",
-   "revision": 3,
-   "changedAt": "2026-11-16",
+   "digest": "sha256-b2:f1b067e87a340591",
+   "revision": 4,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "agent-ui-event-stream",
@@ -1593,7 +1593,8 @@
      "use_when": [
       "the product hosts its own agent front end across several windows or devices",
       "designing the event contract between an agent backend and its interface",
-      "a second window or a phone shows a different story of the same run"
+      "a second window or a phone shows a different story of the same run",
+      "a long reply makes a reader miss the error or the finish"
      ]
     },
     {

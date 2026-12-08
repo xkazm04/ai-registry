@@ -1,8 +1,8 @@
 ---
 subject: cross-provider-benchmark-operations
 domain: llm-observability
-last_touched: 2026-11-11
-touched_by: harvest
+last_touched: 2026-12-08
+touched_by: intake
 dry_streak: 0
 ---
 
@@ -156,6 +156,22 @@ answered in prose, not at a seam; the rubric's per-element status criterion mirr
 vocabulary, and arm B already refused the side-by-side row on the memory probe without it, so most
 of the margin is the pinned, dated, per-element record rather than the decision itself. Return:
 the first fleet document that sets one of its own numbers beside a published one.
+
+## 2026-12-08 - /intake under /shift ([[2026-12-08-500-ai-agents-projects]])
+
+New technique `score-a-router-on-the-calls-it-diverts` and an external application on six published
+router studies; one sentence in golden-path step 6. The subject chose among targets and had nothing
+on a policy that mixes them. Experiment, better: the same published cells read by headline and by
+split. The split moved a 10.3% saving to +13.3 points from calls the router did not change.
+
+The seam was able to falsify, and it did in part. A sister study's 53.9% loss is one stalled pair
+inside the diverted group, which the split cannot see, so the technique also asks for the headline
+without its largest pair. The short break-even `h - r` was wrong by 42 points there, because the
+strong retry cost 2.44 times the baseline call; the technique carries that term.
+
+Weakest points: one author, one workstation, 12 to 36 pairs a study, and a benchmark whose grader
+triggers the escalation, so no production hold rate is known. Return: a fleet router that records one
+outcome per routed call (builder spec in the source note).
 
 ## Architecture review - 2026-09-10
 

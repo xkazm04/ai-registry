@@ -2,7 +2,7 @@
   "schema": "ascent-registry-catalog",
   "schemaVersion": "1.0.0",
   "_note": "GENERATED FILE — scripts/build-catalog.mjs reads every lane (skills, practices, memory, knowledge, usage) and rewrites this file; --check fails CI when it is stale. Per skill, `adopters` is carried forward untouched (the registry cannot see installations; an operator's scripts/fleet-audit.mjs --write-adopters maintains it) and `invokes30d` + `usageContributors` + `usageStaleContributors` + `reportedInvokes` are DERIVED from the usage/ lane (a report is current while its whole-day age against `generatedAt` is at most its windowDays; only current reports reach `invokes30d` and `usageContributors`, stale ones are named in `usageStaleContributors`, every report reaches `reportedInvokes`); `runs30d`, `outcomes30d`, `difficulty30d`, `tokensMedian30d` and `tokensBasis30d` are DERIVED from the usage/runs/ run log (30 days ending at the newest logged run; tokens are the measured median when at least half the runs are measured, else the agents' estimate, and tokensBasis30d says which). `generatedAt` is the newest instant in the committed data this catalog reads (a subject changedAt, a usage report generatedAt, a run row ts, a LESSONS heading date), ISO 8601 UTC: the date of the newest evidence in the registry, not the wall-clock time of the build, so --check stays a pure function of the tree. Hand-edits to anything else are overwritten on the next build. A second producer (e.g. Ascent's indexer) may rewrite the envelope from the same files; two producers computing one truth from one source is not a conflict.",
-  "generatedAt": "2026-11-30T00:00:00Z",
+  "generatedAt": "2026-12-08T00:00:00Z",
   "generatedBy": "scripts/build-catalog.mjs",
   "registry": {
     "fullName": "xkazm04/ai-registry",
@@ -1293,10 +1293,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 19,
-      "techniques": 135,
-      "applications": 100,
-      "files": 259,
-      "contentHash": "sha256-b2:32fddfa31f6d1246"
+      "techniques": 136,
+      "applications": 101,
+      "files": 261,
+      "contentHash": "sha256-b2:63941ce19f40e88f"
     },
     {
       "name": "localization",
@@ -1361,7 +1361,7 @@
       "techniques": 2023,
       "applications": 1520,
       "files": 3796,
-      "contentHash": "sha256-b2:f4dfdc152292ccf5"
+      "contentHash": "sha256-b2:32f9716b1a021ce8"
     },
     {
       "name": "technical-writing",
@@ -1384,7 +1384,7 @@
         "generatedAt": "2026-08-22T17:24:57Z",
         "windowDays": 30,
         "state": "stale",
-        "ageDays": 99
+        "ageDays": 107
       }
     ],
     "unresolved": [

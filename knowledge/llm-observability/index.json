@@ -4,8 +4,8 @@
   "bundle": "llm-observability",
   "source": "knowledge/llm-observability/ (frontmatter only)",
   "subjects": 19,
-  "techniques": 135,
-  "applications": 100,
+  "techniques": 136,
+  "applications": 101,
   "laws": 9,
   "categories": [
    "telemetry-and-data",
@@ -14,7 +14,7 @@
    "federation-and-surfaces"
   ],
   "layout": "nested",
-  "use_when_coverage": "135/135",
+  "use_when_coverage": "136/136",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -607,9 +607,9 @@
    "subcategory": null,
    "status": "reconciled",
    "file": "knowledge/llm-observability/quality-scoring/cross-provider-benchmark-operations/cross-provider-benchmark-operations.md",
-   "digest": "sha256-b2:484041d6a5c0fce4",
-   "revision": 15,
-   "changedAt": "2026-11-11",
+   "digest": "sha256-b2:d366b8664a88b8f0",
+   "revision": 16,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "async-run-queue-with-cancel",
@@ -793,6 +793,21 @@
      ]
     },
     {
+     "slug": "score-a-router-on-the-calls-it-diverts",
+     "status": "forged",
+     "laws": [
+      "statistical-verdicts-or-no-verdict",
+      "never-present-absence-as-an-answer"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "comparing a cheap-first or escalating router with always using the strong model",
+      "a routing change reports a saving and nobody knows which calls produced it",
+      "deciding whether a cheaper first attempt pays for its retries",
+      "a role-by-role model mix is compared with a uniform one"
+     ]
+    },
+    {
      "slug": "self-hosted-residency-is-part-of-the-target",
      "status": "forged",
      "laws": [
@@ -821,6 +836,12 @@
     }
    ],
    "applications": [
+    {
+     "stack": "node",
+     "technique": "score-a-router-on-the-calls-it-diverts",
+     "file": "knowledge/llm-observability/quality-scoring/cross-provider-benchmark-operations/applications/node--score-a-router-on-the-calls-it-diverts.md",
+     "verified_on": "2026-12-08"
+    },
     {
      "stack": "python",
      "technique": "target-matrix-runs",
@@ -2823,6 +2844,7 @@
     "cross-provider-benchmark-operations/handicap-disclosure-in-the-result-row",
     "cross-provider-benchmark-operations/reconstructed-method-before-a-published-comparison",
     "cross-provider-benchmark-operations/sampling-knobs-are-axes-not-strings",
+    "cross-provider-benchmark-operations/score-a-router-on-the-calls-it-diverts",
     "federated-benchmark-sharing/aggregate-only-digests",
     "federated-benchmark-sharing/capture-locally-publish-separately",
     "federated-benchmark-sharing/content-addressed-contribution",
@@ -3007,6 +3029,7 @@
     "cross-provider-benchmark-operations/budget-preflight-and-ceiling",
     "cross-provider-benchmark-operations/cheapest-sufficient-configuration",
     "cross-provider-benchmark-operations/graded-case-difficulty",
+    "cross-provider-benchmark-operations/score-a-router-on-the-calls-it-diverts",
     "generator-uncertainty-scoring/compare-gates-at-matched-coverage",
     "generator-uncertainty-scoring/generator-vs-itself",
     "generator-uncertainty-scoring/probability-calibration-is-not-agreement",
