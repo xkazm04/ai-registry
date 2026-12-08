@@ -154,6 +154,9 @@ boundary written here for the next run.
 - **M7. Shutter-sampled motion blur.** Above. **Return when** `shift-proof-shutter-blur-ui-ad` has
   the operator's pick. A win lands a technique in `video-assembly` with the decision rule the pick
   supports. A loss or tie lands it with the project's fast-camera-only boundary.
+  **Update 2026-12-08:** the pick came on 2026-11-19 and was "neither", which is not a win, loss or tie, so
+  nothing landed. The fault that proof found, cuts averaged into one frame, is held as C1 in
+  [2026-12-08-mg-styles-15](2026-12-08-mg-styles-15.md).
 - **F7. A procedural sound kit in the page's own audio code.** No corpus home
   (`sound-effect-generation` produces effects to a brief). None was heard, and the operator ruled
   code-made effects "neither" for the ad line on 2026-11-08. **Return when** a narrated explainer with

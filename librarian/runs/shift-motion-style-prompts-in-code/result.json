@@ -1,0 +1,56 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-motion-style-prompts-in-code",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-08T08:40:37Z",
+  "ended_at": "2026-12-08T08:59:14Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 1,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/visual-style-locking",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-08-mg-styles-15.md",
+    "librarian/sources/2026-11-16-code-rendered-motion-brief.md",
+    "librarian/sources/index.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/shift-motion-style-prompts-in-code/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [
+    {
+      "subject": "one-prompt-makes-the-film",
+      "reason": "The source contradicts it: its README and prompt files say each film took several rounds and a single run usually falls short."
+    }
+  ],
+  "failure_signature": null,
+  "notes": "Nothing landed in the corpus. C1 (averaged blur samples must not cross a cut) held: render-bound, and the only operator pick was neither. C2 (style as a renderer stage) is a lead on a held CPU replica, blocked on the operator's notes on the base take. 4 catches, 4 untriaged."
+}
