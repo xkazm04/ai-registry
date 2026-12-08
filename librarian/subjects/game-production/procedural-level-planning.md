@@ -1,7 +1,7 @@
 ---
 domain: game-production
 subject: procedural-level-planning
-last_touched: 2026-09-10
+last_touched: 2026-12-08
 touched_by: architecture-review
 dry_streak: 0
 ---
@@ -218,3 +218,7 @@ technique says so itself, which is why I keep it rather than marking it unresolv
 ```
 
 - **Impact evaluation, 2026-11-07.** seed-determinism-contract (restart clauses): impact-null, 1 of 2, in pof, blind 7 vs 6 of 8, judge from another family, 1 draw per arm. Ledger: `librarian/harvest/evaluations.md`.
+
+- **2026-12-08, `/shift` cluster tests-that-catch-bugs.** `golden-output-mutation-oracle` step 5 now says which question
+  leaves a hang out of the score. A software-engineering technique counts it as detected, for the other question.
+  [[2026-12-08-cargo-mutants]].

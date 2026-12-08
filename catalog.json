@@ -1270,7 +1270,7 @@
       "techniques": 645,
       "applications": 400,
       "files": 1144,
-      "contentHash": "sha256-b2:dfcf2f5a67353078"
+      "contentHash": "sha256-b2:954d358b007f1cbc"
     },
     {
       "name": "grant-funding",
@@ -1358,10 +1358,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 248,
-      "techniques": 2029,
-      "applications": 1526,
-      "files": 3808,
-      "contentHash": "sha256-b2:edd5319603b378e2"
+      "techniques": 2030,
+      "applications": 1527,
+      "files": 3810,
+      "contentHash": "sha256-b2:452cc4a03ad44393"
     },
     {
       "name": "technical-writing",

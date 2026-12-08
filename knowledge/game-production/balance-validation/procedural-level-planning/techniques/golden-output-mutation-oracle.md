@@ -58,7 +58,8 @@ second regeneration for byte-identical determinism only when every chunk matched
 
 The score is killed ÷ (killed + survived). Invalid and timed-out mutants are counted and
 reported but neither help nor hurt. A mutant that never ran tells you nothing about the
-oracle.
+oracle. Neither does one that hung: the comparison never finished. If the question is instead
+whether a test run would notice the fault, a hang confirmed as the mutant's own counts as noticed.
 
 **6. Size the per-mutant budget from the baseline.** A multiple of the clean baseline's
 duration with a floor, because a fixed short budget turns slow kills into timeouts. On a

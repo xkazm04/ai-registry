@@ -573,6 +573,24 @@ test('a backlog fragment appends a new id, replaces a known one in place, and mu
   assert.throws(() => applyFragment('librarian/harvest/backlog.jsonl', led, '{"id":"z","status":"nonsense"}\n'), /closed set/);
 });
 
+test('a backlog holding a corrupt line refuses the landing; the corrupt line is never overwritten', () => {
+  const led = '{"id":"a","status":"held"}\n{"id":"b","sta\n';
+  assert.throws(() => applyFragment('librarian/harvest/backlog.jsonl', led, '{"id":"c","status":"held"}\n'), /line 2: not JSON/);
+});
+
+test('a scorecard row already landed is refused, so a re-run cannot double it', () => {
+  assert.throws(() => applyFragment('.claude/skills/intake/SCORECARD.md', '| old |\n', '| old |\n\n**another stage line**\n'), /already holds/);
+});
+
+test('an empty fragment, broken UTF-8 and a half-open table row are refused', () => {
+  for (const target of ['librarian/applied.md', 'librarian/sources/index.md']) {
+    assert.throws(() => applyFragment(target, INDEX_MD, '\n \n'), /empty/);
+    assert.throws(() => applyFragment(target, INDEX_MD, '| caf\ufffd |\n'), /UTF-8/);
+    assert.throws(() => applyFragment(target, INDEX_MD, '| no closing pipe\n'), /table row/);
+    assert.throws(() => applyFragment(target, INDEX_MD, 'no opening pipe |\n'), /table row/);
+  }
+});
+
 test('the door is a script with a usage line, and an unknown command is could-not-run', () => {
   const r = spawnSync(process.execPath, [path.join(SCRIPTS, 'shift-land.mjs'), 'nonsense'], { encoding: 'utf8' });
   assert.equal(r.status, EXIT.FATAL);

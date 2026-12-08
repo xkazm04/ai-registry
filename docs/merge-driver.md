@@ -77,9 +77,26 @@ three of these ledgers at once, against seventeen commits from another session.
 The driver reads what the incoming side did to the base as a fragment, and applies that
 fragment to the current side with the door's own `applyFragment`. So each ledger keeps its
 insertion rule: the sources index under the `## Mined` delimiter, newest first; table and
-SCORECARD rows at the end; a LESSONS `## ` block at the end; backlog rows by id. It exits 1,
-and git conflicts as before, when both sides changed one backlog id differently, when a
-LESSONS edit is not an append, or when the door's rule refuses the fragment.
+SCORECARD rows at the end; a LESSONS `## ` block at the end; backlog rows by id. In a table
+ledger one side may hold any edit, as long as the other only added entries.
+
+It exits 1, and git reports a conflict, when:
+
+- both sides changed one backlog id differently. Adding and removing a row are changes;
+- one version of the backlog holds an id twice, or a line that is not a row;
+- both sides did more than add entries to a table ledger, or added one SCORECARD row with
+  different text around it;
+- a LESSONS edit is not an append, or the door's rule refuses the fragment.
+
+**A ledger in conflict holds our side and no conflict markers**, because git leaves the file
+as the driver left it. Staging it unread drops the incoming side. Read that side with
+`git show :3:<path>`. `shift-land push` aborts the rebase in this case.
+
+Until 2026-12-08 the driver merged four cases silently: an id both sides added (ours was
+overwritten), a row we removed and they changed (it came back), a SCORECARD entry of several
+lines (it lost its blank lines and any line the file already held), and an edited "Source
+classes" row (it moved under `## Mined`). A replay of the 54 three-way ledger merges in
+history since 2026-11-07 found one dropped blank line and no lost, revived or altered row.
 
 Measured on that push: a trial rebase in a throwaway worktree applied all nine commits with
 no conflict. Backlog 1206 rows, with no duplicate id. Sources index 597 lines and SCORECARD

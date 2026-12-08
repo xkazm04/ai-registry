@@ -7786,9 +7786,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/balance-validation/procedural-level-planning/procedural-level-planning.md",
-   "digest": "sha256-b2:270f9445e38dabfb",
-   "revision": 8,
-   "changedAt": "2026-11-30",
+   "digest": "sha256-b2:3fd28e644efcbc05",
+   "revision": 9,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "algorithm-parameter-support-matrix",

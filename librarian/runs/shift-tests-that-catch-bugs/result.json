@@ -1,0 +1,88 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-tests-that-catch-bugs",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "software-engineering",
+  "started_at": "2026-12-08T16:24:03Z",
+  "ended_at": "2026-12-08T16:39:41Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 3,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "software-engineering/test-input-generation",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/test-harness",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/procedural-level-planning",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/test-harness",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "test-input-generation",
+      "technique": "draws-that-must-collide",
+      "verdict": "better",
+      "mode": "code"
+    }
+  ],
+  "files": [
+    "docs/merge-driver.md",
+    "scripts/merge-ledger.mjs",
+    "scripts/tests/merge-ledger.test.mjs",
+    "scripts/tests/shift-land.test.mjs",
+    "scripts/tests/shift-policy.test.mjs",
+    "knowledge/game-production/balance-validation/procedural-level-planning/techniques/golden-output-mutation-oracle.md",
+    "knowledge/software-engineering/engineering-process/build-and-release/test-harness/applications/rust--mutation-lane-with-a-triaged-baseline--yoagent.md",
+    "knowledge/software-engineering/engineering-process/build-and-release/test-harness/techniques/mutation-lane-with-a-triaged-baseline.md",
+    "knowledge/software-engineering/engineering-process/build-and-release/test-input-generation/test-input-generation.md",
+    "knowledge/software-engineering/engineering-process/build-and-release/test-input-generation/techniques/draws-that-must-collide.md",
+    "knowledge/software-engineering/engineering-process/build-and-release/test-input-generation/applications/node--draws-that-must-collide.md",
+    "librarian/sources/2026-12-08-fast-check.md",
+    "librarian/sources/2026-12-08-cargo-mutants.md",
+    "librarian/subjects/software-engineering/test-input-generation.md",
+    "librarian/subjects/software-engineering/test-harness.md",
+    "librarian/subjects/game-production/procedural-level-planning.md",
+    "librarian/runs/shift-tests-that-catch-bugs/result.json",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "1 technique, applied to the ledger merge driver: four silent wrong merges fixed. 1 currency row, one boundary line in each of two techniques, 7 tests. Held in test-harness: fault-kinds-earn-their-place (convergence struck, 2/0/2). 11 leads, 10 catches, 3 untriaged."
+}

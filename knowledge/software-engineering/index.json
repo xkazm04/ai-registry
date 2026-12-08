@@ -4,8 +4,8 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2029,
-  "applications": 1526,
+  "techniques": 2030,
+  "applications": 1527,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2029/2029",
+  "use_when_coverage": "2030/2030",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -39414,9 +39414,9 @@
    "subcategory": "build-and-release",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/build-and-release/test-harness/test-harness.md",
-   "digest": "sha256-b2:eed5647affa1a8bd",
-   "revision": 34,
-   "changedAt": "2026-11-11",
+   "digest": "sha256-b2:ad1c0335a879c4d3",
+   "revision": 35,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "a-test-helper-is-a-fork-of-the-driver",
@@ -40040,10 +40040,25 @@
    "subcategory": "build-and-release",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/build-and-release/test-input-generation/test-input-generation.md",
-   "digest": "sha256-b2:d5ab12a92aba67c4",
-   "revision": 10,
-   "changedAt": "2026-10-15",
+   "digest": "sha256-b2:fffcadf9129e28ca",
+   "revision": 11,
+   "changedAt": "2026-12-08",
    "techniques": [
+    {
+     "slug": "draws-that-must-collide",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "testing a merge a lookup a cache or a dedupe with generated inputs",
+      "a property takes two or more identifiers drawn independently",
+      "a randomized test of keyed code has never failed",
+      "choosing the range that ids or keys are drawn from"
+     ]
+    },
     {
      "slug": "exhaustive-when-bounded",
      "status": "forged",
@@ -40223,6 +40238,13 @@
      "file": "knowledge/software-engineering/engineering-process/build-and-release/test-input-generation/applications/cpp--inside-out-invariants.md",
      "verified_on": "2026-09-04",
      "verified_against": "cpp@14"
+    },
+    {
+     "stack": "node",
+     "technique": "draws-that-must-collide",
+     "file": "knowledge/software-engineering/engineering-process/build-and-release/test-input-generation/applications/node--draws-that-must-collide.md",
+     "verified_on": "2026-12-08",
+     "verified_against": "node@24"
     },
     {
      "stack": "rust",
@@ -44422,6 +44444,7 @@
     "test-harness/unreached-decisions-pin-nothing",
     "test-harness/verification-inherits-driver-reach",
     "test-harness/viable-rate-belongs-to-the-target",
+    "test-input-generation/draws-that-must-collide",
     "test-input-generation/field-captured-operation-traces",
     "test-input-generation/generator-bounds-the-space",
     "test-input-generation/inside-out-invariants",
@@ -45757,6 +45780,7 @@
     "test-harness/unreached-decisions-pin-nothing",
     "test-harness/verification-inherits-driver-reach",
     "test-harness/viable-rate-belongs-to-the-target",
+    "test-input-generation/draws-that-must-collide",
     "test-input-generation/exhaustive-when-bounded",
     "test-input-generation/negative-space-generation",
     "test-input-generation/proof-cost-follows-the-circuit",

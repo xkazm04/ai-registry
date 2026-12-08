@@ -1,7 +1,7 @@
 ---
 subject: test-harness
 domain: software-engineering
-last_touched: 2026-11-11
+last_touched: 2026-12-08
 dry_streak: 0
 ---
 
@@ -365,3 +365,13 @@ unreachable view. Floor (an alert snapshot of a live status page must not be fro
 6 of 6 in both arms. Controls held. Weakest point: the margin sits on one clause and equals
 the target. Not applied: the fleet gate was not changed (build width 0). Return: that gate
 making console errors fatal, or a second visual gate in the fleet.
+
+## 2026-12-08 - `/shift` cluster tests-that-catch-bugs
+
+Held: `fault-kinds-earn-their-place`, from [[2026-12-08-cargo-mutants]], at 2/0/2. The convergence point was struck, reasons and
+return condition in the source note. The draft is summarised there.
+
+Two small edits. `mutation-lane-with-a-triaged-baseline` counts a hang as detected, while a game-production technique
+leaves hangs out of its score. They answer different questions (would the suite notice, against what can one comparison
+see), and each now says so in prose. The yoagent application names the sharding flag its spread depends on. Its
+`verified_on` did not move, because only the workflow was re-read.

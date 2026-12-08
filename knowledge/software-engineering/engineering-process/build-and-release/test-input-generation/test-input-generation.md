@@ -8,6 +8,7 @@ techniques:
   - generator-bounds-the-space
   - swarm-feature-sampling
   - negative-space-generation
+  - draws-that-must-collide
   - exhaustive-when-bounded
   - proof-cost-follows-the-circuit
   - model-based-oracle
@@ -123,6 +124,12 @@ the specification looks like — but a generator that never emits an invalid
 input has left the entire rejection surface unexamined.
 [negative-space-generation](./techniques/negative-space-generation.md) carries
 both rules and the reason the two must be designed together.
+
+**Independent draws also delete a relation.** Code that merges, looks up or
+deduplicates branches on whether two inputs are equal, and two values drawn from
+a wide range are not. Each value looks fine alone while the equal branch never
+runs. Draw so that values meet, and count that they did
+([draws-that-must-collide](./techniques/draws-that-must-collide.md)).
 
 ## Sometimes the honest answer is not to sample at all
 

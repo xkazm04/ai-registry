@@ -381,3 +381,25 @@ test('decide: a lower gpuIdleDwellS from config is honoured', () => {
   const gpu = gpuStep(quiet(), prevAt(50), loadPolicy({ gpuIdleDwellS: 60 }), T);
   assert.equal(gpu.state, 'idle');
 });
+
+test('canary: clips arrive in any order; the last FINISHED clip is the one judged', () => {
+  const inOrder = clips('mc-h3', [400, 400, 400, 400, 400, 524]);
+  const shuffled = [inOrder[5], ...inOrder.slice(0, 5)];
+  assert.equal(canary(quiet({ runningPrefix: 'mc-h3', clips: shuffled }), T).ratio, 1.31);
+});
+
+test('canary: the base is the median of the last 5 clips, from 3 up, and an even count averages the middle two', () => {
+  const ratio = (seconds) => canary(quiet({ runningPrefix: 'mc-h3', clips: clips('mc-h3', seconds) }), T)?.ratio;
+  assert.equal(ratio([300, 400, 500, 800]), 2, 'three priors are enough');
+  assert.equal(ratio([100, 300, 500, 900, 800]), 2, 'four priors: the mean of 300 and 500');
+  assert.equal(ratio([100, 100, 100, 400, 400, 400, 800]), 2, 'clips older than the last five take no part');
+});
+
+test('dwell: a hole of 60 s between samples still counts, a longer one restarts the dwell', () => {
+  assert.equal(gpuStep(quiet(), prevAt(100, 'settling', 60), DEFAULTS, T).dwellS, 160);
+  assert.equal(gpuStep(quiet(), prevAt(100, 'settling', 61), DEFAULTS, T).dwellS, 0);
+});
+
+test('page reads: a dip in the newest earlier record breaks the run', () => {
+  assert.deepEqual(pressure(atT({ pageReadsPerSec: 900 }), DEFAULTS, reads([...Array(9).fill(900), 100])), []);
+});

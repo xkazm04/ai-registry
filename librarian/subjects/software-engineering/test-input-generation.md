@@ -1,7 +1,7 @@
 ---
 subject: test-input-generation
 domain: software-engineering
-last_touched: 2026-10-15
+last_touched: 2026-12-08
 dry_streak: 0
 ---
 
@@ -239,3 +239,14 @@ record the configuration with the seed.
 ### 2026-10-15 - intake coding_agent_session_search (run dle-004-1015, series DLE-004)
 
 Catch, recorded as `rust--model-based-oracle--cass.md`: a set-algebra reference for Boolean query semantics through the real binary, with seeded random expressions and an echo round trip. A design reader called it unowned ("no registry file mentions metamorphic testing"); the director overturned that by opening this subject. Rung 3 of the ladder; misses shrinking and runs one seed.
+
+## 2026-12-08 - `/shift` cluster tests-that-catch-bugs
+
+`draws-that-must-collide`, from [[2026-12-08-fast-check]]. The subject asked what a generator cannot produce one value at a
+time, and nothing owned a relation between two draws. Convergence: Hughes, "How to Specify It!", section 4.6, opened by the
+lander. Both come from one tradition of tools, but the library shipped a generator of equal values in its 1.x line and
+the paper measures another tool, and neither text cites the other.
+
+First `node` application, on this registry's own ledger merge driver: two silent wrong merges that seven hand-written
+tests could not reach. The earlier reading that no fleet project runs a randomized test no longer holds. Leads on
+interactive seeds, completion order and dependent shrinking are in the source note.

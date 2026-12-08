@@ -102,6 +102,8 @@ Three lessons transfer:
 - **A mutant that does not terminate and allocates can kill the host before the
   timeout.** Exclude such mutants by pattern with the reason written down; they are
   detected, not missed, because any test that reaches the function hangs on them.
+  That answers whether the *suite* would notice. A score of what one oracle's
+  comparison can see leaves a timeout out, because the comparison never finished.
 - **Log the host's state in the lane's first step**, so a runner that dies mid-run
   leaves evidence. Without it, the dead shards had nothing to inspect.
 - **Treat repeated loss of the same units as content.** If a retry loses the same

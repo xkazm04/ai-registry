@@ -19,7 +19,10 @@ the baseline document were read at this commit; the lane itself was not re-run h
 
 `.github/workflows/mutants.yml` runs weekly and on demand, sixteen round-robin shards,
 `fail-fast: false` (`.github/workflows/mutants.yml:52 "fail-fast: false"`) so one slow
-shard does not cancel the rest. Its header states the stance the technique takes: not
+shard does not cancel the rest. The command has to ask for that spread
+(`--sharding round-robin`, re-read at this commit on 2026-12-08): since version 26.0.0 the
+tool's default gives each shard a run of neighbouring mutants, so a bare shard flag is no
+longer a sample across modules. Its header states the stance the technique takes: not
 per-change, a report, surviving mutants never red, and the run goes red only for a
 broken build, a failing unmutated baseline or a configuration error. The tool version is
 pinned with the reason in a comment beside it. Scope is seven modules chosen where
