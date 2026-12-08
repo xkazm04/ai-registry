@@ -1,0 +1,49 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-topic-to-narrated-explainer",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-08T08:51:14Z",
+  "ended_at": "2026-12-08T08:55:06Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/live-system-demo-film",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/evidence-bound-visuals",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-08-anything2explainer.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/shift-topic-to-narrated-explainer/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Nothing landed in the corpus. Two proposals held at +1 under the +3 bar (landing hold, counter values), 3 leads including the replica (its use, gravitone's explainer recipe, has no picture producer), 7 catches, 2 untriaged, 1 currency row not landed."
+}
