@@ -1,7 +1,7 @@
 ---
 subject: execution-state-checkpointing
 domain: software-engineering
-last_touched: 2026-09-04
+last_touched: 2026-12-08
 dry_streak: 0
 ---
 
@@ -73,3 +73,18 @@ shares whatever identity was baked into it.
 survey. The subject should be re-read against a second system before its
 techniques are treated as settled - a container orchestrator's checkpoint support
 or a VM migration path would be the natural counterparts.
+
+## 2026-12-08 - /intake under /shift ([[2026-12-08-orcareplay]], [[2026-12-08-shepherd]])
+
+New technique `a-fork-names-one-step`, two external applications, one section and one refusal in the golden path.
+The subject covered whether a capture may be restored, and nothing paired a capture with the conversation it belongs to.
+
+Two independent projects state the rule and each breaks it on one path, in opposite directions. Both paths were read, not run.
+The two miners proposed it as two techniques; it landed as one.
+
+Applied on a resume, not on a fork: in gravitone's article critique 10 of 17 stop points gave the resumed writer a post
+the reviewers had not read, and 0 of 23 with a kept copy. Experiment on copied code, better; builder spec in the Shepherd note.
+
+- Weakest points: no fork failure was reproduced, and no fleet project forks an agent run.
+- The re-read against a second system asked for above is still owed for the four older techniques.
+- Return: a fleet project that forks a run, or either project publishing a fork with an append before the checkpoint.

@@ -3,12 +3,13 @@ layer: golden-path
 type: golden-path
 subject: execution-state-checkpointing
 status: forged
-use_when: [capturing a live execution environment so work can resume later, deciding whether a stored capture may be restored at all, one capture API must cover backends whose restores mean different things, a system that resets its own environment needs to remember what it already tried]
+use_when: [capturing a live execution environment so work can resume later, deciding whether a stored capture may be restored at all, one capture API must cover backends whose restores mean different things, a system that resets its own environment needs to remember what it already tried, forking an agent run from an earlier step]
 techniques:
   - runtime-bound-checkpoint
   - restore-semantics-belong-to-the-format
   - resume-mints-a-duplicate
   - the-record-outlives-the-rewind
+  - a-fork-names-one-step
 ---
 
 # Execution-state checkpointing
@@ -228,6 +229,15 @@ moment the second column exists.
 [the-record-outlives-the-rewind](./techniques/the-record-outlives-the-rewind.md)
 carries the matrix's construction and the rules it generates.
 
+## A fork starts from one step
+
+An agent run that can be forked has a conversation as well as files, and the two are restored by
+different mechanisms. If they come from different steps the fork still runs, and its result is filed
+under a step it never started from. The agent's position, its files, and the source of every tool
+result in between have to agree, and a missing capture moves all of them or refuses the fork.
+[a-fork-names-one-step](./techniques/a-fork-names-one-step.md) has the combinations that agree and a
+test that tells them apart.
+
 ## The capture's cost is part of its contract
 
 A checkpointing design chooses a frequency — per turn, per step, before every
@@ -282,6 +292,8 @@ option string to stay as written.
   was tried.
 - **A rewind that truncates the history it is part of.** The reset is an entry
   in the log, never an edit to it.
+- **A fork whose files and conversation come from different steps.** Both are read
+  from one step's record, or the fork is refused.
 - **A capture with no reaper.** Captures are created resources and accumulate
   faster than anything else in the system, because they are whole machines
   ([creation-names-reaper](../../../_laws.md#creation-names-reaper)).
@@ -308,6 +320,9 @@ tree — the shape of the fingerprint's field list, the specific matrix columns 
 it is stated as a worked example and the reader should expect their own
 system's list to differ.
 
+The fork technique was added later, from two other projects. Each states the rule and
+breaks it on one path. Those paths were read, not run.
+
 ## The techniques
 
 - [runtime-bound-checkpoint](./techniques/runtime-bound-checkpoint.md) — the
@@ -329,3 +344,6 @@ system's list to differ.
   — the state-by-reset matrix, the append-only trail on a separate substrate,
   the rewind as an entry in its own history, and the operating rules the matrix
   generates.
+- [a-fork-names-one-step](./techniques/a-fork-names-one-step.md) — the agent's position,
+  its files and the tool results in between, the combinations that agree, the fallback
+  that moves the whole record or refuses, and the same pairing on a resume.

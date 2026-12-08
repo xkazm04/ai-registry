@@ -1358,10 +1358,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 248,
-      "techniques": 2030,
-      "applications": 1527,
-      "files": 3810,
-      "contentHash": "sha256-b2:452cc4a03ad44393"
+      "techniques": 2031,
+      "applications": 1529,
+      "files": 3813,
+      "contentHash": "sha256-b2:7a55690644c0b741"
     },
     {
       "name": "technical-writing",

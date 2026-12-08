@@ -1,0 +1,63 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-replayable-agent-runs",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "software-engineering",
+  "started_at": "2026-12-08T16:21:21Z",
+  "ended_at": "2026-12-08T16:43:29Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "software-engineering/execution-state-checkpointing",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/test-harness",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "execution-state-checkpointing",
+      "technique": "a-fork-names-one-step",
+      "verdict": "better",
+      "mode": "experiment"
+    }
+  ],
+  "files": [
+    "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/execution-state-checkpointing.md",
+    "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/techniques/a-fork-names-one-step.md",
+    "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/applications/node--a-fork-names-one-step.md",
+    "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/applications/python--a-fork-names-one-step.md",
+    "librarian/subjects/software-engineering/execution-state-checkpointing.md",
+    "librarian/sources/2026-12-08-orcareplay.md",
+    "librarian/sources/2026-12-08-shepherd.md",
+    "librarian/runs/shift-replayable-agent-runs/result.json",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "1 technique from two independent repositories, 2 external applications. The verdict covers the pairing on a resume, not a fork. 1 proposal held for test-harness, 5 leads, 7 catches, 15 untriaged. Builder spec for gravitone in the Shepherd note."
+}

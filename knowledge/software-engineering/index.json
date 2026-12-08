@@ -4,8 +4,8 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2030,
-  "applications": 1527,
+  "techniques": 2031,
+  "applications": 1529,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2030/2030",
+  "use_when_coverage": "2031/2031",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -16544,10 +16544,27 @@
    "subcategory": "work-execution",
    "status": "forged",
    "file": "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/execution-state-checkpointing.md",
-   "digest": "sha256-b2:8694be05cf9e9679",
-   "revision": 1,
-   "changedAt": "2026-09-04",
+   "digest": "sha256-b2:f3a4150bb2feaa8d",
+   "revision": 2,
+   "changedAt": "2026-12-08",
    "techniques": [
+    {
+     "slug": "a-fork-names-one-step",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "gate-sees-target",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "forking an agent run from an earlier step",
+      "deciding what a fork does when the snapshot for its step is missing",
+      "a harness can only be started from its first prompt but its files can be restored to any step",
+      "comparing several models from one checkpoint",
+      "a resumed worker applies notes to files that already contain the changes"
+     ]
+    },
     {
      "slug": "restore-semantics-belong-to-the-format",
      "status": "forged",
@@ -16614,10 +16631,22 @@
    ],
    "applications": [
     {
+     "stack": "node",
+     "technique": "a-fork-names-one-step",
+     "file": "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/applications/node--a-fork-names-one-step.md",
+     "verified_on": "2026-12-08"
+    },
+    {
      "stack": "process",
      "technique": "the-record-outlives-the-rewind",
      "file": "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/applications/process--the-record-outlives-the-rewind.md",
      "verified_on": "2026-09-04"
+    },
+    {
+     "stack": "python",
+     "technique": "a-fork-names-one-step",
+     "file": "knowledge/software-engineering/backend-platform/work-execution/execution-state-checkpointing/applications/python--a-fork-names-one-step.md",
+     "verified_on": "2026-12-08"
     },
     {
      "stack": "rust",
@@ -44089,6 +44118,7 @@
     "eval-harness/selection-over-noise",
     "eval-harness/treatment-election-rate",
     "eval-harness/unaided-baseline-screening",
+    "execution-state-checkpointing/a-fork-names-one-step",
     "execution-state-checkpointing/runtime-bound-checkpoint",
     "executive-reporting/expiring-share-links",
     "executive-reporting/grounded-narrative-generation",
@@ -44740,6 +44770,7 @@
     "eval-harness/resolution-precondition",
     "eval-harness/selection-over-noise",
     "eval-harness/uncontrolled-games-beside-the-win-rate",
+    "execution-state-checkpointing/a-fork-names-one-step",
     "execution-state-checkpointing/restore-semantics-belong-to-the-format",
     "executive-reporting/grounded-narrative-generation",
     "executive-reporting/provenance-caveats",
@@ -45486,6 +45517,7 @@
     "eval-harness/treatment-election-rate",
     "eval-harness/unaided-baseline-screening",
     "eval-harness/uncontrolled-games-beside-the-win-rate",
+    "execution-state-checkpointing/a-fork-names-one-step",
     "executive-reporting/denominator-naming",
     "executive-reporting/provenance-caveats",
     "federated-client-contracts/summary-only-egress",
