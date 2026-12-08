@@ -3,7 +3,7 @@ name: shift
 description: "Turn the CPU and RAM a long GPU video job leaves idle into registry know-how. A long-lived, resumable /intake variation: pre-researches the operator's gitignored YouTube list into topic clusters and an intake plan the operator approves, mines approved clusters in parallel lanes at a width set by live sensors, banks GPU proofs and media benchmarks to run only when the GPU is truly idle, and fills the rest of the time with /harvest backlog, /harvest evaluate and /deepen --loop. Lands into the registry and connected projects under each repo's own law. Use when a machine runs video generations for days, or when the operator wants the box working while away."
 category: ai-native
 memory: project
-version: 0.6.0
+version: 0.7.0
 tags: research, queue, resources, gpu, unattended, batch, cross-repo, render-proof, long-running
 ---
 
@@ -48,7 +48,10 @@ Four laws of its own:
 /shift reflect                 # update LESSONS.md from the reports
 ```
 
-`/shift` keeps running through `/loop` in dynamic mode. The terminal stays open. While seats or
+The shift runs on while its own background jobs run, because each one that ends starts the next tick. The
+terminal stays open. **It never sends itself a message in the operator's name**: no `ScheduleWakeup`, no
+`/loop`, no cron. Those arrive looking typed by the operator, so neither side can tell who asked. When nothing
+runs and nothing is left to start, the shift stops, and the operator's next `/shift` resumes it from files. While seats or
 proofs run it keeps the system and display awake, as one background
 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/shift-awake.ps1` (display-off Modern
 Standby took H3 clips from about 480 s to 1022-1115 s). Touch `.ai/shift/awake.stop` when nothing
@@ -92,7 +95,7 @@ holds no lane, and can be taken over by a new seat with the same key.
 
 The whole session is this. **Hold nothing in context that a file can hold**: compaction and a
 dead terminal must lose nothing, so every decision re-reads. Each completion notification is a
-tick, and so is each sensor exit and each wakeup. **Never poll.**
+tick, and so is each sensor exit. **Never poll.**
 
 1. **Close.** For each seat that just finished, `shift-queue done <key>`, whether it succeeded or not. Then
    `shift-plan prune`, which takes landed rows off the operator's list.
@@ -107,9 +110,10 @@ tick, and so is each sensor exit and each wakeup. **Never poll.**
    seat lost its claim that way.
 6. **Tell.** For each item of `waitingOnOperator` not yet in `.ai/shift/notified.txt`, one
    `PushNotification` if available, then append its id there. Once per item, never as a question.
-7. **Arm** before ending the turn: one background `shift-sense --until opening --timeout 1200`, plus
-   `ScheduleWakeup` at 1800 s as the fallback. **The turn may never end with nothing armed.** If one
-   from an earlier tick is still running, leave it rather than stack a second.
+7. **Arm** while a seat or proof is live, or an action waits for width: one background
+   `shift-sense --until opening --timeout 1200`. Its timeout is the heartbeat that catches a stalled seat.
+   If one from an earlier tick is still running, leave it rather than stack a second. With nothing live and
+   nothing to wait for, arm nothing: say the shift has stopped and what the operator owes, and touch `awake.stop`.
 8. **Report** once a day to `.ai/shift/reports/<date>.md`, noting `reason`, `proofsPaused`, `note` or
    `evaluateHeld` if the plan carried them.
 
@@ -122,7 +126,7 @@ tick, and so is each sensor exit and each wakeup. **Never poll.**
 | `pre-research` | § Pre-research. |
 | `filler` | § Filler. |
 
-`actions` empty means nothing to start, and `reason` says why. Arm and end the turn.
+`actions` empty means nothing to start, and `reason` says why. Arm if step 7 calls for it, and end the turn.
 
 **`/shift decisions`.** The one place the shift asks. Read `waitingOnOperator` from `next`, then put
 each pending decision to the operator with `AskUserQuestion`, single-select: one question per plan,
@@ -156,9 +160,9 @@ plan is width minus live seats in that lane.
 
 **Plan limits.** No instrument reads remaining quota. `maxSeatsPerDay` (30) bounds spend, and it
 is a starting value, not a measured one. A seat limit blocks every session on the seat including
-the operator's, so on a limit error: stop dispatching, write the reset time to the report, wake
-at the reset, resume the same agents. How a limit surfaces to a seat here is unverified, so log
-the first one exactly as it appears.
+the operator's, so on a limit error: stop dispatching and write the reset time to the report. Arm one
+background `shift-sense --until opening` with a timeout past the reset, and resume the same agents when it ends
+after it. How a limit surfaces to a seat here is unverified, so log the first one exactly as it appears.
 
 **Board.** The supervisor holds no claim of its own: claims only grow, and one held for days blocks
 every sibling. Each cluster run claims and releases its own, per `/intake` § "Running beside a dozen
@@ -314,7 +318,7 @@ is the one exception to starting every action. An idle box beats a padded corpus
 - Never edit `.ai/.youtube-intake.local.md` except through `shift-plan prune`. It is the operator's file.
 - Never mine a plan the operator has not approved. Never wait on one either.
 - Never call `AskUserQuestion` inside the loop; only `/shift decisions` asks.
-- Never end a turn with nothing armed.
+- Never schedule a message that arrives as the operator's. Never end a turn with a seat live and no sensor armed.
 - Never decline on the operator's behalf.
 - Never count a video as a voice.
 - Never force-push, `--no-verify`, or `git add -A`. In this registry, never `git commit` or `git push` around the door.

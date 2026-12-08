@@ -81,3 +81,9 @@ The operator: "it seems like we did not extract from the video topics, either we
 - Twelve techniques from GitHub rows were measured on scratch and fixtures, and none was applied at a seam, with "Return:" scans nobody ran. The operator: "if wired repo available, we should implement and where possible trying to measure". Fixed in the skill: a landed technique gets applied.
 - The operator: "Result of intake skill can always push and merge". Five repos' never-push rows change. Only the run's own commits go: gravitone was 26 ahead of origin with others' work among them, and pof 242 behind. A temporary worktree from the remote tip is how.
 - The list file was hand-pruned once and could not be kept clean by rule. `shift-plan prune` runs at every Close.
+
+## 0.6.0 - 2026-12-08 - operator: no automated messages in their name
+
+- The operator: "remove from the shift skill automated writing on my behalf it confuses us both". `ScheduleWakeup` sent `/shift` as a user message, so a timer looked like a request, several times in one day. Fixed in 0.7.0: no wakeup, `/loop` or cron. Background jobs that end start the next tick, and they arrive labelled as notifications.
+- The wakeup was the fallback for a stalled seat, and two landers did stall after the door finished. A sensor timeout found them, not the wakeup, so the sensor stays as the heartbeat while anything is live.
+- After the last seat closed, the rule "never end a turn with nothing armed" kept waking an idle shift. Fixed: with nothing live and nothing to wait for, the shift stops and says so.
