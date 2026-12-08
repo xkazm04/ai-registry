@@ -171,3 +171,8 @@ Three consequences.
   the field half would have tolerated, and nothing is emitted at all. It
   presents as a hang, which is the hardest failure in this class to attribute
   back to a character nobody can see.
+
+All three assume that *different* is the answer that acts. Where *same* acts —
+a check is skipped, a working copy is deleted as clean — too strong a fold is
+the failure, and [prove-a-fold-on-what-it-must-keep](./prove-a-fold-on-what-it-must-keep.md)
+owns that case.

@@ -1,7 +1,7 @@
 ---
 subject: diff-comparison
 domain: software-engineering
-last_touched: 2026-09-06
+last_touched: 2026-12-08
 ---
 # diff-comparison
 
@@ -28,3 +28,14 @@ source tree gets this wrong in one arm, which is written up in
 Not landed: nothing. `pair-and-baseline-selection` and `diff-honesty` were
 both read in full and neither needed correcting — the new technique cites both
 rather than competing with them.
+
+## 2026-12-08 - /shift, review-checks-plus-model
+
+Added `prove-a-fold-on-what-it-must-keep`, from [[../../sources/2026-12-08-sem]]. The subject covered a
+fold that is too weak and reports a false "different". It did not cover a fold that is too strong where
+"same" deletes, skips or hides. `invisible-differences` now points there for that case.
+
+Applied to this registry's disk cleanup, which treated every whitespace diff as noise: four edits that
+change meaning were classed as deletable, and none is now. No real checkout changed class.
+
+Open: the source's tree hash was read and not run, so its collision is derived from the code.

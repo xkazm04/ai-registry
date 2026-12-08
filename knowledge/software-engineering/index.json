@@ -4,8 +4,8 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2028,
-  "applications": 1525,
+  "techniques": 2029,
+  "applications": 1526,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2028/2028",
+  "use_when_coverage": "2029/2029",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -12995,9 +12995,9 @@
    "subcategory": "data-display",
    "status": "forged",
    "file": "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/diff-comparison.md",
-   "digest": "sha256-b2:8d6a27cb32976f49",
-   "revision": 6,
-   "changedAt": "2026-09-20",
+   "digest": "sha256-b2:ca0cb4c664bfde6c",
+   "revision": 7,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "baseline-species-degradation",
@@ -13099,6 +13099,22 @@
      ]
     },
     {
+     "slug": "prove-a-fold-on-what-it-must-keep",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "failure-not-empty-success",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a whitespace-only diff lets a script delete or skip something",
+      "a change labelled cosmetic is hidden from review",
+      "comparing syntax trees or their hashes to ignore formatting",
+      "adding a rule that two versions count as the same"
+     ]
+    },
+    {
      "slug": "semantic-level-selection",
      "status": "forged",
      "laws": [
@@ -13127,6 +13143,13 @@
      "file": "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/applications/next--pair-and-baseline-selection.md",
      "verified_on": "2026-09-20",
      "verified_against": "next@16"
+    },
+    {
+     "stack": "node",
+     "technique": "prove-a-fold-on-what-it-must-keep",
+     "file": "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/applications/node--prove-a-fold-on-what-it-must-keep.md",
+     "verified_on": "2026-12-08",
+     "verified_against": "node@24"
     },
     {
      "stack": "react",
@@ -43986,6 +44009,7 @@
     "device-pairing/revocation-and-expiry",
     "diff-comparison/drift-against-declared",
     "diff-comparison/invisible-differences",
+    "diff-comparison/prove-a-fold-on-what-it-must-keep",
     "digest-bound-operator-writes/plan-twice-run-if-unchanged",
     "digest-bound-operator-writes/precondition-token-on-every-write",
     "docs-content-model/catalog-referential-invariants",
@@ -44640,6 +44664,7 @@
     "diff-comparison/baseline-species-degradation",
     "diff-comparison/computation-offload",
     "diff-comparison/diff-honesty",
+    "diff-comparison/prove-a-fold-on-what-it-must-keep",
     "digest-bound-operator-writes/unretried-write-unknown-outcome",
     "docs-content-model/catalog-referential-invariants",
     "docs-content-model/per-topic-freshness-metadata",
@@ -45387,6 +45412,7 @@
     "diff-comparison/diff-honesty",
     "diff-comparison/pair-and-baseline-selection",
     "diff-comparison/presentation-modes",
+    "diff-comparison/prove-a-fold-on-what-it-must-keep",
     "docs-content-model/derived-navigation-projection",
     "docs-content-model/per-topic-freshness-metadata",
     "docs-sync/catch-up-markers",

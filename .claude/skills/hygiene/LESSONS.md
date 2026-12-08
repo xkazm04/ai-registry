@@ -623,3 +623,9 @@ with the lesson here saying why.
 - **Dependabot ordering:** merging one PR changes the next one's lockfile; pof's PRs were rebased mid-run. Fetch right before pushing to a dependabot branch. Not a test weakening: #44's jsdom 31 repair loosened two assertions for a real serialization change.
 - **bp:** a Windows runner's temp dir is an 8.3 short path; checks comparing a scratch path to a server realpath need `fs.realpathSync.native`. Gate flakes recurring: `check:scan-jobs`, `check:lan-door`.
 - **Disk:** free 209.7 GB (300 on 11-02), under the deep-pass trigger. Nine `temp-leak` families, led by `shift-plan-#` (6654 dirs) and `sland-#`, come from this registry's own shift/sland tooling and should clean up after themselves.
+
+## 1.5.0 - 2026-12-08 - disk lane, dirty and landed checks
+
+- **Whitespace is not noise; a line ending is.** The dirty check ignored all whitespace, so a checkout whose only change was a Python or YAML re-indent, a space inside a string or a Markdown hard break was classed as deletable. It now ignores only CRLF. Found by test in throwaway repositories; no lost checkout is on record.
+- **`git patch-id --stable` strips whitespace too.** A commit could count as landed against one with another nesting. `--verbatim` fixes that, but only on untrimmed patches: the script's git helper trimmed its output, and a patch ending in a blank line stopped matching its own copy.
+- A test had asserted the old rule. A test that a fold says "same" needs its counterpart, the edits it must keep.

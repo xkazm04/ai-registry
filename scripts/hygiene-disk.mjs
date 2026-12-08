@@ -19,7 +19,7 @@
  *                A checkout (`.git` file or dir) is `mechanical` (remove-scratch-checkout)
  *                only when idle past --idle-hours, its dirty paths are known noise
  *                (next-env.d.ts, *.generated.ts, untracked .husky hooks, a crash *.stackdump,
- *                a whitespace- or line-ending-only diff), and its HEAD is landed: a worktree's HEAD is on a
+ *                a line-ending-only diff; any other whitespace is work), and its HEAD is landed: a worktree's HEAD is on a
  *                ref of its main repository other than its own branch; a clone's commits are
  *                all on its remote's default branch (`origin/HEAD`), or each commit not there
  *                has its patch-id in its fleet home. A commit only on some other remote-tracking
@@ -146,10 +146,11 @@ export function leakFamilies(names, min = 200) {
 // (2026-09-19: fixtures wrote into real repos). Deletions are decided on these answers, so
 // the repository-selecting variables never reach git from here.
 const GIT_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_(DIR|WORK_TREE|INDEX_FILE|COMMON_DIR|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|NAMESPACE|CEILING_DIRECTORIES)$/.test(k)));
-const git = (cwd, args, input) => {
-  // trimEnd only: `status --porcelain` starts with a status column that may be a space
-  // (" M a.txt"); trimming the front turns a.txt into .txt (LESSONS 2026-09-26, 2026-09-30).
-  try { return execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', input, env: GIT_ENV, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'ignore'], timeout: 300_000, maxBuffer: 256 << 20 }).trimEnd(); } catch { return null; }
+// trimEnd only: `status --porcelain` starts with a status column that may be a space
+// (" M a.txt"); trimming the front turns a.txt into .txt (LESSONS 2026-09-26, 2026-09-30).
+const git = (cwd, args, input) => gitRaw(cwd, args, input)?.trimEnd() ?? null;
+const gitRaw = (cwd, args, input) => {
+  try { return execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', input, env: GIT_ENV, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'ignore'], timeout: 300_000, maxBuffer: 256 << 20 }); } catch { return null; }
 };
 const quiet = (cwd, args) => { try { execFileSync('git', ['-C', cwd, ...args], { stdio: 'ignore', env: GIT_ENV, timeout: 300_000 }); return true; } catch { return false; } };
 const urlKey = (u) => (u || '').toLowerCase().replace(/\\/g, '/').replace(/\.git$/, '').replace(/\/+$/, '');
@@ -170,9 +171,11 @@ function patchIdsOf(home, since) {
   const tips = git(home, ['for-each-ref', '--format=%(objectname)', 'refs/heads', 'refs/remotes']) || '';
   const key = `${home}|${since}|${crypto.createHash('sha1').update(tips).digest('hex')}`;
   if (!patchCache.has(key)) {
-    const log = git(home, ['log', '--all', `--since=${since}`, '-p', '--no-color', '--format=commit %H']);
+    // --verbatim: the default strips whitespace, so a call added inside an `if` matched one added outside
+    // it. Patches go in untrimmed, or one that ends in a blank line never matches its own copy.
+    const log = gitRaw(home, ['log', '--all', `--since=${since}`, '-p', '--no-color', '--format=commit %H']);
     const ids = new Set();
-    if (log) for (const l of (git(home, ['patch-id', '--stable'], log) || '').split('\n')) if (l) ids.add(l.split(' ')[0]);
+    if (log) for (const l of (git(home, ['patch-id', '--verbatim'], log) || '').split('\n')) if (l) ids.add(l.split(' ')[0]);
     patchCache.set(key, ids);
   }
   return patchCache.get(key);
@@ -190,7 +193,9 @@ export function checkoutFacts(abs, homes) {
   f.dirtyOther.push(...untracked.filter((p) => !isNoise(p)));
   const realMods = modified.filter((p) => !isNoise(p));
   // Against HEAD, not the index: a plain `git diff` skips staged changes, so `git add`ed work read as noise.
-  if (realMods.length && !quiet(abs, ['diff', 'HEAD', '--quiet', '--ignore-all-space', '--ignore-cr-at-eol'])) f.dirtyOther.push(...realMods);
+  // Only the CR at a line end is folded. "Same" deletes here, and other whitespace can be the work:
+  // a Python or YAML re-indent, a space inside a string (--ignore-all-space called those clean until 2026-12-08).
+  if (realMods.length && !quiet(abs, ['diff', 'HEAD', '--quiet', '--ignore-cr-at-eol'])) f.dirtyOther.push(...realMods);
   const dotGit = path.join(abs, '.git');
   if (fs.statSync(dotGit).isFile()) {
     const gd = (fs.readFileSync(dotGit, 'utf8').match(/gitdir:\s*(.+)/) || [])[1]?.trim();
@@ -231,7 +236,7 @@ export function checkoutFacts(abs, homes) {
   const since = Number.isFinite(oldest) ? new Date(oldest - 86400e3).toISOString().slice(0, 10) : '2000-01-01';
   const ids = patchIdsOf(home.path, since);
   const lacks = (c) => {
-    const id = (git(abs, ['patch-id', '--stable'], git(abs, ['show', '--no-color', '--format=commit %H', c]) || '') || '').split(' ')[0];
+    const id = (git(abs, ['patch-id', '--verbatim'], gitRaw(abs, ['show', '--no-color', '--format=commit %H', c]) || '') || '').split(' ')[0];
     return !id || !ids.has(id);
   };
   const missing = local.filter(lacks);

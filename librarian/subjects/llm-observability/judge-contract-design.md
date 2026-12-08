@@ -1,7 +1,7 @@
 ---
 domain: llm-observability
 subject: judge-contract-design
-last_touched: 2026-09-10
+last_touched: 2026-12-08
 ---
 
 # judge-contract-design
@@ -251,3 +251,15 @@ on.
   }
 }
 ```
+
+## 2026-12-08 - /shift, review-checks-plus-model
+
+Added `reasoning-field-before-the-verdict`, from [[../../sources/2026-12-08-open-code-review]]. Reasoning
+before the score was already stated in a dialogue-scoring technique of another bundle. The new part is
+that a client or a provider can reorder the fields, so the order is checked in the raw response.
+
+No effect size is known. Applied as a static reading of one fleet project's schemas, verdict
+`unmeasurable` until a raw reply is read; the builder spec is in the source note.
+
+Boundary to watch: `structured-output` owns schema transport in general. If a second technique about key
+order appears there, merge the transport half into it.

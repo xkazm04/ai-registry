@@ -4,8 +4,8 @@
   "bundle": "llm-observability",
   "source": "knowledge/llm-observability/ (frontmatter only)",
   "subjects": 19,
-  "techniques": 136,
-  "applications": 101,
+  "techniques": 137,
+  "applications": 102,
   "laws": 9,
   "categories": [
    "telemetry-and-data",
@@ -14,7 +14,7 @@
    "federation-and-surfaces"
   ],
   "layout": "nested",
-  "use_when_coverage": "136/136",
+  "use_when_coverage": "137/137",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -1563,9 +1563,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/llm-observability/quality-scoring/judge-contract-design/judge-contract-design.md",
-   "digest": "sha256-b2:bdab85912b46dc98",
-   "revision": 2,
-   "changedAt": "2026-08-28",
+   "digest": "sha256-b2:922a72893f9af134",
+   "revision": 3,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "bias-counterbalancing-instructions",
@@ -1634,6 +1634,20 @@
      ]
     },
     {
+     "slug": "reasoning-field-before-the-verdict",
+     "status": "forged",
+     "laws": [
+      "the-judge-is-both-untrusted-and-under-test"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "ordering the fields of a judge's response schema",
+      "a verdict contradicts the reasoning stored beside it",
+      "a response schema passes through a serializer or provider that reorders keys",
+      "renaming or making optional a field in a judge contract"
+     ]
+    },
+    {
      "slug": "reference-guided-grading",
      "status": "forged",
      "laws": [
@@ -1661,6 +1675,12 @@
     }
    ],
    "applications": [
+    {
+     "stack": "go",
+     "technique": "reasoning-field-before-the-verdict",
+     "file": "knowledge/llm-observability/quality-scoring/judge-contract-design/applications/go--reasoning-field-before-the-verdict.md",
+     "verified_on": "2026-12-08"
+    },
     {
      "stack": "process",
      "technique": "bias-counterbalancing-instructions",
@@ -3083,6 +3103,7 @@
     "judge-calibration-and-drift/trust-bar-verdict",
     "judge-contract-design/bias-counterbalancing-instructions",
     "judge-contract-design/nonce-fenced-candidate-isolation",
+    "judge-contract-design/reasoning-field-before-the-verdict",
     "judge-contract-design/reference-guided-grading",
     "production-trace-scoring/error-analysis-first-taxonomy",
     "production-trace-scoring/verdict-coverage-receipt",

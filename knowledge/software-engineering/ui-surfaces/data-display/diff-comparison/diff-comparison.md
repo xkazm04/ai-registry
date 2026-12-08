@@ -12,6 +12,7 @@ techniques:
   - diff-honesty
   - invisible-differences
   - baseline-species-degradation
+  - prove-a-fold-on-what-it-must-keep
 ---
 
 # Diff & comparison surfaces
@@ -231,3 +232,6 @@ class.
   changes the eye cannot see: whitespace and terminators carrying their
   magnitude, no-extent and impersonating characters, and the reader's own
   suppression toggles as labelled, counted, reference-carried views.
+- [prove-a-fold-on-what-it-must-keep](./techniques/prove-a-fold-on-what-it-must-keep.md) —
+  for a comparison whose "same" hides, skips or deletes: pairs that differ
+  only in what the fold discards and must still come out different.

@@ -221,7 +221,7 @@ test('checkoutFacts: install noise is not work; a real untracked or modified fil
   } finally { r.cleanup(); }
 });
 
-test('checkoutFacts: staged work is work - a staged new file or edit keeps the clone, a staged whitespace edit does not', () => {
+test('checkoutFacts: staged work is work - a staged new file or edit keeps the clone, a staged line-ending change does not', () => {
   // `git diff` alone compares the tree to the INDEX, so `git add`ed work read as clean and a
   // landed clone holding it was a mechanical delete.
   const r = repos();
@@ -234,9 +234,79 @@ test('checkoutFacts: staged work is work - a staged new file or edit keeps the c
     fs.writeFileSync(path.join(r.clone, 'a.txt'), 'two\n');
     g(r.clone, 'add', 'a.txt');
     assert.deepEqual(checkoutFacts(r.clone, r.homes).dirtyOther, ['a.txt'], 'a staged edit');
-    fs.writeFileSync(path.join(r.clone, 'a.txt'), 'one  \n');
+    g(r.clone, 'config', 'core.autocrlf', 'false'); // or `add` normalises the CR away and this proves nothing
+    fs.writeFileSync(path.join(r.clone, 'a.txt'), 'one\r\n');
     g(r.clone, 'add', 'a.txt');
-    assert.deepEqual(checkoutFacts(r.clone, r.homes).dirtyOther, [], 'a staged whitespace-only edit is still noise');
+    assert.equal(g(r.clone, 'diff', '--cached', '--name-only'), 'a.txt', 'the CR is really staged');
+    assert.deepEqual(checkoutFacts(r.clone, r.homes).dirtyOther, [], 'a staged line-ending-only change is still noise');
+  } finally { r.cleanup(); }
+});
+
+test('checkoutFacts: only a line ending is noise - whitespace that can carry meaning keeps the checkout', () => {
+  // The diff ignored ALL whitespace, so every `kept` edit below but the last read as clean, and
+  // a landed, idle clone holding the only copy of it was a mechanical delete.
+  const r = repos();
+  try {
+    const base = {
+      'pay.py': 'if ok:\n    log()\n    charge()\n',
+      'join.js': 'const s = a.join(", ");\n',
+      'ci.yml': 'on:\n  push:\n    jobs: x\n',
+      'notes.md': 'one\ntwo\n',
+    };
+    for (const [f, body] of Object.entries(base)) fs.writeFileSync(path.join(r.home, f), body);
+    g(r.home, 'add', ...Object.keys(base));
+    g(r.home, 'commit', '-q', '-m', 'base');
+    g(r.clone, 'config', 'core.autocrlf', 'false');
+    g(r.clone, 'pull', '-q', '--ff-only');
+    const kindWith = (f, body) => {
+      fs.writeFileSync(path.join(r.clone, f), body);
+      assert.match(g(r.clone, 'status', '--porcelain'), new RegExp(f), `${f}: git sees the edit at all`);
+      const facts = checkoutFacts(r.clone, r.homes);
+      fs.writeFileSync(path.join(r.clone, f), base[f]);
+      return classifyCheckout({ name: 'cn1-home', ageH: 30, ...facts }).kind;
+    };
+    const reindent = 'if ok:\n    log()\ncharge()\n';
+    const kept = [
+      ['a Python call moved out of its if', 'pay.py', reindent],
+      ['a space inside a string', 'join.js', 'const s = a.join(",");\n'],
+      ['a YAML key moved out of its parent', 'ci.yml', 'on:\n  push:\n  jobs: x\n'],
+      ['trailing spaces, a hard break in Markdown', 'notes.md', 'one  \ntwo\n'],
+      ['a real edit', 'pay.py', 'if ok:\n    log()\n    refund()\n'],
+    ];
+    const crlf = (s) => s.replace(/\n/g, '\r\n');
+    assert.deepEqual(kept.filter(([, f, body]) => kindWith(f, body) !== 'scratch-wip').map(([what]) => what), [], 'edits that would be deleted');
+    for (const f of Object.keys(base)) assert.equal(kindWith(f, crlf(base[f])), 'remove-scratch-checkout', `${f}: CRLF only`);
+    fs.writeFileSync(path.join(r.clone, 'notes.md'), crlf(base['notes.md']));
+    assert.equal(kindWith('pay.py', crlf(reindent)), 'scratch-wip', 'line-ending noise does not cover a re-indent');
+  } finally { r.cleanup(); }
+});
+
+test('checkoutFacts: a commit is landed by patch-id only when its whitespace landed too', () => {
+  // `patch-id --stable` strips whitespace: a local commit whose call sits inside the `if` matched a
+  // home commit that added the same call outside it, and the clone with the only right copy was landed.
+  const r = repos();
+  try {
+    for (const d of [r.home, r.clone]) g(d, 'config', 'core.autocrlf', 'false');
+    const commit = (dir, body, msg) => { fs.writeFileSync(path.join(dir, 'pay.py'), body); g(dir, 'add', 'pay.py'); g(dir, 'commit', '-q', '-m', msg); };
+    // blank lines end the context: output trimmed before hashing would never match its own copy
+    const body = (call) => `if ok:\n    log()\n${call}\n\n\nend()\n`;
+    commit(r.home, 'if ok:\n    log()\n\n\nend()\n', 'base');
+    g(r.clone, 'pull', '-q', '--ff-only');
+    commit(r.clone, body('    charge()'), 'inside the if');
+    commit(r.home, body('charge()'), 'outside the if');
+    let f = checkoutFacts(r.clone, r.homes);
+    assert.equal(f.headLanded, false, f.why);
+    // control: the same change under another sha is still landed, with its last context line blank
+    g(r.home, 'reset', '-q', '--hard', 'HEAD~1');
+    commit(r.home, 'if ok:\n    log()\n    charge()\n\n\nend()\n', 'landed differently');
+    f = checkoutFacts(r.clone, r.homes);
+    assert.equal(f.headLanded, true, f.why);
+    assert.match(f.why, /by patch-id/);
+    commit(r.clone, 'if ok:\n    log()\n    charge()\n\n\nend()\n\n', 'a blank last line');
+    commit(r.home, 'if ok:\n    log()\n    charge()\n\n\nend()\n\n', 'the same, landed');
+    commit(r.home, 'x\n', 'later work');
+    f = checkoutFacts(r.clone, r.homes);
+    assert.equal(f.headLanded, true, `a patch that ends in a blank line: ${f.why}`);
   } finally { r.cleanup(); }
 });
 

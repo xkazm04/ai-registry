@@ -1293,10 +1293,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 19,
-      "techniques": 136,
-      "applications": 101,
-      "files": 261,
-      "contentHash": "sha256-b2:63941ce19f40e88f"
+      "techniques": 137,
+      "applications": 102,
+      "files": 263,
+      "contentHash": "sha256-b2:89bf6ce9d8694d3a"
     },
     {
       "name": "localization",
@@ -1358,10 +1358,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 248,
-      "techniques": 2028,
-      "applications": 1525,
-      "files": 3806,
-      "contentHash": "sha256-b2:ee942bbd1a9cf96b"
+      "techniques": 2029,
+      "applications": 1526,
+      "files": 3808,
+      "contentHash": "sha256-b2:edd5319603b378e2"
     },
     {
       "name": "technical-writing",

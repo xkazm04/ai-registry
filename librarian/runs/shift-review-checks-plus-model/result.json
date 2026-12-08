@@ -1,0 +1,92 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-review-checks-plus-model",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "software-engineering",
+  "started_at": "2026-12-08T15:56:50Z",
+  "ended_at": "2026-12-08T16:28:52Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 2,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "software-engineering/diff-comparison",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "llm-observability/judge-contract-design",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/codebase-scanning",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "diff-comparison",
+      "technique": "prove-a-fold-on-what-it-must-keep",
+      "verdict": "better",
+      "mode": "code"
+    },
+    {
+      "subject": "diff-comparison",
+      "technique": "prove-a-fold-on-what-it-must-keep",
+      "verdict": "better",
+      "mode": "code"
+    },
+    {
+      "subject": "judge-contract-design",
+      "technique": "reasoning-field-before-the-verdict",
+      "verdict": "unmeasurable",
+      "mode": "experiment"
+    }
+  ],
+  "files": [
+    ".claude/skills/hygiene/SKILL.md",
+    "scripts/hygiene-disk.mjs",
+    "scripts/tests/hygiene-disk.test.mjs",
+    "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/diff-comparison.md",
+    "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/techniques/invisible-differences.md",
+    "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/techniques/prove-a-fold-on-what-it-must-keep.md",
+    "knowledge/software-engineering/ui-surfaces/data-display/diff-comparison/applications/node--prove-a-fold-on-what-it-must-keep.md",
+    "knowledge/llm-observability/quality-scoring/judge-contract-design/judge-contract-design.md",
+    "knowledge/llm-observability/quality-scoring/judge-contract-design/techniques/reasoning-field-before-the-verdict.md",
+    "knowledge/llm-observability/quality-scoring/judge-contract-design/applications/go--reasoning-field-before-the-verdict.md",
+    "librarian/subjects/software-engineering/diff-comparison.md",
+    "librarian/subjects/llm-observability/judge-contract-design.md",
+    "librarian/sources/2026-12-08-open-code-review.md",
+    "librarian/sources/2026-12-08-sem.md",
+    "librarian/runs/shift-review-checks-plus-model/result.json",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md",
+    ".claude/skills/hygiene/LESSONS.md",
+    "knowledge/llm-observability/index.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "2 techniques and 1 own-script fix. Held: a checker that sees less than the finder may remove only what it can disprove. One builder spec and one operator proposal in the open-code-review note. 11 leads, 11 catches, 12 untriaged."
+}

@@ -12,6 +12,7 @@ techniques:
   - nonce-fenced-candidate-isolation
   - bias-counterbalancing-instructions
   - reference-guided-grading
+  - reasoning-field-before-the-verdict
 ---
 
 # Judge contract design
@@ -179,3 +180,6 @@ structure is measurement.
   derivable-answer dimensions, the judge solves the input first and grades
   the candidate against its own reference; the measured antidote to
   blessing confident wrong reasoning.
+- [reasoning-field-before-the-verdict](./techniques/reasoning-field-before-the-verdict.md)
+  — reasoning fields required and generated before the verdict, with the
+  order checked in the raw response, because clients and providers reorder keys.
