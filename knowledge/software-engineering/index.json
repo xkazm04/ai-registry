@@ -4,8 +4,8 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2023,
-  "applications": 1520,
+  "techniques": 2025,
+  "applications": 1522,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2023/2023",
+  "use_when_coverage": "2025/2025",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -15909,9 +15909,9 @@
    "subcategory": "evaluation-and-cost",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/eval-harness.md",
-   "digest": "sha256-b2:fde9b0a89e3b5c4c",
-   "revision": 42,
-   "changedAt": "2026-11-10",
+   "digest": "sha256-b2:ce0c946abe6a5621",
+   "revision": 43,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "assertion-vs-judgment",
@@ -15956,6 +15956,21 @@
       "deciding which candidates earn live-lane spend",
       "labeling a theoretical pass as what it saw",
       "a green badge over a changed system"
+     ]
+    },
+    {
+     "slug": "checks-the-task-requires",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "measuring whether a skill or instruction file helps by running with and without it",
+      "the rubric was written from the document under test",
+      "a with-and-without comparison ties at the top score",
+      "writing assertions after seeing the treated output"
      ]
     },
     {
@@ -16074,6 +16089,21 @@
       "deciding what an end-to-end pass through a model proves about the tool beneath it",
       "a tool description tells the model to pass the text unchanged",
       "a tool parses what a person wrote and an agent sits in front of it"
+     ]
+    },
+    {
+     "slug": "held-out-shares-the-generator",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an optimised prompt or skill gained on a held-out split",
+      "train and test items came from one question generator or one set of documents",
+      "an accepted edit mentions the form of the answer options",
+      "deciding what unit to split an evaluation set by"
      ]
     },
     {
@@ -16336,6 +16366,13 @@
     },
     {
      "stack": "node",
+     "technique": "checks-the-task-requires",
+     "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/node--checks-the-task-requires.md",
+     "verified_on": "2026-12-08",
+     "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
      "technique": "failure-signatures-beside-the-pass-rate",
      "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/node--failure-signatures-beside-the-pass-rate.md",
      "verified_on": "2026-09-25",
@@ -16400,6 +16437,12 @@
      "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/python--eval-economics.md",
      "verified_on": "2026-09-23",
      "verified_against": "python@3.12"
+    },
+    {
+     "stack": "python",
+     "technique": "held-out-shares-the-generator",
+     "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/python--held-out-shares-the-generator.md",
+     "verified_on": "2026-12-08"
     },
     {
      "stack": "python",
@@ -43915,11 +43958,13 @@
     "eval-harness/assertion-vs-judgment",
     "eval-harness/candidate-write-access",
     "eval-harness/certification-levels",
+    "eval-harness/checks-the-task-requires",
     "eval-harness/contrast-before-adoption",
     "eval-harness/discriminating-task-selection",
     "eval-harness/failure-attribution",
     "eval-harness/failure-signatures-beside-the-pass-rate",
     "eval-harness/green-through-the-model",
+    "eval-harness/held-out-shares-the-generator",
     "eval-harness/judge-stability",
     "eval-harness/metric-role-contract",
     "eval-harness/monitor-inside-the-loop",
@@ -45297,12 +45342,14 @@
     "error-handling/swallowed-error-prevention",
     "eval-harness/candidate-write-access",
     "eval-harness/certification-levels",
+    "eval-harness/checks-the-task-requires",
     "eval-harness/comparison-modes",
     "eval-harness/contrast-before-adoption",
     "eval-harness/discriminating-task-selection",
     "eval-harness/failure-attribution",
     "eval-harness/failure-signatures-beside-the-pass-rate",
     "eval-harness/green-through-the-model",
+    "eval-harness/held-out-shares-the-generator",
     "eval-harness/judge-stability",
     "eval-harness/measurement-revision",
     "eval-harness/metric-role-contract",

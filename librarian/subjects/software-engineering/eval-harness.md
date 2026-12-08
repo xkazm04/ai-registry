@@ -1,7 +1,7 @@
 ---
 domain: software-engineering
 subject: eval-harness
-last_touched: 2026-11-10
+last_touched: 2026-12-08
 touched_by: intake, shift, deepen
 dry_streak: 0
 ---
@@ -773,3 +773,22 @@ Declined: log-N growth of best-of-N bias (the text never claims linear growth; p
 #### Round 3 (final probe round, same run)
 
 **Not dry, but thin** (7 of 10 probes held). `monitor-inside-the-loop`: "roughly half" of the flagged population modelling the review machinery corrected to between a quarter and just under half (10 and 8 of 39, overlapping categories; primary re-read). `treatment-election-rate`: the unmeasured "the second is the more common one" became "the one it can never rule out", commonness left to the measured rate. `failure-signatures-beside-the-pass-rate`: the past-budget family no longer maps onto `failure-attribution`'s early-stop owner alone (that owner ends runs early; past-budget points at the model or the stop policy). `node--resolution-precondition` gained a dated re-read under the amended rule (the candidate half is now computable from denominators; `verified_on` unmoved). Applied: the re-read `better` (simulation over the application's recorded figures), the failure-family fix `not-better` (the bench already reads its stall family as model-side). Currency: none expired or within 30 days; three node applications show stack drift. dry_streak 0 after three non-dry rounds, with yield falling (round 3 mostly figure and hedge corrections). **Not saturated**; the loop ended at its cap. The worker's own forecast: no round 4 without a clock or event.
+
+### 2026-12-08 - `/intake` under `/shift`, three repositories on skill effect
+
+Sources: [[2026-12-08-better-harness]], [[2026-12-08-skillopt]], [[2026-12-08-caliper]].
+
+- **`checks-the-task-requires` (new, 3/0/2).** A technique and not a condition on
+  `unaided-baseline-screening`: the screen admits scenarios, this labels checks and decides which
+  claim a difference supports. The screen gained one sentence. Code on this registry's own
+  `library-vs-cold` run, `unmeasurable`: 1 of 7 points is benefit under strict labels, 5 of 7 under
+  loose ones, and the labeller was not blind. Return: labels from a reader with only the task texts.
+- **`held-out-shares-the-generator` (new, 3/0/2).** Recounted: one sentence, right in 71 of 71 items,
+  on all three sides of a published split. Experiment, better, on the source's data. The share of the
+  published gain it caused is unknown.
+- **Held, +2: prompts that should not elect a capability.** `treatment-election-rate` reads full
+  election as the affordance working, but over the treatment arm's own trials, so the sentence stands
+  and the refutation point is not earned. `view-choice-evaluation` (model-composed-workspace) already
+  reports false and missed triggers apart; a later run should link the two, not write it again.
+- **Held: the routing bench splits by row, not by subject.** 5 of its 31 grown held-out rows share a
+  subject with dev. Moving them would orphan the published figures; numbers in [[2026-12-08-skillopt]].

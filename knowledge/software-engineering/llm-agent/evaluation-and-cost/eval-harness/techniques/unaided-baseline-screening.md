@@ -24,6 +24,10 @@ The screen is one comparison, run once per scenario before it is admitted:
 > harness, with the thing under test removed. Every scenario the deprived run
 > satisfies is discarded. The residue is the suite.
 
+The screen proves that a scenario can fail, not that its checks are fair to the deprived
+run: a check on something only the withheld material states survives it every time
+([checks-the-task-requires](./checks-the-task-requires.md)).
+
 Where the thing under test is a capability the candidate chooses whether to
 use, a scenario showing no difference between arms is not yet a discard: if
 the aided arm never invoked the capability, the scenario may be a good

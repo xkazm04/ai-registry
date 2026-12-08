@@ -1,0 +1,82 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-skill-effect-measured",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "software-engineering",
+  "started_at": "2026-12-08T15:41:41Z",
+  "ended_at": "2026-12-08T16:03:13Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "software-engineering/eval-harness",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/eval-harness",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "eval-harness",
+      "technique": "checks-the-task-requires",
+      "verdict": "unmeasurable",
+      "mode": "code"
+    },
+    {
+      "subject": "eval-harness",
+      "technique": "held-out-shares-the-generator",
+      "verdict": "better",
+      "mode": "experiment"
+    },
+    {
+      "subject": "eval-harness",
+      "technique": "held-out-shares-the-generator",
+      "verdict": "unmeasurable",
+      "mode": "experiment"
+    }
+  ],
+  "files": [
+    "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/eval-harness.md",
+    "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/techniques/checks-the-task-requires.md",
+    "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/techniques/held-out-shares-the-generator.md",
+    "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/techniques/unaided-baseline-screening.md",
+    "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/node--checks-the-task-requires.md",
+    "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/python--held-out-shares-the-generator.md",
+    "scripts/experiments/library-vs-cold.mjs",
+    "scripts/tests/library-vs-cold.test.mjs",
+    "context-map.json",
+    "librarian/runs/2026-08-23-4.md",
+    "librarian/subjects/software-engineering/eval-harness.md",
+    "librarian/sources/2026-12-08-better-harness.md",
+    "librarian/sources/2026-12-08-skillopt.md",
+    "librarian/sources/2026-12-08-caliper.md",
+    "librarian/runs/shift-skill-effect-measured/result.json",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "2 techniques, 1 own-script fix, 1 past claim corrected. Held in the same subject: the should-not-elect amendment (+2) and the routing-bench split by subject. 6 leads, 18 catches, 16 untriaged."
+}

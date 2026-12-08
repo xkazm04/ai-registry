@@ -7,6 +7,7 @@ techniques:
   - metric-role-contract
   - scenario-design
   - unaided-baseline-screening
+  - checks-the-task-requires
   - overshoot-and-restore
   - assertion-vs-judgment
   - failure-attribution
@@ -19,6 +20,7 @@ techniques:
   - measurement-revision
   - reliability-aggregation
   - candidate-write-access
+  - held-out-shares-the-generator
   - resolution-precondition
   - selection-over-noise
   - monitor-inside-the-loop
@@ -265,6 +267,13 @@ disagreement as the defect standing. On one local model and an invented catalogu
 directly returned nothing. The pair does not replace the end-to-end run
 ([green-through-the-model](./techniques/green-through-the-model.md)).
 
+A failure can also be reachable and mean little. A check can survive the deprivation
+screen and still say nothing about the work. Where only the withheld material states a
+requirement, the deprived run fails it every time, and the difference between the arms
+measures whether an instruction was followed. Label each check by whether the task itself
+requires it, and report the two differences apart
+([checks-the-task-requires](./techniques/checks-the-task-requires.md)).
+
 ## The candidate can write to the instrument
 
 Everything above holds the instrument still. That presumes the candidate
@@ -307,6 +316,13 @@ This is the third member of the screening family and it composes in a fixed
 order: screen the scenarios, enumerate the write surfaces, then push against
 the suite. Pushing against a gate the candidate can edit finds a bound it
 moved.
+
+A holdout can also be untouched and still fail to separate skill from habit, because items
+written by one process share its regularities on both sides of a random split. In one
+published case a fixed sentence was the right answer in all 71 checked items that contained
+it, across training, validation and test, and the optimised skill pointed at it. Score an
+accepted edit as a rule with no model, and split by the source of the items rather than by
+the item ([held-out-shares-the-generator](./techniques/held-out-shares-the-generator.md)).
 
 ## A red case names a layer, not a defect
 
@@ -433,6 +449,9 @@ are a design input, not an afterthought: [eval-economics](./techniques/eval-econ
 - [unaided-baseline-screening](./techniques/unaided-baseline-screening.md) —
   the deprived-candidate control, choosing what to withhold, post-cutoff and
   synthetic material, re-screening on candidate upgrade.
+- [checks-the-task-requires](./techniques/checks-the-task-requires.md) — which of the
+  task, the treatment and the check states a requirement, benefit reported apart from
+  compliance, and why the labels belong to the result.
 - [overshoot-and-restore](./techniques/overshoot-and-restore.md) — the
   asymmetric incentive in a reduction run, requiring a failure, minimal
   restoration, the phantom bound over an unscreened suite.
@@ -477,6 +496,9 @@ are a design input, not an afterthought: [eval-economics](./techniques/eval-econ
 - [candidate-write-access](./techniques/candidate-write-access.md) — what
   the candidate may read and write, declaring a holdout instead of
   forbidding overfitting, and the condition that scores its successors.
+- [held-out-shares-the-generator](./techniques/held-out-shares-the-generator.md) — the
+  habit that sits on both sides of a split: an accepted edit scored as a rule with no
+  model, and the unit to hold out.
 - [selection-over-noise](./techniques/selection-over-noise.md) — the surface
   that needs no write at all: repetition, best-of-N as an upward-biased
   estimator, and why two arms with different attempt counts are not a
