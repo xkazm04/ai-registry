@@ -1,7 +1,7 @@
 ---
 subject: conversation-orchestration
 domain: software-engineering
-last_touched: 2026-11-16
+last_touched: 2026-12-08
 touched_by: deepen
 dry_streak: 2
 ---
@@ -76,3 +76,8 @@ only queued.**
   personas.
 - The narration hard-failure path (no trail, no outcome field). It is still open
   from 09-29.
+
+## 2026-12-08 - `/shift` cluster context-cost-claims
+
+Pointer only: `recall-transparency` sent readers to an injection rule that did not exist. It landed in agent-memory's
+`recall-injection` ([[2026-12-08-deja-vu]]) and the link now names the section.

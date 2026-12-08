@@ -86,7 +86,8 @@ turn. What this pass narrows is the showing, and it drops three things:
 Where the same predicate would also usefully narrow what is *injected* — an echo
 of the current message wastes recall budget as surely as it wastes a chip — that
 half of the decision belongs to the memory subject's injection stage and is
-stated there. This technique owns the window, and a surfacing pass that quietly
+stated in [recall-injection](../../../prompt-and-context/agent-memory/techniques/recall-injection.md),
+under *What the window already holds is not a candidate*. This technique owns the window, and a surfacing pass that quietly
 becomes the retrieval policy has crossed the line described at the end of this
 file.
 

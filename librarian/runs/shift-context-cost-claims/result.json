@@ -1,0 +1,130 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-context-cost-claims",
+  "skill": "shift",
+  "skill_version": "0.6.0",
+  "mode": "source",
+  "domain": "software-engineering",
+  "started_at": "2026-12-08T15:47:38Z",
+  "ended_at": "2026-12-08T16:18:13Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 4,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "software-engineering/measurement-honesty",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/tool-result-economy",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/mcp-tools",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/agent-memory",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "software-engineering/tool-result-economy",
+      "at": "2026-12-08",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "measurement-honesty",
+      "technique": "admit-the-baseline-before-the-ratio",
+      "verdict": "better",
+      "mode": "experiment"
+    },
+    {
+      "subject": "measurement-honesty",
+      "technique": "admit-the-baseline-before-the-ratio",
+      "verdict": "better",
+      "mode": "experiment"
+    },
+    {
+      "subject": "tool-result-economy",
+      "technique": "the-way-back-is-a-reader",
+      "verdict": "unmeasurable",
+      "mode": "code"
+    },
+    {
+      "subject": "mcp-tools",
+      "technique": "price-the-lookup-before-deferring-a-tool",
+      "verdict": "unmeasurable",
+      "mode": "experiment"
+    },
+    {
+      "subject": "agent-memory",
+      "technique": "recall-injection",
+      "verdict": "unmeasurable",
+      "mode": "experiment"
+    }
+  ],
+  "files": [
+    "docs/query-lane.md",
+    "knowledge/software-engineering/engineering-assessment/measurement-method/measurement-honesty/measurement-honesty.md",
+    "knowledge/software-engineering/engineering-assessment/measurement-method/measurement-honesty/techniques/the-baseline-is-the-untouched-path.md",
+    "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/techniques/recall-transparency.md",
+    "knowledge/software-engineering/llm-agent/prompt-and-context/agent-memory/techniques/recall-injection.md",
+    "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/techniques/escape-hatch-usage-as-the-safety-metric.md",
+    "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/tool-result-economy.md",
+    "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/mcp-tools.md",
+    "librarian/sources/2026-10-14-rtk.md",
+    "librarian/subjects/software-engineering/agent-memory.md",
+    "librarian/subjects/software-engineering/conversation-orchestration.md",
+    "librarian/subjects/software-engineering/mcp-tools.md",
+    "librarian/subjects/software-engineering/measurement-honesty.md",
+    "librarian/subjects/software-engineering/tool-result-economy.md",
+    "scripts/lib/registry-query.mjs",
+    "scripts/registry-mcp.mjs",
+    "scripts/tests/registry-query.test.mjs",
+    "knowledge/software-engineering/engineering-assessment/measurement-method/measurement-honesty/applications/node--admit-the-baseline-before-the-ratio.md",
+    "knowledge/software-engineering/engineering-assessment/measurement-method/measurement-honesty/techniques/admit-the-baseline-before-the-ratio.md",
+    "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/applications/node--the-way-back-is-a-reader.md",
+    "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/techniques/the-way-back-is-a-reader.md",
+    "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/applications/claude-code--price-the-lookup-before-deferring-a-tool.md",
+    "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/techniques/price-the-lookup-before-deferring-a-tool.md",
+    "librarian/sources/2026-12-08-context-mode.md",
+    "librarian/sources/2026-12-08-deja-vu.md",
+    "librarian/sources/2026-12-08-headroom.md",
+    "librarian/runs/shift-context-cost-claims/result.json",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "3 techniques, 1 amendment, 1 own-script fix. Held in tool-result-economy: an absolute floor in compressibility-follows-the-producer (rewrite, operator). Routing-bench plain arm is a follow-up. 16 leads, 16 catches, 23 untriaged."
+}

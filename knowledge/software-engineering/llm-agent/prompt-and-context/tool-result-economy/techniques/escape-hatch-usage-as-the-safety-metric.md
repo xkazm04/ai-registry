@@ -129,6 +129,9 @@ judging the transform — and label which is which.
   after each.
 - **Zero, with an unadvertised path** is not a result at all. Fix the
   advertisement, then start measuring.
+- **Low, with an advertised path nobody has tested** is not yet a result either.
+  Check that the path delivers, and that answers needing the hidden part are
+  right, before widening ([the-way-back-is-a-reader](./the-way-back-is-a-reader.md)).
 
 ## The hatch the transform takes on the agent's behalf
 

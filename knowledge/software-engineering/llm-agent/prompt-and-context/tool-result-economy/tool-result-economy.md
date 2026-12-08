@@ -10,6 +10,7 @@ techniques:
   - formatting-before-information
   - escape-hatch-usage-as-the-safety-metric
   - untransformed-arm-is-the-floor
+  - the-way-back-is-a-reader
 ---
 
 # Tool result economy
@@ -162,6 +163,12 @@ cannot tell those apart. And the rate is **conditional** — measured over the
 population where the transform actually fired, never over all tasks, where the
 cases that never compressed dilute it to nothing.
 
+Both can hold while the path fails to deliver. In one test of a named, reachable
+store, 34 of 36 runs lost the fact they needed and only 10 went to the store. So
+the rate reads what the model asked for, and whether the path returns the whole
+content, in order, from wherever the consumer stands, is tested apart:
+[the-way-back-is-a-reader](./techniques/the-way-back-is-a-reader.md).
+
 ## Failure modes this subject exists to prevent
 
 - **The honest local number.** A reduction measured per call or per turn,
@@ -229,3 +236,7 @@ plays.
   — the per-call guard with the hint inside the comparison, failed and
   unrecognised runs passing through, the crash path, the arm an injected
   output format moves, and the bounding-versus-transparent discriminator.
+- [the-way-back-is-a-reader](./techniques/the-way-back-is-a-reader.md)
+  — the recovery path's own acceptance test: exact, ordered and complete, from
+  every place a consumer stands, with a marker that names what was not shown, and
+  delivery counted beside election.

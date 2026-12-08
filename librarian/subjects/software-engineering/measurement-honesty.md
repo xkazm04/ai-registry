@@ -1,7 +1,7 @@
 ---
 subject: measurement-honesty
 domain: software-engineering
-last_touched: 2026-11-06
+last_touched: 2026-12-08
 ---
 # measurement-honesty
 
@@ -53,3 +53,14 @@ arms of different content shape, before arms are ranked by context size.
 ## 2026-11-06 - shift-rust ([[2026-11-06-rust-craft]])
 
 Currency only: rtk baseline application re-pinned; the headline cap also covers the time tables, which was wrong at the old commit too. See [[2026-10-14-rtk]].
+
+## 2026-12-08 - `/shift` cluster context-cost-claims
+
+`admit-the-baseline-before-the-ratio`, from [[2026-12-08-deja-vu]] and [[2026-12-08-context-mode]]. Two proposals became
+one technique: a search arm that matched every record, and a raw-size denominator that assumes a consumer who reads
+everything. Both are a baseline weaker than a competent consumer, met at the same moment, and differ only in which check
+catches them. [[2026-12-08-headroom]] is not counted as a third voice, because its one billed test used filler that could not be compressed.
+
+The neighbour `the-baseline-is-the-untouched-path` got a closing paragraph for consumers that choose their own requests.
+Applied to this registry's routing bench as an experiment. The plain arm is not in the bench: that script was another
+run's on the day. Return: add it, with the bounds asserted.

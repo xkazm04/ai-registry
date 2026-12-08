@@ -14,6 +14,7 @@ techniques:
   - egress-argument-gating
   - write-freshness-gate
   - catalog-projection-modes
+  - price-the-lookup-before-deferring-a-tool
   - tool-identity-vs-tool-name
   - name-grammar-of-the-narrowest-hop
   - one-server-many-registrations
@@ -311,6 +312,10 @@ same obligations as the wire itself:
   keeps compression honest, re-checking policy at the resolved operation, the
   price of a hand-maintained second authority, and the code surface that work
   open-ended in composition gets beside its schema tools, ceiling or not.
+- [price-the-lookup-before-deferring-a-tool](./techniques/price-the-lookup-before-deferring-a-tool.md) —
+  the price of loading on demand: a lookup pass re-reads the conversation, so
+  whether a schema stays loaded is decided per tool from its use rate, its size
+  and the context at the lookup.
 - [tool-identity-vs-tool-name](./techniques/tool-identity-vs-tool-name.md) —
   the address a model calls is not the identity an operator correlates: a
   rename-stable identifier on the wire, what may change it, and why possession

@@ -134,7 +134,7 @@ export const TOOLS = [
   {
     name: 'registry_read',
     title: 'Read one registry document',
-    description: 'Read ONE published registry document by the repo-relative path a registry_query or registry_subject hit gave you (golden path, technique, application, recipe, skill, doc). Pass `section` to read just one "## " heading (case-insensitive, exact or prefix) instead of the whole file. Output is capped at `max_tokens` (default 2000) on a line boundary, ending with a marker that names the remaining tokens and the section headings so you can ask for the one you need. A first line lists the file\'s sections. Refuses paths outside the published lanes and any *.local.* file. Do not use it on index.json.',
+    description: 'Read ONE published registry document by the repo-relative path a registry_query or registry_subject hit gave you (golden path, technique, application, recipe, skill, doc). Pass `section` to read just one "## " heading (case-insensitive, exact or prefix) instead of the whole file. Output is capped at `max_tokens` (default 2000) on a line boundary, ending with a marker that names the remaining tokens and the sections you have not read to the end, so you can ask for the one you need. A first line lists the file\'s sections. Refuses paths outside the published lanes and any *.local.* file. Do not use it on index.json.',
     inputSchema: {
       type: 'object',
       properties: {

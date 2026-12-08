@@ -998,19 +998,24 @@ export function readDoc(root, relPath, { section = null, maxTokens = DEFAULT_REA
 
   // Truncate on a line boundary, leaving room for the marker that names what was cut.
   const budgetChars = Math.max(0, maxTokens * 4);
-  // The marker lists the document's sections (as many as fit its reserve), so the next
-  // call can ask for exactly one of them.
+  // The marker names the sections this reply did NOT show to their end, nearest first (as
+  // many as fit its reserve). The ones already read are noise there, and listing from the
+  // top used to push the unread names out first.
   const reserve = Math.min(Math.floor(budgetChars / 3), 400);
-  const marker = (rest) => {
-    let names = sections.slice();
-    const fmt = (more) => `[truncated: ${rest} more tokens; sections: ${names.join(' | ') || '(none)'}${more ? ' | ...' : ''}]`;
-    let m = fmt(false);
-    while (names.length && m.length > reserve) { names = names.slice(0, -1); m = fmt(true); }
-    return m;
-  };
   let kept = 0;
   let used = 0;
   while (kept < slice.length && used + slice[kept].length + 1 <= budgetChars - reserve) { used += slice[kept].length + 1; kept += 1; }
+  const unread = start > 0 || end < lines.length ? [] // one section: only a larger cap reads on
+    : heads.filter((h, k) => Math.min(heads[k + 1]?.from ?? lines.length, slice.length) > kept).map((h) => h.text);
+  const marker = (rest) => {
+    const lead = `[truncated: ${rest} more tokens`;
+    if (!unread.length) return `${lead}; raise max_tokens]`;
+    let names = unread;
+    let m = `${lead}; unread: ${names.join(' | ')}]`;
+    while (names.length && m.length > reserve) { names = names.slice(0, -1); m = `${lead}; unread: ${[...names, '...'].join(' | ')}]`; }
+    const how = `${m.slice(0, -1)}; pass one as section]`;
+    return how.length <= reserve ? how : m;
+  };
   const head = slice.slice(0, kept).join('\n');
   const rest = estimateTokens(full) - estimateTokens(head);
   const text = `${head}${head ? '\n' : ''}${marker(rest)}`;

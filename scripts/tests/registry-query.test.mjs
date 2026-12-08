@@ -366,9 +366,33 @@ test('readDoc truncates on a line boundary with a marker naming what was cut', (
     const d = readDoc(root, 'docs/guide.md', { maxTokens: 60 });
     assert.equal(d.truncated, true);
     assert.ok(d.tokens <= 60, `${d.tokens}`);
-    assert.match(d.text, /\[truncated: \d+ more tokens; sections: .*Usage notes.*\]$/);
+    assert.match(d.text, /\[truncated: \d+ more tokens; unread: .*Usage notes.*\]$/);
     const body = d.text.slice(0, d.text.lastIndexOf('\n['));
     for (const line of body.split('\n')) assert.ok(fs.readFileSync(path.join(root, 'docs', 'guide.md'), 'utf8').split('\n').includes(line), `whole line: ${line}`);
+  } finally { rmrf(root); }
+});
+
+test('readDoc marker names the sections not read to the end, never the ones already shown', () => {
+  const root = fixture();
+  try {
+    // 16 long headings overflow the marker's reserve; the early ones are read, the late ones are not.
+    const name = (i) => `Section ${String(i).padStart(2, '0')} with a heading long enough to fill the reserve`;
+    const body = Array.from({ length: 16 }, (_, i) => `## ${name(i)}\n\n${'word '.repeat(40)}\n`).join('\n');
+    fs.writeFileSync(path.join(root, 'docs', 'long.md'), `# Long\n\n${body}`);
+    const d = readDoc(root, 'docs/long.md', { maxTokens: 900 });
+    assert.equal(d.truncated, true);
+    assert.ok(d.tokens <= 900, `${d.tokens}`);
+    const at = d.text.lastIndexOf('[truncated:');
+    const marker = d.text.slice(at);
+    const last = d.text.slice(0, at).match(/^## /gm).length - 1; // the last heading printed
+    assert.ok(last > 5 && last < 15, `${last}`);
+    assert.ok(marker.includes(name(last + 1)), `the first unseen section is named: ${marker}`);
+    assert.ok(!marker.includes(name(0)), 'a section already read is not');
+    // Following the marker reaches the text it names.
+    assert.match(readDoc(root, 'docs/long.md', { section: name(last + 1) }).text, /word/);
+    // A cut inside one section has no other section to offer: only a larger cap reads on.
+    const one = readDoc(root, 'docs/long.md', { section: name(3), maxTokens: 40 });
+    assert.match(one.text, /\[truncated: \d+ more tokens; raise max_tokens\]$/);
   } finally { rmrf(root); }
 });
 

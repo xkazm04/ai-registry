@@ -118,3 +118,8 @@ without the intervention, on the same requests - the control arm is already
 the untouched path and the ratio is exact. And a comparison between two
 interventions, both measured against the same honest baseline, needs no
 second baseline; it needs the first one stated.
+
+A consumer that chooses its own requests may issue a different one when the
+intervention is absent. Then the recorded request is not what it would have
+received, and the control is a run without the intervention:
+[admit-the-baseline-before-the-ratio](./admit-the-baseline-before-the-ratio.md).

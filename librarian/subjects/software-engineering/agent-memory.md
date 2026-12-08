@@ -1,7 +1,7 @@
 ---
 domain: software-engineering
 subject: agent-memory
-last_touched: 2026-11-06
+last_touched: 2026-12-08
 touched_by: deepen, intake, shift
 dry_streak: 0
 ---
@@ -951,3 +951,10 @@ One amendment, three source-tree applications, memory lane entered on judgement.
 Source: [[2026-11-06-self-evolving-harness]]. `diagnosis-withheld-from-the-executor` gained a second study: a reviser's store costs 3.1 and 1.8 points to remove, far under the first study's +15.0, and a store is worth what its runs explored. Unapplied: no managed project's reviser reads a store.
 
 - **Banked untriaged:** verified facts in a per-task harness against `procedure-promotion`'s actions-not-facts (1/2/1). The discriminator looks like same-task against reusable, and it is prompt prose only.
+
+### 2026-12-08 - `/shift` cluster context-cost-claims
+
+`recall-injection` gained *What the window already holds is not a candidate*, from [[2026-12-08-deja-vu]]. `recall-transparency` had
+said since 2026-08-24 that this half "is stated there". It was not, in any document of this subject, and a run that
+trusted the pointer would have filed the rule as covered. The pointer now names the section. Seam found in
+athena-muse; the builder spec is in the source note.

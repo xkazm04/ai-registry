@@ -71,6 +71,12 @@ with a further additive bonus: a fix that cannot be stated as a change to this r
   uses), whichever binds first, and says `truncated` when hits were left. An empty result
   carries `empty_reason`; an honest empty is an answer, and a reason to rephrase once.
 
+- **A cut read says what is left.** `registry_read` and `--read` stop at `max_tokens` on a
+  line boundary. The closing marker, inside the cap, gives the remaining tokens and the
+  `unread:` sections, nearest first, as many as fit 400 characters; pass one as `section`.
+  A cut inside one section says to raise `max_tokens`. A heading used twice in a document
+  reaches only its first section.
+
 Wire shapes (`Entry`, `Hit`, `Result`, `Doc`) are declared in the core's header. Every field
 is always present.
 
@@ -103,7 +109,7 @@ a long-lived session sees techniques landed after it started.
 | Tool | Params | Answers | Size |
 | --- | --- | --- | --- |
 | `registry_query` | `terms` (string or string[]), `domain?`, `top?`, `budget_tokens?` | ranked hits: kind, domain/subject/technique, path, gist, `use_when`, why it matched. Text plus `structuredContent` (a `Result`, declared by `outputSchema`) | ~1.5K tokens default |
-| `registry_read` | `path`, `section?`, `max_tokens?` | one published document, or one `## ` section of it; a first line lists its sections | ~2K tokens default |
+| `registry_read` | `path`, `section?`, `max_tokens?` | one published document, or one `## ` section of it; a first line lists its sections, and a cut reply ends with a marker naming the ones not shown to their end | ~2K tokens default |
 | `registry_subject` | `subject`, `domain?` | a subject's golden path entry plus every technique's gist and triggers | a few hundred to ~2K |
 | `registry_ledger` | `command`, `file`, and ledger-read's options in snake_case (`where`, `since`, `last`, `fields`, `table`, `match`, `after_table`, `last_paragraphs`, `max_tokens`, `cursor`, `json`) | bounded, paged reads over the shared markdown ledgers | ~2K tokens default |
 
@@ -240,6 +246,13 @@ path; each contributor approves a project-scope server once):
 ```
 
 Without the server, the CLI is the same front door, and the access rule names both.
+
+**Leave `registry_query` deferred.** Claude Code loads a server tool's schema on demand, and
+`alwaysLoad` would exempt it. Replayed over seven weeks of local transcripts (2026-12-08), 27
+of the 1,588 that could see the tool looked it up, and loading its 380 tokens everywhere would
+have cost about 12 times what the lookups did. Reopen this if the use rate passes roughly one
+session in five, or if a paired run shows that agents consult more, and decide better, with the
+tool loaded: deferral may itself be what keeps the rate low.
 
 ## Verify
 

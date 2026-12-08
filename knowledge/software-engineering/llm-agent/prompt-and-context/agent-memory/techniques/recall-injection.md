@@ -6,7 +6,7 @@ technique: recall-injection
 status: forged
 laws: [count-carries-predicate, failure-not-empty-success]
 shared_with: []
-use_when: [splitting a recall budget across tiers, an oversized memory blocks everything behind it, the agent re-asks things it already knows, a recalled experience steers a capable agent wrong, the agent answers plausibly where the honest answer is unknown]
+use_when: [splitting a recall budget across tiers, an oversized memory blocks everything behind it, the agent re-asks things it already knows, recall returns the conversation that is asking, a recalled experience steers a capable agent wrong, the agent answers plausibly where the honest answer is unknown]
 ---
 
 # Recall injection
@@ -141,6 +141,35 @@ item shares one importance, and the tier degenerates to "the most recent N",
 which is blind to the subject by construction. Nor does a stored scope
 necessarily help — a scope that names a coarse category rather than the thing
 the user asked about cannot separate two items in the same category.
+
+### What the window already holds is not a candidate
+
+A store that records the conversation as it happens contains the conversation
+that is asking. Its newest items are the closest match to the next message,
+because they are about the same thing in the same words. Recall then spends its
+seats repeating what the consumer can already read, and older material that would
+have helped falls below the cut. So recall takes one more input: **what is in the
+window now.** Three rules make it work.
+
+- **Exclude before the cut.** Filtering after the top few are chosen returns fewer
+  items, or none, while good ones sit just below. The same holds for any early
+  exit: one session-memory tool dropped the asking session after its search had
+  decided it had matches, and by its author's count 23 of 255 real calls came back
+  empty although wider search steps had not been tried.
+- **Key on the window, not on the session.** Once a turn leaves the window, by
+  compaction or by a history limit, it is memory again, even though its session is
+  still open. The recency tier follows the same line: where recent turns are sent as
+  history, it starts where that history ends.
+- **Follow the copies.** A forked conversation starts with its source's turns, and
+  a child run is often asked in its parent's words. Leave out the part the asker
+  already holds and keep what the other side added later.
+
+The check needs no model: over recorded turns, count the recalled items whose text
+was also in the history sent with the same call. The target is zero, and the number
+of older items recalled should rise or stay level. On one assistant's recall code,
+fed an invented conversation of three to six exchanges, every recalled item was
+already in the history. At fifteen exchanges 8 of 24 were, and excluding them before
+the cut brought back 5 older ones where excluding them after it brought back none.
 
 ## Packing: whole items, skip don't stop
 

@@ -1,7 +1,7 @@
 ---
 domain: software-engineering
 subject: mcp-tools
-last_touched: 2026-11-10
+last_touched: 2026-12-08
 touched_by: harvest
 dry_streak: 0
 ---
@@ -690,3 +690,11 @@ draft changing the call. Half 2 not-better: the latency claim was already measur
 c35, a schema-deferring host, generation rate within noise); the draft carries that result and
 asks for an on-host measurement before anyone quotes the cost. The claim sits in the note's
 Deferred section, not Untriaged. Return: the first fleet tool server that grows a program tool.
+
+### 2026-12-08 - `/shift` cluster context-cost-claims
+
+`price-the-lookup-before-deferring-a-tool`, from [[2026-12-08-headroom]]. The subject told hosts to load more on demand and
+never priced the demand. The convergence point rests on a vendor guide that keeps the most used tools loaded, opened in
+the run. The older account in `bounded-projection-of-external-work` covers only the price of a pass, so it was not the
+reason for the point. Application `claude-code--...` carries the per-tool and per-server exemption settings. Return: a
+paired run with this registry's query tool loaded.

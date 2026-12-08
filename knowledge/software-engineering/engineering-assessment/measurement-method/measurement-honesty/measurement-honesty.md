@@ -18,6 +18,7 @@ techniques:
   - control-failure-is-not-a-datum-state
   - speed-figure-names-its-endpoints
   - the-baseline-is-the-untouched-path
+  - admit-the-baseline-before-the-ratio
 ---
 
 # Measurement honesty
@@ -299,6 +300,13 @@ both inflate the claim without a single wrong sum.
 covers both, with the per-item decisions an aggregate-grade estimate must not
 make.
 
+Where the other arm is nobody's real path, because somebody wrote it for the
+benchmark or only implied it by dividing by the raw size, it has to be admitted
+first: a baseline weaker than a competent consumer is published as the tool's
+advantage.
+[admit-the-baseline-before-the-ratio](./techniques/admit-the-baseline-before-the-ratio.md)
+holds the checks.
+
 ## Failure modes of the naive reading
 
 - **"A number is better than a blank."** It is not, when the number is
@@ -393,3 +401,7 @@ make.
   the control arm as the request the consumer issued, the intervention that
   measures against its own constructed input, and why a ratio of two estimates
   is aggregate-grade but not per-item-grade.
+- [admit-the-baseline-before-the-ratio](./techniques/admit-the-baseline-before-the-ratio.md) —
+  the checks a written or implied baseline passes before a ratio is computed over
+  it: bounds, match share, competent use, the headline formula on the untreated
+  arm, and room to lose.

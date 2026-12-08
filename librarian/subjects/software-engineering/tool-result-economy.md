@@ -1,7 +1,7 @@
 ---
 subject: tool-result-economy
 domain: software-engineering
-last_touched: 2026-11-06
+last_touched: 2026-12-08
 dry_streak: 0
 ---
 
@@ -97,3 +97,16 @@ declarative filter uncounted as loss.
 ## 2026-11-06 - shift-rust ([[2026-11-06-rust-craft]])
 
 Currency only: rtk floor application re-pinned; "applies it once" corrected, with a bare listing now on the user's arm for its guard. See [[2026-10-14-rtk]].
+
+## 2026-12-08 - `/shift` cluster context-cost-claims
+
+`the-way-back-is-a-reader`, from [[2026-12-08-context-mode]], with [[2026-12-08-headroom]] and [[2026-10-14-rtk]] (row 7, re-read in the
+source) as independent voices. The subject counted elections of the way back and never tested delivery. In the
+source's own test a named path was taken in 10 of 36 runs while 34 lost the fact. This ends the subject's single-source debt.
+
+Open: `escape-hatch-usage-as-the-safety-metric` says an advertised zero "licenses widening", and prompt-assembly's
+`recovery-path-as-loss-signal` calls zero ambiguous. The new bullet narrows the first without editing it. Reconciling
+the two sentences is a rewrite, so it is the operator's. Also held as a rewrite: an absolute size floor beside the
+fraction in `compressibility-follows-the-producer` (3/2/1, two sources now point at it).
+
+Applied in this registry: the marker of a cut document (code, unmeasurable).

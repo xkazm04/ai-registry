@@ -4,8 +4,8 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2025,
-  "applications": 1522,
+  "techniques": 2028,
+  "applications": 1525,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2025/2025",
+  "use_when_coverage": "2028/2028",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -2146,9 +2146,9 @@
    "subcategory": "prompt-and-context",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/prompt-and-context/agent-memory/agent-memory.md",
-   "digest": "sha256-b2:59fe7694e2a4517a",
-   "revision": 54,
-   "changedAt": "2026-11-11",
+   "digest": "sha256-b2:0ab852397e5d8b92",
+   "revision": 55,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "addresses-before-compression",
@@ -2558,6 +2558,7 @@
       "splitting a recall budget across tiers",
       "an oversized memory blocks everything behind it",
       "the agent re-asks things it already knows",
+      "recall returns the conversation that is asking",
       "a recalled experience steers a capable agent wrong",
       "the agent answers plausibly where the honest answer is unknown"
      ]
@@ -9172,9 +9173,9 @@
    "subcategory": "companion",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/companion/conversation-orchestration/conversation-orchestration.md",
-   "digest": "sha256-b2:6adeade41fe5a96c",
-   "revision": 7,
-   "changedAt": "2026-11-16",
+   "digest": "sha256-b2:a80c80a7a608a5ca",
+   "revision": 8,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "layered-avatar-state-machine",
@@ -22089,9 +22090,9 @@
    "subcategory": "runtime-and-io",
    "status": "reconciled",
    "file": "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/mcp-tools.md",
-   "digest": "sha256-b2:142248a0a41f2e44",
-   "revision": 36,
-   "changedAt": "2026-11-10",
+   "digest": "sha256-b2:147ac996e45a8ed2",
+   "revision": 37,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "ambient-selection-is-not-an-argument",
@@ -22334,6 +22335,21 @@
      ]
     },
     {
+     "slug": "price-the-lookup-before-deferring-a-tool",
+     "status": "forged",
+     "laws": [
+      "limits-are-derived",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether a tool schema stays loaded or sits behind a search step",
+      "a host defers every tool by default and one tool is used in most sessions",
+      "a publisher wants its tools exempt from deferral",
+      "a benchmark reports a saving from keeping tools loaded"
+     ]
+    },
+    {
      "slug": "sanctioned-session-state",
      "status": "forged",
      "laws": [
@@ -22493,6 +22509,13 @@
      "file": "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/applications/claude-code--catalog-projection-modes.md",
      "verified_on": "2026-09-20",
      "verified_against": "claude-code@2.1.263"
+    },
+    {
+     "stack": "claude-code",
+     "technique": "price-the-lookup-before-deferring-a-tool",
+     "file": "knowledge/software-engineering/llm-agent/runtime-and-io/mcp-tools/applications/claude-code--price-the-lookup-before-deferring-a-tool.md",
+     "verified_on": "2026-12-08",
+     "verified_against": "claude-code@2.1.339"
     },
     {
      "stack": "dotnet",
@@ -22675,10 +22698,26 @@
    "subcategory": "measurement-method",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-assessment/measurement-method/measurement-honesty/measurement-honesty.md",
-   "digest": "sha256-b2:2bbddc303856550d",
-   "revision": 12,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:6dae9d7d5fe8e0dc",
+   "revision": 13,
+   "changedAt": "2026-12-08",
    "techniques": [
+    {
+     "slug": "admit-the-baseline-before-the-ratio",
+     "status": "forged",
+     "laws": [
+      "count-carries-predicate",
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a tool reports many times fewer tokens or calls than plain search",
+      "writing the baseline arm of your own benchmark",
+      "a simple baseline costs more than reading everything",
+      "a saving is computed as one minus delivered over raw size",
+      "a very high reduction figure sits beside an unchanged bill"
+     ]
+    },
     {
      "slug": "co-published-numbers-must-reconcile",
      "status": "forged",
@@ -22874,6 +22913,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "node",
+     "technique": "admit-the-baseline-before-the-ratio",
+     "file": "knowledge/software-engineering/engineering-assessment/measurement-method/measurement-honesty/applications/node--admit-the-baseline-before-the-ratio.md",
+     "verified_on": "2026-12-08",
+     "verified_against": "node@24"
+    },
     {
      "stack": "node",
      "technique": "incomplete-not-verdict",
@@ -40454,9 +40500,9 @@
    "subcategory": "prompt-and-context",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/tool-result-economy.md",
-   "digest": "sha256-b2:d496a67802bc6503",
-   "revision": 5,
-   "changedAt": "2026-11-06",
+   "digest": "sha256-b2:61d750a09a71d937",
+   "revision": 6,
+   "changedAt": "2026-12-08",
    "techniques": [
     {
      "slug": "compressibility-follows-the-producer",
@@ -40519,6 +40565,22 @@
      ]
     },
     {
+     "slug": "the-way-back-is-a-reader",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "count-carries-predicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a large result is stored and replaced by a stub",
+      "the only route to a stored result is a ranked search",
+      "a recovery rate is low and nobody has tested the recovery",
+      "stored output must survive a compaction or be reached by a subagent",
+      "writing the marker that ends a truncated reply"
+     ]
+    },
+    {
      "slug": "untransformed-arm-is-the-floor",
      "status": "forged",
      "laws": [
@@ -40543,6 +40605,13 @@
      "file": "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/applications/node--compressibility-follows-the-producer--ingest-reader.md",
      "verified_on": "2026-10-22",
      "verified_against": "node@20"
+    },
+    {
+     "stack": "node",
+     "technique": "the-way-back-is-a-reader",
+     "file": "knowledge/software-engineering/llm-agent/prompt-and-context/tool-result-economy/applications/node--the-way-back-is-a-reader.md",
+     "verified_on": "2026-12-08",
+     "verified_against": "node@24"
     },
     {
      "stack": "rust",
@@ -44077,6 +44146,7 @@
     "mcp-tools/transport-selection",
     "mcp-tools/untrusted-result-handling",
     "mcp-tools/write-freshness-gate",
+    "measurement-honesty/admit-the-baseline-before-the-ratio",
     "measurement-honesty/incomplete-not-verdict",
     "measurement-honesty/the-baseline-is-the-untouched-path",
     "measurement-honesty/tuning-corpus-disjointness",
@@ -45002,6 +45072,7 @@
     "time-travel-replay/timeline-derivation",
     "toasts-notifications/os-escalation",
     "tool-result-economy/escape-hatch-usage-as-the-safety-metric",
+    "tool-result-economy/the-way-back-is-a-reader",
     "tool-result-economy/untransformed-arm-is-the-floor",
     "tracing/raw-record-viewers",
     "tracing/trace-capture",
@@ -45433,6 +45504,8 @@
     "maturity-ladders/rung-criteria",
     "mcp-tools/budgeted-partial-response",
     "mcp-tools/orchestration-to-tool-migration",
+    "mcp-tools/price-the-lookup-before-deferring-a-tool",
+    "measurement-honesty/admit-the-baseline-before-the-ratio",
     "measurement-honesty/co-published-numbers-must-reconcile",
     "measurement-honesty/control-failure-is-not-a-datum-state",
     "measurement-honesty/instrument-exposure-control",
@@ -45668,6 +45741,7 @@
     "tool-result-economy/end-to-end-unit-of-optimization",
     "tool-result-economy/escape-hatch-usage-as-the-safety-metric",
     "tool-result-economy/formatting-before-information",
+    "tool-result-economy/the-way-back-is-a-reader",
     "tracing/raw-record-viewers",
     "tracing/synthetic-and-estimated-traces",
     "tracing/trace-capture",
@@ -47680,6 +47754,7 @@
     "invariant-placement/build-time-evaluation-of-cross-value-invariants",
     "mcp-tools/catalog-projection-modes",
     "mcp-tools/name-grammar-of-the-narrowest-hop",
+    "mcp-tools/price-the-lookup-before-deferring-a-tool",
     "media-playback/committed-buffer-steering",
     "media-playback/generated-supply-margin",
     "media-playback/self-conditioned-supply",
