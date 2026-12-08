@@ -1,0 +1,30 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "intake-filee-1208",
+  "skill": "intake",
+  "skill_version": "2.22.0",
+  "mode": "source",
+  "domain": "software-engineering",
+  "started_at": "2026-12-08T09:00:00Z",
+  "ended_at": "2026-12-08T10:30:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 2,
+    "contended": 0
+  },
+  "subjects": [],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-08-filee.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Repository run, 2 NONE in the conversion core: stays in intake. 7 catches, 3 leads, 2 untriaged real gaps (step-capped route planner loses legal routes, shown on a port; derived outputs inheriting the internet-origin mark). Nothing cleared +3."
+}
