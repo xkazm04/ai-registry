@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { FilmScript, clipHashInput, holdMs } from '../tools/src/contract.ts';
 import { postAudio, sha256 } from '../tools/lib/audio.mjs';
 import { parseDotEnv, resolveEnv } from '../tools/lib/env.mjs';
-import { pickNarrator } from '../tools/narrate.mjs';
+import { onsetsFrom, pickNarrator } from '../tools/narrate.mjs';
 import { beatEdges, musicHash, planCues, TAIL_MS } from '../tools/music.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -210,6 +210,99 @@ test('postAudio puts a deadline on a provider that accepts the connection and ne
   assert.notEqual(outcome, 'hung', 'postAudio never gave up on a silent provider');
   assert.ok(outcome instanceof Error, String(outcome));
   assert.match(outcome.message, /no response within 40 ms/);
+});
+
+// ---------------------------------------------------------------- onsets
+/** The documented shape of POST /v1/text-to-speech/{voice_id}/with-timestamps (never called live here). */
+const alignmentOf = (text, step = 0.01) => {
+  const characters = Array.from(text);
+  return { characters, character_start_times_seconds: characters.map((_, i) => i * step), character_end_times_seconds: characters.map((_, i) => (i + 1) * step) };
+};
+
+test('onsets: one integer per code unit of the authored line; anything else is refused', () => {
+  const line = 'Café 🎬 don’t.';
+  const ok = onsetsFrom(line, alignmentOf(line), 1000);
+  assert.equal(ok.onsets.length, line.length);
+  assert.equal(ok.onsets[line.indexOf('don’t')], 70, 'the emoji is one character of the alignment and two of the line');
+  const bad = (alignment, re, ms = 1000) => {
+    const r = onsetsFrom(line, alignment, ms);
+    assert.equal(r.onsets, undefined);
+    assert.match(r.refused, re);
+  };
+  bad(undefined, /no alignment/);
+  bad(null, /no alignment/);
+  bad(alignmentOf("Cafe don't."), /characters are not the line/);
+  bad(alignmentOf(line.normalize('NFD')), /characters are not the line/);
+  bad({ ...alignmentOf(line), character_start_times_seconds: [0, 0.1] }, /2 start times for 13 characters/);
+  bad(alignmentOf(line, -0.01), /start times/);
+  bad(alignmentOf(line, NaN), /start times/);
+  bad(alignmentOf(line, 0.1), /past the clip/, 500);
+});
+
+/** A --import preload that answers the timestamped endpoint from `reply(text)` and logs each URL. */
+function ttsStub(root, reply) {
+  const mp3 = path.join(root, 'tts.mp3');
+  silentMp3(mp3, 3);
+  const log = path.join(root, 'calls.txt');
+  const f = path.join(root, 'tts-stub.mjs');
+  writeFileSync(f, `import { appendFileSync, readFileSync } from 'node:fs';
+const alignmentOf = ${alignmentOf.toString()};
+const reply = ${reply.toString()};
+globalThis.fetch = async (url, opts) => {
+  appendFileSync(${JSON.stringify(log)}, url + '\\n');
+  const audio_base64 = readFileSync(${JSON.stringify(mp3)}).toString('base64');
+  return new Response(JSON.stringify({ audio_base64, ...reply(JSON.parse(opts.body).text, alignmentOf) }), { status: 200, headers: { 'content-type': 'application/json' } });
+};
+`);
+  return { preload: pathToFileURL(f).href, calls: () => readFileSync(log, 'utf8').trim().split('\n') };
+}
+const keyed = () => cleanEnv({ ELEVENLABS_API_KEY: 'sk_test_offline' });
+
+test('narrate stores onsets from the authored alignment, and a later run keeps them', () => {
+  const { root, film } = sandbox();
+  const stub = ttsStub(root, (text, al) => ({ alignment: al(text), normalized_alignment: al(`${text} normalised`) }));
+  let r = run('narrate.mjs', [film], keyed(), [stub.preload]);
+  assert.equal(r.code, 0, r.out);
+  assert.equal(stub.calls().length, 3);
+  for (const u of stub.calls()) assert.match(u, /\/v1\/text-to-speech\/fixtureVoice01\/with-timestamps\?output_format=mp3_44100_128$/);
+  const script = FilmScript.parse(readJson(path.join(film, 'film.json')));
+  const m = manifestOf(film);
+  for (const b of script.beats) {
+    assert.deepEqual(m.clips[b.id].onsets, Array.from(b.line, (_, i) => i * 10));
+    assert.ok(Math.abs(m.clips[b.id].ms - 3000) < 100, 'the decoded audio was written and measured');
+    assert.equal(m.clips[b.id].hash, sha256(clipHashInput(b.line, script.voice, 'fixtureVoice01')), 'the clip hash is unchanged');
+  }
+  r = run('narrate.mjs', [film, '--dry']);
+  assert.equal(r.code, 0, r.out);
+  assert.deepEqual(manifestOf(film), m);
+});
+
+test('an alignment that is not the line keeps the paid audio, stores no onsets and says so', () => {
+  const { root, film } = sandbox();
+  const stub = ttsStub(root, (text, al) => ({ alignment: al(text.toUpperCase()), normalized_alignment: al(text) }));
+  const r = run('narrate.mjs', [film, '--only', 'close'], keyed(), [stub.preload]);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /warn: close: .*characters are not the line.*no onsets/);
+  const { close } = manifestOf(film).clips;
+  assert.ok(close.ms > 0);
+  assert.equal('onsets' in close, false);
+});
+
+test('a timestamped reply with no audio fails the clip', () => {
+  const { root, film } = sandbox();
+  const stub = ttsStub(root, (text, al) => ({ audio_base64: '', alignment: al(text) }));
+  const r = run('narrate.mjs', [film, '--only', 'close'], keyed(), [stub.preload]);
+  assert.equal(r.code, 5, r.out);
+  assert.match(r.out, /no audio/);
+});
+
+test('current clips without onsets stay current: an upgrade re-narrates nothing', () => {
+  const { root, film } = sandbox();
+  seedClips(film);
+  const r = run('narrate.mjs', [film], keyed(), [offlineFetch(root)]);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /0 clip\(s\) to synthesise/);
+  assert.ok(Object.values(manifestOf(film).clips).every((c) => !('onsets' in c)));
 });
 
 // ---------------------------------------------------------------- env

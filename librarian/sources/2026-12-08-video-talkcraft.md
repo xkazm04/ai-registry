@@ -19,7 +19,7 @@ held: 8
 run_id: shift-voiceover-synced-motion-recipes
 siblings: 2
 fetches: 0
-rescan_when: "the demo-film kit resolves a cue through its voice's placement (row 3), or the operator judges the recut replica (rows 1, 6, 9), or a with/without film comparison is published upstream; or 8 weeks elapse (2027-02-02)"
+rescan_when: "a film is narrated and cut with phrase cues (row 3), or a with/without film comparison is published upstream; or 8 weeks elapse (2027-02-02)"
 ---
 
 # video-talkcraft, mined under /shift, 2026-12-08
@@ -193,3 +193,46 @@ must not be folded into cues.
 The anything2explainer note asks the same file for a rest after the last landing. Build the two together:
 that check needs the cue times this one exposes. Gravitone has no seam today: its explainer holds one card
 per line and has no cue inside a card.
+
+## Built, 2026-12-08: phrase cues in demo-film 0.2.0
+
+The operator approved the timing fix and dropped the recut film, so rows 1, 6 and 9 get no verdict from it.
+Steps 1 to 5 of the spec are in the kit. Where the build differs from the spec, or adds to it:
+
+- A refused alignment does not fail the clip. The paid audio is kept without onsets and narrate warns;
+  only a phrase cue on that clip fails `check`.
+- Onsets count UTF-16 code units, so a character such as an emoji does not shift the words after it.
+- A phrase is verbatim and whole words. Leading punctuation is skipped, because its time is the pause.
+- Also refused: a cue outside its own moment, and a phrase on a transition.
+- A component reads `ctx.cue(name)`, which throws on an unknown name. `cueErrors` and `atPhrase` are
+  omitted when empty.
+
+**Cue error against the word**, on a copy of the distill film. The audio is byte-identical to the recut's,
+so its stored forced-alignment onsets were used. The word each typed number stands for is the builder's reading.
+
+| Cues | Before, ms | After, ms |
+| --- | --- | --- |
+| `vision`, voice leads by 333 ms, 6 cues | 27 to 553 late, median 307 | within 13 |
+| `intro`, `usecases`, `arch`, `ideal`, no lead, 20 cues | 273 early to 380 late, median size 164 | within 13 |
+
+- The control's error is typing; `vision` carries typing plus the lead. Its first cue was typed within 3 ms
+  of the word and still landed 333 ms late.
+- The after column shares its onsets with the cues, so it proves the arithmetic, not the aligner. Against
+  pause ends in the audio, 14 cues have one within 100 ms: 13 land within 39 ms and `App Check` 70 ms late.
+- Typed cue numbers in the copy's heroes: 26 before, 0 after. Two stills rendered from it show the `decides`
+  label absent one frame before its word and present eight frames after.
+- `buildTimeline` for distill and plumbline at all three balances is identical apart from the empty
+  `cueFrames`, and `check` prints the same output. Neither project was changed.
+- 19 planted faults in the kit all fail its tests, the original one among them.
+
+**Still owed.**
+
+- The timestamped endpoint was read in the provider's reference and stubbed, never called. The first real
+  narration should confirm that the alignment spells the line.
+- No film uses a phrase cue yet, and no finished file was measured. The 43 ms audio-chain offset remains.
+- An existing clip gets onsets only through a new reading. Aligning the clip it already has, as the recut
+  did, would keep the performance; the kit has no command for it.
+- `check` compares the onset count with the line, not the clip hash. A line edited to the same length and
+  not re-narrated passes, as a stale clip did before.
+- The rest after the last landing (anything2explainer, row 1) is not built. `startFrame` plus the largest of
+  `cueFrames` is the landing it needs; its threshold waits for the operator to see a pair.

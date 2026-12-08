@@ -32,6 +32,8 @@ export type MomentCtx = {
   rect: (selector: string) => Rect | undefined;
   /** Screen px of a full-bleed content point at a local frame, through zoom + device frame. k = scale there. */
   toScreen: (p: Pt, localFrame: number) => Pt & { k: number };
+  /** Frame (from this moment's start) at which the named phrase of `cues` is spoken. Throws on an unknown name. */
+  cue: (name: string) => number;
   /** A value from the run record: this beat's record, else the nearest earlier beat that has the key. */
   record: (key: string) => unknown;
 };

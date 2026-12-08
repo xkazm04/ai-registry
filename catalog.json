@@ -309,16 +309,16 @@
     },
     {
       "name": "demo-film",
-      "version": "0.1.8",
+      "version": "0.2.0",
       "category": "workflow",
       "path": "skills/demo-film/SKILL.md",
-      "contentHash": "sha256-n1:d7f2c7bed6b5f6b2",
+      "contentHash": "sha256-n1:a4528bb4af03d06e",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 4,
+      "lessons": 5,
       "lessonsPath": "skills/demo-film/LESSONS.md",
-      "lessonsHash": "sha256-n1:f3153fb4240dae8f",
+      "lessonsHash": "sha256-n1:b74e421b3eef9930",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -1230,7 +1230,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 407
+    "lessons": 408
   },
   "bundles": [
     {

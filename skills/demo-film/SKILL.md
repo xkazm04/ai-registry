@@ -3,7 +3,7 @@ name: demo-film
 description: Make a voice-first demo film or product video of a working app, compiled by Remotion from one film script - real app footage on one lane, motion graphics (a typed plate library plus 1-3 bespoke hero compositions) on another, ElevenLabs narration measured before anything is recorded, and cue-spotted ElevenLabs music beneath. Use when asked for a demo film, product video, launch or explainer video, motion graphics over app recordings, ElevenLabs narration for a screen recording, a Remotion cut of a live system, or an ad cut of an existing film. The cut is a command, not an editing session - narrate, music, capture (consumer adapter that asserts its claims and logs element rects), check, render at a balance (overlay, sandwich, led). Spend-guarded, key never printed. Invoke with /demo-film <film-dir> [narrate|music|check|render] [--balance b].
 category: workflow
 memory: project
-version: 0.1.8
+version: 0.2.0
 argument-hint: "<film-dir> [narrate|music|check|render] [--balance overlay|sandwich|led]"
 ---
 
@@ -66,7 +66,7 @@ film/
   take/take.json       written by the consumer's capture adapter (Take)
 ```
 
-- `audio/manifest.json` (AudioManifest): `clips[beatId] = {file, ms, hash}`,
+- `audio/manifest.json` (AudioManifest): `clips[beatId] = {file, ms, hash, onsets?}`,
   `music[cueId] = {file, ms, hash}`, `estimated: beatId[]`. `file` is relative to the film
   directory (`audio/open.mp3`).
 - `take/take.json` (Take): the recording, its size and fps, `offsetUncertaintyMs`, and per
@@ -85,6 +85,25 @@ film/
   - **Start page-change beats when ready.** `capture.from: "ready"` starts a beat's footage
     once its end state is on screen and its windows are still, for a beat whose action is only
     a page change, a load or a window opening.
+- **Land things on words with a phrase, not a typed time.** At a chapter turn the voice starts up to
+  500 ms before its picture, so a time read off the clip and typed as a number lands late by that
+  lead. A phrase is resolved through the voice's own placement:
+
+  ```json
+  { "id": "vision", "tier": 1, "kind": "hero", "component": "VisionHero",
+    "at": { "phrase": "Every screen" },
+    "cues": { "arrive": { "phrase": "Pages arrive" }, "fits": { "phrase": "screen", "occurrence": 2 } } }
+  ```
+
+  - `at` starts the moment on the phrase's first word. `cues` are named landings inside it: a hero
+    reads `ctx.cue('arrive')`, in frames from the moment's start (`TMoment.cueFrames`, the value
+    `check` reads too).
+  - Copy the phrase from the beat's `line`: same capitals, apostrophes and punctuation, whole words. A
+    phrase spoken more than once needs `occurrence`, counted from 1.
+  - It needs the clip's `onsets`, which narrate stores. Clips made before 0.2.0 have none and stay
+    current; `narrate --only <beat> --force` makes a new reading with them and spends characters.
+  - A number in `at` or `props` keeps its meaning, ms from the picture's start. When converting one,
+    replace it with a phrase and drop any lead that was subtracted by hand.
 - **Isolate small windows.** `ZoomToRect` with `isolate: true` cuts the footage to the element
   on the ground from the first frame and centres it. Use it when the rest of the frame is empty
   or distracting (a closed window's placeholder), since a 1.6x zoom alone cannot fill the frame
@@ -114,10 +133,13 @@ node <skill-dir>/tools/render.mjs <film-dir> --balance sandwich --out film-sandw
 
 `node tools/narrate.mjs <film-dir> [--dry] [--only id,id] [--force] [--budget 8000] [--yes]`
 
-- `POST https://api.elevenlabs.io/v1/text-to-speech/{voiceId}?output_format=mp3_44100_128`
+- `POST https://api.elevenlabs.io/v1/text-to-speech/{voiceId}/with-timestamps?output_format=mp3_44100_128`
   with `model_id` = `voice.model` and `voice_settings` from `voice.settings`
   (`similarity` is sent as `similarity_boost`). One retry on network error, 429 or 5xx;
-  concurrency 3.
+  concurrency 3. The reply is JSON: `audio_base64`, and `alignment` with a start time per character
+  of the authored text (API reference read 2026-12-08; tested against a stub, not yet run live).
+- The start times become the clip's `onsets`. An alignment that does not spell the line exactly is
+  refused with a warning: the paid audio is kept, without onsets.
 - Voice id: `voice.voiceId` in film.json, else `ELEVENLABS_VOICE_ID`, else the pick a prior
   run saved in `audio/voice.json`, else a pick from the account library (warm, confident
   English narrator), which is then saved to `audio/voice.json` so the voice stays put.
@@ -161,8 +183,11 @@ Implemented by the kit's Remotion package (`tools/remotion/`, Remotion 4.0.530 p
 - `node tools/check.mjs <film-dir> --balance <b>` - the gate before a render: seek lint
   (every component frame-pure: output a function of `useCurrentFrame()` and props only - no
   state, effects, CSS animation, `Math.random`, `Date.now` or timers on the render path),
-  a collision check of moments placed in the same frames and region, and the promise
-  ledger (every `claim` backed by footage). Non-zero exit on any finding.
+  a collision check of moments placed in the same frames and region, the promise
+  ledger (every `claim` backed by footage), and phrase cues. A phrase fails when it is not in the
+  line, is ambiguous, has no measured onset, is spoken before its picture or moment starts or after
+  the moment ends, sits on a transition, or lands under 500 ms (`CUE_TAIL_MS`, a house value)
+  before the cut or the outgoing transition. Nothing is clamped. Non-zero exit on any finding.
 - `node tools/render.mjs <film-dir> --balance <b> [--out f.mp4]` - reads film.json, the
   audio manifest and the take, keeps moments with `tier <= MAX_TIER[balance]`, times the
   composition from the holds (`calculateMetadata`), and renders 1920x1080, 30 fps,
@@ -194,7 +219,7 @@ A film is done when, for the chosen balance:
 1. `narrate` reports zero `estimated` beats and the film length is within `maxMs`.
 2. The capture finished with no failed assertion and `take/take.json` has rects for every
    `capture.targets` selector.
-3. `check` is green (seek lint, collisions, promise ledger).
+3. `check` is green (seek lint, collisions, promise ledger, phrase cues).
 4. `render` produced 1920x1080 30 fps h264/AAC at -14 LUFS (+/- 1), no black frames.
 5. A person watched it. A balance pick is the operator's, made by viewing all three.
 
@@ -216,7 +241,8 @@ Per-repo state lives in the consuming repo, never in this skill:
 `npm test` (`node --test "tests/test_*.mjs"`; Node 24 does not expand a bare directory
 argument) from the skill directory runs offline with no key (ffmpeg and ffprobe
 on PATH): the contract helpers, narrate's dry run, staleness of exactly the edited line,
-the budget exit, key resolution and music cue planning.
+the budget exit, onsets from a stubbed timestamped reply, phrase cues, key resolution and music
+cue planning.
 
 ---
 

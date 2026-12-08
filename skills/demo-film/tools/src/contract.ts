@@ -15,6 +15,11 @@ export const Balance = z.enum(['overlay', 'sandwich', 'led']);
 export type Balance = z.infer<typeof Balance>;
 export const MAX_TIER: Record<Balance, Tier> = { overlay: 1, sandwich: 2, led: 3 };
 
+/** "On this word": text copied from the beat's own line. The cue is the onset of its first word.
+ *  A phrase spoken more than once needs its occurrence, counted from 1. */
+export const PhraseCue = z.strictObject({ phrase: z.string().min(1), occurrence: z.number().int().positive().optional() });
+export type PhraseCue = z.infer<typeof PhraseCue>;
+
 export const Moment = z.object({
   id: z.string(),
   tier: Tier,
@@ -24,8 +29,11 @@ export const Moment = z.object({
   props: z.record(z.string(), z.unknown()).default({}),
   /** A capability claim this moment makes; the promise ledger needs footage to back it. */
   claim: z.string().optional(),
-  /** "start" | "end" of the beat, or ms into the beat. Default "start". */
-  at: z.union([z.literal('start'), z.literal('end'), z.number().int().nonnegative()]).optional(),
+  /** "start" | "end" of the beat, ms from the beat's picture start, or a spoken phrase. Default "start".
+   *  A number never moves with the voice; at a chapter turn the voice starts before the picture. */
+  at: z.union([z.literal('start'), z.literal('end'), z.number().int().nonnegative(), PhraseCue]).optional(),
+  /** Named phrases the component lands things on: ctx.cue(name), in frames from the moment's start. */
+  cues: z.record(z.string(), PhraseCue).optional(),
   /** Default: to the end of the beat. */
   durMs: z.number().int().positive().optional(),
 });
@@ -98,7 +106,14 @@ export const FilmScript = z.object({
 export type FilmScript = z.infer<typeof FilmScript>;
 
 /** narrate/music output: <film>/audio/manifest.json */
-export const Clip = z.object({ file: z.string(), ms: z.number().int().positive(), hash: z.string() });
+export const Clip = z.object({
+  file: z.string(),
+  ms: z.number().int().positive(),
+  hash: z.string(),
+  /** ms from the clip's first sample, one per character (UTF-16 code unit) of the beat's line.
+   *  Absent = no word times; the clip is still current, and only a phrase cue needs them. */
+  onsets: z.array(z.number().int().nonnegative()).optional(),
+});
 export const AudioManifest = z.object({
   clips: z.record(z.string(), Clip),
   music: z.record(z.string(), Clip).default({}),

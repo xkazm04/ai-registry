@@ -125,3 +125,96 @@ test('fx: one whoosh per motion transition, peak on the cut', () => {
   for (const f of t.fx) assert.equal(t.beats.find((b) => b.id === f.beatId).startFrame - f.from, Math.round(0.35 * 30));
   assert.deepEqual(tl('overlay').fx.map((f) => f.component), ['MaskWipe']);
 });
+
+// ---------------------------------------------------------------- phrase cues
+// Beat b's voice may start before its picture (a chapter turn). A phrase time counts from the clip's
+// first sample, so every expected frame below is written from the voice's own placement.
+const LINE = "Naïve? Don’t stop: the model reads the page. It's a café 🎬 scene, then the end.";
+const STEP = 70;
+const onsetsOf = (line) => Array.from({ length: line.length }, (_, i) => 40 + i * STEP);
+function cueFilm({ lead = 'full', moment = {}, line = LINE, clip: over = {}, estimated = [] } = {}) {
+  const s = FilmScript.parse({
+    ...script, music: undefined, maxMs: 60000,
+    beats: [
+      { id: 'a', chapter: 'one', line: 'Before.', settleMs: lead === 'full' ? 5000 : 0 },
+      { id: 'b', chapter: lead === 'none' ? 'one' : 'two', line, settleMs: 0, moments: [{ id: 'm', tier: 1, kind: 'hero', component: 'Hero', ...moment }] },
+    ],
+  });
+  const m = AudioManifest.parse({ clips: { a: clip('a', 2000), b: { ...clip('b', 40 + line.length * STEP), onsets: onsetsOf(line), ...over } }, estimated });
+  const t = buildTimeline({ script: s, manifest: m, balance: 'led' });
+  return { t, m: t.moments.find((x) => x.id === 'm'), voice: t.voice.find((v) => v.beatId === 'b'), beat: t.beats[1], errors: t.cueErrors ?? [] };
+}
+const heard = (voice, index) => voice.from + Math.round((onsetsOf(LINE)[index] * 30) / 1000);
+
+for (const [lead, frames] of [['full', LEAD_FRAMES], ['clamped', 11], ['none', 0]])
+  test(`a phrase lands on its word with a ${lead} voice lead, as a start and as a named cue`, () => {
+    const named = cueFilm({ lead, moment: { cues: { model: { phrase: 'model' }, page: { phrase: 'page' } } } });
+    assert.equal(named.voice.leadFrames, frames);
+    assert.deepEqual(named.errors, []);
+    assert.equal(named.m.startFrame + named.m.cueFrames.model, heard(named.voice, LINE.indexOf('model')));
+    assert.equal(named.m.startFrame + named.m.cueFrames.page, heard(named.voice, LINE.indexOf('page')));
+    const at = cueFilm({ lead, moment: { at: { phrase: 'model' }, cues: { page: { phrase: 'page' } } } });
+    assert.deepEqual(at.errors, []);
+    assert.equal(at.m.startFrame, heard(at.voice, LINE.indexOf('model')));
+    assert.equal(at.m.startFrame + at.m.cueFrames.page, heard(at.voice, LINE.indexOf('page')), 'a cue counts from its moment, not its beat');
+    assert.ok(at.m.endsAtBeatEnd, 'the default length still runs to the end of the beat');
+    const typed = cueFilm({ lead, moment: { at: 1000 } });
+    assert.equal(typed.m.startFrame, typed.beat.startFrame + 30, 'a number still counts from the picture');
+    assert.deepEqual(typed.m.cueFrames, {});
+  });
+
+test('a phrase is found verbatim and as whole words', () => {
+  const at = (phrase, occurrence) => {
+    const r = cueFilm({ lead: 'none', moment: { cues: { c: { phrase, ...(occurrence ? { occurrence } : {}) } } } });
+    return r.errors.length ? r.errors.join() : r.m.startFrame + r.m.cueFrames.c - r.voice.from;
+  };
+  const frame = (index) => Math.round((onsetsOf(LINE)[index] * 30) / 1000);
+  assert.equal(at('the', 1), frame(LINE.indexOf('the model')), 'occurrence counts from 1');
+  assert.equal(at('the', 2), frame(LINE.indexOf('the page')));
+  assert.equal(at('the', 3), frame(LINE.indexOf('the end')), '"then" is not an occurrence of "the"');
+  assert.match(at('the'), /"the" is spoken 3 times.*occurrence/);
+  assert.match(at('the', 4), /"the" is spoken 3 times, so there is no occurrence 4/);
+  assert.equal(at('page. It\'s'), frame(LINE.indexOf('page')), 'a phrase may cross words and punctuation');
+  assert.equal(at('. It\'s'), frame(LINE.indexOf("It's")), 'leading punctuation is the pause: the cue is its first word');
+  assert.equal(at('Naïve'), frame(0));
+  assert.equal(at('Don’t'), frame(LINE.indexOf('Don’t')));
+  assert.equal(at('café'), frame(LINE.indexOf('café')));
+  assert.equal(at('scene'), frame(LINE.indexOf('scene')), 'a character of two code units keeps later words in place');
+  for (const part of ['ode', 'caf', 'el reads', 's a', 't stop', 'Don']) assert.match(at(part), /not in the line/, part);
+  assert.match(at('naïve'), /not in the line.*differs only in capitals or apostrophes/);
+  assert.match(at("Don't"), /differs only in capitals or apostrophes/);
+  assert.match(at('?'), /names no word/);
+});
+
+test('a line written without spaces can still name a word', () => {
+  const line = '画面は声に合わせて動きます。最後に休みます。';
+  const r = cueFilm({ lead: 'none', line, moment: { at: { phrase: '声' } } });
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.m.startFrame, r.voice.from + Math.round((onsetsOf(line)[line.indexOf('声')] * 30) / 1000));
+});
+
+test('a phrase that cannot be timed is an error and never a time', () => {
+  const fault = (o) => {
+    for (const moment of [{ at: { phrase: 'model', ...o.cue } }, { cues: { c: { phrase: 'model', ...o.cue } } }]) {
+      const r = cueFilm({ ...o, moment });
+      assert.equal(r.errors.length, 1, JSON.stringify(r.errors));
+      assert.match(r.errors[0], /^phrase cue b\/m /);
+      assert.match(r.errors[0], o.re);
+      if (moment.at) assert.equal(r.m, undefined, 'a moment with no start is left out, not put at zero');
+      else assert.deepEqual(r.m.cueFrames, {});
+    }
+  };
+  fault({ cue: { phrase: 'absent' }, re: /not in the line/ });
+  fault({ cue: { phrase: 'the' }, re: /spoken 3 times/ });
+  fault({ clip: { onsets: undefined }, re: /no onsets.*--only b --force/ });
+  fault({ clip: { onsets: [1, 2, 3] }, re: /3 onsets for a line of \d+/ });
+  fault({ estimated: ['b'], re: /estimate/ });
+  fault({ cue: { phrase: 'Naïve' }, re: /14 frames before its picture/ });
+  assert.deepEqual(cueFilm({ lead: 'none', moment: { at: { phrase: 'Naïve' } } }).errors, [], 'the same word is fine without a lead');
+});
+
+test('a cue outside its own moment, or on a transition, is an error', () => {
+  assert.match(cueFilm({ moment: { at: { phrase: 'page' }, cues: { c: { phrase: 'model' } } } }).errors[0], /before its moment starts/);
+  assert.match(cueFilm({ moment: { durMs: 300, cues: { c: { phrase: 'page' } } } }).errors[0], /after its moment ends/);
+  assert.match(cueFilm({ moment: { kind: 'treatment', component: 'WhipPan', at: { phrase: 'page' } } }).errors[0], /transition/);
+});

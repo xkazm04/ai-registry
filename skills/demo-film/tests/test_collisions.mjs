@@ -1,11 +1,12 @@
 // check.mjs rules: collisions from source, promise ledger, take errors. No render, no network.
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { FilmScript, Take } from '../tools/src/contract.ts';
-import { collisions, promiseLedger, takeErrors } from '../tools/check.mjs';
+import { AudioManifest, FilmScript, Take } from '../tools/src/contract.ts';
+import { CUE_TAIL_MS, collisions, cueFaults, promiseLedger, runCheck, takeErrors } from '../tools/check.mjs';
+import { buildTimeline } from '../tools/remotion/timeline.ts';
 
 const base = {
   title: 't', voice: { settings: { stability: 0.5, similarity: 0.7, style: 0 } }, maxMs: 60000,
@@ -117,4 +118,58 @@ test('take errors fail the check; a missing take with capture beats fails', () =
   const bad = Take.parse({ ...take, beats: [{ ...take.beats[0], error: 'EXPECT banner missing' }] });
   assert.ok(takeErrors(s, bad)[0].includes('EXPECT banner missing'));
   assert.ok(takeErrors(s, undefined)[0].startsWith('no take'));
+});
+
+// ---------------------------------------------------------------- phrase cues
+const spoken = 'one two three four five';
+const cueSetup = (moments, { onsets = Array.from(spoken, (_, i) => i * 100), next = [] } = {}) => {
+  const script = film([
+    { id: 'b', chapter: 'c', line: spoken, settleMs: 0, moments },
+    { id: 'n', chapter: 'c', line: 'x', settleMs: 1000, moments: next },
+  ]);
+  const manifest = AudioManifest.parse({ clips: { b: { file: 'audio/b.mp3', ms: 2300, hash: 'x', ...(onsets ? { onsets } : {}) } } });
+  return { script, manifest, timeline: buildTimeline({ script, manifest, balance: 'led' }) };
+};
+
+test('a cue needs its tail before the cut, or before the outgoing transition when there is one', () => {
+  // the beat holds 2650 ms; "five" is spoken at 1900, "four" at 1400
+  const cue = (phrase) => [plate('p', 0, undefined, { cues: { land: { phrase } } })];
+  const whip = [{ id: 'w', tier: 1, kind: 'treatment', component: 'WhipPan', durMs: 800 }];
+  assert.equal(CUE_TAIL_MS, 500);
+  assert.deepEqual(cueFaults(cueSetup(cue('five')).timeline), []);
+  const late = cueFaults(cueSetup(cue('five'), { next: whip }).timeline);
+  assert.equal(late.length, 1);
+  assert.match(late[0], /b\/p land .*outgoing transition.*500 ms/);
+  assert.deepEqual(cueFaults(cueSetup(cue('four'), { next: whip }).timeline), []);
+  const onsets = Array.from(spoken, (_, i) => i * 100 + (i >= 19 ? 300 : 0));
+  assert.match(cueFaults(cueSetup(cue('five'), { onsets }).timeline)[0], /before the cut/);
+  assert.match(cueFaults(cueSetup([plate('p', { phrase: 'five' })], { onsets }).timeline)[0], /b\/p at .*before the cut/, 'a phrase start is held to it too');
+  assert.deepEqual(cueFaults(cueSetup([plate('p', 2400, 200)]).timeline), [], 'a typed number is not');
+});
+
+test('the collision check sees a phrase start where the film draws it', () => {
+  const two = (durMs) => cueSetup([plate('p1', 0, durMs), plate('p2', { phrase: 'three' }, 400)]);
+  const hit = collisions({ ...two(900), balance: 'led' });
+  assert.equal(hit.length, 1);
+  assert.match(hit[0], /plates overlap: b\/p1 \[0-900\] and p2 \[800-1200\]/);
+  assert.deepEqual(collisions({ ...two(800), balance: 'led' }), []);
+});
+
+test('runCheck fails a film whose phrase cannot be timed, and passes the same film when it can', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'df-cue-'));
+  try {
+    mkdirSync(path.join(dir, 'audio'));
+    writeFileSync(path.join(dir, 'audio', 'b.mp3'), 'x');
+    const check = (phrase, onsets) => {
+      const { script, manifest } = cueSetup([plate('p', { phrase })], { onsets });
+      writeFileSync(path.join(dir, 'film.json'), JSON.stringify(script));
+      writeFileSync(path.join(dir, 'audio', 'manifest.json'), JSON.stringify(manifest));
+      return runCheck(dir, 'led');
+    };
+    assert.deepEqual(check('three').errors, []);
+    assert.match(check('seven').errors.join(), /"seven" is not in the line/);
+    assert.match(check('three', null).errors.join(), /no onsets/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

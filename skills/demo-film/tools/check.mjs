@@ -10,12 +10,13 @@
 //    an unknown component; the film longer than script.maxMs
 // 3. promise ledger: a moment with a `claim` sits in a capture beat or the beat right before one
 // 4. take errors: any take beat with `error` fails (the recorder already failed; the film is diagnostic)
+// 5. phrase cues: every phrase has one honest time, and its landing has CUE_TAIL_MS before the cut
 // Exit 0 when clean, 1 with the list otherwise. Importable: runCheck() and the rule functions.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AudioManifest, FilmScript, MAX_TIER, Take, momentsFor } from './src/contract.ts';
-import { FOOTAGE_COMPONENTS, RECT_COMPONENTS, buildTimeline, momentWindow, roleOf } from './remotion/timeline.ts';
+import { FOOTAGE_COMPONENTS, RECT_COMPONENTS, buildTimeline, momentWindow, msToFrames, roleOf } from './remotion/timeline.ts';
 import { isMain } from './lib/entry.mjs';
 import { localEntry, localImports } from './lib/imports.mjs';
 
@@ -96,7 +97,9 @@ export function collisions({ script, take, balance, timeline, localDir }) {
   script.beats.forEach((b, i) => {
     const beat = tl.beats[i];
     const ms = momentsFor(b, balance);
-    const windows = ms.map((m) => ({ m, ...momentWindow(m, beat.holdMs) }));
+    // a phrase start is read back from the timeline, so this sees the window the film draws
+    const phraseAtMs = (m) => tl.moments.find((t) => t.beatIndex === i && t.id === m.id && t.atPhrase === m.at.phrase)?.atMs;
+    const windows = ms.map((m) => ({ m, ...momentWindow(m, beat.holdMs, typeof m.at === 'object' ? phraseAtMs(m) : undefined) }));
     for (const { m, atMs, durMs } of windows) {
       if (!known.has(m.component)) errors.push(`unknown component: ${b.id}/${m.id} uses "${m.component}" (not in the library or ${localDir ? 'local/' : 'a local/ dir'})`);
       if (roleOf(m) !== 'transition' && atMs + durMs > beat.holdMs)
@@ -157,6 +160,24 @@ export function takeErrors(script, take) {
   return errors;
 }
 
+// ---- 5. phrase cues
+/** A house value, not a measurement: what lands on a word stays readable this long before the cut. */
+export const CUE_TAIL_MS = 500;
+
+export function cueFaults(timeline) {
+  const errors = [...(timeline.cueErrors ?? [])];
+  const tail = msToFrames(CUE_TAIL_MS, timeline.fps);
+  for (const m of timeline.moments) {
+    const beat = timeline.beats[m.beatIndex];
+    const out = beat.transitionOut;
+    const left = beat.endFrame - (out?.half ?? 0) - m.startFrame;
+    for (const [name, frame] of [...(m.atPhrase ? [['at', 0]] : []), ...Object.entries(m.cueFrames)])
+      if (left - frame < tail)
+        errors.push(`phrase cue ${m.beatId}/${m.id} ${name} lands ${left - frame} frames before the ${out ? 'outgoing transition' : 'cut'}; it needs ${tail} (${CUE_TAIL_MS} ms): raise settleMs or cue an earlier word`);
+  }
+  return errors;
+}
+
 // ---- loading
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
@@ -191,6 +212,7 @@ export function runCheck(filmDir, balance) {
     ...collisions({ script, take, balance, timeline, localDir }),
     ...promiseLedger(script, balance),
     ...takeErrors(script, take),
+    ...cueFaults(timeline),
   ];
   const warnings = [...film.warnings, ...timeline.notes];
   for (const v of [...Object.values(manifest.clips), ...Object.values(manifest.music)])

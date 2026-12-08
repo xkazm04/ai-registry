@@ -9,6 +9,7 @@ import {
   type FilmBeat,
   type FilmScript,
   type Moment,
+  type PhraseCue,
   type Take,
   type TakeBeat,
   holdMs,
@@ -97,6 +98,11 @@ export type TMoment = {
   durFrames: number;
   startsAtBeatStart: boolean;
   endsAtBeatEnd: boolean;
+  /** Each of the moment's phrase cues, in frames from startFrame: what the component draws from and
+   *  check reads. A phrase that could not be timed has no entry here and one in Timeline.cueErrors. */
+  cueFrames: Record<string, number>;
+  /** The phrase startFrame was resolved from, when `at` is one. */
+  atPhrase?: string;
 };
 
 export type TVoice = { beatId: string; file: string; ms: number; from: number; durFrames: number; leadFrames: number };
@@ -131,6 +137,8 @@ export type Timeline = {
   fx: TFx[];
   /** Non-fatal notes found while building (missing files, clamped values). check.mjs reports them. */
   notes: string[];
+  /** Phrase cues that have no honest time; check fails on each. Absent when there are none. */
+  cueErrors?: string[];
 };
 
 export const msToFrames = (ms: number, fps = FPS): number => Math.round((ms * fps) / 1000);
@@ -145,14 +153,41 @@ export function roleOf(m: Pick<Moment, 'kind' | 'component'>): Role {
   return m.kind === 'hero' ? 'hero' : 'plate';
 }
 
-/** Resolve a moment's window inside its beat (ms). Pure; exported for the collision checks. */
-export function momentWindow(m: Moment, hold: number): { atMs: number; durMs: number } {
+// A word is a run of letters, digits and marks, with apostrophes inside it. Scripts written without
+// spaces are left out, so any part of such a line can be named. Not Intl.Segmenter: check runs in Node
+// and the film in Chromium, and two ICU versions may split a line differently.
+const WORD_CHAR = String.raw`(?:(?![\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmer}\p{sc=Myanmar}])[\p{L}\p{N}\p{M}])`;
+const WORD = new RegExp(`${WORD_CHAR}+(?:['’]${WORD_CHAR}+)*`, 'gu');
+const folded = (s: string): string => s.toLowerCase().replaceAll('’', "'");
+
+/** Index in the line of the phrase's first word, or why there is none. Verbatim, whole words only. */
+export function findPhrase(line: string, { phrase, occurrence }: PhraseCue): { index: number } | { error: string } {
+  const first = phrase.search(/[\p{L}\p{N}]/u);
+  if (first < 0) return { error: `"${phrase}" names no word` };
+  const words = [...line.matchAll(WORD)].map((w) => [w.index, w.index + w[0].length]);
+  const splitsWord = (i: number) => words.some(([from, to]) => i > from && i < to);
+  const hits: number[] = [];
+  for (let i = line.indexOf(phrase); i >= 0; i = line.indexOf(phrase, i + 1))
+    if (!splitsWord(i) && !splitsWord(i + phrase.length)) hits.push(i);
+  if (!hits.length) {
+    const near = !line.includes(phrase) && folded(line).includes(folded(phrase));
+    return { error: `"${phrase}" is not in the line as whole words${near ? ' (it differs only in capitals or apostrophes; copy it from the line)' : ''}` };
+  }
+  if (occurrence === undefined && hits.length > 1) return { error: `"${phrase}" is spoken ${hits.length} times; give an occurrence, 1 to ${hits.length}` };
+  const hit = hits[(occurrence ?? 1) - 1];
+  if (hit === undefined) return { error: `"${phrase}" is spoken ${hits.length} times, so there is no occurrence ${occurrence}` };
+  return { index: hit + first };
+}
+
+/** Resolve a moment's window inside its beat (ms). Pure; exported for the collision checks. A phrase
+ *  start is resolved by buildTimeline and passed in; unresolved it is NaN, which overlaps nothing. */
+export function momentWindow(m: Moment, hold: number, phraseAtMs = NaN): { atMs: number; durMs: number } {
   if (roleOf(m) === 'transition') return { atMs: 0, durMs: m.durMs ?? TRANSITION_DEFAULT_MS };
   if (m.at === 'end') {
     const dur = m.durMs ?? Math.min(END_MOMENT_DEFAULT_MS, hold);
     return { atMs: hold - dur, durMs: dur };
   }
-  const at = typeof m.at === 'number' ? m.at : 0;
+  const at = typeof m.at === 'object' ? phraseAtMs : typeof m.at === 'number' ? m.at : 0;
   return { atMs: at, durMs: m.durMs ?? Math.max(1, hold - at) };
 }
 
@@ -213,13 +248,50 @@ export function buildTimeline({ script, manifest, take, balance }: TimelineInput
   });
   const totalFrames = beats.length ? beats[beats.length - 1].endFrame : 0;
 
-  // 2. moments in this balance, resolved to absolute frames
+  // 2. voice: at the beat's picture start; at a chapter turn it leads by LEAD_FRAMES,
+  //    clamped so it never starts before the previous clip has finished (voice never overlaps voice)
+  const voice: TVoice[] = [];
+  for (const beat of beats) {
+    const clip = clips[beat.id];
+    if (!clip || beat.estimated) continue;
+    const prevVoice = voice[voice.length - 1];
+    const prevEnd = prevVoice ? prevVoice.from + prevVoice.durFrames : 0;
+    let lead = beat.chapterTurn ? LEAD_FRAMES : 0;
+    lead = Math.max(0, Math.min(lead, beat.startFrame - prevEnd));
+    if (beat.chapterTurn && lead < LEAD_FRAMES) notes.push(`beat ${beat.id}: chapter-turn lead clamped to ${lead} frames (previous line still speaking)`);
+    voice.push({ beatId: beat.id, file: clip.file, ms: clip.ms, from: beat.startFrame - lead, durFrames: Math.max(1, Math.ceil((clip.ms * fps) / 1000)), leadFrames: lead });
+  }
+  const voiceSpans = mergeSpans(voice.map((v) => [v.from, v.from + v.durFrames] as [number, number]));
+
+  // 3. moments in this balance, resolved to absolute frames. A phrase is timed in its clip, so its film
+  //    frame is the voice's own placement plus the onset, never the picture's start plus the onset.
+  const cueErrors: string[] = [];
+  const wordFrame = (beat: TBeat, momentId: string, name: string, cue: PhraseCue): number | undefined => {
+    const fail = (why: string): undefined => {
+      cueErrors.push(`phrase cue ${beat.id}/${momentId} ${name}: ${why}`);
+      return undefined;
+    };
+    const found = findPhrase(beat.line, cue);
+    if ('error' in found) return fail(found.error);
+    const v = voice.find((x) => x.beatId === beat.id);
+    if (!v) return fail('the beat is timed by an estimate, so no word has a time (run narrate)');
+    const onsets = clips[beat.id].onsets;
+    if (!onsets) return fail(`the clip has no onsets; narrate --only ${beat.id} --force makes a new reading that has them (it spends characters)`);
+    if (onsets.length !== beat.line.length) return fail(`the clip has ${onsets.length} onsets for a line of ${beat.line.length} characters (run narrate)`);
+    const frame = v.from + msToFrames(onsets[found.index], fps);
+    if (frame < beat.startFrame) return fail(`"${cue.phrase}" is spoken ${beat.startFrame - frame} frames before its picture starts`);
+    return frame;
+  };
   const moments: TMoment[] = [];
   script.beats.forEach((b, index) => {
     const beat = beats[index];
     for (const m of momentsFor(b, balance)) {
       const role = roleOf(m);
-      const w = momentWindow(m, beat.holdMs);
+      const phraseAt = typeof m.at === 'object' ? m.at : undefined;
+      if (role === 'transition' && (phraseAt || m.cues)) cueErrors.push(`phrase cue ${b.id}/${m.id}: a transition sits on the cut and cannot follow a word`);
+      const atFrame = phraseAt && role !== 'transition' ? wordFrame(beat, m.id, 'at', phraseAt) : undefined;
+      if (phraseAt && role !== 'transition' && atFrame === undefined) continue;
+      const w = momentWindow(m, beat.holdMs, atFrame === undefined ? undefined : framesToMs(atFrame - beat.startFrame, fps));
       if (role === 'transition') {
         if (index === 0) {
           notes.push(`beat ${b.id}: transition ${m.id} on the first beat has nothing to cut from; ignored`);
@@ -236,36 +308,31 @@ export function buildTimeline({ script, manifest, take, balance }: TimelineInput
           id: m.id, beatId: b.id, beatIndex: index, kind: m.kind, role, component: m.component, tier: m.tier,
           props: m.props ?? {}, ...(m.claim ? { claim: m.claim } : {}),
           atMs: 0, durMs: w.durMs, startFrame: beat.startFrame - half, durFrames: 2 * half,
-          startsAtBeatStart: true, endsAtBeatEnd: false,
+          startsAtBeatStart: true, endsAtBeatEnd: false, cueFrames: {},
         });
         continue;
       }
       const relStart = Math.min(beat.durFrames - 1, Math.max(0, msToFrames(w.atMs, fps)));
       const relEnd = Math.min(beat.durFrames, Math.max(relStart + 1, msToFrames(w.atMs + w.durMs, fps)));
+      const cueFrames: Record<string, number> = {};
+      for (const [name, cue] of Object.entries(m.cues ?? {})) {
+        const frame = wordFrame(beat, m.id, name, cue);
+        if (frame === undefined) continue;
+        const local = frame - beat.startFrame - relStart;
+        if (local < 0) cueErrors.push(`phrase cue ${b.id}/${m.id} ${name}: "${cue.phrase}" is spoken ${-local} frames before its moment starts`);
+        else if (local >= relEnd - relStart) cueErrors.push(`phrase cue ${b.id}/${m.id} ${name}: "${cue.phrase}" is spoken after its moment ends`);
+        else cueFrames[name] = local;
+      }
       moments.push({
         id: m.id, beatId: b.id, beatIndex: index, kind: m.kind, role, component: m.component, tier: m.tier,
         props: m.props ?? {}, ...(m.claim ? { claim: m.claim } : {}),
         atMs: w.atMs, durMs: w.durMs,
         startFrame: beat.startFrame + relStart, durFrames: relEnd - relStart,
         startsAtBeatStart: relStart === 0, endsAtBeatEnd: relEnd === beat.durFrames,
+        cueFrames, ...(phraseAt ? { atPhrase: phraseAt.phrase } : {}),
       });
     }
   });
-
-  // 3. voice: at the beat's picture start; at a chapter turn it leads by LEAD_FRAMES,
-  //    clamped so it never starts before the previous clip has finished (voice never overlaps voice)
-  const voice: TVoice[] = [];
-  for (const beat of beats) {
-    const clip = clips[beat.id];
-    if (!clip || beat.estimated) continue;
-    const prevVoice = voice[voice.length - 1];
-    const prevEnd = prevVoice ? prevVoice.from + prevVoice.durFrames : 0;
-    let lead = beat.chapterTurn ? LEAD_FRAMES : 0;
-    lead = Math.max(0, Math.min(lead, beat.startFrame - prevEnd));
-    if (beat.chapterTurn && lead < LEAD_FRAMES) notes.push(`beat ${beat.id}: chapter-turn lead clamped to ${lead} frames (previous line still speaking)`);
-    voice.push({ beatId: beat.id, file: clip.file, ms: clip.ms, from: beat.startFrame - lead, durFrames: Math.max(1, Math.ceil((clip.ms * fps) / 1000)), leadFrames: lead });
-  }
-  const voiceSpans = mergeSpans(voice.map((v) => [v.from, v.from + v.durFrames] as [number, number]));
 
   // 4. music cues from structural edges
   const music: TMusic[] = [];
@@ -306,6 +373,7 @@ export function buildTimeline({ script, manifest, take, balance }: TimelineInput
   return {
     fps, width: script.size.w, height: script.size.h, balance,
     totalFrames, totalMs: cumMs, beats, moments, voice, music, voiceSpans, fx, notes,
+    ...(cueErrors.length ? { cueErrors } : {}),
   };
 }
 

@@ -23,6 +23,11 @@ export function momentCtx(tl: Timeline, take: Take | undefined, beat: TBeat, m: 
     exits: m.props.exit === true || (!m.endsAtBeatEnd && m.props.exit !== false),
     rect: (sel) => displayRect(take, beat.takeBeat, sel),
     toScreen: (p, local) => takeToScreen(tl, take, beat, m.startFrame + local, p, s.ease),
+    cue: (name) => {
+      const f = m.cueFrames[name];
+      if (f === undefined) throw new Error(`demo-film: moment ${beat.id}/${m.id} has no phrase cue "${name}"`);
+      return f;
+    },
     record: (key) => {
       for (let i = beat.index; i >= 0; i--) {
         const r = tl.beats[i].takeBeat?.record;

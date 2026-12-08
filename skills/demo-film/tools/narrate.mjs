@@ -11,6 +11,9 @@
  * the manifest and its file exists; anything else is stale and is re-synthesised (or, with
  * --dry, listed in `estimated` with an estimateMs() length).
  *
+ * Clips are synthesised with timestamps and keep `onsets`, the ms at which each character of the line
+ * is spoken, for phrase cues. A clip without onsets is still current: an upgrade re-narrates nothing.
+ *
  * Voice id: script.voice.voiceId -> ELEVENLABS_VOICE_ID (env / .env chain) -> the pick a
  * previous run saved in audio/voice.json -> a pick from the account library (warm, confident
  * narrator), saved to audio/voice.json so later runs stay on the same voice.
@@ -77,6 +80,26 @@ export function currentClips(script, manifest, voiceId, filmDir) {
     current.set(beat.id, clip);
   }
   return current;
+}
+
+// ---------------------------------------------------------------- onsets
+/** Slack for a last character timed just past the measured end of the file. */
+const END_SLACK_MS = 100;
+
+/**
+ * {onsets} from the provider's alignment of the authored text, or {refused: why}. The characters must
+ * spell the line exactly: times for any other text (a normalised one reads "42" as two words) would sit
+ * on the wrong words. One onset per UTF-16 code unit, so a string index into the line is an index here.
+ */
+export function onsetsFrom(line, alignment, clipMs) {
+  const chars = alignment?.characters;
+  const starts = alignment?.character_start_times_seconds;
+  if (!Array.isArray(chars) || !Array.isArray(starts)) return { refused: 'the reply has no alignment' };
+  if (chars.join('') !== line) return { refused: "the alignment's characters are not the line" };
+  if (starts.length !== chars.length) return { refused: `the alignment has ${starts.length} start times for ${chars.length} characters` };
+  const ms = starts.map((s) => Math.round(s * 1000));
+  if (!ms.every((t, i) => t >= (ms[i - 1] ?? 0) && t <= clipMs + END_SLACK_MS)) return { refused: 'the start times run backwards or past the clip' };
+  return { onsets: chars.flatMap((c, i) => Array(c.length).fill(ms[i])) };
 }
 
 // ---------------------------------------------------------------- voice library pick
@@ -269,8 +292,9 @@ export async function main(argv = process.argv.slice(2)) {
       const rel = clipFile(beat.id);
       const file = path.join(filmDir, rel);
       try {
-        await postAudio({
-          url: `${API}/text-to-speech/${encodeURIComponent(voice.voiceId)}?output_format=mp3_44100_128`,
+        const alignment = await postAudio({
+          url: `${API}/text-to-speech/${encodeURIComponent(voice.voiceId)}/with-timestamps?output_format=mp3_44100_128`,
+          timestamps: true,
           apiKey,
           file,
           body: {
@@ -280,7 +304,10 @@ export async function main(argv = process.argv.slice(2)) {
           },
         });
         const ms = await ffprobeMs(file);
-        clips[beat.id] = { file: rel, ms, hash: clipHash(beat, script.voice, voice.voiceId) };
+        // refused onsets never cost the clip: its audio is paid for and good, and only a phrase cue needs them
+        const { onsets, refused } = onsetsFrom(beat.line, alignment, ms);
+        clips[beat.id] = { file: rel, ms, hash: clipHash(beat, script.voice, voice.voiceId), ...(onsets ? { onsets } : {}) };
+        if (refused) console.error(`warn: ${beat.id}: ${refused}; clip kept with no onsets, so a phrase cue on it fails check`);
         console.log(`  ok   ${pad(beat.id, 12)} ${beat.line.length} chars, ${ms} ms`);
       } catch (err) {
         failures.push(beat.id);
