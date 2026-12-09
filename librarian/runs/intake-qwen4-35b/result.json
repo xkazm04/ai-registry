@@ -1,0 +1,39 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "intake-qwen4-35b",
+  "skill": "intake",
+  "skill_version": "2.22.0",
+  "mode": "source",
+  "domain": "llm-observability",
+  "started_at": "2026-12-09T16:17:00Z",
+  "ended_at": "2026-12-09T16:45:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 1,
+    "contended": 0
+  },
+  "subjects": [
+    {
+      "id": "llm-observability/cross-provider-benchmark-operations",
+      "at": "2026-12-09",
+      "engine": "intake",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-09-qwen4-35b-a3b-abliterated-gguf.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Local model feasibility: fits at 64k beside dev load; stock 4-bit preferred over the abliterated low-bit build. 1 currency, 4 leads, 2 catches, 1 untriaged residency row. No upper-layer landing; bench prepared outside the registry, download queued for night."
+}

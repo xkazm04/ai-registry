@@ -1,0 +1,83 @@
+---
+source: https://huggingface.co/Abiray/Qwen4-35B-A3B-GSQ-RCO-Uncensored-abliterated-GGUF
+kind: web
+url: https://huggingface.co/Abiray/Qwen4-35B-A3B-GSQ-RCO-Uncensored-abliterated-GGUF
+title: "Abiray/Qwen4-35B-A3B-GSQ-RCO-Uncensored-abliterated-GGUF"
+author: "Abiray (derivative of Qwen/Qwen4-35B-A3B, ISTA-DASLab GSQ-RCO quants, OpenUncensored delta)"
+words: 1238
+extracted: 8
+accepted: 0
+declined: 0
+leads: 4
+already_covered: 2
+untriaged: 1
+currency: 1
+dispatched: 0
+applied: 0
+shipped: 0
+run_id: intake-qwen4-35b
+siblings: 0
+---
+
+Class: **vendor release announcement, derivative-publisher variant**. A third party's model card for
+its own quantized and weight-edited build of someone else's release. It is reliable for its own
+numbers (perplexity and KLD tables, a zero-alpha control) and its file sizes. It is not reliable for
+sizing advice on hardware it did not consider. Expected yield, stated before triage: currency, a
+feasibility verdict for this machine, and leads. No upper-layer landing was expected, and none was
+made. Fetches: 2 web reads (the official base-model card and the serving layer's library page) plus
+API listings of five model repositories and two release feeds. Operator framing: re-establish a
+local text and vision LLM on the media-bench machine after the Qwen 3.6 / 3.8 rounds, prepare a
+download, a harness and a coding bench, and record when to use the model and when to avoid it.
+
+## Feasibility on the 64 GB unified-memory bench machine: feasible, with conditions (2026-12-09)
+
+- The base model has 35B MoE parameters (3B active), a 20B n-gram table and a 2B MTP head. Its 40
+  layers are 30 linear-attention and 10 sparse-attention, with 2 KV heads. Context is 1M, with image
+  and video input. Apache-2.0. The KV cache works out to about 20-23 KB/token, so roughly 1.5 GB at
+  64k, 6 GB at 256k and 24 GB at 1M (computed from the card's shapes, not yet measured).
+- The installed serving layer (0.40.6) cannot load it. 0.40.21 (2026-12-04) adds the model and the
+  Windows-on-ARM CUDA preset for this GPU generation. It was installed side by side and the server
+  was swapped. Probe: CUDA compute 12.1 detected. The bundled llama-server supports MTP drafting
+  and an image projector. Upstream llama.cpp publishes no Windows ARM64 CUDA build.
+- The stock 4-bit build is 37 GB, and the machine idles at about 24 GiB under dev load. At 64k
+  context that totals about 40 GB, which fits. At 256k it fits only with dev load trimmed. 1M is out.
+  It never fits beside a GPU media job.
+- **The pointed-at build is the wrong pick for coding here.** The full write-up and the run plan
+  live in the machine's local bench project, not in this vault.
+
+## Candidates
+
+| # | Claim (source terms) | Anchor | strip | Shape | Rule | G/R/C | Read | Outcome |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Qwen4-35B-A3B shipped 2026-12-03; the serving layer supports it from 0.40.21 with WoA CUDA for sm120 | base card; release notes "add sm120 to cuda woa preset" | nothing (dated) | currency | corroboration table | - | real | **currency**: the local server was upgraded and the machine memory updated. No application in the corpus carries the old version, so no clock moved |
+| 2 | "Est. GPU Size" leaves out the n-gram shard, which sits "in system RAM (0 MiB VRAM)"; on unified memory both come from one pool, so IQ3_XXS + Q8 table (38 GB) is the same footprint as stock Q4_K_M (37 GB) | card "Est. GPU Size = Shard 1 minus token_embd"; "memory-mapped in system RAM" | a memory-mapped table reported as zero accelerator memory still counts against a unified pool; a VRAM-sized quant tier buys nothing there | amendment (boundary) | Phase 5 | 1/0/1 | partial | **untriaged** (+1 < +3). Promoting question run: `self-hosted-residency-is-part-of-the-target` step 1 already prices residency by *total* parameters, but it frames the split as accelerator vs host and never names the unified case. Return when the bench reads peak resident for stock Q4 and arm B on this machine |
+| 3 | The serving layer reports the iGPU pool as 109.7 GiB on a 64 GB machine and derives a 262144 default window from it | serve log 2026-12-09 `total="109.7 GiB" ... default_num_ctx=262144` | a serving layer that sizes its default window from a misread unified pool loads every model at a window the machine cannot hold | catch | - | - | likely catch | **already covered**: the same technique's step 2 says "a default window chosen by the serving layer is an undeclared knob". This is a dated instance of that rule. The window is pinned in the local start script |
+| 4 | MoE memory is priced by total parameters, not active (57B on the badge) | HF size badge "57B params" | covered | catch | - | - | likely catch | **already covered**: technique step 1 |
+| 5 | A zero-alpha splice separates quantizer drift (KLD 0.065) from the edit's own drift (+0.022, -1.27% top-1) | card "Zero-abliteration control (alpha = 0.0)" | a weight edit re-quantized into a mixed-format file needs a zero-strength control, or the edit is charged with the format's error | technique? | Phase 5 | 2/2/2 | partial | **lead**: rests on the source's prose. Return when a second source uses a zero-strength control for a weight edit, or when a fleet project ships an edited-weight model |
+| 6 | Hybrid linear/sparse attention keeps long-context memory near-flat | base card layer layout | a model whose attention layers are a minority is sized by its weights, not its window | lead | table | - | thin | **lead**: computed, not measured. Return when the bench's `context` phase reads peak memory at 64k/128k/256k |
+| 7 | MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 3`) speeds decode | card usage block | dated | lead | table | - | thin | **lead**: return when arm B runs with and without `-Mtp` on the same prompts |
+| 8 | Abliteration "passed in nearly all tested cases" | card "Refusal Behavior" | nothing | lead | table | - | thin | **lead (folded into 5's return)**: no automated refusal benchmark was run. Off-goal for coding, and not tested here |
+
+Nothing reached the upper layers. No technique or amendment landed, so Phase 7.5 owes no row. The
+apply-shaped work is the local bench project, which waits for the night download (operator rule:
+multi-GB pulls only at night). The harness was validated end to end on a throwaway 0.6B model,
+since deleted. The coding tasks were checked against reference solutions (all pass) and against
+the buggy original (1/7).
+
+## Corrected premise (the reusable part)
+
+The source located something true: on a machine with tight discrete VRAM, its 2-3-bit tier plus a
+memory-mapped table is the cheapest way to hold this model. The rule it gives, "use the Q8 table
+whenever you have 32-64 GB+ system RAM", inverts on unified memory. There the table and the weights
+share one pool, the size advantage disappears, and its own control shows the build adds drift.
+Row 2 is that inversion. It is banked rather than landed only because the peak has not yet been
+measured on this machine.
+
+## Untriaged (nobody verified these; carries no judgment)
+
+| # | Row | Anchor | Why banked |
+|---|---|---|---|
+| 2 | Unified-memory boundary for `self-hosted-residency-is-part-of-the-target` | see table | score +1, under the +3 bar; measurement owed |
+
+rescan_when: n/a (not a repository). Revisit when the bench run lands (rows 2, 6, 7), or when the
+base model's official GGUF or a 0.40.2x serving release changes the 4-bit footprint.
