@@ -64,6 +64,30 @@ multi-GB pulls only at night). The harness was validated end to end on a throwaw
 since deleted. The coding tasks were checked against reference solutions (all pass) and against
 the buggy original (1/7).
 
+## Measured on the bench machine (same day, stock 4-bit, serving layer 0.40.21, window pinned 64k)
+
+The operator lifted the night rule and the pull ran in the afternoon. Numbers come from the local
+bench project; n=3 per coding cell.
+
+- **Residency.** The serving layer reported 20.7 GiB, 100% on the accelerator. Whole-machine peak
+  was 34-42 GiB from a 20.5 GiB baseline at windows up to 128k. At a 256k window the runner
+  process's working set reached **38 GB while the serving layer still reported 22 GB**: the
+  memory-mapped n-gram table is outside its residency figure. That measures row 2's boundary
+  directly (risk now 0). It is still a boundary case of an existing technique, so it stays banked
+  at +1 and is not landed.
+- **Speed.** Decode was 25-35 tok/s warm and 12-15 tok/s in the first minutes after a cold load,
+  while the table paged in. Prefill was 300-720 tok/s at a light memory baseline and **132 tok/s
+  at 256k** under memory pressure, which put the first token at 30 minutes.
+- **Coding (4 hidden-test tasks x 3).** Thinking off solved 7/12 (70/81 tests). Thinking high
+  solved 10/12 (72/81) at about 9x the tokens and 10x the wall time. Thinking off repeated one
+  edge-case error 3/3. Thinking high fixed it and introduced two new failures.
+- **Vision.** 3/3 exact in about 2 s. **Recall** 12/12 at 16k-128k, and 1/1 at 256k.
+- Row 6 resolved: memory is near-flat with the window up to 128k (+6 GiB over 16k). At 256k,
+  pressure comes from the table's pages, not the cache. Row 7 (MTP drafting) is still open.
+- Harness faults found and fixed, recorded so a later run does not repeat them. A source-text
+  ban check matched a code comment, and one run was rescored. The HTTP client aborted any response
+  whose headers took more than 300 s, which is every prefill past about 150k tokens here.
+
 ## Corrected premise (the reusable part)
 
 The source located something true: on a machine with tight discrete VRAM, its 2-3-bit tier plus a
