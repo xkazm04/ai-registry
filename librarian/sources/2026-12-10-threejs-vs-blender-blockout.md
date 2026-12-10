@@ -112,7 +112,7 @@ on Blender, as planned, at no measured cost. The saved `blender/block.py` and `s
 head start if the operator reopens previs (B1). The row's own blockers are unchanged.
 
 Review page with both arms side by side (scratch, deleted on sign-off):
-`C:\Users\kazda\AppData\Local\Temp\claude\s\894762339146\scratchpad\intake-a23gfI0mVqw\report\index.html`.
+`<scratch>/intake-a23gfI0mVqw/report/index.html`.
 
 ## Candidates
 
