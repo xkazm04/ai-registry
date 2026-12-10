@@ -48,7 +48,7 @@ it before triage instead of banking it.
 
 ## What landed
 
-Nothing in `knowledge/`. This note, its ledger lines, one `applied.md` row (experiment, not-better),
+Nothing in `knowledge/`. This note, its ledger lines, one `applied.md` row (experiment, unmeasurable after the operator's verdict),
 and two local blockouts of Halvorn shot 4 saved beside the held row
 `shift-replica-1130b-mid-stride-blockout-ad` under its item directory (`intake-a23gf-shot4/`, local,
 gitignored, not committed). No project tree changed.
@@ -85,7 +85,19 @@ Floor, both arms pass every beat check.
 | Grader: ring onsets v1 / v2 | 195 201 207 213 / 195 201 205 211 | 195 201 207 213 / 195 201 205 211 (f205 by per-frame area, below) |
 | Grader: depth change inside ground after f222 | 0 | 0 |
 
-**Verdict: not-better.** The floor held in both arms. The target did not move: wall time 1.04x and
+**Operator verdict, 2026-12-10: the stage tested cannot decide this. Verdict `unmeasurable`.** The
+operator: "They look the same, leading more into our ability to create fitting example/scenario. We cut
+the experiment phase in stage both techniques cannot find real use, ability to go further and convert in
+our stack into high quality movie/video clip is where one or another variant can be more helpful to
+provide control over content or final visual quality." So the tie below is a fact about a scenario that
+gave the two tools nothing to differ on (static proxies, keyed slabs, one locked camera), not evidence
+that they are equal. The cost numbers stand as measured. They don't decide which tool to use, because a
+grey box is never the deliverable. **Instrument that would measure it:** both plates carried through the
+H3 depth-control route to a generated clip and judged by the operator for control over the content
+(beats on frame) and final picture quality. The scenario has to be one where the tools can differ: a
+performed character, a paint-over reference rendered from the blockout, a physical effect.
+
+The pre-verdict reading, kept for the record: the floor held in both arms. The target did not move: wall time 1.04x and
 tokens 1.07x, inside noise for n=1. Blender needed fewer render rounds, while three.js renders a pass
 2-3x faster. Both seats converged on the same lens convention (36 mm gauge on the long side of 9:16,
 so 50 mm is 39.6 degrees vertical). Neither tool supplies a 9:16 convention, so each seat had to
@@ -121,7 +133,7 @@ Rule column: "Phase 5" for scored upper-layer rows, "corroboration table" for cu
 
 | # | Candidate | Anchor | Outcome | G/R/C | Rule | Prior art and reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | An agent's blockout is cheaper in a code-native scene than in a DCC tool | [00:00:31]-[00:01:02], [00:11:15]-[00:12:16] | Tested in-run, not reproduced; L1 | 2/2/2 before the test | Phase 5, then experiment | `motion-plate-library` (built previz) names no tool. Above: 1.04x time, 1.07x tokens, floor held both arms |
+| 1 | An agent's blockout is cheaper in a code-native scene than in a DCC tool | [00:00:31]-[00:01:02], [00:11:15]-[00:12:16] | Tested at the blockout stage: tie, then unmeasurable by operator verdict; L1, L3 | 2/2/2 before the test | Phase 5, then experiment | `motion-plate-library` (built previz) names no tool. Above: 1.04x time, 1.07x tokens, floor held both arms |
 | 2 | The blockout is where creative steering is cheapest; do not move on until the shots and flow are right | [00:05:07]-[00:06:39] | Already covered | - | catch | `motion-plate-library` ("with a language model driving the 3D tool, the blockout costs a prompt, not a modeling session"), `verify-cheapest-artifact-first`. Our 6-8 min per arm supports the standing sentence |
 | 3 | Five steps, each adding fidelity: shot list, grey box, references, prompt, render and fix | [00:01:02]-[00:01:33] | Already covered | - | catch | `production-pipeline-phasing`, `verify-cheapest-artifact-first` rungs |
 | 4 | Shot list with time, action and camera per beat, from a dictated brain-dump | [00:03:36]-[00:04:37] | Already covered | - | catch | `timing-plan-first`; 11-20 board-first verdict |
@@ -140,6 +152,12 @@ Rule column: "Phase 5" for scored upper-layer rows, "corroboration table" for cu
 was a run the machine could do. **fp=0.**
 
 ## Leads
+
+- **L3 (operator, 2026-12-10). Compare the tools at the clip, not at the grey box.** Return condition:
+  the Halvorn row (or another kept production) reaches its H3 stage. Run its blockout once per tool, on a
+  shot where the tools can differ (a performed character, paint-over references rendered from the clay,
+  a simulated effect). Carry both through paint-over and the depth-control render, then judge content
+  control and final quality on one page.
 
 - **L1. The blockout's cost follows how the agent reaches the scene, not which tool.** Our arms tied
   when Blender was driven as one headless script. The source's 1.7x time and 15x tokens fit an agent
