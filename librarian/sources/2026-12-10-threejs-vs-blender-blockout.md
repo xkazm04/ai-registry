@@ -172,3 +172,46 @@ was a run the machine could do. **fp=0.**
 Rows 2-10 as catches. Row 1's corpus home would need no change on this evidence: the technique names no
 tool and its "costs a prompt" sentence is supported by the measurement. Writing "the tool does not
 matter" from n=1 would be a dated fact presented as doctrine.
+
+## L3 run: shot 6 carried to the clip (run `intake-a23gf-l3`, operator go-ahead 2026-12-10)
+
+**Scenario chosen so the tools can differ:** Halvorn shot 6 "The living room". Two rigged performers from
+the CC0 animation library (her sprint, his seated idle with a slipper lift), a room assembling itself,
+35 mm at 4.2 m. Two fresh seats on one brief. Each arm's clay stills at locals 0/18/40 were painted by
+Codex image_gen with identical prompts and pinned as H3 guides, with the arm's depth plate as control at
+1.0 (ref2va int8, 4-step LoRA 0.6, er_sde/beta, 704x1280, 73 frames, seeds 7700/7701). 2,166 GPU s
+under the gravitone lease (`shift-proof/intake-a23gf-l3`), released clean.
+
+| | Blender (headless script) | three.js (headless browser) |
+| --- | --- | --- |
+| Seat | 27 min, 188k tokens, 34 tool calls, 2 rounds, 16/16 checks | 24 min, 234k tokens, 64 tool calls, 3 rounds, 15/15 checks |
+| Her stride | natural 1.55 m: enters ~f326, frame 0 empty, trailing foot cut at f336 | compressed to 0.79 m: whole in frame, a crouched slow-motion run |
+| Rig tooling | built-in IK, bone-riding props; retiming means sample-and-bake | IK, root motion and stride control hand-written; the mixer only rewrites changed bones, which caused drift on repeat poses |
+| Paint-over silhouette overlap 0 / 18 / 40 | - / 0.50 / 0.37 | 0.42 / 0.50 / 0.37 |
+| H3 takes | 551 s, 551 s; 16 and 15 held frames; change spikes at locals 21-36 | 521 s, 541 s; 5 and 10 held; spikes none and 29-32 |
+
+**What the clip stage showed that the grey box couldn't.** The tools now differ, upstream of the
+picture, in a content decision: whether to keep a natural stride or keep her whole in frame. The
+three.js seat solved it by hand and the Blender seat accepted the cut. The cost difference was on the
+token side this time (234k vs 188k, 64 vs 34 tool calls), from hand-written rig tooling.
+
+**A fault both arms share, and it outweighs the tool choice.** At f358 the blockout has her covering his
+raised slippers (camera-side pass at 1.0 m camera height). Both seats reported it, and Codex "fixed"
+it in both paint-overs by moving her clear of him (overlap 0.37). In every take, that pinned frame wins
+over the plate from local 40 on. In the Blender takes it also shows as a size jump, because her plate
+scale and the paint-over scale differ. A painted guide that departs from its plate is a known risk in
+the brief (Stage 2's outline check, unrunnable here without OpenCV). This run measured it: about 0.5
+overlap at best, even on a frame the blockout makes paintable.
+
+**Verdict: owed by the operator** (review page in scratch, `<scratch>/intake-a23gf-l3/report/index.html`).
+Director's read, opinion only: three.js holds her scale and her presence across the take, while Blender
+shows the size jump. In both, the room arrives as a morph, not flipping boards. The applied row is
+written when the pick lands.
+
+**Leads from this run.**
+- **L4. A painted guide must be checked against its own plate before it is pinned.** Measured overlap of
+  0.37-0.50 across 5 paint-overs, and the f358 departure visibly overrode the depth plate in 4 of 4
+  takes. Return condition: an outline or silhouette gate on paint-overs at a stated floor, run on the
+  Halvorn row's Stage 2.
+- **L5. Shot 6's blocking needs a change before it can be painted faithfully:** camera higher, or her
+  passing on the far side of him. That's the brief's call, recorded for the held row.
