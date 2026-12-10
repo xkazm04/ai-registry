@@ -3,7 +3,7 @@ name: intake
 description: "Mine an external source - a YouTube video, a news roundup, an article, pasted notes, a repository - for what it should change in THIS registry, and in the connected projects that consume it. Ingests the source, reads its design decisions as well as its claims, maps both against existing bundles for prior art, triages with the operator, and lands what survives corroboration - amendments for boundary cases, techniques and subjects for mechanisms, forge handoffs for systems whose architecture the corpus lacks. News sources mostly yield currency signals and leads; that is a successful run. Use when someone shares a link and asks what it means for us."
 category: ai-native
 memory: project
-version: 2.22.0
+version: 2.23.0
 tags: research, sources, memory-lane, admission-gate, render-proof, triage, currency, cross-repo, leads, apply, ab-test, parallel, reference-index, design-read, forge-handoff, directions, fleet-map, peer-study, opus-workers, decision-gate
 ---
 
@@ -1192,7 +1192,12 @@ Six rules hold without exception:
   The page closes with the decisions owed (escalations, picks) and the cleanup it unlocks. It
   is the presentation of record for a `render` verdict and for the operator's look at an
   `experiment`; `render-triage.mjs sheet` still owns blind A/B picks, and its page is linked
-  from the review page, not replaced by it. The page lives inside the run's scratch directory,
+  from the review page, not replaced by it. **Every verdict the run asks for is offered as a choice ON the
+  page (v2.23; operator rule, 2026-12-10):** radio buttons per pair or decision (each label,
+  tie, neither, skip) plus an optional comment, assembled into one line to paste back. The
+  blind sheet does this itself; the review page does it for every non-blind decision it owes.
+  A verdict request that makes the operator retype pair ids into chat is a page defect.
+  `skip` means "not judged" and counts for no arm. The page lives inside the run's scratch directory,
   so the by-run-id cleanup deletes it with everything else, and it is never committed: it
   shows a managed project's assets. Nothing in it is new evidence. Each number on it must
   already be in the source note.

@@ -3,7 +3,7 @@
  * render-triage - the operator's blind view of a render proof, and the cleanup it gates.
  *
  *   node scripts/render-triage.mjs sheet  <dir> [--allow-indistinct] [--reseal]
- *   node scripts/render-triage.mjs reveal <dir> <pairId>=<label|tie|neither> ... [--force]
+ *   node scripts/render-triage.mjs reveal <dir> <pairId>=<label|tie|neither|skip> ... [--force]
  *   node scripts/render-triage.mjs clean  <dir> [--also <path> ...] [--force]
  *
  * /intake's render proof (references/render-proof.md) renders the same brief through
@@ -30,7 +30,11 @@
  *      Each sheet carries a random id in both the page and the key so a stale tab is spotted.
  *   2. REVEALED AFTER. `reveal` takes the operator's picks by label and only then maps
  *      them to arms, writing verdict.json - the durable artifact. Renders are cheap to
- *      remake; the judgement is not.
+ *      remake; the judgement is not. The sheet carries the choices itself (operator rule,
+ *      2026-12-10): one radio row per pair (each label, tie, neither, skip) and an optional
+ *      comment, assembled live into the exact reveal argument line with a copy button, so
+ *      the operator picks on the page instead of retyping pair ids into chat. `skip` records
+ *      a pair the operator chose not to judge - it is not a tie, and it counts for no arm.
  *   3. CLEANED ONLY AFTER A VERDICT. Generated media is large and the run's disk is
  *      shared with a pagefile that generation itself grows. `clean` deletes every media
  *      file under <dir> and every --also path that carries the run id, reports the bytes,
@@ -166,6 +170,10 @@ export function sheet(dir, { allowIndistinct = false, reseal = false } = {}) {
       key.pairs[pair.id][label] = arm;
       return `<figure><figcaption>${label}</figcaption>${mediaTag(neutral)}</figure>`;
     });
+    const opts = [...order.map((_, i) => LABELS[i]), 'tie', 'neither', 'skip'];
+    const choice = `<form class="pick" data-pair="${esc(pair.id)}">`
+      + opts.map((o) => `<label><input type="radio" name="p-${esc(pair.id)}" value="${o}">${o}</label>`).join('')
+      + `<input type="text" class="note" placeholder="optional comment"></form>`;
     // The ratio travels WITH the pair, and a refused one is labelled rather than hidden.
     // The gate decides whether a pair may author a landing; it does not decide whether the
     // operator may look, and they cannot overrule a number they were never shown.
@@ -178,7 +186,7 @@ export function sheet(dir, { allowIndistinct = false, reseal = false } = {}) {
         + (why ? ' &mdash; <b>below the floor: this pair may not author a landing.</b> '
               + 'Shown so you can disagree with the measurement, not so it can be cited.' : '')
         + '</p>';
-    sections.push(`<section><h2>${esc(pair.id)}</h2><p class="brief">${esc(pair.brief || '')}</p>${band}<div class="row">${cells.join('')}</div></section>`);
+    sections.push(`<section><h2>${esc(pair.id)}</h2><p class="brief">${esc(pair.brief || '')}</p>${band}<div class="row">${cells.join('')}</div>${choice}</section>`);
   }
   const showcase = (manifest.showcase || []).map((s) => {
     const src = path.join(dir, s.file);
@@ -191,11 +199,23 @@ export function sheet(dir, { allowIndistinct = false, reseal = false } = {}) {
 <style>body{font:15px system-ui;margin:0;padding:16px;background:#111;color:#eee}h1{font-size:20px}section{margin:24px 0}
 .row{display:flex;gap:12px;flex-wrap:wrap}figure{margin:0;flex:1 1 420px}figcaption{font-weight:700;font-size:22px;margin:4px 0}
 video,img{width:100%;border-radius:6px;background:#000}.brief,.q{color:#bbb;max-width:70ch}
-.disc{color:#8a8;font-size:13px;max-width:70ch}.disc.refused{color:#d99}</style>
+.disc{color:#8a8;font-size:13px;max-width:70ch}.disc.refused{color:#d99}
+.pick{display:flex;gap:14px;align-items:center;margin:10px 0;flex-wrap:wrap}.pick label{font-size:17px;cursor:pointer}
+.pick .note{flex:1 1 260px;background:#222;color:#eee;border:1px solid #444;border-radius:4px;padding:6px}
+#out{position:sticky;bottom:0;background:#1b1b1b;border-top:1px solid #444;padding:10px;margin:24px -16px -16px}
+#out code{display:block;white-space:pre-wrap;color:#9cf;margin:6px 0}</style>
 <h1>Render triage: ${esc(manifest.run)}</h1><p class="q">${esc(manifest.question || 'Which output is better?')}</p>
-<p class="q">Arms are shuffled per pair. Answer with the letter, "tie", or "neither". Sheet ${sheetId}.</p>
+<p class="q">Arms are shuffled per pair. Pick a letter, tie, neither, or skip (not judged) under each pair; paste the line at the bottom back. Sheet ${sheetId}.</p>
 ${sections.join('\n')}
-${showcase.length ? `<h2>Context (not blind, not judged)</h2><div class="row">${showcase.join('')}</div>` : ''}`;
+${showcase.length ? `<h2>Context (not blind, not judged)</h2><div class="row">${showcase.join('')}</div>` : ''}
+<div id="out"><b>Your picks</b> <button id="cp">copy</button><code id="line"></code></div>
+<script>
+const forms=[...document.querySelectorAll('form.pick')];
+function upd(){const picks=[],notes=[];for(const f of forms){const id=f.dataset.pair,v=f.querySelector('input:checked');picks.push(id+'='+(v?v.value:'?'));const n=f.querySelector('.note').value.trim();if(n)notes.push(id+': '+n);}
+document.getElementById('line').textContent='sheet ${sheetId}\n'+picks.join(' ')+(notes.length?'\n'+notes.join('\n'):'');}
+forms.forEach(f=>f.addEventListener('input',upd));upd();
+document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(document.getElementById('line').textContent);
+</script>`;
   const leaked = leaks(html, manifest);
   if (leaked.length) fail(`sheet would reveal the arms, refusing: ${leaked.join('; ')}`);
   fs.writeFileSync(path.join(out, 'index.html'), html);
@@ -219,7 +239,7 @@ export function reveal(dir, picks, { force = false } = {}) {
   const chosen = {};
   for (const p of picks) {
     const m = /^([^=]+)=(.+)$/.exec(p);
-    if (!m) fail(`pick must be <pairId>=<label|tie|neither>, got ${p}`);
+    if (!m) fail(`pick must be <pairId>=<label|tie|neither|skip>, got ${p}`);
     if (!known.has(m[1])) fail(`pick ${p} names no pair in the manifest (pairs: ${[...known].join(', ')})`);
     if (m[1] in chosen) fail(`pair ${m[1]} is picked twice (${chosen[m[1]]} and ${m[2]}); give one pick per pair`);
     chosen[m[1]] = m[2];
@@ -228,7 +248,7 @@ export function reveal(dir, picks, { force = false } = {}) {
   for (const pair of manifest.pairs) {
     const pick = chosen[pair.id];
     if (!pick) fail(`no pick for pair ${pair.id}; every pair is decided or none is`);
-    const arm = pick === 'tie' || pick === 'neither' ? pick : key.pairs[pair.id]?.[pick];
+    const arm = ['tie', 'neither', 'skip'].includes(pick) ? pick : key.pairs[pair.id]?.[pick];
     if (!arm) fail(`pair ${pair.id}: label ${pick} is not on the sheet`);
     verdict.pairs[pair.id] = { operator: pick, arm, key: key.pairs[pair.id] };
   }

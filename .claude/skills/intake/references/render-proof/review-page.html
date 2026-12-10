@@ -4,6 +4,9 @@
   copy every shown output into report/m/, and fill one <section> per worked example.
   Static, local, relative paths, no network. Never committed; deleted with the run's scratch.
   Every number on the page must already be in the source note.
+  Decisions are CHOICES on the page (v2.23): one form.decide per decision, radios + optional
+  comment; the script assembles the answer line to paste back. Blind A/B picks stay on the
+  render-triage sheet, which carries its own radios; link it here.
   Verdict chips: pass = better / rule holds, fail = not-better, warn = evidence / escalated / unmeasurable.
 -->
 <html lang="en">
@@ -78,10 +81,32 @@
 </section>
 
 <h2>Decisions for you</h2>
-<ul>
-  <li><strong>Escalation / pick:</strong> the question, and where its evidence is above.</li>
-  <li><strong>Cleanup:</strong> on sign-off, delete <code>&lt;scratch&gt;/RUN-ID/</code>, <code>ComfyUI/output/RUN-ID/</code> and the staged inputs.</li>
-</ul>
+<p>Blind picks: <a href="../triage/index.html">render-triage sheet</a> (choices are on that page).</p>
+<form class="decide" data-id="escalation-1">
+  <p><strong>Escalation / pick:</strong> the question, and where its evidence is above.</p>
+  <label><input type="radio" name="escalation-1" value="yes"> yes</label>
+  <label><input type="radio" name="escalation-1" value="no"> no</label>
+  <label><input type="radio" name="escalation-1" value="skip"> skip</label>
+  <input type="text" class="note" placeholder="optional comment" style="width:100%;margin-top:6px">
+</form>
+<form class="decide" data-id="cleanup">
+  <p><strong>Cleanup:</strong> on sign-off, delete <code>&lt;scratch&gt;/RUN-ID/</code>, <code>ComfyUI/output/RUN-ID/</code> and the staged inputs.</p>
+  <label><input type="radio" name="cleanup" value="clean"> clean</label>
+  <label><input type="radio" name="cleanup" value="keep"> keep</label>
+</form>
+<p><strong>Your answer</strong> <button type="button" id="cp">copy</button></p>
+<pre id="line"></pre>
+<script>
+  const forms = [...document.querySelectorAll('form.decide')];
+  function upd() {
+    document.getElementById('line').textContent = forms.map(f => {
+      const v = f.querySelector('input:checked'), n = f.querySelector('.note');
+      return f.dataset.id + '=' + (v ? v.value : '?') + (n && n.value.trim() ? '  # ' + n.value.trim() : '');
+    }).join('\n');
+  }
+  forms.forEach(f => f.addEventListener('input', upd)); upd();
+  document.getElementById('cp').onclick = () => navigator.clipboard.writeText(document.getElementById('line').textContent);
+</script>
 </main>
 </body>
 </html>

@@ -155,3 +155,11 @@ test('a second sheet over a sealed key exits 2 and leaves key and page untouched
  assert.match(page,new RegExp('Sheet '+JSON.parse(key).sheet));assert.match(p2,new RegExp('Sheet '+k2.sheet));
  assert.doesNotMatch(p2,/armA|armB/);
 });
+test('the sheet carries the choices: one radio row per pair with tie, neither and skip, a comment and the reveal line',t=>{
+ const dir=fixture(t);assert.equal(run('sheet',dir).status,0);
+ const html=fs.readFileSync(path.join(dir,'triage','index.html'),'utf8');
+ for(const v of ['X','Y','tie','neither','skip'])assert.match(html,new RegExp(`name="p-shot1" value="${v}"`));
+ assert.match(html,/class="note"/);assert.match(html,/id="line"/);
+ assert.equal(run('reveal',dir,'shot1=skip').status,0);
+ assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'verdict.json'),'utf8')).pairs.shot1.arm,'skip');
+});
