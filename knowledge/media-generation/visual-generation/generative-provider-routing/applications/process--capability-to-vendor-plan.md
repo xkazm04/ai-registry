@@ -55,6 +55,22 @@ that earned the ranking is not in the release. A plan that routes "quality"
 to the local H3 row on the strength of the hosted benchmark has priced the
 wrong artifact.
 
+**Re-checked 2026-12-10, the 2K stage only.** The stage now has an open
+counterpart, though not from the model's vendor. A third party publishes "An
+open replacement for the closed H3-Regenerate-2K API". It takes "a 768P H3
+draft (1344×768, 121 frames)" to 2560×1440: a latent upscale, a partial
+re-noise (start state `(1 - 0.909375) * upscaled + 0.909375 * noise`), then
+three Euler steps at CFG 1 under one merged LoRA (a refiner, a few-step turbo
+and a sharpening adapter, rank 576). Its card times one 5 s clip at 87.26 s on
+one B200 (dense BF16, latent upscale plus refine plus decode, warm, median of
+3), and 22.45 s on its own engine and fast decoder. It follows the H3 Community
+Licence, the territory exclusion included. Whether the vendor's own stage has
+been opened was not re-checked. So "768p local ceiling" now reads *768p base,
+2K through a local refine pass whose quality on local hardware is unproven*,
+and "draft locally, finish hosted" stays the routing default until a local
+finish pass has a verdict at the final clip. Only this paragraph's facts were
+re-read, so `verified_on` and `refresh_by` do not move.
+
 ## The local video plan that survives the license check (2026-08)
 
 | Vendor row | License | 24 GB-class fit | Facts (dated) |
@@ -62,7 +78,7 @@ wrong artifact.
 | Wan 2.2 / 2.5 (Alibaba) | Apache-2.0 | yes — TI2V-5B ~10 GB fp16; 14B via fp8/offload | T2V+I2V one checkpoint, 720p24; community-cited leader for photoreal humans; ~9 min per 5 s clip on RTX 4090 (14B class) |
 | LTX-2.x (Lightricks) | permissive (LTX license) | yes — fastest of the class, ~3× faster than H3 in community tests | speed/production leader; quality trails Wan on humans |
 | HunyuanVideo 1.5 (Tencent) | community license | yes, quantized | ~280 Elo behind H3 hosted; superseded feel by 2026-08 |
-| MiniMax H3 (open weights) | **US/EU/UK/KR excluded unless separately licensed** (re-checked 2026-11-16) | marginal — pruned INT8 19.5 GB + NVFP4 encoder 14.6 GB, needs ~62 GB host RAM, 21.9 GB peak VRAM, ~300 s per 5 s 768p clip on a 4090 | best raw open-weights quality where licensed; 768p local ceiling |
+| MiniMax H3 (open weights) | **US/EU/UK/KR excluded unless separately licensed** (re-checked 2026-11-16) | marginal — pruned INT8 19.5 GB + NVFP4 encoder 14.6 GB, needs ~62 GB host RAM, 21.9 GB peak VRAM, ~300 s per 5 s 768p clip on a 4090 | best raw open-weights quality where licensed; 768p base, a third-party open 2K refine exists, unproven locally (re-checked 2026-12-10) |
 
 Hosted APIs (Veo 3.x, Kling 3.0, Sora, H3's own API at ~$0.08–0.13/s) still
 hold the quality ceiling: 2K, stronger physics, no quantization loss. The
@@ -107,3 +123,6 @@ exhaust system RAM on the smaller host class.
 - Accessed 2026-11-16, for the licence re-check only:
   https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE (Definitions 3
   and 5, Sections II, IV.1, IV.2, V.3, V.4) and https://huggingface.co/MiniMaxAI/MiniMax-H3
+- Accessed 2026-12-10, for the 2K-stage re-check only:
+  https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K (input and
+  output sizes, sampling recipe, LoRA composition, B200 timings, licence)

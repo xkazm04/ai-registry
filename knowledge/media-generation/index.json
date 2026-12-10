@@ -2721,9 +2721,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/visual-generation/generative-provider-routing/generative-provider-routing.md",
-   "digest": "sha256-b2:42c6611d20c497e1",
-   "revision": 15,
-   "changedAt": "2026-11-16",
+   "digest": "sha256-b2:7cb411f928934d96",
+   "revision": 16,
+   "changedAt": "2026-12-10",
    "techniques": [
     {
      "slug": "capability-to-vendor-plan",

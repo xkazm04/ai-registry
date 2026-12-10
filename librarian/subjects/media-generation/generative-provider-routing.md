@@ -1,8 +1,8 @@
 ---
 domain: media-generation
 subject: generative-provider-routing
-last_touched: 2026-11-16
-touched_by: deepen
+last_touched: 2026-12-10
+touched_by: shift
 dry_streak: 2
 ---
 
@@ -277,3 +277,17 @@ The wired tree was gravitone-gcloud at `fc26e172`, read-only during a scout nigh
   re-read.
 - The router's dev plan still reads `agy` first, while the operator's main image
   engine is reached by name.
+
+## 2026-12-10 - `/shift`, cluster `h3-runtime-and-two-stage-graphs`
+
+- Currency: `process--capability-to-vendor-plan` gained a 2K-stage re-check. A third-party open
+  replacement for the hosted 2K regenerate stage exists (768P draft to 2560x1440, partial re-noise,
+  three refine steps), read at its card. "768p local ceiling" became "768p base, an open 2K refine
+  exists, unproven locally". `verified_on` and `refresh_by` not moved; `refresh_by` stays past due for
+  the rest of the file.
+- Nothing landed in `resolution-as-stage-property`. Four repositories converge on a third promotion
+  route between re-render and pixel upscale: enlarge the draft, re-noise part way, re-sample only the
+  tail. Held as `draft-anchored-refine` until the held proof `shift-proof-h3-two-stage-refine` has a
+  verdict at the final clip. The home is open: an amendment to § Promotion, or a technique carrying
+  three rules (route, strength as the start noise level, reviewed channels held). See
+  [[2026-12-10-hearmeman-minimax-template]].
