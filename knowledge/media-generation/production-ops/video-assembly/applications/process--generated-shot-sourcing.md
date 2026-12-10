@@ -26,7 +26,8 @@ carrying no revision note are as of the original sheet.
 | Veo 3.1 | Google | realistic hero shots | true 4K, native 48 kHz synchronized audio; ~$0.03/s entry, up to ~$0.75/s on top tiers |
 | Kling 3.0 / Omni | Kuaishou | multi-shot sequences | up to 6 connected shots per request on a shared audio timeline; lip-sync in 5 languages; ~$0.10/s direct, ~$0.029/s (720p) via aggregators |
 | HappyHorse-1.0 | Alibaba | arena challenger | released 2026-04; top-2 on Artificial Analysis with Seedance 2.0 |
-| Wan 2.6 / 2.7 | Alibaba (open) | budget / self-host lane | ~$0.05/s native 1080p — cheapest usable class; open family |
+| Wan 2.6 / 2.7 | Alibaba (open) | budget / self-host lane | ~$0.05/s native 1080p — cheapest usable class; open family. *(2026-12: the vendor's Hugging Face org lists no weights newer than the 2.2 line, checked 2026-12-10, so "open" is unconfirmed for 2.6 / 2.7 and the self-host lane there is 2.2)* |
+| Wan 3.0 | Alibaba (no weights) | hosted long single-pass lane | *(added 2026-12-10)* vendor public beta from 2026-08-07: up to **30 s per clip**, double the prior model's 15 s, taking text, image, video and audio inputs together, plus documents and web pages. A ComfyUI partner post (2026-08-25) gives 2-30 s in one pass at 480p / 720p / 1080p, five aspect ratios, and audio generation that can be switched off, through API templates. Neither page mentions weights, and the vendor's Hugging Face org has none. Neither claims cuts inside one generation. General availability on 2026-08-24, closed weights as a stated policy, and per-second prices appear only in press summaries, none opened here |
 | Hailuo MiniMax-H3 | MiniMax | reference-conditioned shots | 2026-07; $0.13/s at 2K; reference *video* billed per second of input, reference images 5 free then $0.04 each — conditioning is now metered |
 | Runway Gen-4.5 | Runway | granular motion direction | motion brush, camera moves, reference-driven character consistency — the pro-control pick |
 | Luma Ray 3.2, Grok Imagine 1.5 | Luma / xAI | secondary options | competitive, not category leaders |
@@ -198,6 +199,9 @@ explainers are production-viable unattended.
 - https://higgsfield.ai/@joeysnoisygroup/projects/swing-and-a-miss (accessed 2026-11-06)
 - https://higgsfield.ai/creator-hub/help-center/mcp-cli/what-is-higgsfield-mcp (accessed 2026-11-06)
 - https://docs.byteplus.com/en/docs/ModelArk/2291680 (accessed 2026-11-06)
+- https://alibabacloud.com/blog/alibaba-unveils-wan3-0-with-twice-as-long-video-outputs-from-a-richer-variety-of-inputs_603439 (accessed 2026-12-10)
+- https://blog.comfy.org/p/wan-30-in-comfyui-native-30-second (accessed 2026-12-10)
+- https://huggingface.co/api/models?author=Wan-AI&sort=createdAt&direction=-1 (accessed 2026-12-10)
 - https://higgsfield.ai/genjutsu (accessed 2026-11-06)
 - https://higgsfield.ai/@joeysnoisygroup/projects/mira-and-the-dragon (accessed 2026-11-06)
 - https://higgsfield.ai/mcp (accessed 2026-11-06)

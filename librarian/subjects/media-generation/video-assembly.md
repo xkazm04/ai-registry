@@ -1,7 +1,7 @@
 ---
 subject: video-assembly
 domain: media-generation
-last_touched: 2026-11-19
+last_touched: 2026-12-10
 touched_by: shift
 dry_streak: 0
 ---
@@ -384,3 +384,8 @@ property.
 
 - `process--generated-shot-sourcing`: two dated bullets read from the local H3 node's code at one pinned commit: a start frame rides beside the references in one call, and a reference clip's soundtrack takes `<Audio 1>` and moves standalone voices up; `ref_image_size` `max` is the only route for a large still's pixels, capped at a 2,048 px short edge, with its token price. Landed in a follow-up after a sibling's claim deferred them. `verified_on` not moved.
 - Nothing landed in `generated-shot-sourcing`: the tail-frame seam residue, state written as text, and the moving reference against its tail frame wait on `shift-replica-mccc-dialogue-carry`. See [[2026-11-19-multi-clip-continuity-carry]].
+
+## 2026-12-10 - `/shift`, cluster `video-prompt-collections`
+
+- `process--generated-shot-sourcing`: a Wan 3.0 row from the vendor's beta post and a ComfyUI partner post (30 s in one pass, multimodal inputs, no weights published), and a dated note on the Wan 2.6 / 2.7 row: the vendor's Hugging Face org lists nothing past the 2.2 line, so "open" is unconfirmed there. `verified_on` not moved, because the sheet's older citations were not re-resolved.
+- Nothing landed in `generated-shot-sourcing`. The leads on per-cut screen direction and on continuity inside one generation wait on `shift-replica-vpc-seven-cut-fight`: one H3 generation against board-first per cut. See [[2026-12-10-awesome-wan-3-0-prompts]] and [[2026-12-10-awesome-hailuo-prompts]].
