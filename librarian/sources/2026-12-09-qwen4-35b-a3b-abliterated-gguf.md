@@ -55,7 +55,7 @@ download, a harness and a coding bench, and record when to use the model and whe
 | 4 | MoE memory is priced by total parameters, not active (57B on the badge) | HF size badge "57B params" | covered | catch | - | - | likely catch | **already covered**: technique step 1 |
 | 5 | A zero-alpha splice separates quantizer drift (KLD 0.065) from the edit's own drift (+0.022, -1.27% top-1) | card "Zero-abliteration control (alpha = 0.0)" | a weight edit re-quantized into a mixed-format file needs a zero-strength control, or the edit is charged with the format's error | technique? | Phase 5 | 2/2/2 | partial | **lead**: rests on the source's prose. Return when a second source uses a zero-strength control for a weight edit, or when a fleet project ships an edited-weight model |
 | 6 | Hybrid linear/sparse attention keeps long-context memory near-flat | base card layer layout | a model whose attention layers are a minority is sized by its weights, not its window | lead | table | - | thin | **lead**: computed, not measured. Return when the bench's `context` phase reads peak memory at 64k/128k/256k |
-| 7 | MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 3`) speeds decode | card usage block | dated | lead | table | - | thin | **lead**: return when arm B runs with and without `-Mtp` on the same prompts |
+| 7 | MTP drafting (`--spec-type draft-mtp --spec-draft-n-max 3`) speeds decode | card usage block | dated | lead | table | - | thin | **lead -> measured 2026-12-10**: +25-35% decode on code answers (28 -> 34-38 tok/s, draft mean length 2.3-2.9), same scores (lossless). Hung with the server's default 4 slots; works with one. A dated serving fact, so it stays a lead: no subject models speculative-decoding settings for this serving layer |
 | 8 | Abliteration "passed in nearly all tested cases" | card "Refusal Behavior" | nothing | lead | table | - | thin | **lead (folded into 5's return)**: no automated refusal benchmark was run. Off-goal for coding, and not tested here |
 
 Nothing reached the upper layers. No technique or amendment landed, so Phase 7.5 owes no row. The
@@ -88,6 +88,25 @@ bench project; n=3 per coding cell.
   ban check matched a code comment, and one run was rescored. The HTTP client aborted any response
   whose headers took more than 300 s, which is every prefill past about 150k tokens here.
 
+## Arm B measured (2026-12-10, the abliterated build through the serving layer's bundled server)
+
+- **Harness trap, recorded first.** The bundled server started by hand scans only its own folder
+  for accelerator backends; the serving layer adds the CUDA folder itself. Without it the server
+  warns `no usable GPU found`, ignores the offload flag and runs on the CPU (40 tok/s prefill,
+  15 tok/s decode). The first arm B pass measured that and was discarded: read the server log
+  for where the weights landed, not the flag that was passed.
+- **On the accelerator the abliterated build matched stock and gained nothing for coding.**
+  Thinking off solved 7/12 (67/81 tests, stock 70/81). Thinking high 3/4 at one rep. Vision 4/4
+  fields, recall 6/6 at 16k and 58k, whole-machine peak about 41.6 GiB, the same band as stock.
+  This confirms the source's own control (more drift, no coding gain) and closes row 5's coding
+  half; the refusal half (row 8) was not tested.
+- **Agentic repo task (Pi, hidden tests):** 3/3 solved, 39-45 s, never touched tests. Stock 3/3 at
+  ~20 s warm; a Haiku agent 3/3 at 18-21 s. The fixture is too easy to find a ceiling.
+- **Frame of reference.** Haiku solved the four single-shot coding tasks 12/12 (81/81 tests) at
+  4.5-25 s each.
+- The server run directly put the first token at 87 s for a 58k prompt; the serving layer took about
+  2 minutes at 60k on the stock build. The harness differs, so that is not a property of the build.
+
 ## Corrected premise (the reusable part)
 
 The source located something true: on a machine with tight discrete VRAM, its 2-3-bit tier plus a
@@ -103,5 +122,6 @@ measured on this machine.
 |---|---|---|---|
 | 2 | Unified-memory boundary for `self-hosted-residency-is-part-of-the-target` | see table | score +1, under the +3 bar; measurement owed |
 
-rescan_when: n/a (not a repository). Revisit when the bench run lands (rows 2, 6, 7), or when the
+rescan_when: n/a (not a repository). Rows 6 and 7 measured; row 2 stays banked at +1. Revisit when a second source or fleet project
+prices a memory-mapped table on unified memory, or when the
 base model's official GGUF or a 0.40.2x serving release changes the 4-bit footprint.
