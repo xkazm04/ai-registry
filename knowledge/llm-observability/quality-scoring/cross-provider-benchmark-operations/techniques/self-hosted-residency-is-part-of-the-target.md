@@ -47,6 +47,14 @@ windows are two targets.
    Where the sum of accelerator and host memory cannot hold it, the target is
    not admitted locally. That is an eligibility result, not a missing cell, and
    the scorecard says which targets were screened out and why.
+   **On unified memory the screen has one pool, not two.** Where accelerator
+   and host share the same physical memory, a weight tier sized to "fit the
+   accelerator" buys nothing if the rest of the model - a memory-mapped lookup
+   table, offloaded experts - still lives in that same pool. A low-bit build
+   advertised as needing a fraction of the accelerator memory, plus the
+   memory-mapped table it requires, can weigh the same as the plain 4-bit build:
+   measured, 38 GB against 37 GB. Price the whole file set against the one pool,
+   and compare the low-bit tier on quality alone.
 2. **Pin the window per target, in the declaration.** Load every local target
    at the window the workload needs and no larger. A default window chosen by
    the serving layer is an undeclared knob.
@@ -55,6 +63,19 @@ windows are two targets.
    into the result row beside the determinism stamp. A run whose placement
    differs from its declaration is a different target and is not compared as
    the same one.
+   Read it from where the weights landed, never from the flag you passed. Two
+   ways the reported figure lies, both measured on one machine:
+   - **A silent fall-back to the processor.** A serving binary started outside
+     its usual wrapper did not find its accelerator backend, printed one warning,
+     ignored the offload flag and ran entirely on the processor: prefill fell
+     from about 700 to 40 tokens per second and long-context cases timed out.
+     Four hours of runs measured the fallback, not the model. Grep the server
+     log for the backend it loaded before the first timed case.
+   - **Memory-mapped weights outside the residency figure.** A serving layer
+     reported 22 GB for a model whose runner process held 38 GB at a long
+     window; the difference was a memory-mapped table it does not count. On
+     unified memory, read whole-machine peak memory, not the serving layer's
+     number.
 4. **Hold co-residency fixed.** A generation pipeline, a second model or an
    embedding service that holds accelerator memory during one arm and not the
    other changes the split. Run arms against the same resident set, or unload

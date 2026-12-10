@@ -607,9 +607,9 @@
    "subcategory": null,
    "status": "reconciled",
    "file": "knowledge/llm-observability/quality-scoring/cross-provider-benchmark-operations/cross-provider-benchmark-operations.md",
-   "digest": "sha256-b2:d366b8664a88b8f0",
-   "revision": 16,
-   "changedAt": "2026-12-08",
+   "digest": "sha256-b2:f47bbda32ba255be",
+   "revision": 17,
+   "changedAt": "2026-12-10",
    "techniques": [
     {
      "slug": "async-run-queue-with-cancel",
