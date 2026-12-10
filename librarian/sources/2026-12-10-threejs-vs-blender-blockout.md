@@ -13,7 +13,7 @@ already_covered: 9
 untriaged: 1
 currency: 2
 dispatched: 0
-applied: 1
+applied: 2
 shipped: 0
 run_id: intake-a23gfI0mVqw
 siblings: 1
@@ -203,10 +203,15 @@ scale and the paint-over scale differ. A painted guide that departs from its pla
 the brief (Stage 2's outline check, unrunnable here without OpenCV). This run measured it: about 0.5
 overlap at best, even on a frame the blockout makes paintable.
 
-**Verdict: owed by the operator** (review page in scratch, `<scratch>/intake-a23gf-l3/report/index.html`).
-Director's read, opinion only: three.js holds her scale and her presence across the take, while Blender
+**Operator verdict, 2026-12-10: "Blender is slight winner".** Graded on the clips (two seeds per arm,
+side by side). The Halvorn row keeps its planned Blender blockout, and the winning shot 6 blockout
+(script, .blend, depth plate, painted frames, both takes) is saved beside the row, locally, under
+`intake-a23gf-shot6-blender/`. The win is slight, and it came despite three.js holding her scale
+better in the director's read, so the natural stride and the built-in rig tooling are the likelier
+reasons. That is an inference, not something the operator said. Director's read before the verdict,
+opinion only: three.js holds her scale and her presence across the take, while Blender
 shows the size jump. In both, the room arrives as a morph, not flipping boards. The applied row is
-written when the pick lands.
+`render`, `better` for Blender, graded by the operator.
 
 **Leads from this run.**
 - **L4. A painted guide must be checked against its own plate before it is pinned.** Measured overlap of
