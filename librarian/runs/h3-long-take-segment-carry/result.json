@@ -1,0 +1,57 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "h3-long-take-segment-carry",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-10T21:40:00Z",
+  "ended_at": "2026-12-10T23:50:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 1
+  },
+  "subjects": [
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-10",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly/guide-clip-sound-carry-replica",
+      "at": "2026-12-10",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "knowledge/media-generation/production-ops/video-assembly/techniques/continuation-level-matching.md",
+    "knowledge/media-generation/production-ops/video-assembly/video-assembly.md",
+    "knowledge/media-generation/production-ops/video-assembly/applications/process--generated-shot-sourcing.md",
+    "librarian/sources/2026-12-10-h3-master-extender.md",
+    "librarian/sources/2026-12-10-h3-long-videos-node.md",
+    "librarian/sources/2026-12-10-minimax-h3-pro-nodes.md",
+    "librarian/sources/2026-12-10-hawk-h3-director.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    "librarian/subjects/media-generation/video-assembly.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/h3-long-take-segment-carry/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "New technique continuation-level-matching (3/0/2); H3 application bullet on 17-frame encode clips. Applied: experiment, unmeasurable; gravitone builder specs a-d. Guide-clip-with-sound replica held against the 11-19 and 12-01 drops."
+}

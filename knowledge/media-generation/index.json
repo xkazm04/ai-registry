@@ -4,7 +4,7 @@
   "bundle": "media-generation",
   "source": "knowledge/media-generation/ (frontmatter only)",
   "subjects": 53,
-  "techniques": 355,
+  "techniques": 356,
   "applications": 214,
   "laws": 9,
   "categories": [
@@ -16,7 +16,7 @@
    "streaming"
   ],
   "layout": "nested",
-  "use_when_coverage": "355/355",
+  "use_when_coverage": "356/356",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -6523,8 +6523,8 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/video-assembly/video-assembly.md",
-   "digest": "sha256-b2:aae0eb554ce45c09",
-   "revision": 27,
+   "digest": "sha256-b2:9b04c3a1719b09e5",
+   "revision": 28,
    "changedAt": "2026-12-10",
    "techniques": [
     {
@@ -6540,6 +6540,23 @@
       "a mid-clip overlay lands late by a growing amount",
       "choosing between an authored-text and a spoken-text alignment",
       "placing a cue on a specific spoken word rather than on a beat boundary"
+     ]
+    },
+    {
+     "slug": "continuation-level-matching",
+     "status": "forged",
+     "laws": [
+      "unmeasured-is-not-pass",
+      "edit-do-not-regenerate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a generated continuation is cut onto the take it continues",
+      "a chain of generated takes gets darker or quieter link by link",
+      "a level step appears at a join between generated segments",
+      "choosing what a continuation's colour or gain correction is fitted against",
+      "deciding whether the next link is handed raw or graded frames",
+      "deciding whether a level step at a join is the generator's fault or the pipeline's"
      ]
     },
     {
@@ -7164,6 +7181,7 @@
     "verifiable-giveaway-draws/independent-verifier-parity",
     "verifiable-giveaway-draws/trust-anchor-outside-the-proof",
     "video-assembly/alignment-names-its-text",
+    "video-assembly/continuation-level-matching",
     "video-assembly/cut-compiled-from-source",
     "video-assembly/derived-turn-markers",
     "video-assembly/drift-correction",
@@ -7292,6 +7310,7 @@
     "review-iteration-loops/partial-regeneration-seams",
     "sound-effect-generation/layered-element-assembly",
     "streamer-in-charge-moderation/arming-as-a-logged-grant",
+    "video-assembly/continuation-level-matching",
     "video-assembly/cut-compiled-from-source",
     "video-assembly/drift-correction",
     "video-assembly/motion-plate-library",

@@ -119,6 +119,34 @@ carrying no revision note are as of the original sheet.
   with sound makes its soundtrack `<Audio 1>` and moves every standalone voice up by
   one, so a prompt that names a voice by a fixed `<Audio 1>` points at the wrong
   reference.
+- **What a reference-mode take keeps of a start frame or a carried clip (read
+  2026-12-10: ComfyUI `63be2f9` code, the consuming project's 2026-11-23/24 run
+  log, one node pack's defaults at `92fd446`).** The answer to the open question
+  in the bullet above: the reference checkpoint does follow a frame-0 guide. In
+  the consuming project's run, takes continued from the model's own take, from
+  one frame or from its last 22 frames as a clip, came back smooth 9 times out of
+  9, and the operator accepted a chained opening cut this way (the project was
+  closed on 2026-11-30 for its one-long-take aim, on character quality, not on
+  the joins). The guide comes
+  back darker in every channel: about 5.5 levels at 1280x704, at once after a
+  single frame and over the next second or two after a clip. Single-frame
+  handovers in an earlier 832x448 replica came back 1.8 to 2.7 levels under the
+  PNG they were given (six of six darker, recomputed 2026-12-10). Of a carried
+  clip only some frames survive. Compared with what was handed, frames 0 and 17
+  came back as given (1.1-1.3 mean absolute difference, level removed) and the
+  frames between were redrawn 3-6 away. The video VAE explains which:
+  `encode_temporal` cuts the frames into independent 17-frame clips
+  (`clip_length=17`), each opening on a frame that gets a latent of its own, and
+  `MiniMaxH3AddGuide` encodes a guide clip through it. So the frames on 17k (0
+  and 17 of a 22-frame clip, also 34 of a 39-frame one) are the exact ones, and
+  the project cuts a clip join on the continuation's frame 17, its previous take
+  ending five frames early. The guide clip's soundtrack is a separate input the
+  node takes and crops only to the video's remaining length. A hard latent lock
+  of frame 0 is another control again: one node pack turns it on by default for
+  the first-and-last-frame checkpoint and off for the reference checkpoint,
+  saying a locked frame can pop against frame 1 there. That is the pack's
+  statement, unmeasured here. The level repair is
+  [continuation-level-matching](../techniques/continuation-level-matching.md).
 - **What `ref_image_size` does with a large still (read 2026-11-19, same commit).**
   Both settings only scale down, to multiples of 32 px. `match` scales a reference
   image to the generation's pixel area, and `max` scales it to a 2,048 px short

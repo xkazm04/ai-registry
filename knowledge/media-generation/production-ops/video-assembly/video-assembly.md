@@ -21,6 +21,7 @@ techniques:
   - pinned-frame-notes
   - unreferenced-channels-resample
   - window-plan-validation-is-asymmetric
+  - continuation-level-matching
 ---
 
 # Video assembly
@@ -136,6 +137,14 @@ down, never the reverse (upward normalization invites limiting that cannot
 be undone); and treat the target as part of the cut's computed truth —
 "the mix is at −23.2 integrated, peaks at −1.5" is a measurement the
 assembly can state, "it sounds about right" is not.
+
+Level is also measured at every join between generated segments, in picture
+and in sound. A continuation conditioned on decoded frames tends to come back
+off-level, and a chain built from such continuations compounds it link by
+link while each seam still matches its neighbour. The repair is graded per
+frame, handed forward before the next link reads it, and checked against the
+first accepted take
+([continuation-level-matching](./techniques/continuation-level-matching.md)).
 
 ## The cut tells the truth about itself
 
