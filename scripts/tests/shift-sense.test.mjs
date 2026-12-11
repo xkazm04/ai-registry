@@ -105,6 +105,7 @@ test('parseLease: real shapes for free, held, a dead holder and an expired heart
   const held = (stale) => JSON.stringify({ holder: { tenant: 'trailer-day-run', engine: 'comfy', pid: 7 }, stale, queue: [], reclaims: 4 });
   assert.equal(parseLease(held(null)), 'trailer-day-run');
   assert.equal(parseLease(held('holder-gone')), null);
+  assert.equal(parseLease(held('pid-dead')), null); // the lease.py v1 shim's word, seen 2026-12-11 after a reboot
   assert.equal(parseLease(held('heartbeat-expired')), 'trailer-day-run');
   assert.throws(() => parseLease('{}'));
   assert.throws(() => parseLease('gpu lease: free'));

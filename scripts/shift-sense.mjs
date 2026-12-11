@@ -163,11 +163,15 @@ export function parseHistory(text) {
   return { lastEndMs, clips };
 }
 
-/** `lease.py --status --json`. A dead holder is no tenant; an expired heartbeat on a live pid still is. */
+/**
+ * `lease.py --status --json`. A dead holder is no tenant; an expired heartbeat on a live pid still is.
+ * The broker's v1 shim names a dead holder `pid-dead` (its kernel says `holder-gone`); both mean gone.
+ */
+const HOLDER_GONE = new Set(['holder-gone', 'pid-dead']);
 export function parseLease(stdout) {
   const st = JSON.parse(stdout);
   if (st === null || typeof st !== 'object' || !('holder' in st)) throw new TypeError('not a lease status');
-  if (!st.holder || st.stale === 'holder-gone') return null;
+  if (!st.holder || HOLDER_GONE.has(st.stale)) return null;
   return st.holder.tenant ?? 'unnamed tenant';
 }
 

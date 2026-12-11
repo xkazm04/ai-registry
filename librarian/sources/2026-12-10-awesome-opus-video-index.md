@@ -13,19 +13,19 @@ refs_untriaged: 16
 waves: 1
 fetches: 6
 extracted: 13
-accepted: 0
+accepted: 1
 declined: 0
-leads: 5
+leads: 3
 already_covered: 7
 untriaged: 16
 currency: 0
 dispatched: 0
 applied: 0
 shipped: 0
-held: 1
+held: 0
 run_id: shift-agent-coded-video
 siblings: 0
-rescan_when: "the spectrogram replica (shift-replica-acv-spectrogram-terrain) has its verdict; or r24 of the music-clip ad builds its visualizer on structure points; or 8 weeks elapse (2027-02-04)"
+rescan_when: "r24 of the music-clip ad, which opens on the kept spectrogram terrain, is judged; or 8 weeks elapse (2027-02-04)"
 ---
 
 # Awesome Claude 5.5 Video, mined under /shift, 2026-12-10
@@ -64,7 +64,7 @@ The bar is +3 (gain minus risk). G/R/C means gain, risk and cost.
 
 | # | Claim | G/R/C | Outcome |
 | --- | --- | --- | --- |
-| 1 | A visualizer that marks moments in the song needs the structure layer, not energy alone. Every visual event comes from the map, is listed in it, and is checked to within a frame | 1/0/S, +1 | lead (see below; the miner scored +2) |
+| 1 | A visualizer that marks moments in the song needs the structure layer, not energy alone. Every visual event comes from the map, is listed in it, and is checked to within a frame | 1/0/S, +1 | **accepted 2026-12-11** at the replica's verdict: boundary amendment on `track-map-before-treatment` (see Verdict; the miner scored +2) |
 | 2 | Give each musical element one visual job, and transform one idea across the song | - | covered: `one-function-per-visual`, `motif-establish-vary-payoff` |
 | 3 | Cuts land within a frame of the beat map | - | covered: `music-spotting-against-picture`; cuts in gravitone's shot list are on the grid by construction |
 | 4 | Every frame is a pure function of time; render headless in chunks | - | covered: `seek-stable-composition-authoring` |
@@ -72,13 +72,14 @@ The bar is +3 (gain minus risk). G/R/C means gain, risk and cost.
 | 6 | Make a low-res motion preview first | - | covered: `verify-cheapest-artifact-first` |
 | 7 | Capture by stepping a headless page and encoding with ffmpeg | - | covered: `frame-stepped-page-capture` (from the tools field only) |
 | 8 | Leave the music untouched apart from gain; about -14 LUFS, true peak under -1 dB | - | covered: `loudness-and-peak-acceptance` |
-| 9 | The track's own spectrogram as ground in depth: the bass a lit river, harmonics as ridges, each structural moment one effect | - | lead, plus one held CPU replica |
+| 9 | The track's own spectrogram as ground in depth: the bass a lit river, harmonics as ridges, each structural moment one effect | - | replicated (CPU), operator kept arm s 2026-12-11: r24 of the ad opens on it. A production choice, nothing for the corpus beyond row 1 |
 | 10 | A tape clock: world time integrates the measured playback speed, so the picture slows and freezes with tape-stops | - | lead: only for music that bends tempo, and no kept track does |
 | 11 | A poster grid over footage, with treatments travelling across the cells on the beats | - | lead: needs footage, and the ad's opening has none |
 | 12 | A community motion-style library (99 styles with sound palettes; code MIT, docs CC BY-NC 4.0) | - | lead: the operator's 12-10 template verdict stands (no edge), so nothing is argued against it |
 | 13 | Inclusion by views plus the creator's claim, model unverified | - | boundary, recorded above |
 
-Counts: 0 accepted, 5 leads, 7 covered, 1 boundary, 16 untriaged, 1 held replica row. Rows 1 and 9
+Counts at mining: 0 accepted, 5 leads, 7 covered, 1 boundary, 16 untriaged, 1 held replica row. After
+the 2026-12-11 verdict: 1 accepted (row 1), 3 leads, row 9 closed by the replica. Rows 1 and 9
 were scored under Phase 5. Rows 10-12 are leads under the corroboration table.
 
 ## Row 1, re-scored from +2 to +1
@@ -121,7 +122,7 @@ left standing:
 > drop, a stop, the point where another picture takes over) addresses those moments through the map like
 > any shot, and lists each one in the map before it is drawn.
 
-## Held: one CPU replica
+## Held: one CPU replica (judged 2026-12-11, below)
 
 `shift-replica-acv-spectrogram-terrain` (backlog, held, `render.device` "cpu", about 30 CPU minutes,
 no paid call). It remakes row 9 in Canvas 2D inside the r23 ad page, beside r23's kept visualizer b.
@@ -140,6 +141,42 @@ so that is where the arm wins or fails.
 - **A trap for the replica seat:** the ad's intro is a join (track 0-5.715 s, then track 166.766 s
   onward), so the calm window straddles it, and any track time must go through `lanes-a.json`'s mapping.
 
+## Verdict (operator, 2026-12-11)
+
+The operator's pick on the review page was Y, which `shift-review verdict` revealed as **arm s, the
+spectrogram terrain**, over arm b, the r23 visualizer kept on 2026-11-20 (`verdict.json`, pair `ad`).
+Per the row's `use`: r24 of the music-clip ad opens on s, and row 1 returns as applied evidence.
+
+What the replica made and measured (item folder, read by this lander before cleanup):
+
+- **Setup.** 490 r23 files copied, 0 sha256 mismatches; the track wav sha256 matches r23's setup.json.
+- **Structure.** gravitone's `buildStructure` ran from copies of origin/main 19c89737, sources
+  unedited. In ad time it gave points at 1.873, 7.63 (bar 88 turning active) and 11.465 s, and bars at
+  1.873 (calm), 3.796 and 5.715 (building) and 7.63 (active).
+- **Events, listed before drawing** (`events.json`): entry 1.873 (point), ghost 3.796 (bar), grid
+  5.715 (bar, at the join), fold 7.63 (bar turning active; b folds at 9.546), handover 9.552. The
+  handover kept r23's time: no exit point lay within one beat (0.479 s).
+- **Checks.** Each event is 0 one frame before its time and above 0 one frame after (`checks-s.json`
+  pass). The guard held: no random factor, no stem or instrument label, every spectral value from
+  `spectrum-a.json`. `render.mjs --check` seek-stable on both arms.
+- **Render.** 1553 frames, 51.78 s each (r23 ending x, so not the row's 1323), s at 0.050 s/frame
+  and b at 0.048; b byte-identical to the kept r23 render.
+- **Discrimination** (mean absolute 8-bit RGB difference): 0.395 over the whole ad, 1.489 over
+  0-13.39 s, 2.462 in the calm window 1.873-7.63, 0.013 after 13.39 s (encoder noise).
+- **Director's read, opinion only:** the top third is flat in the calm window, the river is invisible
+  before the band (no energy under 84 Hz), and the strip under NO VIDEO reads as a scribble. The card
+  footer still says BAND ENERGY OF THE MIX on both arms.
+
+**What landed.** The return condition's first branch, read narrowly. The operator picked the whole
+visualizer in a sighted pair, on one track; the verdict does not say the listed events were why. So
+the amendment states the boundary from the source, adds the replica as one sighted case, and says
+what it does not show. It sits after the first sentence of "When not to use it" in
+`track-map-before-treatment`, with every existing sentence left standing.
+
+**Not decided here.** Whether r24's events should keep the hand-placed handover; the footer label;
+whether the river needs a floor below 84 Hz. Those are r24's to settle. The item folder's media
+(about 263 MB on disk before cleanup) is cleaned by run id after this landing; its JSON records stay.
+
 ## Seams
 
 - **Row 1, the event list and one-frame check, is not a seam today.** The ad page lives in this
@@ -149,8 +186,8 @@ so that is where the arm wins or fails.
 
 ## Leads
 
-- Row 1: returns as described above.
-- Row 9: returns at the replica's verdict.
+- Row 1: returned 2026-12-11 and landed (Verdict, below).
+- Row 9: closed 2026-12-11 by the replica's verdict (arm s kept for r24).
 - Row 10: returns when a kept track bends tempo (a tape-stop or a slowdown).
 - Row 11: returns when an outro or an edit plays over our own film frames and wants a beat-driven
   treatment.

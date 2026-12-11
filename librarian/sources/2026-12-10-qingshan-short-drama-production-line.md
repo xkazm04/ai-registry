@@ -9,14 +9,14 @@ words: 2836
 extracted: 21
 accepted: 0
 declined: 0
-leads: 8
+leads: 7
 already_covered: 3
 untriaged: 9
 currency: 0
 dispatched: 0
 applied: 0
 shipped: 0
-held: 2
+held: 3
 fetches: 2
 run_id: short-drama-production-line
 siblings: 0
@@ -34,7 +34,9 @@ with the notice; nothing was copied.
 **Outcome.** Nothing clears +3 after the lander's re-score. Two rows are held because they are
 render-bound and their verdict has to come from the operator's sheet on our own takes: the camera-hold
 check and the face-size floor. Both have builder specs for gravitone below. The micro-expression GPU
-proof fails screening and is held as a lead for the operator. The miner's two accepts both die at the
+proof failed screening and was held as a lead for the operator; **on 2026-12-11 the operator resumed
+the micro-drama scene on the 4-clip proof in section 4**, banked as the held row
+`shift-proof-microdrama-ladder`. The miner's two accepts both die at the
 lander's read (fp=2): neither home is in `librarian-scan`'s top 15 (gain 2, not 3), and the camera
 row's evidence is weaker than reported.
 
@@ -163,7 +165,13 @@ after `run()`).
   transfer). Our failure is a slide caught by any camera number, and the operator's sheet already
   sees slides at speed.
 
-### 4. Micro-expression proof: fails screening, held as a lead for the operator
+### 4. Micro-expression proof: resumed by the operator 2026-12-11, banked as `shift-proof-microdrama-ladder`
+
+**2026-12-11:** the operator resumed the micro-drama scene (parked 11-20) on the 4-clip proof at the
+end of this section. It is the held GPU row `shift-proof-microdrama-ladder` in
+`librarian/harvest/backlog.jsonl`, with its scene written out in the row's brief. The screening
+below still stands: the floor may not clear, so the operator's pick at the final clip decides, and
+the face-crop discrimination is printed beside it, never hidden.
 
 Checked in the clone. `lines/nalu/runtime/tools/performance_timeline.py:1-32` describes the
 structure (entry state, a visible change triggered by one word, end frame), the protective ladder
@@ -176,7 +184,7 @@ source's one prompt A/B on acting found it "near-identical (the first frame domi
 
 The operator parked the micro-drama scene on 11-20 until a new micro-expression intake arrives, and
 this source is one. So the return condition is met in its own words. Whether to resume is the
-operator's call. The proposed 16-clip proof does not pass gpu-bank screening:
+operator's call (made 12-11, above). The proposed 16-clip proof does not pass gpu-bank screening:
 
 - **Use:** named, but it hangs on a parked scene. The performance clauses would change only if the
   scene resumes.
@@ -209,7 +217,7 @@ Out of scope (K018, the uploaders). Not mined. No lead filed.
 | --- | --- | --- | --- | --- |
 | 1 | A locked shot's camera is measured on the set with people masked; whole-frame fits and a 2 fps reviewer read the actor as the camera | 5/1/2, accept | G 2 (home outside top 15) +1 convergence (lab `bg.py`, independent by date) = 3; refutation struck (lab: the positive lock sentence holds); R 2 (the mask mechanism rests on source prose; our clips do not test it) +1 contested home (generated-output-grading against video-assembly) = 3; **0** | **held**, render-bound (acceptance). Returns with builder spec 2's ledger numbers against the operator's sheet |
 | 2 | Commit identity only where the face is large enough to render; below the floor carry identity on a closer shot | 3/0/2, accept | G 2 +1 convergence = 3; R 0 (both trees opened); +3 numerically | **held**, render-bound (what the generator is told). Returns with builder spec 1's face px against operator verdicts on takes on disk |
-| 3 | Emotion as entry, one change on one word, exit; protective ladder; disfluency as body; untimed prompt | lead + proof | lead | **lead for the operator** (screening above) |
+| 3 | Emotion as entry, one change on one word, exit; protective ladder; disfluency as body; untimed prompt | lead + proof | lead | **held** 2026-12-11: operator resumed the scene; 4-clip proof `shift-proof-microdrama-ladder` |
 | 4 | H3 burns the spoken line as a subtitle (12 of 49 with a text-free clause, recounted); a subtitled first frame drives it | lead | lead | lead |
 | 5 | H3 voices silent beats; write "no speech, mouth closed" per silent beat; ASR on non-dialogue units | lead | lead | lead |
 | 6 | A whole-frame stabiliser pins the actor and moves the set | folded into 1 | lead | lead (gravitone runs no stabiliser) |
@@ -233,14 +241,15 @@ Escalated, not landed: the boundary on `movement-motivation.md:75-76` (a lock se
 camera until the subject acts near the lens). G 1 +1 convergence, R 0, so +2. It is render-bound, so
 it returns with row 1.
 
-Counts: 0 accepted, 2 held, 8 leads (rows 3-9 and the escalation), 3 covered, 9 untriaged. Rows 1, 2
+Counts: 0 accepted, 2 held, 8 leads (rows 3-9 and the escalation), 3 covered, 9 untriaged; on
+2026-12-11 row 3 moved from lead to held (3 held, 7 leads). Rows 1, 2
 and 7 ran under the Phase 5 score; rows 3-6, 8 and 9 under the corroboration table.
 
 ## Leads (return conditions)
 
 | # | Lead | Return when |
 | --- | --- | --- |
-| 1 | Micro-performance structure (row 3) | the operator resumes the micro-drama scene; then the 4-clip proof above |
+| 1 | Micro-performance structure (row 3) | met 2026-12-11: the operator resumed the scene; held as `shift-proof-microdrama-ladder`, returns at its verdict |
 | 2 | Burned dialogue subtitles (row 4) | the first gravitone production with H3-voiced dialogue and `"sound": true` |
 | 3 | Self-voiced silent beats (row 5) | same |
 | 4 | Stabiliser that tracks the set and refuses an output whose set moves more (row 6) | a stabiliser enters gravitone's cut |

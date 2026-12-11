@@ -120,7 +120,16 @@ as an address is one the production cannot verify and will not reliably honour.
 ## When not to use it
 
 A loop-based visualizer that reacts to the audio frame by frame needs the energy
-layer and nothing else; drawing sections and a voice map for it is ceremony. A
+layer and nothing else; drawing sections and a voice map for it is ceremony.
+That exemption covers a visualizer that only follows the sound. One that marks
+moments in the song (a drop, a stop, the point where another picture takes over)
+addresses those moments through the map like any shot, and lists each one in the
+map before it is drawn. On a 52 s ad for one track, a visualizer built that way
+(entry, two build steps and the fold each resolved to a structure point, listed
+before drawing, checked to one frame) was picked over the kept energy-only one;
+the handover kept its hand-placed time because no exit point fell within one beat.
+That was a sighted pick of the whole visualizer, one track, one judge: it shows the
+route holds, not that the listed moments were what won. A
 video whose picture will not cut at all — one continuous take, one held image —
 needs the duration and the master, not a grid. And a track that is still being
 revised is not ready to be mapped: a map drawn against a mix that will change is
@@ -140,3 +149,8 @@ point and the novelty / homogeneity / repetition triad of structure analysis are
 training-data convergence on the music-information-retrieval literature, not
 fetched. Per-beat grids over computed grids for human-played material is
 practitioner convergence, not measured here.
+The moment-marking boundary: one creator's code-made music video and 3D scene
+prompts (kloss_xyz, read on the curator pages of github:zhuyansen/awesome-opus-5.5-video,
+2026-12-10), and this registry's sighted replica `shift-replica-acv-spectrogram-terrain`
+(operator pick 2026-12-11; events, structure points and one-frame checks in its
+result, librarian/sources/2026-12-10-awesome-opus-video-index.md).
