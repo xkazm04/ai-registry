@@ -1,0 +1,52 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "previz-blocking-to-camera",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-11T22:45:00Z",
+  "ended_at": "2026-12-11T23:59:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/cinematic-language",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/production-pipeline-phasing",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-11-bhavya-shah-dialogue-acting-previz.md",
+    "librarian/sources/2026-12-11-bhavya-shah-six-step-workflow.md",
+    "librarian/sources/2026-12-11-higgsfield-santiago-short-film.md",
+    "librarian/sources/index.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/previz-blocking-to-camera/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 landed, 2 subjects held. Blocking stills vs no-3D two-pass vs prose axis, plus line-pinned speaking business: one replica held (+1, 0). Props to the camera side +1, lead. Miner +3s struck (fp=2). Per-cut repair and seating wide wait on the seven-cut verdict."
+}
