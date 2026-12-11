@@ -38,6 +38,28 @@ where the channel exists, heavy negative blocks measurably shift composition
 and style, which is one more reason the procedure below derives a short
 contract negative instead of a folklore list.
 
+**At a guidance scale of exactly one the negative is not weak, it is
+absent.** Guidance blends the two predictions as unconditioned plus scale
+times the difference, so at one the result is the conditioned prediction
+alone and the negative contributes nothing; common runtimes then skip the
+unconditioned pass to halve the cost. A guidance-distilled model sampled at
+one by its own reference graph still shows a negative node that is wired,
+encoded and read by nothing, and it looks like the present-channel case.
+Before tuning a negative, confirm the unconditioned pass runs at all. A
+guider that takes separate scales per modality can fall back to the single
+scale when they are equal, so check the scale the sampler actually receives.
+
+**Attention-space guidance can restore a negative at scale one, and it is an
+architecture patch.** Normalized attention guidance applies the negative
+inside the attention outputs, extrapolating the positive branch away from
+it and renormalising, so it does not need the output-space guidance that
+distillation removed. It brings the second pass back, and it acts only if the
+model's own attention blocks call the hook the patch installs. A generic
+implementation attached to a model family whose blocks never call that hook
+doubles the cost and changes nothing. Read which block types call the hook
+before trusting the node, then prove it on the defect (one seed set with the
+node bypassed, one with it on) before it enters a default graph.
+
 ## Procedure
 
 1. **Derive the negative from the project's contract, not from folklore.**
@@ -65,7 +87,11 @@ contract negative instead of a folklore list.
    its effect scales with guidance, and below the low end of the scale it
    barely acts. If a heavy negative is making outputs stiff or degraded,
    lower guidance a step or cut entries; do not fight distortion with more
-   negation.
+   negation. On a guidance-distilled model sampled at exactly one this
+   step inverts: the negative is not under-weighted but unread, and raising
+   the scale is the degradation path named above. There the choices are the
+   positive exclusion clause, attention-space guidance verified for that
+   model family, or a grading step that fails the output.
 5. **Retire entries that stop earning their place.** Newer model families
    need far less negation — long boilerplate negatives on them constrain
    more than they correct. When migrating models, re-derive the negative

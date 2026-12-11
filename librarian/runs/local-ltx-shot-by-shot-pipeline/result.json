@@ -1,0 +1,62 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "local-ltx-shot-by-shot-pipeline",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-11T22:30:00Z",
+  "ended_at": "2026-12-11T23:59:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/image-prompt-composition",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/character-identity-continuity",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "knowledge/media-generation/visual-generation/image-prompt-composition/techniques/negative-prompting.md",
+    "knowledge/media-generation/visual-generation/image-prompt-composition/applications/node--negative-prompting.md",
+    "librarian/subjects/media-generation/image-prompt-composition.md",
+    "librarian/sources/2026-12-11-mickmumpitz-modular-ltx-movie.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/local-ltx-shot-by-shot-pipeline/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "1 landed: negative-prompting amendment (+3, code-verified: at guidance one the negative is unread) with application node--negative-prompting (task, unmeasurable). Held: replica shift-replica-lsbs-keepers-answer. P1 not banked. 5 leads, 19 catches, 3 gravitone specs."
+}

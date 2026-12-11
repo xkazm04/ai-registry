@@ -1,7 +1,7 @@
 ---
 subject: image-prompt-composition
 domain: media-generation
-last_touched: 2026-10-15
+last_touched: 2026-12-11
 dry_streak: 0
 ---
 
@@ -71,6 +71,11 @@ First note: [[2026-08-25-awesome-gpt-image-2]] - /intake run 11. Subject predate
 - NEW technique `default-look-attractor`: the tuned default is what every open slot and every category-quality word returns; measure it, strip the words, invert by name, one formal device, sample wide then lock, finish in post. Application: the Personas bible v2.2 style block counted against its 27 frames (21/27 warm-on-cool, 24/27 eye level, 5/5 particle magic). Unmeasurable until a keyframe round.
 - `prompt-dialect-matching` corrected: "no negative channel" stands, but exclusion *phrasing* is per model - brief-readers honour plain "no X", some video models invert negation, some expose a noun-list field.
 - `medium-vocabulary-locking`: numbers "followed loosely", re-cited; camera-register words named as an attractor hazard.
+
+## 2026-12-11 - /shift `local-ltx-shot-by-shot-pipeline` ([[2026-12-11-mickmumpitz-modular-ltx-movie]])
+
+- `negative-prompting` amended (append, +3): at a guidance scale of exactly one the negative is absent, not weak, and a node that looks wired is read by nothing; step 4's "raise the guidance a step" inverts on a distilled model sampled at one. Attention-space guidance restores a negative only if the model's blocks call the hook the patch installs. Verified by reading the installed runtime, not rendered.
+- NEW application `node--negative-prompting`: gravitone's default LTX graph samples at 1/1, so its blueprint negative is unused and its notes claim an effect; the runtime's generic attention-guidance node does not hook the LTX blocks. `applied: task`, `unmeasurable` until one same-seed pair with only the negative changed (rides on the held replica).
 
 ## Impact
 

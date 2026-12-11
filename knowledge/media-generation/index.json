@@ -5,7 +5,7 @@
   "source": "knowledge/media-generation/ (frontmatter only)",
   "subjects": 53,
   "techniques": 356,
-  "applications": 214,
+  "applications": 215,
   "laws": 9,
   "categories": [
    "narrative-craft",
@@ -3096,9 +3096,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/visual-generation/image-prompt-composition/image-prompt-composition.md",
-   "digest": "sha256-b2:d254a22feb4a9423",
-   "revision": 14,
-   "changedAt": "2026-10-15",
+   "digest": "sha256-b2:c0e915108268b7cf",
+   "revision": 15,
+   "changedAt": "2026-12-11",
    "techniques": [
     {
      "slug": "assigned-colour-roles",
@@ -3267,6 +3267,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "node",
+     "technique": "negative-prompting",
+     "file": "knowledge/media-generation/visual-generation/image-prompt-composition/applications/node--negative-prompting.md",
+     "verified_on": "2026-12-11",
+     "verified_against": "node@24"
+    },
     {
      "stack": "node",
      "technique": "prompt-dialect-matching",
