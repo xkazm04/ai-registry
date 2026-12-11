@@ -1,0 +1,52 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "fix-pass-and-take-economics",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-11T22:10:00Z",
+  "ended_at": "2026-12-11T23:40:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/review-iteration-loops",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-11-lennard-smith-bone-throne-breakdown.md",
+    "librarian/sources/2026-12-11-nora-digital-lab-the-gardener.md",
+    "librarian/sources/2026-12-11-theoretically-media-agent-film-remake.md",
+    "librarian/sources/index.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/fix-pass-and-take-economics/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 landed. Held render-bound: start frame holds the before (+3, two voices) as replica shift-replica-fpte-start-frame-before; sub-shot take mix (one voice). Close-up-harvest proof dropped (11-19 carry). 16 leads, 68 catches. Five gravitone builder specs."
+}
