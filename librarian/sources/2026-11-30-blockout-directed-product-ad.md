@@ -184,6 +184,11 @@ called the 11-17 rethink cuts "generic and blunt" and c-31 was never spiced; he 
 written or picks a spice move. (B3) The operator's frame-number notes, a gate before any H3 render,
 which needs him in session. Smaller: 9:16 kept against the plan's 16:9; ElevenLabs credits for one line.
 
+**State 2026-12-11.** Rendered on the operator's go (12-08 rewrite) and stopped at stage 4 by its own
+rule: 15/15 blockout rounds used and the clay animatic's blind read missed the old man and the joke.
+Shot 4 heel strike held at f192 (704x1280, Spearman 0.958); 16.4 of 150 GPU min. No film; nothing
+proven. The operator's watch of the partial is the verdict; details in the backlog row's `checked`.
+
 **STOPs.** S1: AddGuide plus control fails validation, drop AddGuide; the control graph itself fails,
 the row becomes a lead naming why. S2: a held or stalled run of 12 frames or more stops that section.
 S3: two rehearsal rounds per section at most; a bloom that still fades stops and reports, never patched
