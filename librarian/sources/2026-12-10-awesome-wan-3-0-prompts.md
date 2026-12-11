@@ -141,6 +141,10 @@ never an input). If direction already breaks on the frontier models, that predic
 `render.use`: gravitone productions' multi-cut action. A win for (b) gives short action sequences of up
 to about 7 cuts a one-generation route beside board-first; a loss closes the question.
 
+**State 2026-12-11.** Ran to completion: 9 clips, 24.7 of 90 GPU min, stop rule not triggered (arm B
+matched 5 and 6 of the 6 asked cut times). Nothing proven. The operator's watch is the verdict; details
+in the backlog row's `checked`.
+
 ## Builder specs
 
 None. The miner's lexical "every crossing motion states its screen direction" lint has a home in
