@@ -10,17 +10,17 @@ fetches: 0
 extracted: 21
 accepted: 0
 declined: 0
-leads: 8
+leads: 10
 already_covered: 6
 untriaged: 5
 currency: 0
-held: 2
+held: 0
 dispatched: 0
 applied: 0
 shipped: 0
 run_id: h3-runtime-and-two-stage-graphs
 siblings: 3
-rescan_when: "the held proof shift-proof-h3-two-stage-refine has a verdict (rows 1 and 2); or gravitone adopts a refine tier and a sung shot passes through it (row 3); or 8 weeks elapse (2027-02-04)"
+rescan_when: "a redesigned refine proof clears the 1.5x floor (rows 1 and 2; the 2026-12-11 pick was below it); or gravitone adopts a refine tier and a sung shot passes through it (row 3); or 8 weeks elapse (2027-02-04)"
 ---
 
 # vast-video-pipeline, mined under /shift, 2026-12-10
@@ -55,8 +55,8 @@ option. WAS keeps the first pass's sound in the latent, where the sampler re-noi
 
 | # | Claim | G/R/C | Outcome |
 | --- | --- | --- | --- |
-| 1 | A refine samples the **tail of the few-step adapter's own schedule** (100, 40, 0), not a generic denoise fraction (pika.py:35; WAS `nodes/sampling/pika_h3_flex_sampling.py`) | 3/1/2 = **+2** (G2 new technique elsewhere, +1 convergence: the 2026-11-30 pi-H3 voice and WAS are independent authors; R +1, the home is contested. Counter-voice: Mie-Tela trims a generic schedule) | **held**, under the bar. It is the proof's arm c, which measures it. See the 11-30 row below |
-| 2 | Pixel upscale, VAE re-encode, low-sigma re-sample is a promotion route; layout and motion carry, texture is redrawn, the draft's sound is kept (pika.py:180-260; WAS `nodes/latent/h3_hires_latent.py`) | merged | **held**, merged into row 1 of the Hearmeman note. The pixel route is the proof's fallback if the latent upscaler fails to load |
+| 1 | A refine samples the **tail of the few-step adapter's own schedule** (100, 40, 0), not a generic denoise fraction (pika.py:35; WAS `nodes/sampling/pika_h3_flex_sampling.py`) | 3/1/2 = **+2** (G2 new technique elsewhere, +1 convergence: the 2026-11-30 pi-H3 voice and WAS are independent authors; R +1, the home is contested. Counter-voice: Mie-Tela trims a generic schedule) | **held**, under the bar. It is the proof's arm c, which measures it. See the 11-30 row below. A lead since 2026-12-11: c was picked over b below the floor (1.45x), which measures nothing (Verdict, below) |
+| 2 | Pixel upscale, VAE re-encode, low-sigma re-sample is a promotion route; layout and motion carry, texture is redrawn, the draft's sound is kept (pika.py:180-260; WAS `nodes/latent/h3_hires_latent.py`) | merged | **held**, merged into row 1 of the Hearmeman note; a lead since 2026-12-11. The pixel route is the proof's fallback if the latent upscaler fails to load |
 | 3 | The audio held during a picture refine is a choice: silence (reference default), the draft's audio (reference option), the latent's own re-noised (WAS) | lead | into the proof (draft audio held clean). The harm of silence on a sung or spoken face is a prediction, unrendered. Return: a refine tier adopted and a sung shot passed through it |
 | 4 | The regenerate refiners expect the generator's raw native-size takes and the original prompt (CONTEXT.md:64) | lead | It is the risk the proof's arm b carries. Return: arm b's verdict |
 | 5 | A dense 2K refine of 15 s ran out of memory on 48 GB; the repo defaulted to 5 s (CONTEXT.md:29) | lead, a dated fact | it shaped the proof: one 124-frame clip, no 2K arm |
@@ -89,9 +89,21 @@ records the second voice.
 
 - WAS Node Suite's H3 set, MIT: its own intake row (row 16).
 - Audio held during a refine: a refine tier adopted and a sung shot passed through it (row 3).
-- Regenerate refiners want raw native-size takes: arm b's verdict (row 4).
+- Regenerate refiners want raw native-size takes: arm b's verdict (row 4). Arm b was not picked on 2026-12-11, but the pair was below the floor, so the row stays open.
 - 2K dense refine out of memory at 15 s: dated, bounds the refine unit (row 5).
 - Multi-task video VAE (row 10); face-realism LoRA (row 18); negative weighting (row 9); Flex canvases (row 11).
+
+## Verdict (operator, 2026-12-11)
+
+The operator's blind pick on `shift-proof-h3-two-stage-refine` (pair `c209`) was **arm c**, the Flex
+adapter on its own tail knots over the shared draft. Every pair was below the 1.5x floor on the pixel measure
+declared before rendering (a-b 1.16x, a-c 1.24x, b-c 1.45x). A finish measure picked after that (2.24x) does
+not count. A pair below the floor may not author a landing (`/intake` Phase 6b), so nothing in `knowledge/`
+changed. Numbers, GPU seconds and what would decide it: [[2026-12-10-hearmeman-minimax-template]] § Verdict.
+Here: row 1, the refine on the adapter's own tail, was arm c, and c was picked over b. That pair is pinned
+by design and reached 1.45x, below the floor, so the pick does not measure row 1. It stays at +2 and becomes
+a lead. Likewise the 2026-11-30 P-U1 row is not re-counted: it stays untriaged there, with this note's
+second voice. Row 2 is a lead with the Hearmeman row.
 
 ## Design record
 

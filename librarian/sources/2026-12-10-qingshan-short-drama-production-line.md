@@ -16,7 +16,7 @@ currency: 0
 dispatched: 0
 applied: 0
 shipped: 0
-held: 3
+held: 2
 fetches: 2
 run_id: short-drama-production-line
 siblings: 0
@@ -207,6 +207,41 @@ words. Two seeds each, 4 clips, about 20-25 GPU minutes. It would be judged at t
 face-crop discrimination printed and the countable checks (one visible change per line, no smile on
 the crack, the end state as written, no burned text).
 
+### Verdict (operator, 2026-12-11)
+
+The operator's blind picks on `shift-proof-microdrama-ladder` (`verdict.json`, key X=B, Y=A on both pairs):
+**seed 1 tie, seed 2 X, revealed as arm B**, the source's protective-to-crack structure, untimed, with no
+quoted words. Arm A was `performance-direction` as it stands.
+
+- **Discrimination: below the floor.** This is the mean absolute 8-bit difference inside a fixed box on
+  Marta's face, over all 243 frames at 832x480. Between the arms it was 22.527 at seed 1 and 24.063 at
+  seed 2. Each arm against itself across seeds gave 22.479 (A) and 18.653 (B). That is 1.133x overall
+  (1.095x and 1.17x per seed) against 1.5x. The screening above predicted it: the shared first frame
+  holds the face.
+- **Countable checks**, counted arm-blind from frames by the proof seat (`checks.json`):
+  - A visible change on line 1 and on line 2: 4 of 4.
+  - **No smile on the crack: 2 of 4** (A seed 2, B seed 1).
+  - The written end state: 3 of 4 (B seed 2 missed it).
+  - No burned text, Ilse's mouth closed, three voiced runs with the lines' pauses, and no cut: 4 of 4.
+  - Intelligibility was not evaluated: there is no local speech recogniser.
+  - The take the operator picked on seed 2 (B) failed two checks, a smile on line 2 and the end state.
+- **GPU:** 1104.06 s for the four clips (269.83-292.23 s each).
+
+**What the picks may land: nothing.** A tie on one seed and B on the other is a split. Here a split is not
+a scoped amendment either way:
+
+- The pair is below 1.5x, so under `/intake` Phase 6b it may not author a landing.
+- A tie on a pair below the precheck is not a verdict (render-proof).
+- The row's `use`, declared before the renders, sends a split or tie to "performance-direction stands".
+
+So `performance-direction` is unchanged and nothing in `knowledge/` moved. Row 3 closes as not shown, and
+the scene's next round directs faces as it does now. Neither arm failed every check, so the row's
+driven-face branch does not fire. Row 18 (the first frame dominates acting) stays untriaged. The 1.13x is
+consistent with it but does not measure it, because no arm varied the first frame. Rows 4 and 5 failed to
+appear in 4 of 4 takes: no burned text in the frames read (12 per clip, not every frame), and Ilse's mouth
+stayed closed. That is recorded against them without moving them, because their return condition is a
+production, not this proof.
+
 ### 5. Release automation
 
 Out of scope (K018, the uploaders). Not mined. No lead filed.
@@ -217,7 +252,7 @@ Out of scope (K018, the uploaders). Not mined. No lead filed.
 | --- | --- | --- | --- | --- |
 | 1 | A locked shot's camera is measured on the set with people masked; whole-frame fits and a 2 fps reviewer read the actor as the camera | 5/1/2, accept | G 2 (home outside top 15) +1 convergence (lab `bg.py`, independent by date) = 3; refutation struck (lab: the positive lock sentence holds); R 2 (the mask mechanism rests on source prose; our clips do not test it) +1 contested home (generated-output-grading against video-assembly) = 3; **0** | **held**, render-bound (acceptance). Returns with builder spec 2's ledger numbers against the operator's sheet |
 | 2 | Commit identity only where the face is large enough to render; below the floor carry identity on a closer shot | 3/0/2, accept | G 2 +1 convergence = 3; R 0 (both trees opened); +3 numerically | **held**, render-bound (what the generator is told). Returns with builder spec 1's face px against operator verdicts on takes on disk |
-| 3 | Emotion as entry, one change on one word, exit; protective ladder; disfluency as body; untimed prompt | lead + proof | lead | **held** 2026-12-11: operator resumed the scene; 4-clip proof `shift-proof-microdrama-ladder` |
+| 3 | Emotion as entry, one change on one word, exit; protective ladder; disfluency as body; untimed prompt | lead + proof | lead | **held** 2026-12-11: operator resumed the scene; 4-clip proof `shift-proof-microdrama-ladder`. **Closed as not shown** the same day: a tie and a B pick, below the floor (§ 4, Verdict) |
 | 4 | H3 burns the spoken line as a subtitle (12 of 49 with a text-free clause, recounted); a subtitled first frame drives it | lead | lead | lead |
 | 5 | H3 voices silent beats; write "no speech, mouth closed" per silent beat; ASR on non-dialogue units | lead | lead | lead |
 | 6 | A whole-frame stabiliser pins the actor and moves the set | folded into 1 | lead | lead (gravitone runs no stabiliser) |
@@ -242,14 +277,15 @@ camera until the subject acts near the lens). G 1 +1 convergence, R 0, so +2. It
 it returns with row 1.
 
 Counts: 0 accepted, 2 held, 8 leads (rows 3-9 and the escalation), 3 covered, 9 untriaged; on
-2026-12-11 row 3 moved from lead to held (3 held, 7 leads). Rows 1, 2
+2026-12-11 row 3 moved from lead to held (3 held, 7 leads), then closed as not shown at its verdict
+(2 held, 7 leads; not declined). Rows 1, 2
 and 7 ran under the Phase 5 score; rows 3-6, 8 and 9 under the corroboration table.
 
 ## Leads (return conditions)
 
 | # | Lead | Return when |
 | --- | --- | --- |
-| 1 | Micro-performance structure (row 3) | met 2026-12-11: the operator resumed the scene; held as `shift-proof-microdrama-ladder`, returns at its verdict |
+| 1 | Micro-performance structure (row 3) | closed 2026-12-11 as not shown (§ 4, Verdict). Reopens with a new micro-expression or screen-acting intake, or a face-direction pair that can clear 1.5x on the face crop |
 | 2 | Burned dialogue subtitles (row 4) | the first gravitone production with H3-voiced dialogue and `"sound": true` |
 | 3 | Self-voiced silent beats (row 5) | same |
 | 4 | Stabiliser that tracks the set and refuses an output whose set moves more (row 6) | a stabiliser enters gravitone's cut |

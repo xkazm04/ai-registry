@@ -291,3 +291,12 @@ The wired tree was gravitone-gcloud at `fc26e172`, read-only during a scout nigh
   verdict at the final clip. The home is open: an amendment to § Promotion, or a technique carrying
   three rules (route, strength as the start noise level, reviewed channels held). See
   [[2026-12-10-hearmeman-minimax-template]].
+
+## 2026-12-11 - operator verdict on `shift-proof-h3-two-stage-refine`
+
+- The blind pick was arm c, the Flex adapter on its own tail knots over a 640x352 draft enlarged x2 in
+  latent space. Every pair was below the 1.5x floor on the pixel measure declared before rendering (a-b
+  1.16x, a-c 1.24x, b-c 1.45x). A finish measure chosen afterwards (2.24x) does not count.
+- `draft-anchored-refine` is no longer held. It returns as a lead, because a pair below the floor may
+  not author a landing. `resolution-as-stage-property` is unchanged. It reopens when a redesigned proof
+  clears the floor. See [[2026-12-10-hearmeman-minimax-template]] § Verdict.

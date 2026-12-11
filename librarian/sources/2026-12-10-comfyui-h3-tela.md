@@ -10,17 +10,17 @@ fetches: 0
 extracted: 13
 accepted: 0
 declined: 0
-leads: 2
+leads: 3
 already_covered: 3
 untriaged: 6
 currency: 1
-held: 1
+held: 0
 dispatched: 0
 applied: 0
 shipped: 0
 run_id: h3-runtime-and-two-stage-graphs
 siblings: 3
-rescan_when: "a tela release reads a latent canvas, or an ARM64 tela build appears, or the held proof shift-proof-h3-two-stage-refine has a verdict; or 8 weeks elapse (2027-02-04)"
+rescan_when: "a tela release reads a latent canvas, or an ARM64 tela build appears, or a redesigned refine proof clears the 1.5x floor (the 2026-12-11 pick was below it); or 8 weeks elapse (2027-02-04)"
 ---
 
 # comfyui-h3-Tela, mined under /shift, 2026-12-10
@@ -41,7 +41,7 @@ earlier notes banked from prose (2026-11-06 lead 2, 2026-11-10 B1).
 
 | # | Claim | G/R/C | Outcome |
 | --- | --- | --- | --- |
-| 1 | Re-enter the draft's latent at partial noise; the latent fixes geometry; full noise is refused (nodes.py:255-269) | merged | **held**, merged into row 1 of the Hearmeman note. Proof input kept: the draft at 640x352, the only half scale on the 32-pixel grid that lands on 1280x704 at x2; the refine takes its geometry from the latent |
+| 1 | Re-enter the draft's latent at partial noise; the latent fixes geometry; full noise is refused (nodes.py:255-269) | merged | **held**, merged into row 1 of the Hearmeman note; a lead since 2026-12-11 (Verdict, below). Proof input kept: the draft at 640x352, the only half scale on the 32-pixel grid that lands on 1280x704 at x2; the refine takes its geometry from the latent |
 | 2 | End a self-written mp4 at the picture's duration, never at the shortest stream (backend.py:972) | 1/0/1 | untriaged as knowledge; **builder spec** for gravitone below, narrowed by the lander |
 | 3 | Frames 17k+5, latent time 5n+2, sides multiples of 32 | covered | gravitone renders 124 frames at 1280x704 |
 | 4 | Engine windowing: CFG 1.0, no keyframe lock in windowed mode, blend modes | covered as a mechanism (`step-synchronous-windows`); lead | Return: a windowed H3 sampler loads on this box's ComfyUI. Not the dropped 11-19 chained continuity: this is single-pass windowing |
@@ -78,6 +78,16 @@ The miner proposed a guard at `lib/reel/encode.ts:95`, where `muxBed` copies the
   (5.167 s). Test home: `tests/next-server/reel-film.test.ts:172`, which already calls `muxBed`. Add a case that
   re-renders the desktop film longer than its bed: before, the mix succeeds short; after, it is refused.
 - **Honest scope.** It guards a rare path, a re-render after the bed. No real bed was seen short. Size S.
+
+## Verdict (operator, 2026-12-11)
+
+The operator's blind pick on `shift-proof-h3-two-stage-refine` (pair `c209`) was **arm c**, the Flex
+adapter on its own tail knots over the shared draft. Every pair was below the 1.5x floor on the pixel measure
+declared before rendering (a-b 1.16x, a-c 1.24x, b-c 1.45x). A finish measure picked after that (2.24x) does
+not count. A pair below the floor may not author a landing (`/intake` Phase 6b), so nothing in `knowledge/`
+changed. Numbers, GPU seconds and what would decide it: [[2026-12-10-hearmeman-minimax-template]] § Verdict.
+Here: row 1 is a lead with the Hearmeman row. The source's "0.3-0.6" strength range is still unmeasured,
+since arm c started at 0.571429 and no other strength was rendered.
 
 ## Design record
 
