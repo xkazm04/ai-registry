@@ -1,0 +1,58 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "dialogue-acting-lipsync",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-11T23:40:00Z",
+  "ended_at": "2026-12-12T00:40:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 3
+  },
+  "subjects": [
+    {
+      "id": "media-generation/cinematic-language",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/music-video-production",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-11-tao-prompts-talking-ai-characters.md",
+    "librarian/sources/2026-12-11-ai-video-school-the-album.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/dialogue-acting-lipsync/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 landed, 3 held. Coverage binds lip-sync to one face: two voices, +1, held. Face re-detail from the board close-up: -1, render-bound, held. Vocal-stem sung shots: practice without comparison, -1, held (miner currency struck). Gravitone specs T1, F1, V1; no GPU rows."
+}
