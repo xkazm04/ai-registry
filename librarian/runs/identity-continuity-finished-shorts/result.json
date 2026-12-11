@@ -1,0 +1,61 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "identity-continuity-finished-shorts",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-11T22:30:00Z",
+  "ended_at": "2026-12-11T23:59:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 3
+  },
+  "subjects": [
+    {
+      "id": "media-generation/image-prompt-composition",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/cinematic-language",
+      "at": "2026-12-11",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-11-backlash-one-minute-film.md",
+    "librarian/sources/2026-12-11-theoretically-media-dragon-blue-breakdown.md",
+    "librarian/sources/2026-12-11-ai-video-school-discarded-companion.md",
+    "librarian/sources/2026-12-11-ai-video-school-jetty-tsunami.md",
+    "librarian/sources/index.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/identity-continuity-finished-shorts/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 landed, 3 held. References only for what the frame contains: +3, render-bound, replica held. Take mix, three voices: +1, CPU composite behind the seven-cut verdict. Acted control: miner +3 struck to -1 (fp=1), held on operator filming."
+}
