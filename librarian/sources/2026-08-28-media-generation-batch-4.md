@@ -197,6 +197,13 @@ attached: these were never verified.
   is measured-right about focal length; degrees of FOV are sensor-independent
   where millimetres are not, and the source got the intended geometry from
   84°/47°/18°/8°. Small amendment if it survives a controlled pair.
+  *Unmeasurable on re-verification 2026-12-12 (backlog 5-032): the claim is about what
+  the model renders, so only a seed-matched render pair can measure it, and none ran.
+  A second author's shot-prompt skill (2026-11-06 film-preproduction-chain) writes
+  every OPTICS slot as degrees of horizontal field of view with millimetres in
+  brackets. That is a second voice for the notation. It says nothing about whether
+  the model obeys it. The technique's own rule stands: a numeric token stays only
+  after a controlled pair on the target model.*
 - **Identity anchors are not only for faces** [Hppz8XfdKHY 03:51]. Any prop that
   must survive a cut needs its own sheet. Scope widening of
   `character-identity-continuity`, whose techniques all presume a performer.
