@@ -1,0 +1,67 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "h3-carry-repos-deep-resweep",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-12T01:05:00Z",
+  "ended_at": "2026-12-12T01:55:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 4
+  },
+  "subjects": [
+    {
+      "id": "media-generation/character-identity-continuity",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/multi-speaker-speech-production",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/image-prompt-composition",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-10-hawk-h3-director.md",
+    "librarian/sources/2026-12-10-h3-master-extender.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/h3-carry-repos-deep-resweep/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 landed, 4 held: GPU row shift-proof-hawk-ref-image-size (icfs K1/K7, render.use production-shots.py:91); voices on icfs, mwsf, jdmv. Four contests recorded. 361 catalogue rows in the two 12-10 notes. Specs K1, K3-K5, E1, E3. gate=skipped."
+}
