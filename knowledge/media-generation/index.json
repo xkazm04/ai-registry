@@ -6530,8 +6530,8 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/video-assembly/video-assembly.md",
-   "digest": "sha256-b2:f9f8115dbc7985b4",
-   "revision": 29,
+   "digest": "sha256-b2:bd7dfe13bf6563aa",
+   "revision": 30,
    "changedAt": "2026-12-12",
    "techniques": [
     {
