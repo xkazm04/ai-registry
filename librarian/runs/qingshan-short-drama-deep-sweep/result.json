@@ -1,0 +1,50 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "qingshan-short-drama-deep-sweep",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-12T02:00:00Z",
+  "ended_at": "2026-12-12T04:30:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/image-prompt-composition",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-12-qingshan-short-drama-deep-sweep.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/qingshan-short-drama-deep-sweep/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 landed, 2 held: entry-state start keyframe and room authority by shot size added as voices to held replicas (fpte start frame, icfs shot reference subset). One repo, 11 rows, one voice. Comedy played straight +2, lead. Gravitone specs S1-S7; no GPU rows."
+}
