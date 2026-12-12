@@ -6,7 +6,9 @@ technique: probe-design
 status: forged
 laws: [gate-sees-target]
 shared_with: []
-use_when: [deciding whether a check observes the target or a proxy, timed-out probes leave orphaned children behind, deciding if a probe may change anything, a worker has no port or request surface to probe]
+applied: experiment
+ab_verdict: better
+use_when: [deciding whether a check observes the target or a proxy, timed-out probes leave orphaned children behind, deciding if a probe may change anything, a worker has no port or request surface to probe, a resource preflight or admission gate reads CPU and memory for a workload that runs in a VM or container]
 ---
 
 # Probe design
@@ -30,6 +32,7 @@ to catch:
 | port accepts connection | service completes the protocol | listener up, backend down behind it |
 | config value is set | configured thing responds | value points at something dead, moved, or misspelled |
 | version file says N | running thing reports N | upgrade written to disk but old instance still live |
+| memory and core count read where the probe runs | room in the place the workload will run | a VM, a container limit or a CPU quota sits between the two |
 
 The honest probe performs the **smallest real interaction the verdict
 requires**: execute the tool and parse its self-report; complete the
@@ -41,6 +44,32 @@ performance, a different discipline; health asks only *does it work at all*.
 Depth is a dial, and the check names its setting: existence → executes →
 answers correctly → answers within tolerance. A probe that stops at a
 shallower depth than its verdict claims is proxy-checking with extra steps.
+
+### A resource reading belongs to a vantage
+
+A check that asks "is there room for this workload" reads a number from
+one layer, and three layers can each give a different answer: the host,
+a VM the runtime runs in, and a resource limit applied to the process
+group inside it. Each standard reader answers for one specific layer,
+and often not the one the name suggests:
+
+- **A VM answers for itself.** A check run inside a VM reports the VM's
+  memory, not the host's. A preflight that runs inside the runtime is
+  right to do so, because the VM's memory is the room the workload gets.
+  The host's figure is the proxy.
+- **A container limit is not visible in the usual readers.** Inside a
+  memory or CPU-quota limit, the memory table and the plain core count
+  still report the whole VM or host. Only the limit's own files, and the
+  process's CPU affinity when cores are pinned, show the real room. A
+  preflight that reads the memory table approves a workload many times
+  too large, and the kernel kills it partway through the run.
+
+So the check reads from the place the workload will run, takes the
+smallest of the layers it can see (total memory against the memory
+limit, core count against affinity and against quota divided by period),
+and names the layer each figure came from. With no limit set, every
+reader agrees. Any disagreement between readers means a limit is in
+place, and the check should report that.
 
 ## Timeout discipline
 

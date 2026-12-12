@@ -1,8 +1,8 @@
 ---
 subject: health-checks
 domain: software-engineering
-last_touched: 2026-09-04
-touched_by: intake
+last_touched: 2026-12-12
+touched_by: harvest
 dry_streak: 0
 ---
 
@@ -102,3 +102,15 @@ retire 1, a 95% false-deletion rate, and it would take out the best-maintained
 sources first because bot defence correlates with being a serious publisher.
 
 `dry_streak` reset: this subject last landed 2026-09-03 and landed again here.
+
+## 2026-12-12 - `/harvest backlog` 7-004a ([[2026-09-02-sentry-self-hosted]] untriaged #7)
+
+`probe-design` gained a proxy row and "A resource reading belongs to a vantage". Measured
+by experiment (CPU only, no product code changed). The fleet's Linux vitals reader was run from
+three layers: the host (64 GB, 20 cores), the VM (32,020 MB, 20 cores), and a scope inside the
+VM with MemoryMax=2G, CPUQuota=200% and two pinned cores. In the scope the memory table still
+read 32,020 MB, 16 times the limit, and the plain core count read 20 against a quota of 2. Only
+the limit files (memory.max, cpu.max) and the affinity (2) showed the real room. Positive
+control: a 3 GB allocation in the scope was killed. Floor held: with no limit set, every reader
+agreed. **Correction to the source row:** it said a container "reports its own CPU and RAM".
+That holds for a VM. For a container limit it is false, and that is the half that hurts.

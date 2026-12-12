@@ -18643,9 +18643,9 @@
    "subcategory": "service-operations",
    "status": "reconciled",
    "file": "knowledge/software-engineering/operations/service-operations/health-checks/health-checks.md",
-   "digest": "sha256-b2:9254e4fb7feef6b1",
-   "revision": 11,
-   "changedAt": "2026-09-04",
+   "digest": "sha256-b2:bab9480e026b3980",
+   "revision": 12,
+   "changedAt": "2026-12-12",
    "techniques": [
     {
      "slug": "check-scheduling",
@@ -18699,7 +18699,8 @@
       "deciding whether a check observes the target or a proxy",
       "timed-out probes leave orphaned children behind",
       "deciding if a probe may change anything",
-      "a worker has no port or request surface to probe"
+      "a worker has no port or request surface to probe",
+      "a resource preflight or admission gate reads CPU and memory for a workload that runs in a VM or container"
      ]
     },
     {
