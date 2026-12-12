@@ -4,7 +4,7 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2031,
+  "techniques": 2032,
   "applications": 1529,
   "laws": 16,
   "categories": [
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2031/2031",
+  "use_when_coverage": "2032/2032",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -39444,9 +39444,9 @@
    "subcategory": "build-and-release",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/build-and-release/test-harness/test-harness.md",
-   "digest": "sha256-b2:ad1c0335a879c4d3",
-   "revision": 35,
-   "changedAt": "2026-12-08",
+   "digest": "sha256-b2:b55e728cee6f20fc",
+   "revision": 36,
+   "changedAt": "2026-12-12",
    "techniques": [
     {
      "slug": "a-test-helper-is-a-fork-of-the-driver",
@@ -39866,6 +39866,23 @@
       "deciding which tests share a machine",
       "a green badge hides tiers that never ran",
       "discovered files never report results"
+     ]
+    },
+    {
+     "slug": "the-off-state-is-pinned-twice",
+     "status": "forged",
+     "laws": [
+      "absent-guard-is-loud",
+      "failure-not-empty-success",
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a step rewrites data the operator owns and someone asks whether it should be on by default",
+      "a tool's default invocation writes and an unrecognised flag falls through to it",
+      "writing the test that pins a refusal or an off switch",
+      "a refusal test asserts only the exit code and the message",
+      "a pass-through test asserts only that nothing changed"
      ]
     },
     {
@@ -44472,6 +44489,7 @@
     "test-harness/proved-off-the-path",
     "test-harness/recorded-interaction-fixtures",
     "test-harness/suite-partitioning",
+    "test-harness/the-off-state-is-pinned-twice",
     "test-harness/unreached-decisions-pin-nothing",
     "test-harness/verification-inherits-driver-reach",
     "test-harness/viable-rate-belongs-to-the-target",
@@ -45138,6 +45156,7 @@
     "test-harness/negative-control-tests",
     "test-harness/pin-the-call-not-the-name",
     "test-harness/platform-quirk-absorption",
+    "test-harness/the-off-state-is-pinned-twice",
     "test-harness/unreached-decisions-pin-nothing",
     "test-input-generation/exhaustive-when-bounded",
     "test-input-generation/field-captured-operation-traces",
@@ -48214,6 +48233,7 @@
     "test-harness/approval-snapshots-with-guarded-update",
     "test-harness/capture-contract",
     "test-harness/recorded-interaction-fixtures",
+    "test-harness/the-off-state-is-pinned-twice",
     "tool-result-economy/escape-hatch-usage-as-the-safety-metric",
     "tracing/cross-boundary-propagation",
     "trust-base/verdict-pins-its-checker",

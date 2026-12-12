@@ -1,7 +1,7 @@
 ---
 subject: test-harness
 domain: software-engineering
-last_touched: 2026-12-08
+last_touched: 2026-12-12
 dry_streak: 0
 ---
 
@@ -375,3 +375,14 @@ Two small edits. `mutation-lane-with-a-triaged-baseline` counts a hang as detect
 leaves hangs out of its score. They answer different questions (would the suite notice, against what can one comparison
 see), and each now says so in prose. The yoagent application names the sharding flag its spread depends on. Its
 `verified_on` did not move, because only the workflow was re-read.
+
+## 2026-12-12 - `/harvest backlog` 9-077 ([[2026-08-31-omniroute]] untriaged row 2)
+
+New technique `the-off-state-is-pinned-twice`. Measured by experiment on three real refusal tests in
+this registry's own scripts (build-fleet-map, fleet-use-when, converge). Each suite was cut into
+declared-outcome-only, untouched-only and both, then run against two seeded regressions:
+mutate-then-refuse, and a silent exit 0. All nine versions were green on unmutated code. Declared-only
+caught 3 of 6 (only the silent ones), untouched-only caught 3 of 6 (only mutate-then-refuse), and both
+caught 6 of 6. The default-off half rests on those same three incidents, which reached a mutating
+default through an unrecognised argument. One repair made the mode explicit; the two generators kept
+write-by-default and now refuse unknown arguments. The technique names both repairs.

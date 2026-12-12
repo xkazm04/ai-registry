@@ -210,7 +210,7 @@ Extracted and mapped, never picked. Recorded so a later run does not re-derive t
 | Claim | Anchor |
 | --- | --- |
 | Guardrail chain is fail-open; a throwing guardrail is recorded and skipped, blocking is explicit (`block: true`) never accidental | `docs/security/GUARDRAILS.md` |
-| Payload-mutating middleware defaults OFF because the operator owns the data; a regression test asserts both the definition default and behavioural pass-through | `AGENTS.md` Hard Rule #20 |
+| Payload-mutating middleware defaults OFF because the operator owns the data; a regression test asserts both the definition default and behavioural pass-through | `AGENTS.md` Hard Rule #20; landed 2026-12-12 as backlog 9-077 (test-harness/the-off-state-is-pinned-twice, experiment, better) |
 | Gate-exception allowlist entries must name consumer, rationale and a linked issue; malformed entries fail closed; exceptions cannot suppress a deleted test or an added `.skip` | `docs/architecture/QUALITY_GATES.md` |
 | New gates ship advisory-then-blocking with a named calibration window and a retained artifact | `docs/architecture/QUALITY_GATES.md`, "Forgotten sibling tests" |
 | Engine role is two orthogonal axes (lifecycle × selection); conflating "embedded service" and "routing backend" into one list is the named mistake | `docs/architecture/ROUTER_BACKENDS.md` |

@@ -33,6 +33,7 @@ techniques:
   - proved-off-the-path
   - viable-rate-belongs-to-the-target
   - capture-contract
+  - the-off-state-is-pinned-twice
 ---
 
 # Test harness architecture
@@ -427,3 +428,7 @@ a soak run misunderstands both; the design of these lanes is
 - [proved-off-the-path](./techniques/proved-off-the-path.md) - a suite that composes
   its own path proves that composition: the twin of a model-run procedure, the guard
   only a test wires in, walking calls from the entry point, and the three repairs.
+- [the-off-state-is-pinned-twice](./techniques/the-off-state-is-pinned-twice.md) - a step
+  that rewrites what the operator owns runs only when named, an unknown argument never
+  falls through to a writing default, and the off state is pinned by the declared outcome
+  and by untouched data together, because each alone passes half the regressions.
