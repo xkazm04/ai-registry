@@ -231,7 +231,10 @@ play — so applying the technique as written would have made this tree worse. S
   — and *"Claude cannot watch the footage. It's making these suggestions based
   purely on transcribed dialogue"* [00:13:04]. Every downstream judgment inherits
   that proxy's blind spots and nothing says so. The promoting read found `voice-io`
-  and `mcp-tools` both adjacent, neither owning it.
+  and `mcp-tools` both adjacent, neither owning it. *Covered 2026-12-12 as backlog
+  5-018:* `retrieval/evidence-class-picks-the-track` (landed the same day from
+  backlog 1-042) now states it. An answer from a track of another class is unread,
+  is recorded with the track that would answer it, and keeps per-question provenance.
 - **Row 5.** Capability reconstitution: agent downloads an external binary, reads
   the data the API would not give it, writes back through an exposed call
   [00:03:55]. The creators note it is *slower* than the manual path it replaces —
