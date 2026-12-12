@@ -4,7 +4,7 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2032,
+  "techniques": 2033,
   "applications": 1529,
   "laws": 16,
   "categories": [
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2032/2032",
+  "use_when_coverage": "2033/2033",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -33239,9 +33239,9 @@
    "subcategory": "prompt-and-context",
    "status": "reconciled",
    "file": "knowledge/software-engineering/llm-agent/prompt-and-context/retrieval/retrieval.md",
-   "digest": "sha256-b2:a49d27f889212d3f",
-   "revision": 19,
-   "changedAt": "2026-10-15",
+   "digest": "sha256-b2:8e066b7bfa9df581",
+   "revision": 20,
+   "changedAt": "2026-12-12",
    "techniques": [
     {
      "slug": "chunking-and-indexing",
@@ -33272,6 +33272,24 @@
       "choosing between backfill and lazy migration",
       "deciding what ingest does when the embedder is missing",
       "one embedding helper serves both queries and documents for a model trained with separate roles"
+     ]
+    },
+    {
+     "slug": "evidence-class-picks-the-track",
+     "status": "forged",
+     "laws": [
+      "unknown-is-not-a-value",
+      "failure-not-empty-success",
+      "silent-state-is-ungoverned"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "one recording can be read as a transcript",
+      "an audio track or sampled frames at very different costs",
+      "an agent answers questions about a video from its captions alone",
+      "deciding when to pay for the denser read of an artifact",
+      "a cheap read returned a plausible answer to a question about what was shown or heard",
+      "a source note says nothing on screen was seen and still states what a clip did"
      ]
     },
     {
@@ -45035,6 +45053,7 @@
     "repo-manifest-standard/pointers-not-embeds",
     "repo-manifest-standard/version-gate-precedes-schema-gate",
     "retrieval/embedding-lifecycle",
+    "retrieval/evidence-class-picks-the-track",
     "retrieval/padded-slots-are-misses",
     "retrieval/relationship-proximity-lane",
     "retrieval/relevance-floors",
@@ -46110,6 +46129,7 @@
     "remote-capability-probing/verdict-basis-tagging",
     "remote-capability-probing/verified-behaviour-ledger",
     "repo-manifest-standard/version-gate-precedes-schema-gate",
+    "retrieval/evidence-class-picks-the-track",
     "retrieval/named-period-vote",
     "retrieval/query-decomposition-before-the-lanes",
     "retrieval/second-pass-rescoring",
@@ -48333,6 +48353,7 @@
     "proof-carrying-agent-actions/claims-never-decide",
     "quality-gates/prose-rule-drift",
     "quorum-and-recovery-procedures/single-node-recovery-resize",
+    "retrieval/evidence-class-picks-the-track",
     "retrieval/query-decomposition-before-the-lanes",
     "retry-backoff/wrapper-option-names-its-half",
     "session-continuation/compaction-checkpoint",

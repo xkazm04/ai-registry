@@ -6,6 +6,7 @@ status: reconciled
 techniques:
   - retrieval-triggering
   - query-decomposition-before-the-lanes
+  - evidence-class-picks-the-track
   - chunking-and-indexing
   - embedding-lifecycle
   - hybrid-lane-fusion
@@ -219,6 +220,10 @@ memory subject demands when it labels recalled beliefs before injection.
   — abstraction tiers, tier-to-lane policy instead of a caller's mode flag,
   the empty-versus-absent decomposition, caching, and the undecomposed
   baseline as a first-class mode.
+- [evidence-class-picks-the-track](./techniques/evidence-class-picks-the-track.md)
+  — one recording read as transcript, audio or frames: the question's evidence
+  class picks the track before any read, a cheap answer to another class is
+  unread, and a timeline gap is the only failure a cheap track can show.
 - [chunking-and-indexing](./techniques/chunking-and-indexing.md) — boundaries by
   structure, content-hash identity, idempotent re-ingest, index maintenance
   and drift repair.

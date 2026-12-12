@@ -1,7 +1,7 @@
 ---
 domain: software-engineering
 subject: retrieval
-last_touched: 2026-10-15
+last_touched: 2026-12-12
 touched_by: intake
 dry_streak: 0
 ---
@@ -287,3 +287,17 @@ published recall figure (`retrieval-evaluation`).
 ### 2026-10-15 - intake coding_agent_session_search (run dle-004-1015, series DLE-004)
 
 Catches, recorded as applications: `rust--retrieval-evaluation--cass.md` (counter-example: CI qrels are single invented tokens, recall 1.0 by construction, no should-be-empty stratum; the manual bake-off peaked at NDCG@10 0.118 against its own 0.25 floor) and `rust--ranking-budgets--cass.md` (packs admit on the measured rendered output; search still sums per-hit sizes and calls its budget soft). Lead banked in the source note: sealed embedding generations behind an epoch compare-and-swap pointer, designed but refused by the source's own loader.
+
+## 2026-12-12 - `/harvest backlog` 1-042 ([[2026-09-04-agentic-video-understanding]] untriaged row 3)
+
+New technique `evidence-class-picks-the-track`. The row's rule split. Reading the cheapest track first held:
+no question the transcript could answer needed a denser read. Escalating on failure did not. Across three real
+source notes that read a video, it climbed on 1 of 6 questions whose evidence lived in frames or audio, and
+that one was an uncaptioned span. In the other five the transcript returned a plausible answer: a paraphrase
+of an on-screen prompt, an inferred speaker, a "no music" instruction where the audio carried a music bed.
+None of those registered as a failure. Measured by simulation, with target and floor written first. Routing
+by evidence class handled 6 of 6 and spent no dense read on the three transcript-class questions. Reading
+every track also handled 6 of 6, but spent the dense read on all three. Only one note had actually read
+frames and audio, and there both dense reads changed the answer. Follow-up: the ingest tool keeps neither
+the recording's duration nor the span its captions cover, so a machine cannot see even the timeline-gap
+failure.

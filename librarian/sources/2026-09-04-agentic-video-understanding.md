@@ -126,7 +126,7 @@ Nobody verified these. They are not declines and carry no judgment.
 | # | Candidate | Anchor | Nearest prior art |
 | --- | --- | --- | --- |
 | 2 | An efficiency mode's saving is paid on the latency axis: TTFT rises on short inputs from the loop's own reasoning, so the mode has a *duration* precondition stated as a number ("under 5 minutes — use static processing") | docs, processing-modes section | `llm-agent/orchestration/model-routing` |
-| 3 | One artifact can carry several parallel signal tracks at different token densities (frames, audio, transcript over one timeline); route the query to the cheapest track that can answer it and escalate on failure | "across visual frames, audio, and transcripts" | `llm-agent/prompt-and-context/retrieval` |
+| 3 | One artifact can carry several parallel signal tracks at different token densities (frames, audio, transcript over one timeline); route the query to the cheapest track that can answer it and escalate on failure | "across visual frames, audio, and transcripts" | `llm-agent/prompt-and-context/retrieval`; landed 2026-12-12 as backlog 1-042 (retrieval/evidence-class-picks-the-track, simulation, better: the cheapest-track half held, the escalate-on-failure half did not, and the residual landed) |
 | 4 | An expensive-mode switch is a property of the **input part**, not the request — so one request can mix modes per part, and its cost is not characterized by a single mode | `"processing": "agentic"` on the video part; docs confirm per-part with a multi-video example | `llm-agent/orchestration/model-routing` (`consumer-overrides`) |
 
 Row 3 was my only `partial` read at triage. Under the unattended rule I would
