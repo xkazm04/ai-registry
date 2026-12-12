@@ -4319,8 +4319,8 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/music-video-production/music-video-production.md",
-   "digest": "sha256-b2:c735d4d7b6832598",
-   "revision": 4,
+   "digest": "sha256-b2:f0243e697cb2d977",
+   "revision": 5,
    "changedAt": "2026-12-12",
    "techniques": [
     {

@@ -97,6 +97,17 @@ spectrum, not in its prompt or its level; the master is muxed afterwards, so wha
 model hears changes only the picture. Read motion as well as the mouth on such a
 shot, because the slice may drive more than the mouth.
 
+A third pipeline on the same model family takes the voice out by separation instead
+of filtering: every shot where nobody sings is handed the instrumental stem, chosen per
+shot in the shot list, across two released four-minute videos and a third cut made
+with no singer at all. It met the failure the same way: under the full mix three
+children mouthed one sung line in unison on every take, and rewriting the shot as
+flat, frozen speech left the mouth shapes unchanged at the same timestamps. That is
+practice and an observation rather than a count, so the low-pass stays the one
+measured removal. What the two removals keep differs: a low-pass keeps the kick and
+the bass under the picture, a stem keeps the whole arrangement, so which one leaves
+the body moving on the beat is still to be read.
+
 The film arrives in segments because the song is longer than the clip cap. The
 segments are cut on phrase boundaries from the map, with handles, and each carries
 its master-clock offset as data, so reassembly is arithmetic rather than judgement

@@ -30,6 +30,10 @@ shot sourcing belong to their own subjects.
 - Golden path amended (append to "Sync is a claim", +3): a non-singing face handed the full mix mouths it, and the fix is the audio's spectrum, not the prompt or the level. Two pipelines on one reference-conditioned model family measured the mouthing this subject's own render did not see (one repository: an instrumental shot at -15.2 dB against a sung -16.8 dB, viewer-reported; rewording reduced it, -60 dB did not still it. Our lab: mouth open 43-49 % under the full mix, 0 % low-passed at 220 Hz). The remedy is one measurement and says so. The stem question for sung shots stays open as written. Applied as task: builder spec G5 in the note (a `voiced: false` low-pass field in gravitone's shot runner); the held replica carries the control.
 - Held: one 60-90 s replica of the source's method on the Unlatched track (`shift-replica-jdmv-unlatched-storms-method`), with single-variable arms for the slice starting at the first word, low-passed non-singing slices, a cropped still against framing words, gaze against glance, exclusion wording on an empty set, and a cause-and-effect beat in one shot or three.
 
+## 2026-12-12 - /shift `local-h3-pipelines-markgill-michaelweber` ([[2026-12-12-markgill-ai-music-video-pipeline]])
+
+- A third voice on the non-singing paragraph (appended under it, no rule changed): a CC0 pipeline on the same model family hands every shot where nobody sings the instrumental stem, per shot in its shot list, across two released videos and one no-singer cut, after a full mix made three faces mouth one line in unison and a frozen-speech rewrite changed nothing. Practice and an observation, not a count, so the low-pass stays the one measured removal; the stem-versus-low-pass difference (whole arrangement against kick and bass) is the open part. Arm A2 of `shift-replica-jdmv-unlatched-storms-method` gains a stem leg (vocal separated with the separator already on disk) to read it.
+
 ## Open leads (banked, with return conditions)
 
 - `performer-stem-conditioning` - withdrawn after one render pair (n=1, no seed control; operator picked the

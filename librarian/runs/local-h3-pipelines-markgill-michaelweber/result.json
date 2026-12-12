@@ -1,0 +1,78 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "local-h3-pipelines-markgill-michaelweber",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-12T00:35:00Z",
+  "ended_at": "2026-12-12T02:20:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 1,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 4
+  },
+  "subjects": [
+    {
+      "id": "media-generation/music-video-production",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/multi-speaker-speech-production",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/image-prompt-composition",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/character-identity-continuity",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "knowledge/media-generation/production-ops/music-video-production/music-video-production.md",
+    "librarian/subjects/media-generation/music-video-production.md",
+    "librarian/sources/2026-12-12-markgill-ai-music-video-pipeline.md",
+    "librarian/sources/2026-12-12-michaelweber-short-film-pipeline-skill.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/local-h3-pipelines-markgill-michaelweber/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Two repositories, 542 catalogue rows, two notes. Nothing new at +3; a third voice appended to the non-singing paragraph (task, unmeasurable). Held: a new speech-markup replica, jdmv arm A2 widened, voices on two replicas. 17 gravitone specs. gate=skipped."
+}
