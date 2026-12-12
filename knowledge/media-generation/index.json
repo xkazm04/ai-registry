@@ -4,9 +4,9 @@
   "bundle": "media-generation",
   "source": "knowledge/media-generation/ (frontmatter only)",
   "subjects": 53,
-  "techniques": 356,
+  "techniques": 357,
   "applications": 215,
-  "laws": 9,
+  "laws": 10,
   "categories": [
    "narrative-craft",
    "research-grounding",
@@ -16,7 +16,7 @@
    "streaming"
   ],
   "layout": "nested",
-  "use_when_coverage": "356/356",
+  "use_when_coverage": "357/357",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -957,8 +957,8 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/visual-generation/cinematic-language/cinematic-language.md",
-   "digest": "sha256-b2:ca829ca7267ec37c",
-   "revision": 12,
+   "digest": "sha256-b2:de8a67c2691cd130",
+   "revision": 13,
    "changedAt": "2026-12-12",
    "techniques": [
     {
@@ -6530,9 +6530,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/video-assembly/video-assembly.md",
-   "digest": "sha256-b2:9b04c3a1719b09e5",
-   "revision": 28,
-   "changedAt": "2026-12-10",
+   "digest": "sha256-b2:f9f8115dbc7985b4",
+   "revision": 29,
+   "changedAt": "2026-12-12",
    "techniques": [
     {
      "slug": "alignment-names-its-text",
@@ -6647,6 +6647,22 @@
       "minting a series of keyframes or end-frame anchors for a multi-shot sequence",
       "choosing the length of a bridge or of a backward or end-anchored extension",
       "a clip pinned at both ends holds still and then snaps to its last frame"
+     ]
+    },
+    {
+     "slug": "join-measured-against-its-parts",
+     "status": "forged",
+     "laws": [
+      "acknowledgement-is-not-observation",
+      "unmeasured-is-not-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "joining generated clips, takes or segments into one file",
+      "a joined cut is shorter or longer than its parts, or plays at the wrong pitch",
+      "choosing between copying streams into one container and decoding and encoding once",
+      "a regenerated span is spliced back into a kept clip",
+      "a length check on a joined file passes and someone still sees a freeze, a size jump or a voice in the wrong key"
      ]
     },
     {
@@ -7192,6 +7208,7 @@
     "video-assembly/cut-compiled-from-source",
     "video-assembly/derived-turn-markers",
     "video-assembly/drift-correction",
+    "video-assembly/join-measured-against-its-parts",
     "video-assembly/seek-stable-composition-authoring",
     "video-assembly/silent-defects-get-a-code-or-an-error",
     "video-assembly/verify-cheapest-artifact-first",
@@ -7562,6 +7579,12 @@
     "video-assembly/silent-defects-get-a-code-or-an-error",
     "video-assembly/storyboard-grid-conditioning",
     "video-assembly/verify-cheapest-artifact-first"
+   ]
+  },
+  "acknowledgement-is-not-observation": {
+   "statement": "A system that drives another system learns what it asked for from the reply and what happened only by looking. A success code, a dispatched command, a recorded intent or a ledger entry says the request was accepted; it does not say the source is gone, the setting is applied, the action landed on the right account or the frame reads on air. Every claim about the far side's state is made from a read-back of that state - the peer's inventory, the platform's echo of the account, the rendered program picture - and until that read exists the state is unknown, not the requested value. The naive reading treats the absence of an error as the presence of the effect, and the symptom is a tool whose records and whose audience disagree.",
+   "techniques": [
+    "video-assembly/join-measured-against-its-parts"
    ]
   }
  }

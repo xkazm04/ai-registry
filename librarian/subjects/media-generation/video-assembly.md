@@ -1,7 +1,7 @@
 ---
 subject: video-assembly
 domain: media-generation
-last_touched: 2026-12-10
+last_touched: 2026-12-12
 touched_by: shift
 dry_streak: 0
 ---
@@ -396,3 +396,8 @@ property.
 - This answers the 2026-08-26 open lead above ("the measurement is a comparison against the origin, not against the neighbour") with a chain long enough to show it, on level rather than identity. `generated-shot-sourcing` is untouched; the technique says that a pinned reference does not stop a per-link level bias.
 - `process--generated-shot-sourcing`: a dated bullet answering the 11-19 bullet's "unmeasured": the reference checkpoint follows a frame-0 guide; only frames on 17k of a carried clip come back as handed, because the video VAE encodes independent 17-frame clips. `verified_on` not moved.
 - Held: the replica of a three-segment dialogue carry on the Front Row Job (operator drops of 11-19 and 12-01, quest closed 11-30). See [[2026-12-10-h3-master-extender]], [[2026-12-10-h3-long-videos-node]], [[2026-12-10-minimax-h3-pro-nodes]], [[2026-12-10-hawk-h3-director]].
+
+## 2026-12-12 - /shift `qa-audit-and-segment-retake` ([[2026-12-12-kewang0622-ai-film]], [[2026-12-12-wind-comic]])
+
+- New technique `join-measured-against-its-parts` (+3: a new technique, two independent repositories, both opened at the cited lines). A copy join writes every part under the first part's stream description and exits cleanly: a codec mix lost about a quarter of a film (120 s to 91.5 s), and an audio-rate mix played an 880 Hz patch near 958 Hz and grew an 8.000 s shot to 8.086 s. The method: probe every part before choosing the joiner, decode and encode once when anything differs, and count decoded frames and per-stream lengths against the parts afterwards, because a container reports its longest stream and a frame-rate filter pads a short part with a frozen frame. A person still watches the seams at speed; the count covers bookkeeping, not seams.
+- Applied as experiment, better, on our own clips (CPU only): a copy join of one 32 kHz and two 48 kHz takes exited 0 with 222 of 222 frames and an audio track of 13.86 s against 9.25 s of picture; the decode-once join matched the parts exactly; a same-route control matched within one frame. A picture-only copy join of two sizes had the right length and 56 frames at an undeclared size. Survey: 0 of 535 clips on disk have a container longer than their picture by a frame, so gravitone's container probe in the music-clip assembler does not bite today; our routes do differ in audio rate (64 clips at 32 kHz, 343 at 48 kHz). Builder specs W-A8 and W-S1 in the notes.

@@ -74,6 +74,24 @@ neither.
   where the audience must scan the frame themselves.
 - Explicit refusal is a directive that works: "one continuous shot,
   locked horizon, no cuts" suppresses drift and invented edits.
+- A locked camera is a still camera, not a still picture. Naming the lock
+  stops the camera from drifting, but the model also reads it as "nothing
+  in the frame needs to move". The take comes back as a photograph with a
+  slow zoom, or one in which only a mouth moves. So every locked shot names
+  what moves in the world and which way it goes: haze through a beam, light
+  crossing a wall, weather, cloth, water, machinery, reflections. The
+  subject's action gets its own line. Never carry a calming sentence ("slow,
+  small movement") as boilerplate, and never write a motion line that lists
+  what stays still. A shot plan can lint this before render: warn when the
+  camera is locked and nothing is named as moving. Two sources reached this
+  rule without seeing each other. One was a short-film practitioner who
+  wrote it after paying for still takes. The other was a music-clip lab: one
+  of its films went static because every prompt carried a locked camera and
+  "slow, small amplitude". Writing the action per shot instead gave the
+  written action in 5 of 5 shots. An earlier film's close-ups were noted as
+  "slow or no movement" because their motion lines described what stays
+  still. Whether named world motion also cuts the held frames a locked take
+  can show has not been measured.
 
 ## When the camera is an input, the prose stops describing it
 

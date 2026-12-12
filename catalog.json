@@ -1332,10 +1332,10 @@
       "profile": "rkb/0.1",
       "purity": "media",
       "subjects": 53,
-      "techniques": 356,
+      "techniques": 357,
       "applications": 215,
-      "files": 629,
-      "contentHash": "sha256-b2:c0bb2a7935203084"
+      "files": 630,
+      "contentHash": "sha256-b2:5b47767a734948fa"
     },
     {
       "name": "recruiting",

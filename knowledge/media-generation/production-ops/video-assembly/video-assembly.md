@@ -22,6 +22,7 @@ techniques:
   - unreferenced-channels-resample
   - window-plan-validation-is-asymmetric
   - continuation-level-matching
+  - join-measured-against-its-parts
 ---
 
 # Video assembly
@@ -168,6 +169,12 @@ the cut a nicer picture and a worse document. The standard is the opposite:
   window would receive zero frames is refused. Trimming to fit turns the
   first into the second
   ([window-plan-validation-is-asymmetric](./techniques/window-plan-validation-is-asymmetric.md)).
+- **A join is counted, not trusted.** Copying clips into one file exits
+  cleanly on parts it mishandles: a codec mix lost a quarter of a film, and an
+  audio rate mix played a patch in the wrong key. The joined file's decoded
+  frames and stream lengths are measured against the parts, and a person
+  still watches the seams at speed
+  ([join-measured-against-its-parts](./techniques/join-measured-against-its-parts.md)).
 - **No dead controls, no phantom capability.** A retry button with no
   engine behind it, a "preview plays the cut" sentence with no player in
   the build — these are claims the assembly cannot back, and they go. What
