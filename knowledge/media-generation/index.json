@@ -957,9 +957,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/visual-generation/cinematic-language/cinematic-language.md",
-   "digest": "sha256-b2:b0a6b6d577cdcffc",
-   "revision": 11,
-   "changedAt": "2026-10-15",
+   "digest": "sha256-b2:ca829ca7267ec37c",
+   "revision": 12,
+   "changedAt": "2026-12-12",
    "techniques": [
     {
      "slug": "camera-position-semantics",
@@ -4319,9 +4319,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/music-video-production/music-video-production.md",
-   "digest": "sha256-b2:4aacc28b09844571",
-   "revision": 3,
-   "changedAt": "2026-12-11",
+   "digest": "sha256-b2:c735d4d7b6832598",
+   "revision": 4,
+   "changedAt": "2026-12-12",
    "techniques": [
     {
      "slug": "coverage-across-the-phrase",

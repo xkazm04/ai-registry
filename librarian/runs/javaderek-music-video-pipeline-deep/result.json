@@ -1,0 +1,71 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "javaderek-music-video-pipeline-deep",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-11T22:40:00Z",
+  "ended_at": "2026-12-12T00:27:45Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 2,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 2
+  },
+  "subjects": [
+    {
+      "id": "media-generation/cinematic-language",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/music-video-production",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/character-identity-continuity",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/frame-direction",
+      "at": "2026-12-12",
+      "engine": "shift",
+      "outcome": "held",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "knowledge/media-generation/visual-generation/cinematic-language/techniques/camera-position-semantics.md",
+    "knowledge/media-generation/production-ops/music-video-production/music-video-production.md",
+    "librarian/subjects/media-generation/cinematic-language.md",
+    "librarian/subjects/media-generation/music-video-production.md",
+    "librarian/sources/2026-12-12-javaderek-music-video-pipeline.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    "librarian/harvest/backlog.jsonl",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/runs/javaderek-music-video-pipeline-deep/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Deep sweep of one repository (7 scoped rows, 781 catalogue rows, one voice). Two amendments at +3 in task mode, unmeasurable. Held: one GPU replica on the Unlatched track (identity and frame-direction arms). 24 leads, 10 gravitone builder specs. gate=skipped."
+}

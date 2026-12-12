@@ -97,6 +97,25 @@ per beat, not sprinkled.
   an action wide returns a static silhouette.
 - Write the stance in film vocabulary the model knows: "low-angle medium
   close-up", "overhead god's-eye view", "over-the-shoulder favoring her".
+- **When a video shot starts from a still, set its size in the still, not
+  in the words.** Two pipelines on one audio-driven video model family
+  measured this from opposite sides. In one, 39 sung shots whose camera
+  clause asked for close or medium close delivered a largest face of 0 %
+  to 36 % of the frame, and two shots that both read "close on her face"
+  came back at about 1 % and 5 %. A speaker's start still re-drawn from a
+  close-up sentence came back waist-up (115 px of face against the 210 px
+  the shot needed); the same still cropped and enlarged to head and
+  shoulders held that size and brought the lips into sync on three takes
+  of four. In the other, a new framing asked for in words over a
+  character sheet and a wide room picture invented a different room four
+  times of four, while a frame of a kept take, or a 2x to 4x crop of one
+  scaled back to render size, held room and framing in 19 of 23 shots.
+  So crop the still to the size the beat needs and let the ladder's names
+  describe what the still already shows. Keep some of the set in the
+  crop: from a head-and-shoulders still or a crop with almost no room,
+  both pipelines saw the camera pull back and invent surroundings (four
+  of four each). One held it with a short framing sentence whose subject
+  is the person, the other by leaving furniture in the crop.
 
 ## Failure modes
 

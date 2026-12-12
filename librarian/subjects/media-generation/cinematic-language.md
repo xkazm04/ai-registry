@@ -1,7 +1,7 @@
 ---
 subject: cinematic-language
 domain: media-generation
-last_touched: 2026-10-15
+last_touched: 2026-12-12
 dry_streak: 0
 ---
 
@@ -82,3 +82,7 @@ intent; this amendment is the performer channel between them and names both in p
 ## 2026-10-15 - /deepen media-generation
 
 - `lens-effect-language`: "measurably do not honor the numbers" softened to "followed loosely at best", with the evidence listed (bundle probes, a 2025 photographic-control benchmark, a camera-setting study, one vendor's "interpreted loosely"); vendors still write mm and film stocks as register signals. Counter-evidence lane: the claim held in direction, over-stated in degree. No controlled public test of mm/f-stop on current video models exists - the operator's own measurement may be the best evidence; publish it with seeds and n if it is ever re-run.
+
+## 2026-12-12 - /shift `javaderek-music-video-pipeline-deep` ([[2026-12-12-javaderek-music-video-pipeline]])
+
+- `camera-position-semantics` amended (append, +3): when a video shot starts from a still, its size is set by the still's pixels, not by the ladder's words. One repository on an audio-driven model family (39 sung shots asked close or medium close: largest face 0-36 % of frame; a still re-drawn from a close sentence came back at 115 px, the cropped still at 210 px held and synced) and our own lab on the same family (words for a new framing invented a room 4 of 4; crops of kept takes held room and framing 19 of 23) reached it independently. Boundary kept with it: from a tight still both saw the camera pull back (4 of 4 each). Evidence read in the clone and in the lab's lessons, not re-rendered. Applied as task: builder spec G7 in the note (measure the face in the start still before render in gravitone's shot runners and refuse one under the shot's size); unmeasurable until the held replica renders its sung close-ups.

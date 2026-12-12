@@ -81,6 +81,22 @@ the two in mouth close-ups. That is a direction, not a rule, so the corpus does 
 yet carry a technique for it. Until it does, keep the per-voice activity map anyway,
 because the seams and the cut points read it whatever the generator is handed.
 
+A shot where nobody should be singing asks the opposite question, and there two
+pipelines on one reference-conditioned model family have since measured what the
+render above did not see: a face mouthing an instrumental bed under the full mix. In
+one, an instrumental shot handed the mix at a sung shot's level (-15.2 dB mean against
+-16.8 dB) was reported by a viewer as mouthing words; in the other, a face toward the
+lens had its mouth open in 43-49 % of sampled frames. The prompt did not settle it:
+rewording the instrumental clause reduced the mouthing and could not remove it. Level
+did not settle it either: with the slice turned down by 60 dB one mouth moved slightly
+more than before while its whole frame held steady, and another lost about as much
+motion as its whole frame did, which is a quieter shot and not a stilled mouth. What
+removed it, in the one measurement made so far, was the slice low-passed at 220 Hz,
+below the voice band: the mouth open in 0 % of samples. So a non-singing shot's mouth is fixed in the audio's
+spectrum, not in its prompt or its level; the master is muxed afterwards, so what the
+model hears changes only the picture. Read motion as well as the mouth on such a
+shot, because the slice may drive more than the mouth.
+
 The film arrives in segments because the song is longer than the clip cap. The
 segments are cut on phrase boundaries from the map, with handles, and each carries
 its master-clock offset as data, so reassembly is arithmetic rather than judgement
