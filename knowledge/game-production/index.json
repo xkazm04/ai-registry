@@ -4,8 +4,8 @@
   "bundle": "game-production",
   "source": "knowledge/game-production/ (frontmatter only)",
   "subjects": 95,
-  "techniques": 645,
-  "applications": 400,
+  "techniques": 647,
+  "applications": 402,
   "laws": 16,
   "categories": [
    "systems-canon",
@@ -20,7 +20,7 @@
    "narrative-and-dialogue"
   ],
   "layout": "nested",
-  "use_when_coverage": "645/645",
+  "use_when_coverage": "647/647",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -4801,9 +4801,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/gameplay-runtime-patterns/gameplay-runtime-patterns.md",
-   "digest": "sha256-b2:6f5073170d022010",
-   "revision": 2,
-   "changedAt": "2026-11-30",
+   "digest": "sha256-b2:352dee13cc94219d",
+   "revision": 3,
+   "changedAt": "2026-12-19",
    "techniques": [
     {
      "slug": "activity-bubble-tiers-with-ordered-partition",
@@ -4881,6 +4881,21 @@
      ]
     },
     {
+     "slug": "one-result-per-playable-attempt",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "structural-proof-is-never-sufficient"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "embedding a minigame or boss encounter in a campaign",
+      "a retry pays twice or brings back the old result screen",
+      "a callback can cancel a mission during its final tick",
+      "switching playable modes in one process"
+     ]
+    },
+    {
      "slug": "pattern-selection-by-force-present",
      "status": "forged",
      "laws": [
@@ -4926,6 +4941,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "gdscript",
+     "technique": "one-result-per-playable-attempt",
+     "file": "knowledge/game-production/engine-integration/gameplay-runtime-patterns/applications/gdscript--one-result-per-playable-attempt.md",
+     "verified_on": "2026-12-19",
+     "verified_against": "gdscript@4.7.2"
+    },
     {
      "stack": "gdscript",
      "technique": "update-order-and-frame-coherence",
@@ -10309,9 +10331,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/runtime-observation-evidence.md",
-   "digest": "sha256-b2:6f066b903ec8b2a3",
-   "revision": 5,
-   "changedAt": "2026-11-30",
+   "digest": "sha256-b2:32f20477a1a3adde",
+   "revision": 6,
+   "changedAt": "2026-12-19",
    "techniques": [
     {
      "slug": "behavioural-discriminators-over-symbolic-pass",
@@ -10388,6 +10410,22 @@
      ]
     },
     {
+     "slug": "pairing-gameplay-capture-with-live-timing",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "a-verdict-is-bound-to-its-content",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "publishing gameplay footage beside a live frame rate",
+      "comparing a promotional capture to playable graphics",
+      "a fixed rate movie looks smooth while play stutters",
+      "matching a benchmark route to a scripted recording"
+     ]
+    },
+    {
      "slug": "processor-time-watchdog-blame",
      "status": "forged",
      "laws": [
@@ -10452,6 +10490,13 @@
      "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/applications/node--evidence-from-a-still-tree.md",
      "verified_on": "2026-11-30",
      "verified_against": "node@24"
+    },
+    {
+     "stack": "node",
+     "technique": "pairing-gameplay-capture-with-live-timing",
+     "file": "knowledge/game-production/engine-integration/runtime-observation-evidence/applications/node--pairing-gameplay-capture-with-live-timing.md",
+     "verified_on": "2026-12-19",
+     "verified_against": "node@24.22.1"
     },
     {
      "stack": "node",
@@ -13418,6 +13463,7 @@
     "runtime-observation-evidence/behavioural-discriminators-over-symbolic-pass",
     "runtime-observation-evidence/deterministic-headless-timestep",
     "runtime-observation-evidence/evidence-from-a-still-tree",
+    "runtime-observation-evidence/pairing-gameplay-capture-with-live-timing",
     "runtime-observation-evidence/processor-time-watchdog-blame",
     "runtime-observation-evidence/tiers-of-truth",
     "runtime-observation-evidence/unverifiable-is-not-fail",
@@ -13552,6 +13598,7 @@
     "game-economy-tuning/source-drain-converter-trader-vocabulary",
     "gameplay-runtime-patterns/activity-bubble-tiers-with-ordered-partition",
     "gameplay-runtime-patterns/data-driven-type-objects-over-subclass-growth",
+    "gameplay-runtime-patterns/one-result-per-playable-attempt",
     "gameplay-runtime-patterns/update-order-and-frame-coherence",
     "generated-asset-world-scale/import-scale-derivation",
     "generated-asset-world-scale/nominal-extent-only-where-honest",
@@ -13882,6 +13929,7 @@
     "runtime-observation-evidence/behavioural-discriminators-over-symbolic-pass",
     "runtime-observation-evidence/bounded-evidence-with-provenance",
     "runtime-observation-evidence/deterministic-headless-timestep",
+    "runtime-observation-evidence/pairing-gameplay-capture-with-live-timing",
     "runtime-observation-evidence/processor-time-watchdog-blame",
     "seated-in-world-reading/angular-legibility-floor",
     "seated-in-world-reading/one-reading-depth-in-the-comfort-zone",
@@ -14067,6 +14115,7 @@
     "game-economy-tuning/progression-curve-shape-tests",
     "game-economy-tuning/structural-economy-simulation-before-numbers",
     "gameplay-runtime-patterns/event-dispatch-versus-direct-call",
+    "gameplay-runtime-patterns/one-result-per-playable-attempt",
     "gameplay-runtime-patterns/pattern-selection-by-force-present",
     "generated-asset-world-scale/reference-skeleton-size-check",
     "generated-mesh-acceptance/posed-see-through-render",
@@ -14343,6 +14392,7 @@
     "reference-parity-gating/defect-cap-bounded-to-its-reach",
     "runtime-observation-evidence/bounded-evidence-with-provenance",
     "runtime-observation-evidence/evidence-from-a-still-tree",
+    "runtime-observation-evidence/pairing-gameplay-capture-with-live-timing",
     "runtime-observation-evidence/unverifiable-is-not-fail",
     "ship-pipeline-gating/shipped-media-provenance-ledger",
     "ship-pipeline-gating/validator-log-classification",

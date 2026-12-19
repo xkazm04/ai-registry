@@ -8,6 +8,7 @@ techniques:
   - tiers-of-truth
   - behavioural-discriminators-over-symbolic-pass
   - deterministic-headless-timestep
+  - pairing-gameplay-capture-with-live-timing
   - observation-spine-contract
   - bounded-evidence-with-provenance
   - unverifiable-is-not-fail
@@ -165,6 +166,13 @@ that used its limit ran away and is the content's failure; a call over the limit
 wall time was starved, is counted, and a run starved past a cap is re-run and then reported
 as could-not-run — never blamed on the content, and never handed to an automated author as
 something to fix ([processor-time-watchdog-blame](./techniques/processor-time-watchdog-blame.md)).
+
+A recorded run and a live run can share the same decisions while showing
+different pictures and taking different amounts of real time. Before putting
+a live frame rate beside gameplay footage, [pair the runs by their simulation
+events](./techniques/pairing-gameplay-capture-with-live-timing.md) and state
+which rendering settings produced each. The recorded frame number alone
+cannot identify a stall in a different run.
 
 ## Three outcomes, not two
 

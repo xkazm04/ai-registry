@@ -8,6 +8,7 @@ techniques:
   - pattern-selection-by-force-present
   - update-order-and-frame-coherence
   - event-dispatch-versus-direct-call
+  - one-result-per-playable-attempt
   - data-driven-type-objects-over-subclass-growth
   - allocation-discipline-in-the-hot-path
   - spatial-partitioning-threshold
@@ -143,6 +144,13 @@ network model, for a regression that must fail the same way twice — has to be 
 clock and free of unseeded randomness in its update path, or its output is an anecdote.
 `update-order-and-frame-coherence` develops the phases, the drain, and the reproducibility
 conditions.
+
+A less obvious ordering problem appears when a mission can return to a host.
+The listener for a score can abandon the attempt, retry the same mission and
+start a new scene before the scoring call returns. The returning call still
+knows the right mission name. It has lost the right to open a result screen.
+[One result per playable attempt](./techniques/one-result-per-playable-attempt.md)
+shows which state must survive that call and which state belongs to the new scene.
 
 ## Growth: does the variation live in the data or in the conduct?
 
