@@ -133,7 +133,8 @@
     },
     "gtai": {
       "checkouts": {
-        "Wolf": "kiro/gtai"
+        "Wolf": "kiro/gtai",
+        "Lynx": "kiro/rtai"
       }
     },
     "third-life": {
