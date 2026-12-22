@@ -4,7 +4,7 @@
   "bundle": "media-generation",
   "source": "knowledge/media-generation/ (frontmatter only)",
   "subjects": 53,
-  "techniques": 357,
+  "techniques": 359,
   "applications": 215,
   "laws": 10,
   "categories": [
@@ -16,7 +16,7 @@
    "streaming"
   ],
   "layout": "nested",
-  "use_when_coverage": "357/357",
+  "use_when_coverage": "359/359",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -3743,9 +3743,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/live-system-demo-film/live-system-demo-film.md",
-   "digest": "sha256-b2:62c6f36e20d2efbd",
-   "revision": 4,
-   "changedAt": "2026-11-18",
+   "digest": "sha256-b2:7285713af4fb546d",
+   "revision": 5,
+   "changedAt": "2026-12-22",
    "techniques": [
     {
      "slug": "audio-first-beat-pacing",
@@ -3760,6 +3760,22 @@
       "deciding how long a beat's picture should hold",
       "a demo film runs longer or shorter than its voice track",
       "choosing between an estimated and a measured clip length"
+     ]
+    },
+    {
+     "slug": "cold-read-of-the-cut",
+     "status": "forged",
+     "laws": [
+      "output-never-outruns-evidence",
+      "unmeasured-is-not-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a film cut is ready and its makers have seen it too often",
+      "choosing what to ask a test viewer",
+      "a film passed review and the client rejected it",
+      "checking whether narration claims more than the product does",
+      "a fact check passes while a sentence still overclaims"
      ]
     },
     {
@@ -3835,6 +3851,22 @@
       "recording a desktop application that cannot be recorded from inside a page",
       "driving a native shell through its debugging channel while the screen is grabbed",
       "the picture and the driver run on two clocks that drift apart"
+     ]
+    },
+    {
+     "slug": "presentation-before-proof",
+     "status": "forged",
+     "laws": [
+      "output-never-outruns-evidence",
+      "cost-per-usable-output"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "writing the script of a demo film for judges or buyers",
+      "a film proves one thing well and nobody can say what the product is",
+      "choosing which capability a product film leads with",
+      "a capture zooms into close-ups to make a point",
+      "a feature list needs a story to hang on"
      ]
     },
     {
@@ -7147,6 +7179,7 @@
     "live-safety-rails/detector-biased-to-false-positive",
     "live-safety-rails/no-crowd-action",
     "live-system-demo-film/audio-first-beat-pacing",
+    "live-system-demo-film/cold-read-of-the-cut",
     "live-system-demo-film/figures-lifted-with-declared-fallback",
     "live-system-demo-film/frame-stepped-page-capture",
     "live-system-demo-film/native-window-grab-with-measured-clock",
@@ -7242,6 +7275,7 @@
     "live-response-latency-budgeting/latency-class-per-role",
     "live-system-demo-film/music-bed-sized-to-the-finished-cut",
     "live-system-demo-film/narrator-chosen-by-audition",
+    "live-system-demo-film/presentation-before-proof",
     "live-system-demo-film/prototype-the-cut-from-stills-and-a-dry-walk",
     "live-system-demo-film/retake-without-an-edit-session",
     "multi-speaker-speech-production/line-addressed-re-render",
@@ -7402,11 +7436,13 @@
     "generative-provider-routing/extraction-model-bake-off",
     "giveaway-legal-guardrails/platform-non-sponsorship-disclaimer",
     "live-safety-rails/real-people-boundary",
+    "live-system-demo-film/cold-read-of-the-cut",
     "live-system-demo-film/figures-lifted-with-declared-fallback",
     "live-system-demo-film/frame-stepped-page-capture",
     "live-system-demo-film/music-bed-sized-to-the-finished-cut",
     "live-system-demo-film/narrator-chosen-by-audition",
     "live-system-demo-film/native-window-grab-with-measured-clock",
+    "live-system-demo-film/presentation-before-proof",
     "live-system-demo-film/prototype-the-cut-from-stills-and-a-dry-walk",
     "live-system-demo-film/recorder-owned-overlay",
     "live-system-demo-film/recording-that-asserts-its-claims",

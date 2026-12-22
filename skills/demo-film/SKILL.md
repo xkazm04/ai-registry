@@ -3,7 +3,7 @@ name: demo-film
 description: Make a voice-first demo film or product video of a working app, compiled by Remotion from one film script - real app footage on one lane, motion graphics (a typed plate library plus 1-3 bespoke hero compositions) on another, ElevenLabs narration measured before anything is recorded, and cue-spotted ElevenLabs music beneath. Use when asked for a demo film, product video, launch or explainer video, motion graphics over app recordings, ElevenLabs narration for a screen recording, a Remotion cut of a live system, or an ad cut of an existing film. The cut is a command, not an editing session - narrate, music, capture (consumer adapter that asserts its claims and logs element rects), check, render at a balance (overlay, sandwich, led). Spend-guarded, key never printed. Invoke with /demo-film <film-dir> [narrate|music|check|render] [--balance b].
 category: workflow
 memory: project
-version: 0.2.0
+version: 0.3.0
 argument-hint: "<film-dir> [narrate|music|check|render] [--balance overlay|sandwich|led]"
 ---
 
@@ -15,7 +15,7 @@ the capture and the Remotion cut, and every step is a command a person can re-ru
 product moves. The craft behind it lives in the registry knowledge corpus:
 `knowledge/media-generation/production-ops/live-system-demo-film` (the method) and
 `knowledge/media-generation/production-ops/video-assembly` (lanes, sync, loudness). Read the
-first before a new film; read the second whenever a film has more than one lane, which with
+first before a new film, and in it `presentation-before-proof` before the script; read the second whenever a film has more than one lane, which with
 this kit is always.
 
 ## Doctrine
@@ -104,6 +104,8 @@ film/
     current; `narrate --only <beat> --force` makes a new reading with them and spends characters.
   - A number in `at` or `props` keeps its meaning, ms from the picture's start. When converting one,
     replace it with a phrase and drop any lead that was subtracted by hand.
+- **Give a screen time to be read by splitting the beat.** The voice runs through a beat without a stop and pauses
+  only at its end, so two short beats hold where one long beat cannot.
 - **Isolate small windows.** `ZoomToRect` with `isolate: true` cuts the footage to the element
   on the ground from the first frame and centres it. Use it when the rest of the frame is empty
   or distracting (a closed window's placeholder), since a 1.6x zoom alone cannot fill the frame
@@ -137,7 +139,7 @@ node <skill-dir>/tools/render.mjs <film-dir> --balance sandwich --out film-sandw
   with `model_id` = `voice.model` and `voice_settings` from `voice.settings`
   (`similarity` is sent as `similarity_boost`). One retry on network error, 429 or 5xx;
   concurrency 3. The reply is JSON: `audio_base64`, and `alignment` with a start time per character
-  of the authored text (API reference read 2026-12-08; tested against a stub, not yet run live).
+  of the authored text (API reference read 2026-12-08; first live run 2026-12-22: onsets stored for all 12 clips of a 2:49 film).
 - The start times become the clip's `onsets`. An alignment that does not spell the line exactly is
   refused with a warning: the paid audio is kept, without onsets.
 - Voice id: `voice.voiceId` in film.json, else `ELEVENLABS_VOICE_ID`, else the pick a prior
@@ -174,7 +176,8 @@ node <skill-dir>/tools/render.mjs <film-dir> --balance sandwich --out film-sandw
 - Hash: `sha256(prompt|lengthMs|model)`. Writes `audio/music-<cueId>.mp3` and
   `manifest.music[cueId]`.
 - `--dry` sends nothing and reports each cue's from, to and length.
-- Exit 4 when the music to generate exceeds `--budget-ms` (default 120000) without `--yes`.
+- Exit 4 when the music to generate exceeds `--budget-ms` (default 120000) without `--yes`. One bed under a
+  three-minute film is longer than the default: pass `--budget-ms 180000`.
 
 ## Render
 
@@ -221,7 +224,9 @@ A film is done when, for the chosen balance:
    `capture.targets` selector.
 3. `check` is green (seek lint, collisions, promise ledger, phrase cues).
 4. `render` produced 1920x1080 30 fps h264/AAC at -14 LUFS (+/- 1), no black frames.
-5. A person watched it. A balance pick is the operator's, made by viewing all three.
+5. A cold reader answered the questions of `cold-read-of-the-cut` on frames of the full cut, and every overclaim
+   it found is corrected. `check` reads figures and footage, never verbs.
+6. A person watched it and **listened** to it. A balance pick is the operator's, made by viewing all three.
 
 ## Project overlay
 

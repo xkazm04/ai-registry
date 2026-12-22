@@ -32,6 +32,7 @@ techniques:
   - rebase-the-varied-input
   - contrast-before-adoption
   - green-through-the-model
+  - both-sides-of-the-fix
 ---
 
 # Evaluation & benchmarking
@@ -216,7 +217,9 @@ accidentally includes candidate material regenerates the exam whenever the
 student changes — every comparison silently becomes apples to oranges. The
 key's scope, and what invalidates it, is written down where the cache lives
 ([_laws: derivation-names-recomputation_](../../../_laws.md#derivation-names-recomputation)).
-Full treatment in [scenario-design](./techniques/scenario-design.md).
+Full treatment in [scenario-design](./techniques/scenario-design.md). For a check that
+reads a codebase, version history is a captured source that brings its label with it: one closed
+issue, before and after its fix ([both-sides-of-the-fix](./techniques/both-sides-of-the-fix.md)).
 
 ## A pass is evidence only where a failure was reachable
 
@@ -530,3 +533,6 @@ are a design input, not an afterthought: [eval-economics](./techniques/eval-econ
 - [green-through-the-model](./techniques/green-through-the-model.md) — a case
   through an agent and the tool called directly on the same raw text, collected as
   one unit: compare results rather than arguments, and read every call in the run.
+- [both-sides-of-the-fix](./techniques/both-sides-of-the-fix.md) — a closed issue as two
+  labelled cases, at the commit before its fix and at the fix: the same text, so only
+  reading the code tells them apart, and what to do when a miss is a wrong label.

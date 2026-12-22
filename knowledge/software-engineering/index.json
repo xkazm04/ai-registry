@@ -4,8 +4,8 @@
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
   "subjects": 248,
-  "techniques": 2033,
-  "applications": 1529,
+  "techniques": 2034,
+  "applications": 1530,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2033/2033",
+  "use_when_coverage": "2034/2034",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -15933,9 +15933,9 @@
    "subcategory": "evaluation-and-cost",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/eval-harness.md",
-   "digest": "sha256-b2:ce0c946abe6a5621",
-   "revision": 43,
-   "changedAt": "2026-12-08",
+   "digest": "sha256-b2:ee0e4fb5ae7abc91",
+   "revision": 44,
+   "changedAt": "2026-12-22",
    "techniques": [
     {
      "slug": "assertion-vs-judgment",
@@ -15949,6 +15949,23 @@
       "deciding whether a property needs a judge",
       "judge scoring what a checklist could catch",
       "checks passing output a human would reject"
+     ]
+    },
+    {
+     "slug": "both-sides-of-the-fix",
+     "status": "forged",
+     "laws": [
+      "count-carries-predicate",
+      "gate-sees-target",
+      "unknown-is-not-a-value"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "labelled cases are needed for a check that reads a codebase",
+      "an agent decides whether a ticket or finding is already done",
+      "ground truth would otherwise be one labeller's opinion",
+      "a false alarm turned out to be a wrong label",
+      "deciding what a benchmark mined from version history can prove"
      ]
     },
     {
@@ -16381,6 +16398,13 @@
     }
    ],
    "applications": [
+    {
+     "stack": "node",
+     "technique": "both-sides-of-the-fix",
+     "file": "knowledge/software-engineering/llm-agent/evaluation-and-cost/eval-harness/applications/node--both-sides-of-the-fix.md",
+     "verified_on": "2026-12-22",
+     "verified_against": "node@24"
+    },
     {
      "stack": "node",
      "technique": "candidate-write-access",
@@ -44136,6 +44160,7 @@
     "error-handling/crash-capture",
     "error-handling/swallowed-error-prevention",
     "eval-harness/assertion-vs-judgment",
+    "eval-harness/both-sides-of-the-fix",
     "eval-harness/candidate-write-access",
     "eval-harness/certification-levels",
     "eval-harness/checks-the-task-requires",
@@ -45530,6 +45555,7 @@
     "entity-lifecycle/bulk-deletion-rails",
     "entity-lifecycle/cascade-design",
     "error-handling/swallowed-error-prevention",
+    "eval-harness/both-sides-of-the-fix",
     "eval-harness/candidate-write-access",
     "eval-harness/certification-levels",
     "eval-harness/checks-the-task-requires",
@@ -46010,6 +46036,7 @@
     "engine-string-representation/dual-encoding-symbol-interner",
     "error-handling/cancellation-attribution",
     "error-handling/exit-contract-is-a-taxonomy-projection",
+    "eval-harness/both-sides-of-the-fix",
     "eval-harness/failure-signatures-beside-the-pass-rate",
     "eval-harness/measurement-revision",
     "execution-state-checkpointing/runtime-bound-checkpoint",

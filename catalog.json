@@ -2,7 +2,7 @@
   "schema": "ascent-registry-catalog",
   "schemaVersion": "1.0.0",
   "_note": "GENERATED FILE — scripts/build-catalog.mjs reads every lane (skills, practices, memory, knowledge, usage) and rewrites this file; --check fails CI when it is stale. Per skill, `adopters` is carried forward untouched (the registry cannot see installations; an operator's scripts/fleet-audit.mjs --write-adopters maintains it) and `invokes30d` + `usageContributors` + `usageStaleContributors` + `reportedInvokes` are DERIVED from the usage/ lane (a report is current while its whole-day age against `generatedAt` is at most its windowDays; only current reports reach `invokes30d` and `usageContributors`, stale ones are named in `usageStaleContributors`, every report reaches `reportedInvokes`); `runs30d`, `outcomes30d`, `difficulty30d`, `tokensMedian30d` and `tokensBasis30d` are DERIVED from the usage/runs/ run log (30 days ending at the newest logged run; tokens are the measured median when at least half the runs are measured, else the agents' estimate, and tokensBasis30d says which). `generatedAt` is the newest instant in the committed data this catalog reads (a subject changedAt, a usage report generatedAt, a run row ts, a LESSONS heading date), ISO 8601 UTC: the date of the newest evidence in the registry, not the wall-clock time of the build, so --check stays a pure function of the tree. Hand-edits to anything else are overwritten on the next build. A second producer (e.g. Ascent's indexer) may rewrite the envelope from the same files; two producers computing one truth from one source is not a conflict.",
-  "generatedAt": "2026-12-19T00:00:00Z",
+  "generatedAt": "2026-12-22T00:00:00Z",
   "generatedBy": "scripts/build-catalog.mjs",
   "registry": {
     "fullName": "xkazm04/ai-registry",
@@ -309,16 +309,16 @@
     },
     {
       "name": "demo-film",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "workflow",
       "path": "skills/demo-film/SKILL.md",
-      "contentHash": "sha256-n1:a4528bb4af03d06e",
+      "contentHash": "sha256-n1:f79d8e53f6b5e5dc",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 5,
+      "lessons": 6,
       "lessonsPath": "skills/demo-film/LESSONS.md",
-      "lessonsHash": "sha256-n1:b74e421b3eef9930",
+      "lessonsHash": "sha256-n1:2c6b819050fd8c00",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -1230,7 +1230,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 408
+    "lessons": 409
   },
   "bundles": [
     {
@@ -1332,10 +1332,10 @@
       "profile": "rkb/0.1",
       "purity": "media",
       "subjects": 53,
-      "techniques": 357,
+      "techniques": 359,
       "applications": 215,
-      "files": 630,
-      "contentHash": "sha256-b2:9a4e4cfbad6c3df5"
+      "files": 632,
+      "contentHash": "sha256-b2:bbd94c6ceb1da951"
     },
     {
       "name": "recruiting",
@@ -1358,10 +1358,10 @@
       "profile": "rkb/0.1",
       "purity": "software",
       "subjects": 248,
-      "techniques": 2033,
-      "applications": 1529,
-      "files": 3815,
-      "contentHash": "sha256-b2:4bee677204381480"
+      "techniques": 2034,
+      "applications": 1530,
+      "files": 3817,
+      "contentHash": "sha256-b2:ebfd1e6360b95e0a"
     },
     {
       "name": "technical-writing",
@@ -1384,7 +1384,7 @@
         "generatedAt": "2026-08-22T17:24:57Z",
         "windowDays": 30,
         "state": "stale",
-        "ageDays": 118
+        "ageDays": 121
       }
     ],
     "unresolved": [

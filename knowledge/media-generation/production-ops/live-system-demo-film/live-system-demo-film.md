@@ -3,7 +3,7 @@ layer: golden-path
 type: golden-path
 subject: live-system-demo-film
 status: forged
-use_when: [producing a demo film of a working software system, deciding whether to record a demo by hand or drive it from a script, building a repeatable capture-and-narrate pipeline, reviewing a demo film for claims it cannot back]
+use_when: [producing a demo film of a working software system, deciding whether to record a demo by hand or drive it from a script, building a repeatable capture-and-narrate pipeline, reviewing a demo film for claims it cannot back, deciding what a product film says first and which capability leads]
 techniques:
   - audio-first-beat-pacing
   - script-as-single-source
@@ -18,6 +18,8 @@ techniques:
   - narrator-chosen-by-audition
   - music-bed-sized-to-the-finished-cut
   - frame-stepped-page-capture
+  - presentation-before-proof
+  - cold-read-of-the-cut
 ---
 
 # The live-system demo film
@@ -200,6 +202,10 @@ whether a note should be answered with an edit.
 - Every figure on the recap is reduced from the run's own record. A recap that
   is a second authority disproves nothing, which is the only thing a recap is
   for.
+- Proof is not presentation. The film says what the product is, for whom and what it changes before it
+  proves anything, and someone who has never seen it is asked whether it did.
+- Figures are checked by the build, verbs by a stranger. A film with every number right can still say
+  the product does more than it does.
 - The stage is seeded and the boundary is declared. The list of staged parts is
   also a backlog: each line is a promise the product has not kept yet.
 - The explanatory chrome belongs to the recorder, isolated in both directions
@@ -236,5 +242,10 @@ whether a note should be answered with an edit.
 - [music-bed-sized-to-the-finished-cut](./techniques/music-bed-sized-to-the-finished-cut.md)
   — a quiet bed auditioned under the voice, generated last to the measured length,
   and set low.
+- [presentation-before-proof](./techniques/presentation-before-proof.md) — the spoken
+  introduction, the order of capabilities by the viewer's pain, one true episode as the
+  spine, and whole windows with the lesson beside them.
+- [cold-read-of-the-cut](./techniques/cold-read-of-the-cut.md) — a stranger answers a
+  fixed list of questions about the finished cut, and checks every verb against the picture.
 
 Cross-cutting invariants these techniques cite live in [`_laws.md`](../../_laws.md).
