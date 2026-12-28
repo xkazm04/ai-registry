@@ -4,7 +4,7 @@ description: "Measure a product feature by feature through one lens or all of th
 argument-hint: "[measure|propose|execute|propagate|status|onboard] [--lens development|security|design|performance|<lens id with a scan block>|all] [--scope <group|context|feature[,feature...]>] [--proposals <id,id>] [--base <ref>] | release --id rel-<version> [--finish | --landed] | onboard \"<description>\" [--id com.x.y] [--temporary] [--draft-only] [--first-scan] | directed --lens <id> [--scope <feature[,feature...]>] (a FOCUS-NOTE fence follows)"
 category: workflow
 memory: project
-version: 1.18.0
+version: 1.19.0
 tags: measure, metrics, lens, backlog, approval, house-standards, propagation, sqlite
 ---
 # Lens scan
@@ -135,6 +135,11 @@ direction, counting rule; measure only keys it lists). A built-in lens with a ju
 A lens with a scan block: [lens-manifest-scan.md](references/lens-manifest-scan.md), whose fields are the manifest's own. The
 harness: [harness.md](references/harness.md).
 
+**Use the feature before you read it.** When a person uses it, start the product by the overlay's `## Harness`, else the repo's own
+way, on a private port with throwaway data, and do what its owner comes here to do, the default path first. Record what was wrong,
+missing, stale or unclear in a `note` activity: each is a finding to verify in the reading below. More than five features in scope: do
+it for the ones a proposal will be filed on. Not startable: a `note` activity `product not run: <why>`.
+
 Then, per feature in scope, in this order:
 
 1. **Static.** `footprint.mjs --run <id> --lens <lens|all> [--features a,b] [--exclude <vendored, comma-separated>]` writes `loc`,
@@ -197,7 +202,9 @@ node ${CLAUDE_SKILL_DIR}/scripts/store.mjs allocate --run <id> --cap <overlay pr
 ```
 
 **Before filing, prove the premise.** Re-read the quoted lines at HEAD. When the item says a check, test or command fails, run it. An
-item whose premise turns out false at build time has cost a person's decision and a build slot.
+item whose premise turns out false at build time has cost a person's decision and a build slot. **An item that removes or withholds
+something** (a key, a field, a limit, a permission) lists every reader of it in the body, repo-wide: scripts, plugin and data folders,
+and the recipes an agent follows. For how a third-party tool behaves, read its current documentation, not only this repo's code.
 
 **Every verified finding is filed; the cap decides its band, not its existence.** Never re-propose an open or declined item; a
 declined one comes back only with new evidence, and the body says what is new. The same defect seen by two lenses is one item, under

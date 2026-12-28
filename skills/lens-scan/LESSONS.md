@@ -129,3 +129,13 @@ Append-only reflection lane. `## <version used> - <YYYY-MM-DD> - <project>` then
 - `standardsPct` moved with the set of standards a run happened to judge, and the last set could only be read with raw SQL. `coverage-list` reads it, and a re-measure judges the same set.
 - A facet marked `applicable: false` was counted `unmeasurable`, so `cover --retry` queued it for ever. `gaps` counts it as `not_applicable`.
 - Still open: no script lists unmapped files; `coverage` has no lens column; `latest` keeps an excluded feature's old value; the built-in lens manifests live only in the retired blueprint repo, so a new product has none to embed.
+
+## 1.18.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill, all lenses, propose and execute: 11 and 10 points, $9.24, two new defects.
+
+- **The dearest run of the six was level with the cheapest plain one.** It found the deepest fault (a turn counted as finished while its helpers still wrote) and missed the everyday one the judges valued most. It never started the product. Changed: §2 uses the feature before reading it.
+- **An item that withheld a token broke a tool in a data folder that reads it.** Another run made the same mistake in the same hour, so it is the method, not the reader. Changed: §3 asks for every reader of what an item removes.
+- Its two best finds came from the current documentation of a third-party tool, which the skill never mentioned. Changed: one sentence in §3.
