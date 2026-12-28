@@ -271,3 +271,26 @@ stops across five personas, walked from the public landing inward.
 - **A shared checkout's uncommitted edits are not the diff.** Sibling sessions' work in progress was pulled into the change set because the procedure said "plus uncommitted edits". The ref's change and the working tree's are different questions; list the second apart and read it only on request.
 - **The only evidence for a stop's Path was a data-writer script**, not a screen. A writer is not a stop; it belongs in the Path line of the screen that reads it, with a check that its output is actually in the store that screen reads.
 - **Two design files and no precedence rule.** A generated root `DESIGN.md` mirrored the authority `docs/DESIGN.md`; the method said "whichever exist" and left the citation target to chance. Judge and cite against the authority, with repo-relative paths.
+
+## 1.6.1 - 2026-12-28 - ai-registry
+
+Text review of the skill against its 14 open lessons and one run comment. No field run; applied in 1.7.0.
+
+- **With no overlay the skill never opened the product.** The `## Run` default was "not runnable here", so a
+  method sold on the running product read code by default. The default is now the start command the repo
+  declares, then a four-rung ladder (walked, seeded, deep link, from code) whose last rung limits what the
+  read may claim and what may be called verified.
+- **A stop was one resting screenshot.** Feedback, waits, recovery and input count cannot be seen in one.
+  Phase 3 now performs the primary action and keeps the walk as numbered steps; Phase 6 repeats the same steps
+  before an item counts as landed. Before, "after" was a second picture of a page nobody used again.
+- **The read started from the checklist.** Three lessons (1.1.0 S5, 1.5.0, 1.1.0 first complete run) say the
+  serious defects came from two things that were each right and did not agree. Phase 4 now asks that first and
+  runs the heuristics list as the net. The triage table shows what was observed, not only the proposal.
+- The false-defect check (the walk's own driving) moved from auto mode into every read.
+- Auto mode: a standing no-capture order no longer collides with the stop condition, a director re-running the
+  gates no longer counts as the independent verifier, and the verifier checks wiring and attacks withholding
+  rules. In a headless run executors are dispatched in the foreground.
+- The open redesign proposal is applied as `final_output` with fallbacks: a second `complete` run elsewhere
+  met its condition. Only a run with no ending from any source is refused a map.
+- "User" named both the product's user and the operator. The operator is now "the owner" throughout.
+- Removed: a bash snippet that read an array no shell had set and so always chose the fallback vault.

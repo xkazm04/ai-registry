@@ -3,13 +3,10 @@
 Loaded by `/cx --auto` and `/cx triage` (see SKILL.md, **Auto mode**). Everything here overrides
 only what it names; every other phase runs as SKILL.md writes it.
 
-The walk without the user in the chair. It exists because the manual walk's record showed the
-same shape stop after stop: the user accepted the read whole and steered on the *review* of the
-built screen, so the prompt at Phase 5 mostly cost a round-trip. `--auto` removes that round-trip for
-everything a builder can land and a verifier can check in one sitting, and keeps the human for the
-decisions that are expensive to undo. It is the same method: same map, same stops, same heuristics,
-same gates, one commit per stop. The only things that change are **who triages** and **who looks at
-the after-shot**.
+The walk without the owner in the chair, for everything a builder can land and a verifier can check in
+one sitting; the owner keeps the decisions that are expensive to undo. It is the same method: same map,
+same stops, same heuristics, same gates, one commit per stop. The only things that change are **who
+triages** and **who judges the repeated walk**.
 
 ## The loop
 
@@ -19,40 +16,39 @@ for each stop in journey.md, in order, not [x] and not [-]:     (--stops N caps 
   Phase 4  read                                    (unchanged; the standing law pre-empts)
   A5       auto-triage                             (replaces Phase 5)
   Phase 6  dispatch the auto-accepted items        (unchanged, plus A6 below)
-  A6       independent verification                (replaces the user looking at the after-shot)
+  A6       independent verification                (replaces the owner looking at the built screen)
   Phase 7  close the stop, commit, update the vault (unchanged; triage queue appended)
   -> next stop, no prompt
 Phase 8 once, then A8 (the report)
 ```
 
 Each stop is closed completely (committed, `journey.md` and `state.md` rewritten) before the next
-is opened. A stop whose only open items are in the triage queue is closed `[x]`: the queue carries
-them, and a `[~]` would make the loop walk the stop again, so an interruption, a context compaction or a new session loses at most the stop in
-flight, and `/cx --auto` resumes it. To spread a long map across sessions, `/loop /cx --auto`.
+is opened, so an interruption, a context compaction or a new session loses at most the stop in flight,
+and `/cx --auto` resumes it. A stop whose only open items are in the triage queue is closed `[x]`: the
+queue carries them, and a `[~]` would make the loop walk the stop again. To spread a long map across
+sessions, `/loop /cx --auto`.
 
 **One product state, one driver at a time.** Executors and the director capture against the same
 running product, so while an executor drives it the director reads code, writes notes and briefs -
-it does not capture. A defect that appears only in the walk's own driving (a stale frame, a phone
-reopened between runs, an index the test sent wrong) is checked against the code before it is read
-as the product's.
+it does not capture.
 
 **Stops are sequential, never parallel.** Stop N+1 is often the screen stop N's items just changed,
 and the read must be taken of the product as it is now. Parallelism lives inside a stop (Phase 6).
 
 **The map under `--auto`.** `map --auto` / `replan --auto` build the map as Phase 2 describes and
-write it without the confirmation menu; the map printed in the run log is the record the user
-reviews. A cold vault or a map marked stale is rebuilt first. The one map decision `--auto` never
+write it without the confirmation menu; the map printed in the run log is the record the owner
+reviews. A cold vault is mapped first. The one map decision `--auto` never
 takes alone is **removing** a journey the overlay's `## Journeys` seeds; it keeps the journey and
 queues the question.
 
 ## A5 · Auto-triage
 
-The user's expectation is absent, so it is **not invented**. The stop note records
+The owner's expectation is absent, so it is **not invented**. The stop note records
 `expectation: none - auto` instead. What stands in for it is the **standing law**, applied in this
 order, and a proposal that any line of it contradicts is withdrawn with that line cited:
 
-1. `Patterns/cx-preferences.md`: the user's promoted rules.
-2. The user's expectations recorded verbatim in earlier stop notes, and every earlier decline. A
+1. `Patterns/cx-preferences.md`: the owner's promoted rules.
+2. The owner's expectations recorded verbatim in earlier stop notes, and every earlier decline. A
    proposal a stop note declined is not remade in other words.
 3. The overlay's `## Repo law` and `## Heuristics`, and the `design_doc`.
 4. Any feedback the host's memory holds for this product.
@@ -82,17 +78,29 @@ S<n> · <screen>   auto 4 (xs xs s m) · queued 1 (l: <proposal>) · withdrawn 1
 
 ## A6 · Independent verification
 
-In the manual walk the user looks at the after-shot. Here a **verifier** does. It is a fresh
+In the manual walk the owner looks at the built screen. Here a **verifier** does. It is a fresh
 subagent that did not build the change and gets no executor report beyond the list of files
-touched. It receives the before and after captures, each item's acceptance line, and the
-repo law, quoted. It returns `pass`, `fail` or `unsure` per item, with the pixel, count or string
-that decided it. It also runs the overlay's measurable rules against the after-shot, such as a word
-budget or a minimum type size. Those rules are checked with numbers.
+touched. It receives the walk's numbered steps, the before and after captures, each item's acceptance
+line, and the repo law, quoted. It repeats the walk itself when the product runs. It returns `pass`,
+`fail` or `unsure` per item, with the pixel, count or string that decided it. It also runs the
+overlay's measurable rules, such as a word budget or a minimum type size, with numbers.
+
+**The director re-running the gates and reading the diff is Phase 6, not this step.** A run that skips
+the fresh verifier writes `verified by the director only` in the stop note and in the report. Two things
+the verifier is asked for by name, because green gates miss them:
+
+- **the wiring**: a tested helper says nothing about the code that assembles it - argument order,
+  destructured results, which prop feeds which slot
+- **an attack, for any rule about what must never reach the screen** (a withheld answer, another
+  person's data): write fresh inputs that should break it, not a re-run of the tests that pass
+
+What each answer leads to:
 
 - `pass` and the gates are green: landed.
 - `fail`: **one** repair round with the verifier's finding as the brief, then re-verify. A second
-  `fail` is `deferred - failed acceptance`: its files are restored and the stop commits the rest.
-- `unsure`: landed, and a `review` line goes to the queue with both captures. The user settles
+  `fail` is `deferred - failed acceptance`: its own hunks are taken back out (never a whole file that
+  another item or another session also changed) and the stop commits the rest.
+- `unsure`: landed, and a `review` line goes to the queue with both captures. The owner settles
   it in `triage`; the verifier never settles it by guessing.
 
 **Baseline first.** Run the gates once before the first dispatch of the run. If they are red
@@ -138,6 +146,11 @@ T<k> · S<n> · <screen> · <impact>/<effort> · <proposal>
 5. Stop triage here
 ```
 
+**An item that is a question names the option you would take in its first line**, so "accept" has one
+meaning and the owner can redirect before anything lands. An item with nothing to execute stays open;
+say so rather than invent the work. Independent items may be built in parallel worktrees and merged one
+at a time; a merge conflict you resolve by hand is gated and verified again, because no verifier saw it.
+
 Accepted items are dispatched through Phase 6 with the stop's brief. They are verified, committed
 against their stop as a dated round and marked `[x]` in both the queue and the stop note. A
 decline is recorded in the stop note too, so that A5 treats it as standing law from then on.
@@ -150,12 +163,15 @@ The run ends when any of these happens, and says which:
 - a red baseline, or gates that were green before a stop and are red after it, and restoring that
   stop's files does not turn them green again
 - the product cannot be run, and the stop needs a capture: the run does not fall back to
-  `(from code)` reads, because an unattended read without a screen cannot be checked
+  `(from code)` reads, because an unattended read without a screen cannot be checked. The one exception
+  is a standing order from the owner that declines captures. Then the walk goes on, a visual acceptance
+  line is checked by a test that renders the component or else queued as `review`, and the report's first
+  line says that no screen was seen rendered
 - three stops in a row landed nothing because everything was queued. The map has reached a part of
   the product that needs the human, and walking on only makes the queue longer
 
 It does not push. It does not open PRs. It does not touch the paths the overlay's law protects.
-It never answers a question the vault records as the user's to answer. Such a question goes to the
+It never answers a question the vault records as the owner's to answer. Such a question goes to the
 queue as `gated: owner question`.
 
 ## A8 · The report
@@ -163,7 +179,7 @@ queue as `gated: owner question`.
 After Phase 8, print one block and nothing else. The vault holds everything longer.
 
 ```
-/cx --auto - <product>   S<a>..S<b>   <stops> stops · <commits> commits
+/cx --auto - <product>   S<a>..S<b>   <stops> stops · <commits> commits · seen rendered <k>/<stops>
 landed <n> · withdrawn <w> · deferred (failed acceptance) <f> · queued for you <q>
 
 S<n> · <screen>    <sha>  <n> landed  <q> queued

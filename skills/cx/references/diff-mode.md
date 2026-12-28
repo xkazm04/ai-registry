@@ -55,8 +55,8 @@ Into the vault only if one already exists; otherwise everything goes in the resp
 `--no-dispatch` makes the run read-only - no dispatch, no vault write, no commit, and no run-log
 line (a read-only info mode for **Skill Reflection**). Under it:
 
-- read from code (`(from code)`) unless the overlay's `## Run` exists; do not start the product to
-  find out how;
+- read from code (`(from code)`, with the claim limits of Phase 3) unless the overlay's `## Run` exists;
+  do not start the product to find out how;
 - skip Phase 5: there is nothing to triage when nothing will be built;
 - the path questions (a screen reachable only through a fixture or a writer that never ran) go into
   the `Next?` block as numbered options, not as prompts.

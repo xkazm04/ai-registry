@@ -1,7 +1,8 @@
 # The practitioner's list
 
-Loaded in Phase 1; applied in Phase 4 to one screen in one scenario. Each heuristic has the question
-to ask and the evidence that counts. A proposal names exactly one of these. Product-specific
+Loaded in Phase 1; applied in Phase 4 to one screen in one scenario, after the need / got / disagree
+questions there. Each heuristic has the question to ask and the evidence that counts. A proposal names
+exactly one of these: the one its evidence fits, also when the finding came first. Product-specific
 additions come from the overlay's `## Heuristics`, never from editing this file in a consumer.
 
 ## Core (any surface)
@@ -45,7 +46,7 @@ screen.
 | heuristic | the question | evidence |
 |---|---|---|
 | **three metres** | Legible from the sofa: sizes, contrast, density? | smallest text on screen vs the platform minimum; number of items in view |
-| **focus is the cursor** | Is the focused element unmistakable, and does every arrow press go where the eye expects? | focus styling; a focus trap; a jump that skips a visible item |
+| **focus is the cursor** | Is the focused element unmistakable, does chosen differ from focused in kind and not in degree, and does every arrow press go where the eye expects? | focus styling; a selected item beside a focused one, seen from the sofa; a focus trap; a jump that skips a visible item |
 | **the remote's alphabet** | Up/Down/Left/Right/Select/Back/Menu/Play - is each one used as the platform's users expect? | Back that does not go back; Menu that does nothing; Left at the first column |
 | **never type on the TV** | Does anything ask for a keyboard that a second device or a pick could supply? | on-screen keyboards; free text fields |
 | **safe zone** | Is anything meaningful in the outer 5%? | measured positions of text and the focused element |
@@ -82,8 +83,8 @@ screen.
 
 ## Anti-patterns for the read itself
 
-- Proposing taste. If the heuristic column is empty, the row is deleted.
-- Re-proposing a decline in new words. Read the previous stop notes first.
+- Calling the list the read. A table where every row is a checklist hit and none came from the walk is a
+  screen audit; go back to what the user was trying to get.
 - Reading the screen in general instead of in this scenario. The same screen can be right for one
   journey and wrong for the next; say which.
 - Filling the table. Zero proposals is a finding.

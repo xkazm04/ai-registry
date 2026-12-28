@@ -38,6 +38,7 @@ The ordered stops. One line per stop; state is the first character.
 Where the walk is. Rewritten at the end of every stop.
 
 - journey: none yet
+- final output: none named
 - last stop: none
 - next stop: none
 - stops walked: 0
@@ -64,21 +65,27 @@ _No patterns yet._
 J<k> <persona>: <scenario>
 Before: ![[<id>-before.png]]   After: ![[<id>-after.png]]
 
+## Walk
+<how it was reached: walked | (seeded) | (deep link) | (from code)>
+1. <input> -> <what the screen answered>
+...
+Before: <n> inputs, <longest silence>, <errors>   After: <n> inputs, <longest silence>, <errors>
+
 ## Overview
-<the six lines>
+<the overview block>
 
 ## Read
-| # | impact | effort | heuristic | doc | proposal | decision |
+| # | impact | effort | heuristic | observed | doc | change | decision |
 ...
 
 ## Left alone
 - <what is right, and why>
 
-## The user's read and expectation
-<verbatim>
+## The owner's read and expectation
+<verbatim; notes from before 1.7.0 call this "The user's read and expectation">
 
 ## Landed
-- <item> -> <commit sha> `<subject>` - <what the after-shot shows>
+- <item> -> <commit sha> `<subject>` - <what the repeated walk showed | not seen rendered>
 
 ## Deferred / declined / withdrawn
 - <item> - <reason>
@@ -88,7 +95,7 @@ Before: ![[<id>-before.png]]   After: ![[<id>-after.png]]
 ```
 
 A second round goes into the same note under a dated `## Round 2 - <date>` heading, with the
-user's request verbatim.
+owner's request verbatim.
 
 ## The session lesson (Phase 8a)
 
@@ -99,6 +106,6 @@ Appended to `$VAULT/Lessons/<date>-cx.md`:
 - stops walked: <n> · proposals: <p> · landed: <l> · deferred: <d> · declined/withdrawn: <w>
 ### What the declines taught
 - <one line each>
-### What the user's expectations kept saying
+### What the owner's expectations kept saying
 - <a recurring theme, if any>
 ```
