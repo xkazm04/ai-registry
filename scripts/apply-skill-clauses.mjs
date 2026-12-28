@@ -82,8 +82,8 @@ const CLAUSES = [
   { id: 'skill-reflection', version: 7, all: true },
   {
     id: 'knowledge-sync', version: 3,
-    skills: ['architect', 'council', 'explorer', 'friend', 'perfect', 'ship-loop', 'spark', 'tiger', 'uat', 'mvp',
-      'research', 'project-populate', 'i18n-translate', 'kpi-sim', 'ci-triage', 'promote', 'straighten', 'maintain', 'kit', 'illustrate', 'lens-scan', 'daybreak'],
+    skills: ['architect', 'council', 'explorer', 'friend', 'perfect', 'spark', 'tiger', 'uat', 'mvp',
+      'research', 'project-populate', 'i18n-translate', 'kpi-sim', 'ci-triage', 'promote', 'straighten', 'kit', 'illustrate', 'lens-scan', 'daybreak'],
   },
   // The backlog scanners share one finding contract (scores, MVP per lens, reserve band, autonomy
   // ladder). Dowser carries a byte copy outside the lane; inside it, the stamp is the only copy.

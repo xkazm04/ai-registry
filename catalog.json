@@ -349,10 +349,10 @@
     },
     {
       "name": "explorer",
-      "version": "2.8.0",
+      "version": "2.8.1",
       "category": "workflow",
       "path": "skills/explorer/SKILL.md",
-      "contentHash": "sha256-n1:78526a5d4ee8620a",
+      "contentHash": "sha256-n1:4f2104d729e6082e",
       "adopters": [
         "personas-web@plugin:1.0.0",
         "personas@plugin:1.0.0"
@@ -394,10 +394,10 @@
     },
     {
       "name": "friend",
-      "version": "1.10.0",
+      "version": "1.10.1",
       "category": "workflow",
       "path": "skills/friend/SKILL.md",
-      "contentHash": "sha256-n1:c0a7ec0482940c81",
+      "contentHash": "sha256-n1:f301a154a4e80009",
       "adopters": [
         "personas-web@plugin:1.0.0",
         "personas@plugin:1.0.0"
@@ -595,26 +595,6 @@
       "tokensBasis30d": null
     },
     {
-      "name": "maintain",
-      "version": "1.3.0",
-      "category": "workflow",
-      "path": "skills/maintain/SKILL.md",
-      "contentHash": "sha256-n1:4d19d6ad4eb09f30",
-      "adopters": [],
-      "invokes30d": 0,
-      "reportedInvokes": 0,
-      "lessons": 3,
-      "lessonsPath": "skills/maintain/LESSONS.md",
-      "lessonsHash": "sha256-n1:ec811f812b3e8386",
-      "usageContributors": [],
-      "usageStaleContributors": [],
-      "runs30d": 0,
-      "outcomes30d": {},
-      "difficulty30d": null,
-      "tokensMedian30d": null,
-      "tokensBasis30d": null
-    },
-    {
       "name": "motionize",
       "version": "1.5.0",
       "category": "other",
@@ -641,18 +621,18 @@
     },
     {
       "name": "mvp",
-      "version": "1.5.0",
+      "version": "2.0.0",
       "category": "workflow",
       "path": "skills/mvp/SKILL.md",
-      "contentHash": "sha256-n1:5ca8496d2a7fe19b",
+      "contentHash": "sha256-n1:dfc6fb76309f5d3e",
       "adopters": [
         "personas@plugin:1.0.0"
       ],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 3,
+      "lessons": 4,
       "lessonsPath": "skills/mvp/LESSONS.md",
-      "lessonsHash": "sha256-n1:9a658ac768144527",
+      "lessonsHash": "sha256-n1:e561e1656088d020",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -675,31 +655,6 @@
       "lessonsHash": "sha256-n1:9d6799027a101668",
       "usageContributors": [],
       "usageStaleContributors": [],
-      "runs30d": 0,
-      "outcomes30d": {},
-      "difficulty30d": null,
-      "tokensMedian30d": null,
-      "tokensBasis30d": null
-    },
-    {
-      "name": "npm-updates",
-      "version": "1.5.0",
-      "category": "workflow",
-      "path": "skills/npm-updates/SKILL.md",
-      "contentHash": "sha256-n1:b7dfff17bca37ab4",
-      "adopters": [
-        "personas-web@plugin:1.0.0",
-        "pof@plugin:1.0.0"
-      ],
-      "invokes30d": 0,
-      "reportedInvokes": 1,
-      "lessons": 3,
-      "lessonsPath": "skills/npm-updates/LESSONS.md",
-      "lessonsHash": "sha256-n1:e6f70c30a4bd4dd8",
-      "usageContributors": [],
-      "usageStaleContributors": [
-        "wolf"
-      ],
       "runs30d": 0,
       "outcomes30d": {},
       "difficulty30d": null,
@@ -808,10 +763,10 @@
     },
     {
       "name": "research",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "category": "ai-native",
       "path": "skills/research/SKILL.md",
-      "contentHash": "sha256-n1:7f5ce1725a06da9b",
+      "contentHash": "sha256-n1:35df8863ce86d4a6",
       "adopters": [
         "personas@plugin:1.5.0",
         "pof@1.7"
@@ -833,10 +788,10 @@
     },
     {
       "name": "scan-sweep",
-      "version": "4.17.0",
+      "version": "4.18.0",
       "category": "workflow",
       "path": "skills/scan-sweep/SKILL.md",
-      "contentHash": "sha256-n1:a6f3010b4caeb77d",
+      "contentHash": "sha256-n1:b05b84ea03d52371",
       "adopters": [
         "ascent@plugin:1.0.0",
         "kp@plugin:1.0.0",
@@ -845,9 +800,9 @@
       ],
       "invokes30d": 0,
       "reportedInvokes": 15,
-      "lessons": 74,
+      "lessons": 75,
       "lessonsPath": "skills/scan-sweep/LESSONS.md",
-      "lessonsHash": "sha256-n1:37022d54409f1c7c",
+      "lessonsHash": "sha256-n1:6dbcc986920c1396",
       "usageContributors": [],
       "usageStaleContributors": [
         "wolf"
@@ -861,31 +816,6 @@
       "difficulty30d": 3.3,
       "tokensMedian30d": 2176619,
       "tokensBasis30d": "exact"
-    },
-    {
-      "name": "ship-loop",
-      "version": "2.6.0",
-      "category": "workflow",
-      "path": "skills/ship-loop/SKILL.md",
-      "contentHash": "sha256-n1:4a3163d13d6c9eb5",
-      "adopters": [
-        "ascent@plugin:2.1.0",
-        "kp@plugin:2.1.0",
-        "personas@plugin:2.1.0",
-        "pof@plugin:2.1.0"
-      ],
-      "invokes30d": 0,
-      "reportedInvokes": 0,
-      "lessons": 5,
-      "lessonsPath": "skills/ship-loop/LESSONS.md",
-      "lessonsHash": "sha256-n1:1745fcc4ef469941",
-      "usageContributors": [],
-      "usageStaleContributors": [],
-      "runs30d": 0,
-      "outcomes30d": {},
-      "difficulty30d": null,
-      "tokensMedian30d": null,
-      "tokensBasis30d": null
     },
     {
       "name": "spark",
@@ -1229,10 +1159,10 @@
     }
   ],
   "counts": {
-    "skills": 45,
+    "skills": 42,
     "practices": 8,
     "memory": 10,
-    "lessons": 475
+    "lessons": 466
   },
   "bundles": [
     {
@@ -1407,6 +1337,12 @@
         "name": "green-loop",
         "invokes": 1,
         "lastUsed": "2026-08-03T19:23:10Z"
+      },
+      {
+        "contributor": "wolf",
+        "name": "npm-updates",
+        "invokes": 1,
+        "lastUsed": "2026-08-09T12:11:51Z"
       },
       {
         "contributor": "wolf",

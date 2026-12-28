@@ -1,7 +1,7 @@
 ---
 name: research
-version: 1.13.0
-description: "Use when someone hands over an outside source - a video, article, spec, listicle, peer or competitor repository, named product, or pasted text - and asks what THIS repository should take from it or how it compares. Scores each idea against code read in the session, reports what the repository already does beside the real gaps, executes the accepted findings, and keeps accepted, declined and waiting ideas in a vault so the next source does not propose them again. Buckets: Code, plus any catalog (templates, credentials) the repository declares. Not for dependency upgrades (npm-updates)."
+version: 1.13.1
+description: "Use when someone hands over an outside source - a video, article, spec, listicle, peer or competitor repository, named product, or pasted text - and asks what THIS repository should take from it or how it compares. Scores each idea against code read in the session, reports what the repository already does beside the real gaps, executes the accepted findings, and keeps accepted, declined and waiting ideas in a vault so the next source does not propose them again. Buckets: Code, plus any catalog (templates, credentials) the repository declares. Not for dependency upgrades: ask for those in one sentence."
 argument-hint: "[source or question]"
 category: ai-native
 memory: vault

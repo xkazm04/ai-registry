@@ -226,7 +226,7 @@
       "name": "explorer",
       "source": "./skills/explorer",
       "description": "Short quality pass over ONE area of a codebase, 20-40 minutes: finds defects that live between files (a guard missing on one of several sibling routes, a test title its assertion contradicts, a comment crediting a gate that does not check it, a flag nobody reads), builds the small fixes at once and asks only about the larger ones. scripts/pick.mjs picks the (context, lens) pair neither explorer…",
-      "version": "2.8.0",
+      "version": "2.8.1",
       "category": "workflow"
     },
     {
@@ -247,7 +247,7 @@
       "name": "friend",
       "source": "./skills/friend",
       "description": "Steady product momentum in ONE area of a codebase. Each cycle proposes 5 ranked directions a user of the product would notice, each with its files, its outcome and a check that fails today; builds the picked one in a worktree as atomic commits; reports; proposes 5 more. Directions are seeded from the area's registry deviations, filtered by what was already refused, and shaped by which earlier…",
-      "version": "1.10.0",
+      "version": "1.10.1",
       "category": "workflow"
     },
     {
@@ -355,20 +355,6 @@
       ]
     },
     {
-      "name": "maintain",
-      "source": "./skills/maintain",
-      "description": "Time-budgeted, resumable upkeep of code that grew fast. Keeps a behavior-preserving change only when a recorded before/after shows it lowered a real cost (fewer places to change, a repaired defect with a test that failed first, a dependency gone, a measured slow path), and undoes its own batch otherwise. Picks work by what the code costs, such as files that keep getting fixed, not by what looks…",
-      "version": "1.3.0",
-      "category": "workflow",
-      "tags": [
-        "maintenance",
-        "refactoring",
-        "quality",
-        "regression",
-        "context-coverage"
-      ]
-    },
-    {
       "name": "motionize",
       "source": "./skills/motionize",
       "description": "Upgrade a generic UI icon or loading/empty state into a traced, motion-animated SVG. Generates flat trace-friendly art (via /leonardo tools), validates it, vectorizes to a clean multi-path SVG, and emits a motion reveal component driven by the shared motion-preset library (draw, staggered-draw, fade-pop, float, pulse, hover-response, success-settle). For icon + loading-state visual upgrades - NOT…",
@@ -379,7 +365,7 @@
       "name": "mvp",
       "source": "./skills/mvp",
       "description": "Launch-readiness verdict and work loop for taking one dev project (typically Next.js) from advanced work in progress to its first release. Use when the question is whether a stranger can find it, use it, and what happens next. Asks what kind of launch this is, assesses 21 checklist items across 7 phases (Define, Rails, Automate, Harden, Polish, Market, Launch gate), opens with a go / no-go answer…",
-      "version": "1.5.0",
+      "version": "2.0.0",
       "category": "workflow"
     },
     {
@@ -396,13 +382,6 @@
         "gate",
         "review"
       ]
-    },
-    {
-      "name": "npm-updates",
-      "source": "./skills/npm-updates",
-      "description": "Review available npm package updates and find where a new release would replace or fix code this app already has. Use when the user wants to know what is new in the dependencies, plan upgrades, or look for improvements they enable.",
-      "version": "1.5.0",
-      "category": "workflow"
     },
     {
       "name": "onboarding",
@@ -453,14 +432,14 @@
       "name": "research",
       "source": "./skills/research",
       "description": "Use when someone hands over an outside source - a video, article, spec, listicle, peer or competitor repository, named product, or pasted text - and asks what THIS repository should take from it or how it compares. Scores each idea against code read in the session, reports what the repository already does beside the real gaps, executes the accepted findings, and keeps accepted, declined and…",
-      "version": "1.13.0",
+      "version": "1.13.1",
       "category": "ai-native"
     },
     {
       "name": "scan-sweep",
       "source": "./skills/scan-sweep",
       "description": "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every…",
-      "version": "4.17.0",
+      "version": "4.18.0",
       "category": "workflow",
       "tags": [
         "sweep",
@@ -470,23 +449,6 @@
         "coverage",
         "registry",
         "atomic-commits"
-      ]
-    },
-    {
-      "name": "ship-loop",
-      "source": "./skills/ship-loop",
-      "description": "Milestone-driven ship-readiness loop for any app repo, resumable across sessions. Use when a product needs many sessions of work toward a stated ship bar and each session must continue where the last one stopped. Boots by profiling the stack, running the verification gate once and fanning out read-only audit lenses into a 9-dimension scorecard and an append-only numbered backlog; when the repo's…",
-      "version": "2.6.0",
-      "category": "workflow",
-      "tags": [
-        "loop",
-        "ship-readiness",
-        "scorecard",
-        "backlog",
-        "milestones",
-        "gate",
-        "checkpoints",
-        "value-ledger"
       ]
     },
     {

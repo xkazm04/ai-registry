@@ -1476,26 +1476,6 @@
         "anchor": "Identify the installation before editing anything."
       }
     },
-    "maintain": {
-      "1.0.0 - 2026-09-10 - ascent": {
-        "state": "promoted",
-        "version": "1.2.0",
-        "anchor": [
-          "**the same way on the same input**",
-          "finishing one batch does not cover a context",
-          "Git-ignoring a file does not hide it from the project's linter"
-        ]
-      },
-      "1.2.0 - 2026-12-28 - pof": {
-        "state": "promoted",
-        "version": "1.3.0",
-        "anchor": [
-          "comes before any clean-up",
-          "git --literal-pathspecs log",
-          "add what refuses it"
-        ]
-      }
-    },
     "motionize": {
       "1.1.0 - 2026-09-04 - ai-registry": {
         "state": "promoted",
@@ -1531,6 +1511,18 @@
         "anchor": [
           "compare every privacy promise in its README",
           "walk the first day of a stranger from the README"
+        ]
+      },
+      "1.5.0 - 2026-12-28 - ai-registry (ship-loop 2.6.0 joined)": {
+        "state": "promoted",
+        "version": "2.0.0",
+        "anchor": [
+          "optimizes hygiene while the product's actual jobs stay red",
+          "Before a first release, reachability means someone new",
+          "first notes what the empty state offers there",
+          "so look in the main checkout",
+          "A question deferred twice goes first at the next checkpoint",
+          "so a loop that was under way goes on where it stopped"
         ]
       }
     },
@@ -1577,28 +1569,6 @@
         "anchor": [
           "find what the owner already chose, before you count or edit",
           "it outranks the counts"
-        ]
-      }
-    },
-    "npm-updates": {
-      "1.1.1 - 2026-09-09 - ai-registry": {
-        "state": "promoted",
-        "version": "1.3.1",
-        "anchor": [
-          "For a pinned release,",
-          "registry-installation.local.json"
-        ],
-        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
-      },
-      "1.4.0 - 2026-12-28 - pof": {
-        "state": "promoted",
-        "version": "1.5.0",
-        "anchor": [
-          "It lists direct packages only.",
-          "can also be LOWER than what is installed",
-          "What stays behind, and why",
-          "Take everything in range, in each lock file.",
-          "are used there and imported nowhere"
         ]
       }
     },
@@ -2159,26 +2129,20 @@
         "anchor": [
           "What a write destroys"
         ]
-      }
-    },
-    "ship-loop": {
-      "1.0 - 2026-08-17 - ascent": {
-        "state": "promoted",
-        "version": "2.4.1",
-        "anchor": "optimizes hygiene while the product's actual jobs stay red"
       },
-      "2.2.1 - 2026-09-09 - ai-registry": {
+      "4.17.0 - 2026-12-28 - ai-registry (maintain 1.3.0 joined, npm-updates 1.5.0 retired)": {
         "state": "promoted",
-        "version": "2.4.1",
-        "anchor": ".ai/registry-installation.local.json"
-      },
-      "2.5.0 - 2026-12-28 - pof": {
-        "state": "promoted",
-        "version": "2.6.0",
+        "version": "4.18.0",
         "anchor": [
-          "Before a first release, reachability means someone new",
-          "first notes what the empty state offers there",
-          "so look in the main checkout"
+          "the same way on the same input",
+          "finishing one batch does not cover a",
+          "Git-ignoring a file does not hide it from the project's linter",
+          "comes before any clean-up",
+          "git --literal-pathspecs log",
+          "add what refuses it",
+          "lists direct packages only",
+          "can be LOWER than what is installed",
+          "Say what stays behind, and why"
         ]
       }
     },

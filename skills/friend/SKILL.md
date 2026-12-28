@@ -1,11 +1,11 @@
 ---
 name: friend
-description: "Steady product momentum in ONE area of a codebase. Each cycle proposes 5 ranked directions a user of the product would notice, each with its files, its outcome and a check that fails today; builds the picked one in a worktree as atomic commits; reports; proposes 5 more. Directions are seeded from the area's registry deviations, filtered by what was already refused, and shaped by which earlier friend branches got merged. Use when the operator wants to keep adding UX or product value to one corner with the least typing, or headless: /friend <area> [goal] [--verify] [--pick N|auto|all|N,M] [--cycles N] [--on <branch>]. Not for defects or cleanup (explorer for one area, scan-sweep for all), behavior-preserving refactors (maintain), new capability across contexts (scan-sweep --develop), or multi-area arcs with builders and review gates (perfect)."
+description: "Steady product momentum in ONE area of a codebase. Each cycle proposes 5 ranked directions a user of the product would notice, each with its files, its outcome and a check that fails today; builds the picked one in a worktree as atomic commits; reports; proposes 5 more. Directions are seeded from the area's registry deviations, filtered by what was already refused, and shaped by which earlier friend branches got merged. Use when the operator wants to keep adding UX or product value to one corner with the least typing, or headless: /friend <area> [goal] [--verify] [--pick N|auto|all|N,M] [--cycles N] [--on <branch>]. Not for defects or cleanup (explorer for one area, scan-sweep for all), behavior-preserving refactors (scan-sweep --maintain), new capability across contexts (scan-sweep --develop), or multi-area arcs with builders and review gates (perfect)."
 argument-hint: "[area] [goal] [--verify] [--pick N|auto|all|N,M] [--cycles N] [--on <branch>]"
 category: workflow
 memory: vault
 contexts: tracked
-version: 1.10.0
+version: 1.10.1
 model: sonnet
 ---
 # Friend
@@ -16,7 +16,7 @@ is left for the operator to merge, and what they merged is what the next session
 
 **Pick it when** the goal is new or better product in one area, one direction at a time. Defects,
 cleanup, dead code or test-only work: `/explorer` (one area) or `/scan-sweep`. Refactors that keep
-behavior: `/maintain`. New capability across many contexts: `/scan-sweep --develop`. A direction that
+behavior: `/scan-sweep --maintain`. New capability across many contexts: `/scan-sweep --develop`. A direction that
 outgrows one area **graduates** to `/perfect`.
 
 ## Project overlay
