@@ -8,6 +8,19 @@ list price. `agents/sweep/` holds repo-agnostic `ant apply` templates (agent wit
 as its system prompt, environment, vault container, ledger store with its seed in `data/`, and
 the deployment); one instance per repository fills them. Each file's header names its doc source.
 
+## When not to use it, and when to stop
+
+- **Funding.** A run bills the API key of the lane in step 3. Before instancing or unpausing, read the
+  lane with `node skills/cloud-dispatch/scripts/dispatch.mjs --lanes`: expired or out of budget means
+  do not start. When the credit is spent or expires, pause the deployment rather than let it bill.
+- A repository whose writers you do not trust: its `.claude/skills`, AGENTS.md and CLAUDE.md load as
+  instructions.
+- Work that needs local state, a GPU or sibling checkouts, or a repo whose gates cannot run on Linux.
+
+The agent's GitHub tools are an allowlist: `list_pull_requests`, `pull_request_read` and
+`create_pull_request`. Merge and edit tools stay disabled, and adoption stays the local,
+human-reviewed act of the skill's section 4.
+
 ## Prerequisites, in order
 
 1. The `ant` CLI (1.34.0 or later for vaults): `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest`.

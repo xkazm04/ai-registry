@@ -23,3 +23,11 @@ Append-only reflection lane. One entry per run that taught something. Format:
   - The outcome grader reproduced both test runs and returned `satisfied` at iteration 0.
   - The session ends `idle`, not `terminated`. The verdict lives in `outcome_evaluations[].result`.
 - The vault stored the MCP URL without its trailing slash. The agent's `.../mcp/` still matched it, and `create_pull_request` authenticated with a classic PAT as `static_bearer`. That settles the 1.2.0 "PAT as bearer" and "GitHub MCP tool names" unknowns.
+
+## 1.2.1 - 2026-12-28 - ai-registry
+
+- Text review for 1.3.0. No dispatch was made. The scripts are unchanged and were checked against the text by reading.
+- The credit this skill was built to spend ended on 2026-11-04, and the body still opened with it. Section 1 now asks what pays for the run. A cloud session draws the plan's limits, so overflow after a rate limit ships work into the same limit.
+- "The cloud clones origin only" was too strong. When the Claude GitHub App is not installed on the repository, Claude Code can upload a bundle of the local repository, with every branch and uncommitted changes to tracked files. Section 2 treats that as a privacy stop.
+- Overflow and the key lane moved to `references/`. An explicit dispatch, the usual case, no longer loads them.
+- A key set for the user is not visible to a session that was already running; `keyEnv: unset` right after setting it usually means that.
