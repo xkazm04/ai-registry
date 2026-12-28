@@ -4,7 +4,7 @@ contexts: tracked
 category: testing
 memory: project
 description: "KPI simulation for a repo managed by the Personas app: check every KPI's stored measurement against the real tree, simulate user behavior with UAT-style Characters, and propose real-world targets from cited benchmarks. Use when a KPI dashboard shows values nobody trusts, KPIs with no working measurement, or targets with no source. Needs kpi-sim/snapshot.json, which only the app writes. Produces a report led by the decisions the operator must make, and a result.json the app ingests as env-tagged simulated values and proposals a person accepts. The app can dispatch the same contract into a repo itself, so most repos never need this skill installed. Invoke with /kpi-sim run [--l2] [--kpi <id>] [--project-root <path>] or /kpi-sim predict."
-version: 1.5.0
+version: 1.6.0
 argument-hint: "run [--l2] [--kpi <id>] [--project-root <path>] | predict"
 ---
 
@@ -23,6 +23,9 @@ the result ingested.
    the Personas app running, `POST /dev-tools/kpi-sim/prepare` `{"project_id": "<id>"}` writes it
    (`/project-populate` documents that bridge, its port and its token). Otherwise stop and ask the
    user to start a simulation from the KPI dashboard once. Never write a snapshot yourself.
+   **No KPI to measure is the end of this method, not a reason to improvise one.** Say it in the first
+   line, and name what fits the question: `/value-ledger` for which journey is worth most, `/mvp` for
+   what stops a release. Asked to go on all the same: measure only goals the owner wrote down, quote each.
 2. **Pick the ref you measure and record it.** Fetch, then use the overlay's `measure_ref`
    (default `origin/<default branch>`). If the checkout is behind it, measure in a throwaway
    worktree of that ref. A checkout 70 commits behind has changed two of nineteen values.
