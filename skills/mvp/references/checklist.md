@@ -1,4 +1,4 @@
-# /mvp checklist — 21 items, 7 phases
+# /mvp checklist - 21 items, 7 phases
 
 Format per item: **key** — name. *Done when* (the certification bar). *Probes*
 (cheap, deterministic checks an assessor runs — code-observable unless marked
@@ -6,7 +6,12 @@ ASK, which means only the operator can answer). *Paths* (the 2 realistic
 options a decision round offers; one gets (Recommended) based on evidence).
 
 Levels: 🟢 met (done-criterion observed) · 🟡 partial · 🔴 missing · ❔ not
-code-observable, ask · ⚪ skipped-by-choice (manifest only).
+code-observable, ask · ⚪ not applicable to this launch shape or this product, with
+the reason (`na` in the manifest). A skip is not a level: the manifest records it as
+`skippedByChoice` beside the level.
+
+**Any artifact CI does not exercise is presumed broken** until this run exercises it:
+an image nobody builds, a deploy script nobody runs, an e2e suite CI never starts.
 
 ---
 
@@ -17,7 +22,9 @@ code-observable, ask · ⚪ skipped-by-choice (manifest only).
 works live today) and each of the 3 features survives an end-to-end walkthrough.
 *Probes:* look for a value/positioning doc (README pitch, docs/, landing copy,
 `.personas/` feature inventory); ASK the operator to name/confirm the 3 and the
-competitors; walkthrough happens at P6 smoke if not verifiable earlier.
+competitors; walk each feature now, end to end. Do not leave this walk for P6: it is
+where the product's main claim is found false, and everything after P0 is built on it.
+Trace each claim in the copy to the code or the output that makes it true.
 *Paths:* A: draft the value case interactively from the feature inventory and
 verify each feature live · B: operator supplies it, skill only verifies.
 
@@ -31,13 +38,16 @@ package.json, plan/tier tables in schema; else ❔ ASK.
 
 ## P1 — Rails (make the push trackable before heavy work)
 
+On a repo Personas does not manage, `artifacts`, `milestone` and `fleet` are ⚪. Only
+`notes` applies.
+
 **artifacts** — Personas artifacts fresh (context map, feature inventory, KPIs).
 *Done when:* context map coverage healthy, features inventoried, KPI set
 triaged. **Delegate: project-populate.**
 *Probes:* `.personas/` marker; `context-map.json` exists + age + file-ref
 resolution rate; KPI files/DB rows if reachable.
-*Paths:* A: run project-populate (scoped to stale lanes) · B: refresh context
-map only.
+*Paths:* A: run project-populate (scoped to stale lanes; needs the Personas app
+running, so reach its bridge first) · B: refresh context map only.
 
 **milestone** — Ship milestone live in the Personas Factory Ship tab.
 *Done when:* a "Launch MVP" milestone exists with measurable criteria wired so
@@ -69,7 +79,12 @@ sessions only).
 *Done when:* passport `ci` sub-signals read `checks:true, gating:true,
 testDeploy:true, prodPromotion:"manual"`. **Delegate: passport-onboard §CI.**
 *Probes:* `.github/workflows/` (or CI config), branch protection via `gh api`,
-`app-passport.json` ci block.
+`app-passport.json` ci block; the last runs (`gh run list --limit 10`): when was it
+last green? Does CI actually RUN the e2e suite, or does the suite only exist?
+*Trap:* a pipeline that has been red for weeks, or has never run, hides several causes
+behind the first. Plan 3-5 rounds of fix and watch in the background. Give env vars
+that only the build needs to the build step alone, and pin the toolchain before you
+turn a lint warning into a blocking check.
 *Paths:* A: full passport CI dimension run · B: checks-only gating (no
 deploy automation yet).
 
@@ -79,7 +94,12 @@ set, and a rollback has been executed once on purpose (or the provider's
 instant-rollback verified). **Delegate: passport-onboard §hosting.**
 *Probes:* hosting config (vercel.json / netlify / Dockerfile+fly / etc.),
 authed provider CLI, `app-passport.json` hosting entry, prod URL reachable
-(fetch it), domain ≠ *.vercel.app default (ASK if custom domain is wanted).
+(fetch it), domain ≠ *.vercel.app default (ASK if custom domain is wanted). Is prod
+the current build? Compare it with `HEAD` (a version route, the page's build id, the
+provider's last deployment) and count what was never pushed:
+`git rev-list --count origin/<default branch>..HEAD`. For a container or script deploy, run it once: build
+the image, bring the stack up, and check that the script stops on the first error and
+that config paths resolve from the directory the user starts it in.
 *Paths:* A: wire prod env on existing host + custom domain · B: accept
 provider subdomain for MVP (recorded).
 
@@ -120,7 +140,9 @@ operator: secrets not in client bundle, API routes check authZ (not just
 authN), baseline security headers, dependency audit triaged, no debug
 endpoints in prod. **Delegate: security-review when available.**
 *Probes:* grep client bundles/env usage for leaked secrets (`NEXT_PUBLIC_`
-misuse), middleware/headers config, `npm audit` summary, debug/test routes.
+misuse), middleware/headers config, `npm audit` summary, debug/test routes. A header
+or CSP change is met only after a page of the running build loaded without a blocked
+resource.
 *Paths:* A: full review + fix criticals · B: criticals-only sweep.
 
 **design-system** — Token-based, consistent, responsive, base a11y.
@@ -147,8 +169,11 @@ hardcoded-string sample on shipped pages; the DECISION itself is ❔ ASK.
 minutes; friction points logged and fixed or accepted. Empty states guide;
 first-run flow exists.
 *Probes:* first-run/empty-state components, tour/wizard code, protected-route
-default landing; then an actual simulated walkthrough (UAT-character style —
-live app if driveable, else code-derived journey).
+default landing; then an actual walkthrough (UAT-character style; the live app if it
+can be driven, else the journey read from code and reported as "read, not walked").
+For a tool people install: run the documented quickstart word for word, from an empty
+directory outside the repo, and go on until the core loop has produced its first real
+result. An install that succeeds is not a first run that works.
 *Paths:* A: build/repair the first-run path to feature #1 · B: guided-tour
 overlay on existing UI.
 
@@ -165,7 +190,11 @@ page (5-minute version).
 *Done when:* landing is live and a cold reader can say what the product does
 in one sentence; CTA leads into the app.
 *Probes:* landing route/repo, copy vs the P0 value case (the 3 features
-present?), CTA target resolves.
+present?), CTA target resolves. For the cold reader, give a fresh agent the page text
+and nothing else, and ask what the product does and for whom; compare with the P0
+value case. For an open-source launch the README is this page: check how the forge
+renders it, that the repo is public (`gh repo view`) and that the forge detects the
+license (`gh api repos/{owner}/{repo}/license`).
 *Paths:* A: build/rewrite landing from the value case · B: polish existing
 copy to match the value case.
 
@@ -203,6 +232,7 @@ feature #1 → core loop) is green against the PRODUCTION build/URL, and the
 one-screen go/no-go review of all 21 items is written to the manifest with
 the operator's verdict.
 *Probes:* existing E2E harness (playwright/cypress) to reuse; else drive the
-prod URL directly; every prior item's final level.
+prod URL directly; every prior item's final level, re-probed after the last builder
+landed. A smoke pass from before that is void: concurrent commits break it.
 *Paths:* A: full smoke + go/no-go now · B: record no-go blockers and the
 re-entry point for the next /mvp run.
