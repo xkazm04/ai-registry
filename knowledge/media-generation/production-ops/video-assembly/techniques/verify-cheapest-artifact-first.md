@@ -80,6 +80,19 @@ preview has the same limit while the playhead is paused or the device skips
 frames. The failure to design against is a sheet that looks wrong, gets
 "fixed" in the composition, and is then right in the export only by luck.
 
+## A sheet cannot show what lives between two frames
+
+A contact sheet shows easing, layout and cuts. It cannot show flicker: noise
+that changes on every frame, or sparkle on detail thinner than a pixel. Each
+sampled frame looks clean by itself, and the fault is only in the difference
+between neighbours. For this class, render a short run of consecutive frames
+at full quality from the riskiest passage (the darkest, or the one with the
+finest detail) and play it. Lower quality does not do, because sample count
+and resolution are what decide whether the fault is there.
+
+This limit follows from how a sheet samples. No comparison here has measured
+how often flicker passes a sheet, or how long the run has to be.
+
 ## Decision rules
 
 - When a render is expensive and the composition is in source, run the cheap
@@ -88,7 +101,8 @@ frames. The failure to design against is a sheet that looks wrong, gets
 - When a still looks wrong, name the rung that should have caught it before
   fixing it, and add that check there so it is caught earlier next time.
 - When timing or easing is in question, make a contact sheet; do not
-  render a video to look at motion.
+  render a video to look at motion. The exception is a defect that exists
+  only between consecutive frames, below.
 - When a property must hold on every change - a colour, a box inside a box, a
   non-empty frame - promote it from a look to a probe.
 - When a person is judging, show the cheap artifact before spending the

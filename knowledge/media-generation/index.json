@@ -6562,9 +6562,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/media-generation/production-ops/video-assembly/video-assembly.md",
-   "digest": "sha256-b2:bd7dfe13bf6563aa",
-   "revision": 30,
-   "changedAt": "2026-12-12",
+   "digest": "sha256-b2:d73ec4ed4144fd9d",
+   "revision": 31,
+   "changedAt": "2026-12-28",
    "techniques": [
     {
      "slug": "alignment-names-its-text",

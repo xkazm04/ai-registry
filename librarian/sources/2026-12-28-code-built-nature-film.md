@@ -109,6 +109,9 @@ never watched, so it is inferred. Proposed wording, for the operator:
 > A contact sheet shows easing, layout and cuts. It cannot show a defect that exists only between consecutive
 > frames. For those, render a short full-quality run of consecutive frames from the riskiest passage and play it.
 
+**Decided 2026-12-28 by the operator:** add the exception. Landed as a section of `verify-cheapest-artifact-first`; the
+evidence is unchanged and still thin, and the page says so.
+
 ## Leads
 
 - **Row 4, embodied camera.** Gait phase advances with distance in both films. Gaze differs: SQ keys timed jumps
