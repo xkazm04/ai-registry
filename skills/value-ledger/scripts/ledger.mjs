@@ -19,6 +19,8 @@
 //     it declares none.
 //     items.json: [ { "id", "moves": [ { "journey", "character"?, "set": { "reach" | "minutes_with" | "risk_reduction": <n> } } ] }
 //                 | { "id", "protects": ["<journey>"], "p_regression": <0-1>, "share_of_period_broken": <0-1> } ]
+//     A number in an item may be "$<key>" too. Items get the same rank test as journeys, and the first one says how much
+//     of its estimated effect has to come true for it to stay first.
 //     exit 0 computed; 2 the input could not be read or names something that does not exist.
 import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -77,6 +79,8 @@ function totals(input, over) {
   }
   return out;
 }
+const isGuess = ([, a]) => /^operator/i.test(a.source ?? '');
+const ends = (a) => [a.low ?? a.value / 2, a.high ?? a.value * 2];
 const rankOf = (map) => new Map([...map.values()].filter((j) => j.modeled).sort((a, b) => b.total - a.total || a.journey.localeCompare(b.journey)).map((j, i) => [j.journey, i + 1]));
 
 export function compute(input) {
@@ -88,10 +92,10 @@ export function compute(input) {
   const unit = base.get(ref).total;
   if (!(unit > 0)) throw new Error(`inputs: reference "${ref}" has no positive value, so nothing can be normalized to it`);
   const n = (x) => Math.round((x / unit) * 100);
-  const guesses = Object.entries(input.assumptions ?? {}).filter(([, a]) => /^operator/i.test(a.source ?? ''));
+  const guesses = Object.entries(input.assumptions ?? {}).filter(isGuess);
   const swings = new Map();
   for (const [key, a] of guesses) {
-    for (const at of [a.low ?? a.value / 2, a.high ?? a.value * 2]) {
+    for (const at of ends(a)) {
       const alt = totals(input, { [key]: at });
       const altRank = rankOf(alt);
       for (const [name, j] of alt) {
@@ -119,26 +123,42 @@ export function compute(input) {
   return { period: input.period ?? 'month', reference: ref, journeys, unit };
 }
 
-/** What each item is worth in the ledger's units, zeros included. */
+/** What each item is worth in the ledger's units, zeros included, and whether its place survives the guesses. */
 export function score(input, items) {
   const { unit, journeys } = compute(input);
   const known = new Set(journeys.map((j) => j.journey));
   const check = (id, j) => { if (!known.has(j)) throw new Error(`item ${id}: journey "${j}" is not in rows[]`); };
-  const base = totals(input, {});
-  return items.map((it) => {
+  const assumptions = input.assumptions ?? {};
+  const num = (id, v, over) => {
+    if (typeof v !== 'string') return v ?? 0;
+    const key = v.replace(/^\$/, '');
+    if (!(key in assumptions)) throw new Error(`item ${id}: names assumption "${key}", which is not declared`);
+    return over[key] ?? assumptions[key].value;
+  };
+  const worthOf = (it, base, over) => {
     let worth = 0; const touched = new Set();
-    for (const p of it.protects ?? []) { check(it.id, p); touched.add(p); worth += base.get(p).total * (it.p_regression ?? 0) * (it.share_of_period_broken ?? 0); }
+    for (const p of it.protects ?? []) { check(it.id, p); touched.add(p); worth += base.get(p).total * num(it.id, it.p_regression, over) * num(it.id, it.share_of_period_broken, over); }
     if (it.moves?.length) {
       const rows = input.rows.map((r) => ({ ...r }));
       for (const m of it.moves) {
         check(it.id, m.journey); touched.add(m.journey);
         for (const r of rows) if (r.journey === m.journey && (!m.character || r.character === m.character)) Object.assign(r, m.set);
       }
-      const after = totals({ ...input, rows }, {});
+      const after = totals({ ...input, rows }, over);
       for (const [name, j] of after) worth += j.total - base.get(name).total;
     }
-    return { id: it.id, value: Math.round((worth / unit) * 100), journeys: [...touched] };
-  }).sort((a, b) => b.value - a.value || String(a.id).localeCompare(String(b.id)));
+    return { id: it.id, worth: Math.round((worth / unit) * 1e6) / 1e4, journeys: [...touched] }; // rounded, so that a tie stays a tie
+  };
+  const order = (over) => { const base = totals(input, over); return items.map((it) => worthOf(it, base, over)).sort((a, b) => b.worth - a.worth || String(a.id).localeCompare(String(b.id))); };
+  const placeOf = (list) => new Map(list.map((i) => [i.id, list.filter((o) => o.worth > i.worth).length])); // equal worth, equal place
+  const now = order({}), place = placeOf(now);
+  const flips = new Map(now.map((i) => [i.id, new Set()]));
+  const tests = Object.entries(assumptions).filter(isGuess).flatMap(([key, a]) => ends(a).map((at) => [key, at]));
+  for (const [key, at] of tests) for (const [id, p] of placeOf(order({ [key]: at }))) if (p !== place.get(id)) flips.get(id).add(key);
+  const [first, second] = now;
+  return now.map(({ worth, ...i }) => ({ ...i, value: Math.round(worth),
+    ...(tests.length && worth > 0 && { rank_holds: !flips.get(i.id).size, ...(flips.get(i.id).size && { flips_on: [...flips.get(i.id)] }) }),
+    ...(i.id === first.id && second?.worth > 0 && { leads_above: Math.round((second.worth / worth) * 100) / 100 }) }));
 }
 
 const cell = (v) => (v === undefined ? '-' : String(v));
@@ -160,7 +180,11 @@ if (process.argv[1] && isEntry(process.argv[1], import.meta.url)) {
     else {
       const notes = ledger.journeys.flatMap((j) => [...(j.abandoned_by ? [`${j.journey}: worth 0 to ${j.abandoned_by.join(', ')}, past the point where they give up`] : []), ...(j.unmodeled ? [`${j.journey}: unmodeled for ${j.unmodeled.join('; ')}`] : [])]);
       process.stdout.write(`${ledgerTable(ledger)}\n\n${ledger.reference} = 100, per ${ledger.period}\n${notes.map((x) => `- ${x}\n`).join('')}`);
-      if (items) process.stdout.write(`\n| item | value | journeys |\n|---|---|---|\n${items.map((i) => `| ${i.id} | ${i.value} | ${i.journeys.join(', ') || 'none'} |`).join('\n')}\n`);
+      if (items) {
+        const holds = (i) => (i.rank_holds === undefined ? '-' : i.rank_holds ? 'yes' : `no: ${i.flips_on.join(', ')}`);
+        process.stdout.write(`\n| item | value | rank holds | journeys |\n|---|---|---|---|\n${items.map((i) => `| ${i.id} | ${i.value} | ${holds(i)} | ${i.journeys.join(', ') || 'none'} |`).join('\n')}\n`);
+        if (items[0]?.leads_above) process.stdout.write(`\n${items[0].id} stays first while at least ${Math.round(items[0].leads_above * 100)}% of its estimated effect comes true.\n`);
+      }
     }
   } catch (e) { process.stderr.write(`ledger: ${e.message}\n`); process.exit(2); }
 }

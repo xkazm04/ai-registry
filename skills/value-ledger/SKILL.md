@@ -1,7 +1,7 @@
 ---
 name: value-ledger
 description: "Rank a product's work by what it is worth to the user instead of by what a code scan found. Models value per user journey from the UAT Characters a repo already has: time and money saved against doing the job without the product, plus risk avoided, with buying gates kept separate. Use when a backlog needs an order, when choosing which journey to invest in next, or when KPIs are being proposed from code alone. Produces a ranked ledger normalized to a reference journey = 100, how firm each rank is when a guessed input is wrong, and one recommendation: which journey to move, by which lever. Scores a list of backlog items in the same units, zeros visible. Needs uat/characters. Modeled figures promote to measured when a real tenant walks the journey. Invoke with /value-ledger [init|run|score|promote|status] [args]."
-version: 0.4.0
+version: 0.5.0
 category: workflow
 memory: project
 argument-hint: "init|run|score|promote|status [args]"
@@ -113,7 +113,13 @@ by) and an empty `ledger.md`. Ask the operator for the numbers. Do not proceed o
 (`reach`, `minutes_with`, `risk_reduction`) and by how much, and what that is worth. Put the items in
 a JSON file and pass it as `--items`. Return one ranked table with **every item, zeros included**. An
 item that touches no journey scores 0 and says so; that is the result, not a failure. List items you
-could not size separately, with the question that would size them.
+could not size separately, with the question that would size them. The script tests each item's place
+like a journey's rank, and says how much of the first item's estimated effect has to come true for it to
+stay first: print both beside the table.
+
+**Asked to build as well?** Build the first item when its place holds. When it does not, first make the
+cheapest check that settles it (read the code, run the product, one question) and build what is first then.
+Say which numbers are your own estimates, and that the owner has confirmed none of them.
 
 **`promote <journey>`**: a real tenant walked the journey. Put the measured with-app cost and reach
 beside the modeled ones, never over them, and set `state: measured`. The first tenant validates the
