@@ -5,7 +5,7 @@ argument-hint: "[area] [goal] [--verify] [--pick N|auto|all|N,M] [--cycles N] [-
 category: workflow
 memory: vault
 contexts: tracked
-version: 1.9.0
+version: 1.10.0
 model: sonnet
 ---
 # Friend
@@ -146,7 +146,8 @@ open its backlog row looks: drop it.
   not inside it). A direction that must change one says so in `What:` and trips Phase 3.
 - **Never re-propose a rejection.** The same file at a new angle may return, marked `(previously
   passed; resurfacing because <reason>)`, but never for a declined ledger row or a hard reject. Count
-  what was dropped. Nothing run or rejected this session returns; a title skipped twice stops.
+  what was dropped. Nothing run or rejected this session returns; a title a person skipped twice stops. When no person
+  chose (`auto`, `--pick`, nobody there), a title left behind was not refused: it stays in the pool.
 - **Too big for one cycle in one area** (many contexts, a rippling schema break, days, a review gate):
   one slot may read `N. <title> - graduate to /perfect` with `What:` and `Why big:`. Picked, it is
   recorded in the session note and handed over (`/perfect propose`), never built here.

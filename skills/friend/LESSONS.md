@@ -71,3 +71,12 @@ Text review with no field run of the new version.
   repetition and are gone; what was unique in them moved to the step where it applies.
 - Open question for the operator: the frontmatter pins `model: sonnet`, while the only model comparison on
   record (1.1.0) preferred a stronger one. Left as it is.
+
+## 1.9.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `tiger`, `friend`, `perfect` and the plain sentence "make this page better: build the
+most valuable improvement". Two judges who did not know the makers. This skill: 9 and 10 points, no new defect, $6.97; ranked second by one judge, third by the other, level with the plain run.
+
+- **The best value per changed line of the four**, by both judges: five small, separate, correct changes. It noticed unreadable tooltips that nobody else saw.
+- **"A title skipped twice stops" threw away two of the best ideas** (casting silently cancels approvals; the paid form sits above the waiting takes). Nobody had refused them: one direction is built per cycle, so in an unattended loop everything else counts as skipped. Changed: the rule holds only for a person's skip.
+- A check on page load called the page clean while its tooltips were unreadable; they show only after a pointer or a click.
