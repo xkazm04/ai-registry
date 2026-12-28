@@ -3,7 +3,7 @@ name: perfect
 description: "Session-after-session product perfection loop with a memory. Use to keep raising one product's quality across many sessions. The Director (the main session) walks the repo's context map, proposes up to 5 challenged, high-value directions per context (features, design elevations, significant optimizations), gates them with the user until the pool is full, then runs Sonnet builder subagents on ONE shared branch, grouped so their write sets cannot collide, and makes every review and merge decision itself. State lives in a linked Obsidian vault (or <repo>/.perfect/), so any session resumes where the last one stopped; repo specifics come from .claude/perfect/config.md. For a single idea use /spark. Invoke with /perfect [init|propose|build|status|smoke|reflect|unattended] [context-name]."
 category: workflow
 memory: vault
-version: 2.12.0
+version: 2.13.0
 tags: loop, director, builders, shared-branch, vault, product-quality
 argument-hint: "[init|propose|build|status|smoke|reflect|unattended] [context]"
 contexts: tracked
@@ -81,7 +81,9 @@ Loop while the pool is below `pool_target` (a hard cap) and the user has not sai
    - the user's own recent corrections, turned into a rule and grepped for violations. "Your stated rule, broken at these lines" is the highest-yield shape there is.
    - `deviation` pairs in `.ai/registry-map.json`. Re-verify each one: the map is a queue of hypotheses. The correction often changes what gets built, and is itself worth a registry lead.
    - the scout's findings, at engine depth (data model, lifecycle, algorithms, cost). UI surfacing appears once or twice in a slate unless the user steers there.
+   **Rank by the person's main loop.** Use the running surface once and name what the person comes here to repeat (hear, judge, next). Count what one round costs today: presses, waits, scrolling. At least two directions of a slate shorten or deepen that loop, and they come first; a count shown elsewhere or a guard on a rare path comes after.
 4. **Challenge, and replace whatever fails.** A direction reaches the user only when all of these hold:
+   - It pays at the amount of data the product holds today. A direction that pays only at a larger size says both sizes and who has the larger one.
    - It names the user moment it improves, in one sentence a non-developer would care about. "Nice refactor" is not a direction unless it unlocks something.
    - It cites today's code as `file:line` **and symbol** (line numbers rot within hours), and names the files it will touch.
    - It is not already shipped, pending or rejected (unless the facts changed; say how), does not fight an active arc, and beats the next-best alternative for this context. Name that alternative.

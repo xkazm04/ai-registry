@@ -554,3 +554,11 @@ rule that only this loop's participants currently follow.
 - Model guidance named "Sonnet 5.5" as the strongest available model, which is a legacy model by now. The body names no version for the Director any more; builders keep the `sonnet` alias.
 - One project overlay carried 12k tokens of improvement log, read at every start. The log is now read only by the wrap and by `reflect`, holds open lessons only, and archives past 20 lines.
 - The worktree recipe removed an existing `node_modules` with a recursive delete; it now uses `rmdir`, which drops a link and refuses a real folder. It also says when a junction is not enough (workspace packages, bundlers that reject links), which two projects hit.
+
+## 2.12.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `tiger`, `friend`, `perfect` and the plain sentence "make this page better: build the
+most valuable improvement". Two judges who did not know the makers. This skill: 8 and 8 points, ranked last by both, $9.89 (plain: 7 and 7 points, $7.38).
+
+- **Correct, defect-free and beside the point.** The page exists to hear and judge takes, and none of the five directions helped with that: folding for ten times today's data, a count on another page, an export guard, an export state. Both judges gave that as the reason. Changed: Phase P step 3 ranks by the person's main loop, step 4 asks for value at today's size.
+- The session built everything itself after one scout, because the machine was loaded; the method did not get in the way of that.
