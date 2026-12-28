@@ -112,3 +112,13 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - **L1 convergence predicted L2:** 19 of 19 driveable L1 findings were confirmed live, none refuted; the converged ones that L2 could not prove needed an environment arm (a card on cue, 150% scaling), not a better argument.
 - **The fixture lied twice:** the README's demo ids did not exist in the example app, and the store override did not isolate the brain. Preflight should assert that the ids a journey names exist.
 
+## 1.11.2 - 2026-12-28 - ai-registry
+
+Text review only, no field run. Applied as 1.12.0. The driver and the checker were exercised (a local page in a real browser; copies of past runs), the method was not.
+
+- **`init` told the agent to scaffold a driver and a rubric the skill never shipped.** Four consuming repositories hold four different drivers, one in another language. Both now ship under `assets/`, with Character and journey templates.
+- **The record was prose about a schema nobody checked.** Of 17 past `findings.json` files, 3 held no findings array and 4 had no `resolution` on any row. In one run 10 of 49 `resolved-verified` rows named no capture that exists. `scripts/check-run.mjs` now checks evidence, vocabulary, ceilings and coverage.
+- **Nothing counted what was not evaluated.** Criteria nobody reached simply went unmentioned. `coverage.json` plans every cell before the run, L2-pass now needs every criterion evaluated, and the chat report leads with "evaluated x of y".
+- **The driver could pass on nothing** (1.11.0's vacuous checks). It now exits 3 when no `expect()` ran or a `precondition()` failed, and it throws on an un-awaited check, an error status, and a name that matches two controls. `CDP_URL` attaches to a desktop app.
+- Folded in: the contested-finding rule, grading both commit and working tree, counting the shelves after several Characters share an account, reading the generated document itself, and a live look at `L1-fail` blockers without certifying them.
+- The body went from 16.4k to 4.9k tokens; each level and mode loads its own file.
