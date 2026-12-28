@@ -4,6 +4,11 @@ The shared visual language for motionized icons, empty states, and loading
 surfaces. Read this before generating so every traced glyph feels like it belongs
 to the same world. This is **inspiration + memory**, not a rigid spec.
 
+**What applies everywhere:** the table that says how each cinematic cue survives a trace,
+light and dark, and the motion section. **What belongs to one app:** the accent palette and
+the signature head glyph. Use those two only when the repo's overlay or its existing glyphs
+use them, or when the repo has no direction of its own.
+
 ## The aspiration (master descriptor)
 
 > **Concept art / digital painting, high detail, cinematic.** A rendered-but-

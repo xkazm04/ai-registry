@@ -220,3 +220,24 @@ test('trace-set.mjs can still scrape this writer — the two emitters agree', ()
   assert.equal(parsed.length, 1);
   assert.deepEqual(Object.keys(parsed[0]).sort(), ['d', 'delay', 'fill']);
 });
+
+// ------------------------------------------------------------------ any app, and a page to look at
+test('--type-import reaches the emitted module; without it the import is the default', async () => {
+  const { DEFAULT_TYPE_IMPORT, glyphOptions } = await import('../tools/emit-glyph.mjs');
+  const svg = svgOf([{ fill: '#123456', d: SMALL }]);
+  const own = svgToGlyphData(svg, glyphOptions({ name: 'G', 'type-import': '@app/ui/Glyph' })).ts;
+  assert.match(own, /^import type \{ TracedGlyph \} from '@app\/ui\/Glyph';$/m);
+  assert.ok(svgToGlyphData(svg, glyphOptions({ name: 'G' })).ts.includes(`from '${DEFAULT_TYPE_IMPORT}'`));
+  const set = readFileSync(fileURLToPath(new URL('trace-set.mjs', TOOLS)), 'utf8');
+  assert.match(set, /typeImportLine\(args\["type-import"\]\)/, 'the --split writer uses the same line');
+});
+
+test('the compare page shows the source and the RECOLOURED trace on a dark and on a light surface', async () => {
+  const { buildCompareHtml } = await import('../tools/emit-glyph.mjs');
+  const { viewBox, data } = svgToGlyphData(svgOf([{ fill: '#ffffff', d: FULL }, { fill: '#7C3AED', d: SMALL }]), { name: 'G' });
+  const html = buildCompareHtml([{ name: 'a<b', source: 'a-flat.png', viewBox, data }]);
+  assert.equal(html.split('<svg').length - 1, 2);
+  assert.ok(html.includes('--background:#0b0d12') && html.includes('--background:#ffffff'));
+  assert.equal(html.split('fill="var(--background)"').length - 1, 2, 'negative space follows each surface');
+  assert.ok(html.includes('src="a-flat.png"') && html.includes('a&lt;b') && html.includes('2 paths, 2 fills'));
+});
