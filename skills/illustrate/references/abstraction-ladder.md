@@ -24,11 +24,15 @@ reduced) + one spatial or data-as-art**. It gives the owner three different
 - spatial / data-as-art answers "how do the parts relate / what is it made of?".
 
 A **physical metaphor** replaces one of them only when its parts carry this
-product's nouns and behaviour (it fails the competitor-swap test). Across three runs
-the generic metaphors - a puzzle, a balance scale, a staircase, a kintsugi bowl -
-were the weakest variants: they read as "complete", "fair", "better" and "fixed" for
-any product. The accepted nested vault worked because each ring was labelled with a
-real layer (Device, OS keychain, AES-256-GCM).
+product's nouns and behaviour (it passes the competitor-swap test). Generic metaphors -
+a puzzle, a balance scale, a staircase, a mended bowl - were the weakest variants in
+every round they entered: they read as "complete", "fair", "better" and "fixed" for any
+product. An accepted nested vault worked because each ring was labelled with a real layer
+(Device, OS keychain, AES-256-GCM).
+
+What accepted illustrations shared: one specific mechanism, drawn at a size that fits its
+content (23-33% empty), every word a product noun or state, labels at 14-19px, and a
+heading and lede that state the claim in plain words.
 
 Break the default when the brief says so:
 
@@ -50,26 +54,24 @@ Break the default when the brief says so:
    colour, grouping and motion. If it does not, the candidate is a text layout.
 6. **False-implication test.** Name what the picture implies that the product does not
    do. If it cannot be removed, the candidate is out.
-7. **Competitor-swap test.** Put the picture on a competitor's page. If it fits there
-   unchanged, it says nothing about this product: add the product's real nouns,
-   states and order, or drop it.
+7. **Competitor-swap test.** Put the picture on a competitor's page. It passes only if it
+   would be wrong there. If it fits unchanged, it says nothing about this product: add the
+   product's real nouns, states and order, or drop it.
 8. **Cold-read test.** A stranger sees a still of the whole section (heading, lede,
    art) for five seconds. Can they say, specifically, what the product does here? If
    the answer is vague, the picture is too abstract, too sparse or too silent.
 
 ## The balance
 
-Every family is judged against the same balance (SKILL.md, "Picture and words,
-balanced"): a heading plus a 1-2 sentence lede outside the art; inside it, labels
-and a short key naming specific things - at most 40 words, runs of at most 8, text
-on at most 10% of the area; labels at 12px or more; the art sized to its content,
-no more than about 45% empty.
-
-Each family has a default way to break it:
+Every family is judged against the balance table in SKILL.md ("Picture and words,
+balanced"). Each family has a default way to break it:
 
 - **Product-true** breaks the ceiling (a faithful screen is full of real sentences)
   and, when over-corrected, the floor (skeleton bars say "a screen" and nothing
-  else). Show real rows, names and states, fewer of them.
+  else). Show three real rows with their real names and states, not six skeleton bars;
+  cut quantity, never meaning, and animate only what the product itself moves. It also
+  imports the app's own jargon, which a stranger cannot read: translate a term only users
+  know, or explain it in the lede.
 - **Mechanism and transformation** break the floor when stages are unlabelled marks;
   give each beat a short caption naming what happens.
 - **Metaphors** break the floor by default: silent and generic. Label every part with

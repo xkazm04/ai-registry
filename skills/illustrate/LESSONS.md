@@ -121,3 +121,16 @@ Append-only. One block per run: `## <version used> - <YYYY-MM-DD> - <project>`.
 - **Calibration debt:** the rejected captures were deleted when the owner discarded
   the round, so 1.2.0's SPARSE threshold (45% empty) is set from the three accepted
   illustrations only (23-33% empty). Keep the next rejected round's report.json.
+
+## 1.2.2 - 2026-12-28 - ai-registry
+
+- Text review with offline tests, no field run. 1.3.0 is unproven on a real section.
+- **The competitor-swap test said both "passes if it fits" and "fails if it fits"** in different
+  places. It now passes only when the picture would be wrong on a competitor's page.
+- **The variant tabs were in every capture**, so a cold reader saw "Current" and the variant names.
+  The capture script hides them, and `contact.html` opens with all variants side by side.
+- **`playwright` was the only library the script tried.** It now accepts `@playwright/test` and
+  `playwright-core` as well.
+- Folded from earlier rounds: slot pixels and section hooks in every brief, sibling errors reported
+  and not fixed, one builder per section on a loaded machine, rejected captures kept outside the
+  worktree.
