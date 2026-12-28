@@ -10,8 +10,9 @@ Editing a score after seeing the total is how a gate becomes a formality.
 
 ## Order of work
 
-1. **Run the instrument.** `node <skill>/scripts/council.mjs aggregate --run-dir <dir>`.
-   It writes `result.json` and validates it. Any `problem:` line it prints is a broken
+1. **Run the instrument.** `node <skill>/scripts/council.mjs aggregate --run-dir <dir> --summary "<one
+   provisional sentence>"` (an empty summary is refused). It writes `result.json` and validates it.
+   Run it again with the final summary once the report is written. Any `problem:` line it prints is a broken
    member verdict, not a rounding detail - fix the verdict file or record the dimension
    `unmeasured` with the reason, and re-run.
 2. **Read the outcome before reading the scores.** `fail` and `stalled` change what the
@@ -36,7 +37,9 @@ Editing a score after seeing the total is how a gate becomes a formality.
    gate, so it is the one sentence that must survive being read alone.
 1. **Outcome, in one line.** `ready` / `fail` / `incomplete` / `stalled`, the round number,
    and what happens next. For `ready`, next is "a person decides" - say that plainly and
-   do not phrase it as a recommendation to approve.
+   do not phrase it as a recommendation to approve. When `overall` is under the rubric's 0.70 or an
+   advisory floor was hit, the same sentence says so: `ready` means that nothing gated, not that the
+   subject met its goals.
 2. **What was judged.** The receipt: head sha, the spanned paths, the span digest, and the
    drift verdict against the previous round with what carried forward. A reader must be
    able to tell what this verdict is about without opening the code.
@@ -48,8 +51,9 @@ Editing a score after seeing the total is how a gate becomes a formality.
    coverage read aloud: "this number rests on 70% of the rubric".
 4. **The trust banner.** While `trust_state` is not `trusted`, say it here, every time:
    the judged members have not been calibrated, their floors are advisory, and `overall`
-   only orders the queue. A number presented without that sentence will be read as
-   authoritative by the next person who sees it.
+   only orders the queue. Name the model that judged. When the builder was of the same model
+   family, say that too: judges measurably favour their own family's work, and blind members of one
+   family are not independent of each other.
 5. **`must_address`.** The work the next round has to do, each item traceable to the
    finding that produced it. This is the only section an implementer acts on.
 6. **Disagreement and thinness.** Where two members' findings point at the same code from

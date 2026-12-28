@@ -1,8 +1,24 @@
 # Lite mode - the procedure
 
-Read the **Lite mode** section of `SKILL.md` first: it says when lite is the right call, what it does not
-judge, and why it is never an approval. This file is the order of work for the one session
+The **Lite mode** section of `SKILL.md` says when lite is the right call and why it is never an
+approval. This file is what a lite pass does not judge, then the order of work for the one session
 that runs it. **Every phase of `SKILL.md` not named here runs as written.**
+
+## What a lite pass does not judge - the report says so every time
+
+- **`rivalry` and `economics`.** The instrument records them `unmeasured` with a fixed reason; the
+  session never writes them. They stay in the coverage denominator, so a complete lite pass reads
+  **coverage 0.70**, and they add no `must_address` line: the scope of a review is not work for an
+  implementer. Never `not_applicable`: both rows exist for this subject and nobody looked.
+- **Branches.** Lite need not score declared scenarios. With `--state`, the envelope shows the
+  in-scope ones `unmeasured`, which is the truth.
+- **Independence.** One session judged all three rows, so value and craft are one opinion.
+  `trust_state` comes only from a `Calibration.md` entry that measured the lite pass itself; a
+  calibration of council members says nothing about a single pass. Until one exists it is
+  `uncalibrated` and the judged floors are advisory.
+- **Architecture subjects.** Refused; a redesign goes to the full council.
+
+## The order of work
 
 1. **Resolve** (phase 0) with `council.mjs round --runs-dir <runs> --slug <slug> --mode lite`,
    which prints the next `run_id` (`<YYYY-MM-DD>-<slug>-lite-r<n>`) and its
@@ -16,7 +32,7 @@ that runs it. **Every phase of `SKILL.md` not named here runs as written.**
    never the implementer's report, plan, self-assessment or commit messages as argument,
    never the subject's own product documentation. Leave out what only a skipped row reads
    (`price-book.md`, market briefs) and the per-member slices (one reader needs no index).
-   Gates resolve exactly as **Resolving the gates** says and are recorded as two numbers.
+   Gates resolve exactly as `evidence-pack.md` says and are recorded as two numbers.
    **When the repo declares no gate anywhere**, say so in the pack index and score
    robustness from the evidence that remains - the test inventory, the failure paths in the
    span, whether errors reach an error door - with `confidence: "low"` and a `med` finding
@@ -43,7 +59,9 @@ that runs it. **Every phase of `SKILL.md` not named here runs as written.**
    could not see.
 8. **Report** per `references/synthesis.md`, opening with: *"Lite review - one pass over
    value, craft and robustness; rivalry and economics were not judged. This is not the
-   council and not an approval."* Coverage is read aloud like any other: a complete lite
+   council and not an approval."* When `overall` is under 0.70 or value hit its advisory floor, the
+   sentence with `ready` in it says so: nothing gated, and the subject did not thereby meet its goals.
+   Coverage is read aloud like any other: a complete lite
    pass rests on 70% of `feature-v1`. Then render the page with
    `council.mjs report --run-dir <run>`, as phase 5 does.
 9. **Vault**: the run note (`runs/<run_id>.md`, `mode: lite` in its frontmatter) and the

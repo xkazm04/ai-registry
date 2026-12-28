@@ -5,18 +5,14 @@ Resolve `VAULT` = the first existing `vault:` candidate in the overlay, else
 Obsidian-openable folder either way. Everything then lives under
 `$VAULT/<vault_subdir>/` (default `Council`).
 
-> **The `<repo>/.council/` default is retired.** It put an untracked directory in the
-> consuming repo's `git status` forever, in a repo that had no reason to ignore a path it
-> had never heard of - while this file's own rule two paragraphs down says the vault is not
-> version controlled. The new default lives under `.personas/`, the tree that already holds
-> the run directories and the `state_file` and that a consuming repo has therefore already
-> had to ignore. **To move an existing one:** `git status` first to be sure nothing in
-> `.council/` was ever committed, then move the whole directory to
-> `<repo>/.personas/council/vault/` (`mv`, not copy-and-delete - the notes are the record
-> and there is no recovery feature behind them), confirm `runs/` came with it, and delete
-> the old path only once the new one reads. Nothing inside needs rewriting: the schema is
-> identical and no note stores its own location. A repo that prefers the old path keeps it
-> by naming it in the overlay's `vault:` - the default moved, the key did not.
+`<repo>` is the task's MAIN checkout, never a linked worktree: a vault inside a worktree is lost
+when the worktree is removed.
+
+> **The `<repo>/.council/` default is retired**: consuming repos had no reason to ignore it, while
+> `.personas/` already holds the run directories and is ignored. To move an old one, check with
+> `git status` that nothing in it was committed, `mv` the whole directory to
+> `<repo>/.personas/council/vault/`, and confirm that `runs/` came with it. A repo that prefers the
+> old path names it in the overlay's `vault:`.
 
 **The vault is created when it is absent**, at phase 0, before anything reads it: the vault
 directory, `runs/`, a headed but empty `Bar.md`, and an empty `Calibration.md`. **An empty

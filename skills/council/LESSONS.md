@@ -3,6 +3,25 @@
 Append-only, newest first. One block per run, headed with the version the run **used** -
 not the bump it argues for - then the date and the project, then concise bullets.
 
+## 0.5.2 - 2026-12-28 - ai-registry
+
+**Text review for 0.6.0, not a field run.** The instrument did not change.
+
+- **The body now says when not to use it.** One reviewer with a good brief is the better choice
+  when no person is waiting to decide, when the aim is to fix defects, or when an independent lab
+  is wanted: members are subagents of one model family, so they are blind but not independent.
+- **A record kept in a disposable worktree reset the method's memory.** The one logged lite run
+  lost its first round's vault with the worktree, and with it the round count behind the cap of
+  three. Run directories, state file and vault now resolve against the main checkout.
+- **`ready` was read as "goals met"** by a result with overall 0.475 and value under its advisory
+  floor. The report now says, in the sentence that carries `ready`, that nothing gated.
+- **Commands that could not work as written:** `synthesis.md` ran `aggregate` without the summary
+  it refuses to go without; the file that carries a person's rejection reason
+  (`must-address.json`) was named nowhere in the method; "every verdict carries" included
+  unmeasured rows, which carry nothing; the `threshold` overlay key was read by nothing.
+- **Still open: nothing has ever calibrated the judges.** `trusted` can only come from
+  `Calibration.md`, no command or phase produces an entry, and so no judged number has ever gated.
+
 ## 0.5.0 - 2026-10-09 - personas
 
 **Authoring run, not a field run** - the `report` subcommand moved here from the consumer
