@@ -3,25 +3,32 @@
  * contest - run a blind design contest between CLI agent seats.
  *
  *   node contest.mjs init    --id <slug> --title "<t>" --brief <file> [--participants <specs>] [--variants 3]
- *                            [--landing | --preset <name>] [--review panel|owner]
+ *                            [--landing | --ideas | --report] [--review panel|owner] [--offline] [--deliverable <file>]
  *                            [--arena .contest/arena] [--data <dir>] [--vault .contest] [--vault-subdir Contest]
- *                            [--project <name>] [--timeout-min 60]
+ *                            [--project <name>] [--timeout-min 60] [--force]
+ *                            (vault, arena, seats, panel, variants, timeout and Taste default to .claude/contest/config.md)
  *   node contest.mjs run     --id <slug> [--only <participant-id>] [--force]
  *   node contest.mjs plan    --id <slug> [--kind participants|judges] [--judges <specs>] [--only <id>]
  *                            (seats as JSON, prepared but not spawned - for a host's own queue)
- *   node contest.mjs collect --id <slug>
- *   node contest.mjs judge   --id <slug> --judges <specs> [--timeout-min 30] [--force] [--keep-workspaces]
+ *   node contest.mjs collect --id <slug> [--keep-names]
+ *                            (vendor words the brief or data/ uses are kept, signatures are redacted; --keep-names
+ *                             treats every vendor word as subject matter)
+ *   node contest.mjs judge   --id <slug> [--judges <specs>] [--timeout-min 30] [--force] [--keep-workspaces]
  *   node contest.mjs aggregate --id <slug> [--keep-workspaces]
  *                            (judges work in staged copies outside the arena; aggregate harvests their
  *                             verdicts into judging/ and deletes the copies unless --keep-workspaces)
  *   node contest.mjs verdict --id <slug> --winner <A/2> [--runner-up <B/1>] [--note <file|text>]
- *                            [--pattern "slug|statement|evidence"]... [--force]
+ *                            [--pattern "slug|statement|evidence[|win|seen|A/2]"]... [--force]
  *   node contest.mjs verdict --id <slug> --shortlist <A/2,C/1> [--note ...] [--pattern ...]   (the owner wants another round)
  *   node contest.mjs verdict --id <slug> --combine <A/2,B/3> --design <doc> [--note ...]   (one design fuses several; no panel needed)
+ *   node contest.mjs verdict --id <slug> --close "<owner's reason>" [--note ...]   (this round ends with no winner)
  *   node contest.mjs refine  --id <slug> --shortlist <A/2,C/1> --feedback <file> [--round 2] [--timeout-min 60]
+ *   node contest.mjs fuse    --id <slug> --baseline <B/1> [--donors <A/1,C/3>] --feedback <file>
+ *                            [--participants <specs>] [--variants 1] [--round 2] [--timeout-min 60]
+ *                            (one round on one baseline: the chosen seats build on it and take what the owner named)
  *   node contest.mjs reveal  --id <slug> [--timeout-min 60] [--force]   (each seat keeps and masters one of its variants)
  *   node contest.mjs router  --id <slug>                                  (rebuild the contest and vault routers)
- *   node contest.mjs status  --id <slug>
+ *   node contest.mjs status  [--id <slug>]                                (no id: every family still waiting for a decision)
  *   node contest.mjs wrap    --id <slug> [--apply] [--close "<owner's reason>"] [--release-winner] [--lessons <file|text>]
  *                            (after the decision: archive notes and screenshots, keep the winner's source,
  *                             remove the rest; a dry run unless --apply; an undecided family is left alone)
@@ -36,10 +43,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseParticipants, engineCommand, parseEnvelope, classifyOutcome } from './lib/participants.mjs';
 import { resolveBin as findBin, runSeat } from './lib/seat.mjs';
-import { blindMap, unblind, scrubIdentity, materialPhrases, validateVerdict, aggregate, tallyPatterns, scoreboardMarkdown, feedbackSection } from './lib/judging.mjs';
+import { blindMap, unblind, scrubIdentity, materialPhrases, subjectWords, validateVerdict, aggregate, tallyPatterns, scoreboardMarkdown, feedbackSection } from './lib/judging.mjs';
 import { renderRouter, fileHref } from './lib/router.mjs';
-import { renderContestNote, upsertIndex, upsertPatterns, readPatterns, slugify } from './lib/vault.mjs';
-import { resolveInit, reviewLines, deliverableLines, minutesOpt } from './lib/presets.mjs';
+import { renderContestNote, upsertIndex, upsertPatterns, retractPatterns, earlierRecord, parsePatternArg, readPatterns, slugify } from './lib/vault.mjs';
+import { roundBar, resolveInit, reviewLines, deliverableLines, minutesOpt, barText } from './lib/presets.mjs';
+import { parseFrontmatter, sections, tasteFor, firstVault } from './lib/overlay.mjs';
 import { familyState, shotsFor, renderedTextFor, extractById, pageText, duplicateShots, upsertSection, human, treeBytes, removeTree, findRebuildable, listFiles, label } from './lib/wrap.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -74,7 +82,17 @@ const today = () => new Date().toISOString().slice(0, 10);
 const cwd = process.cwd();
 
 // ---------------------------------------------------------------- layout
-const arenaRoot = () => path.resolve(cwd, opts.arena ?? '.contest/arena');
+let overlayCache = null;
+/** The consuming repo's overlay: { data: frontmatter, secs: `## ` sections, present }. */
+function overlay() {
+  if (!overlayCache) {
+    const text = readIf(path.join(cwd, '.claude', 'contest', 'config.md'));
+    const { data, body } = parseFrontmatter(text ?? '');
+    overlayCache = { data, secs: sections(body), present: text !== null };
+  }
+  return overlayCache;
+}
+const arenaRoot = () => path.resolve(cwd, opts.arena ?? (overlay().data.arena || '.contest/arena'));
 const contestDir = (id) => path.join(arenaRoot(), id);
 // A wrapped contest has no implementations left to run, collect, judge or seed a round from.
 const AFTER_WRAP = new Set(['status', 'router', 'wrap', 'aggregate']);
@@ -136,7 +154,7 @@ function init() {
   const title = need('title');
   const briefFile = need('brief');
   let shape;
-  try { shape = resolveInit(opts); } catch (e) { die(e.message); }
+  try { shape = resolveInit(opts, overlay().data); } catch (e) { die(e.message); }
   const participants = parseParticipants(shape.participants);
   const variants = shape.variants;
   const dir = contestDir(id);
@@ -145,23 +163,28 @@ function init() {
   // The template opens the brief with its own "## The idea"; a brief that starts the same way
   // would print the heading twice (measured on the first contest).
   let brief = read(briefFile).trim().replace(/^##\s+The idea\s*\n+/i, '');
-  // A preset's bar is part of the brief every seat reads, so it lands in BRIEF.md too.
-  if (shape.bar) brief = `${brief}\n\n${read(path.join(REFERENCES, shape.bar)).trim()}`;
+  // The owner's taste and a preset's bar are part of the brief every seat reads, so they land in BRIEF.md.
+  const taste = tasteFor(overlay().secs, { report: shape.preset === 'report' });
+  const tasteAdded = !!taste && !brief.includes(taste.slice(0, 120));  // a host that pasted it by hand
+  if (tasteAdded) brief = `${brief}\n\n## What this owner judges hardest\n\n${taste}`;
+  if (shape.bar) brief = `${brief}\n\n${barText(shape.bar, (f) => read(path.join(REFERENCES, f)))}`;
   fs.writeFileSync(path.join(dir, 'BRIEF.md'), `${brief}\n`);
   if (opts.data) copyDir(path.resolve(cwd, opts.data), path.join(dir, 'data'));
   const hasData = fs.existsSync(path.join(dir, 'data'));
 
-  const vault = path.resolve(cwd, opts.vault ?? '.contest');
+  const listed = opts.vault === undefined ? firstVault(overlay().data.vault, { cwd, home: os.homedir(), exists: fs.existsSync }) : { root: path.resolve(cwd, need('vault')), missing: [] };
+  const vault = listed.root ?? path.resolve(cwd, '.contest');
   const c = {
     id, title, date: today(), project: opts.project ?? path.basename(cwd), arena: arenaRoot(),
     brief_file: 'BRIEF.md', variants, timeout_min: shape.timeout_min, preset: shape.preset, review: shape.review,
-    participants, judges: [], vault, vault_subdir: opts['vault-subdir'] ?? 'Contest',
+    participants, judges: [], vault, vault_subdir: opts['vault-subdir'] ?? (overlay().data.vault_subdir ?? 'Contest'),
     created: new Date().toISOString(),
   };
   save(dir, c);
 
   // The ledger of past winners is the one thing that makes contest n+1 better than contest n.
-  const ledger = readPatterns(readIf(path.join(vault, c.vault_subdir, 'Patterns.md')));
+  const ledgerFile = path.join(vault, c.vault_subdir, 'Patterns.md');
+  const ledger = readPatterns(readIf(ledgerFile));
   const top = ledger.filter((p) => p.wins > 0 || p.seen > 1).slice(0, 8);
   const patternsSection = top.length
     ? ['## What has won before', '', 'These ideas already won earlier contests. They are solved: do not resubmit them as a variant\'s idea. Use one only as a given beneath an idea of your own; a variant whose central bet is one of these is scored as no new idea.', '', ...top.map((p) => `- **${p.slug}** (won ${p.wins}, seen ${p.seen}): ${p.statement}`)].join('\n')
@@ -169,7 +192,7 @@ function init() {
   const template = read(path.join(REFERENCES, shape.template ?? 'participant-brief.md'));
   const lines = reviewLines(shape.review);
   let deliver;
-  try { deliver = deliverableLines(opts.deliverable ? read(path.resolve(cwd, opts.deliverable)) : null, { variants, hasData }); } catch (e) { die(e.message); }
+  try { deliver = deliverableLines(opts.deliverable ? read(path.resolve(cwd, opts.deliverable)) : null, { variants, hasData, offline: !!opts.offline }); } catch (e) { die(e.message); }
   for (const p of participants) {
     const ws = path.join(dir, 'entries', p.id);
     fs.mkdirSync(ws, { recursive: true });
@@ -188,17 +211,28 @@ function init() {
       .replaceAll('{{review_line}}', lines.review_line).replaceAll('{{rubric_intro}}', lines.rubric_intro);
     fs.writeFileSync(path.join(ws, 'PARTICIPANT.md'), text);
   }
-  console.log(`contest "${id}" at ${dir}${shape.preset ? ` (preset: ${shape.preset})` : ''}\n  ${participants.length} participant(s)${shape.participantsDefaulted ? ' [UI default]' : ''}: ${participants.map((p) => p.spec).join(', ')}\n  ${variants} variants each, ${c.timeout_min} min ceiling, review: ${shape.review}, data: ${hasData ? 'staged' : 'none'}, prior patterns quoted: ${top.length}\n  vault: ${path.join(vault, c.vault_subdir)}`);
+  console.log(`contest "${id}" at ${dir}${shape.preset ? ` (preset: ${shape.preset})` : ''}
+  ${participants.length} participant(s) [from: ${shape.from}]: ${participants.map((p) => p.spec).join(', ')}
+  ${variants} variant(s) each, ${c.timeout_min} min ceiling, review: ${shape.review}, data: ${hasData ? 'staged' : 'NONE'}
+  overlay: ${overlay().present ? `read${taste ? `, Taste ${tasteAdded ? 'added to the brief' : 'already in the brief'}` : ', no Taste for this kind'}` : 'none - defaults in force'}
+  vault: ${path.join(vault, c.vault_subdir)}${listed.missing.length ? ` (listed but not found: ${listed.missing.join(', ')})` : ''}
+  prior patterns quoted: ${top.length}${fs.existsSync(ledgerFile) ? '' : ` - no ledger at ${ledgerFile}; expected only for the first contest in this vault`}`);
 }
 
 // ---------------------------------------------------------------- run
 const PARTICIPANT_PROMPT = 'You are a participant in a design contest. Read PARTICIPANT.md in the current directory and deliver exactly what it specifies, into this directory. Work autonomously to the end; never ask a question; stop when every variant and its notes exist.';
 
+const RESUME_PROMPT = ' An earlier session of yours was cut off and its unfinished work is still in this directory: read it first, keep what is sound, and finish what is missing.';
+
 function participantSeats(c, dir) {
   const only = opts.only ? String(opts.only).split(',') : null;
-  return c.participants.filter((p) => !only || only.includes(p.id)).map((p) => ({
-    p, dir: path.join(dir, 'entries', p.id), logDir: path.join(dir, 'runs', p.id), prompt: PARTICIPANT_PROMPT,
-  }));
+  return c.participants.filter((p) => !only || only.includes(p.id)).map((p) => {
+    const ws = path.join(dir, 'entries', p.id);
+    const logDir = path.join(dir, 'runs', p.id);
+    // A seat cut off by a limit, its ceiling or a dead host continues over its own partial work.
+    const cut = fs.existsSync(path.join(logDir, 'command.json')) && fs.existsSync(ws) && fs.readdirSync(ws).some((n) => /^variant-\d+$/.test(n));
+    return { p, dir: ws, logDir, prompt: cut ? `${PARTICIPANT_PROMPT}${RESUME_PROMPT}` : PARTICIPANT_PROMPT };
+  });
 }
 
 async function run() {
@@ -207,7 +241,7 @@ async function run() {
   if (!seats.length) die('no participants selected');
   const records = await runSeats(seats, { timeoutMs: minutes(c.timeout_min) * 60000, force: !!opts.force, kind: 'participant' });
   const bad = records.filter((r) => r.outcome !== 'completed');
-  if (bad.length) console.log(`\n${bad.length} seat(s) did not complete: ${bad.map((r) => `${r.id} (${r.outcome})`).join(', ')} - rerun with --only <id> [--force]; collect will score what exists`);
+  if (bad.length) console.log(`\n${bad.length} seat(s) did not complete: ${bad.map((r) => `${r.id} (${r.outcome})`).join(', ')} - rerun with --only <id> (it continues over what is on disk); collect takes what exists`);
 }
 
 // ---------------------------------------------------------------- collect
@@ -215,7 +249,7 @@ function collect() {
   const { c, dir } = load();
   const ids = c.participants.map((p) => p.id);
   const extraWords = c.participants.flatMap((p) => [p.id, p.model, p.spec]);
-  const manifest = { contest: c.id, collected: new Date().toISOString(), entries: {}, leaks: {}, kept: {} };
+  const manifest = { contest: c.id, collected: new Date().toISOString(), entries: {}, leaks: {}, kept: {}, redacted_files: {} };
   // Identifiers the staged material itself uses are evidence, not signatures (see materialPhrases).
   const materialTexts = [];
   if (fs.existsSync(path.join(dir, 'data'))) {
@@ -223,7 +257,12 @@ function collect() {
       if (f.isFile() && /\.(md|json|js|txt|sql|rs|py|ts|toml|ya?ml|csv)$/i.test(f.name)) materialTexts.push(read(path.join(f.parentPath ?? f.path, f.name)));
     }
   }
+  materialTexts.push(readIf(path.join(dir, 'BRIEF.md')) ?? '');
   const protect = materialPhrases(materialTexts, extraWords);
+  const subject = subjectWords(materialTexts, extraWords);
+  const keepNames = !!(opts['keep-names'] || c.keep_names);
+  if (keepNames && !c.keep_names) { c.keep_names = true; save(dir, c); }  // a later collect must not redact again
+  const signatures = [];
   // A reveal round keeps the parent's letters, so B/2 in the router is B/2 in both rounds.
   const blind = c.kind === 'reveal' ? revealBlind(c, dir) : blindMap(ids, c.id);
   const judging = path.join(dir, 'judging');
@@ -238,6 +277,8 @@ function collect() {
     }
     let leaks = 0;
     let kept = 0;
+    const redactedFiles = {};
+    const onSignature = (x) => signatures.push(`${letter}: ${x}`);
     // A refinement round expects specific variant numbers per seat, not 1..N.
     // A reveal seat delivers whichever of its own variants it kept, so collect what is on disk.
     const onDisk = () => (fs.existsSync(ws) ? fs.readdirSync(ws).map((x) => Number(x.match(/^variant-(\d+)$/)?.[1])).filter(Boolean) : []);
@@ -260,14 +301,15 @@ function collect() {
           const target = path.join(dest, rel);
           fs.mkdirSync(path.dirname(target), { recursive: true });
           if (/\.(html?|css|js|mjs|md|json|svg|txt)$/i.test(rel) && st.size < 8_000_000) {
-            const { text, count, kept: k } = scrubIdentity(read(src), extraWords, protect);
+            const { text, count, kept: k } = scrubIdentity(read(src), extraWords, protect, { subject, keepNames, onSignature });
             leaks += count; kept += k;
+            if (count) redactedFiles[`variant-${n}/${rel.replace(/\\/g, '/')}`] = count;
             fs.writeFileSync(target, text);
           } else fs.copyFileSync(src, target);
         }
         // The title and concept are read from the seat's own files, then scrubbed like the blinded
         // copies: the router that shows them promises the owner "no model or vendor names".
-        const blindText = (s) => scrubIdentity(s, extraWords, protect).text.trim();
+        const blindText = (s) => scrubIdentity(s, extraWords, protect, { subject, keepNames }).text.trim();
         v.title = blindText(read(index).match(/<title>([^<]*)<\/title>/i)?.[1] ?? '');
         const notes = readIf(path.join(vdir, 'NOTES.md'));
         v.concept = notes?.match(/^#\s+(.+)$/m) ? blindText(notes.match(/^#\s+(.+)$/m)[1]) : v.title;
@@ -278,6 +320,7 @@ function collect() {
     manifest.entries[id] = entry;
     manifest.leaks[id] = leaks;
     manifest.kept[id] = kept;
+    manifest.redacted_files[id] = redactedFiles;
   }
   writeJson(path.join(dir, 'runs', 'blind-map.json'), blind);
   writeJson(path.join(dir, 'manifest.json'), manifest);
@@ -285,8 +328,12 @@ function collect() {
   for (const [id, e] of Object.entries(manifest.entries)) {
     const present = e.variants.filter((v) => v.present).length;
     console.log(`${e.letter} <- ${id}: ${present}/${e.variants.length} variants${e.stray.length ? `, stray: ${e.stray.join(', ')}` : ''}${manifest.leaks[id] ? `, ${manifest.leaks[id]} identity leak(s) redacted` : ''}${manifest.kept[id] ? `, ${manifest.kept[id]} material identifier(s) kept` : ''}`);
+    const hit = Object.entries(manifest.redacted_files[id]).sort((a, b) => b[1] - a[1]);
+    if (hit.length) console.log(`    redacted in: ${hit.slice(0, 4).map(([f, k]) => `${f} (${k})`).join(', ')}${hit.length > 4 ? `, +${hit.length - 4} more` : ''}`);
     for (const v of e.variants) if (v.present) console.log(`    ${v.n}. ${v.concept || '(untitled)'} - ${Math.round(v.bytes / 1024)} KB${v.notes ? '' : ' - NO NOTES'}`);
   }
+  if (signatures.length) console.log(`signatures redacted: ${signatures.slice(0, 6).join(' | ')}${signatures.length > 6 ? ` | +${signatures.length - 6} more` : ''}`);
+  if (Object.values(manifest.leaks).some(Boolean)) console.log('open one redaction per entry: a signature stays out; if it is subject matter or code, run collect --keep-names');
   console.log(`gallery: ${path.join(dir, 'gallery.html')} (unblinded, for the host)\nblinded copies: ${path.join(judging, 'entries')}`);
   writeRouters(c, dir);
 }
@@ -375,7 +422,11 @@ function routerContest(dir) {
 function writeRouters(c, dir) {
   const rootDir = c.kind === 'reveal' ? path.join(path.dirname(dir), c.parent) : dir;
   const root = readJson(path.join(rootDir, 'contest.json'));
-  if (root.parent) return; // a refinement round has its own gallery; the router follows first rounds and their reveal
+  if (root.parent) { // a refinement or fuse round: its own blinded page, not a row in the vault router
+    fs.writeFileSync(path.join(rootDir, 'router.html'), renderRouter({ title: `${root.title} - variants`, contests: [routerContest(rootDir)] }));
+    console.log(`router: ${path.join(rootDir, 'router.html')}`);
+    return;
+  }
   const own = routerContest(rootDir);
   fs.writeFileSync(path.join(rootDir, 'router.html'), renderRouter({ title: `${root.title} - variants`, contests: [own] }));
   const vaultDir = path.join(root.vault, root.vault_subdir);
@@ -408,9 +459,12 @@ function gallery(c, manifest, blind) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
 // ---------------------------------------------------------------- judge
+/** The panel the call names, else the overlay's. There is no built-in default: a panel is a choice. */
+const panelSpecs = () => (opts.judges === undefined && overlay().data.judges ? String(overlay().data.judges) : need('judges'));
+
 async function judge() {
   const { c, dir } = load();
-  const judges = parseParticipants(need('judges'));
+  const judges = parseParticipants(panelSpecs());
   const seats = prepareJudges(c, dir, judges);
   const records = await runSeats(seats, { timeoutMs: minutes(30) * 60000, force: !!opts.force, kind: 'judge' });
   const badRecords = records.filter((r) => r.outcome !== 'completed');
@@ -569,18 +623,19 @@ function verdict() {
   const shortlist = list('shortlist');
   // Or decide that no single variant wins and one design fuses several: a decision, not another round.
   const combined = list('combine');
-  if (!shortlist.length && !combined.length) need('winner');
-  const winner = shortlist.length || combined.length ? null : resolve(opts.winner);
+  // Or end this round with no winner. `wrap --close` ends the whole family; this ends one round of it.
+  const closed = opts.close === undefined ? null : { reason: String(need('close')), at: new Date().toISOString() };
+  if (!shortlist.length && !combined.length && !closed) need('winner');
+  if (closed && (shortlist.length || combined.length || opts.winner)) die('--close goes alone: a round is won, combined, shortlisted or closed');
+  const winner = shortlist.length || combined.length || closed ? null : resolve(opts.winner);
   const runnerUp = resolve(opts['runner-up']);
   const noteArg = opts.note ?? '';
   const decision = noteArg && fs.existsSync(path.resolve(cwd, noteArg)) ? read(path.resolve(cwd, noteArg)) : String(noteArg);
 
   // Host-curated patterns win over the tally: the tally is evidence, the host decides what generalizes.
-  const curated = opts._pattern.map((s) => {
-    const [slug, statement, evidence] = String(s).split('|').map((x) => x.trim());
-    if (!slug || !statement) die(`--pattern needs "slug|statement|evidence", got "${s}"`);
-    return { slug: slugify(slug), statement, evidence: evidence || statement, winner: !shortlist.length || combined.length > 0, from: 'host' };
-  });
+  const winners = [winner, ...combined].filter(Boolean).map((x) => x.label);
+  let curated;
+  try { curated = opts._pattern.map((p) => parsePatternArg(p, { decided: winners.length > 0, winners })); } catch (e) { die(e.message); }
   const fromJudges = agg.patterns.map((p) => ({
     slug: slugify(p.key), statement: p.statement, evidence: `${p.statement} (${[...new Set(p.judges)].join(', ')})`,
     winner: !!winner && p.variants.includes(winner.label), from: `${p.judges.length} judge(s)`,
@@ -601,33 +656,34 @@ function verdict() {
     const r = manifest.entries[p.id]?.record;
     return `| ${p.spec} | ${blind && Object.entries(blind).find(([, id]) => id === p.id)?.[0]} | ${r ? r.outcome : 'not run'} | ${r ? Math.round(r.wall_s / 60) : '-'} min | ${r?.cost_usd != null ? `$${r.cost_usd.toFixed(2)}` : '-'} | ${r?.turns ?? '-'} |`;
   });
+  const decisionText = combined.length ? `**Combined design** of ${combined.map((x) => `${x.label} "${x.concept}"`).join(', ')} - no single winner.\n\n${decision}`
+    : closed ? `**Closed with no winner.** ${closed.reason}${decision ? `\n\n${decision}` : ''}` : decision;
   const note = renderContestNote({
     id: c.id, title: c.title, date: c.date, project: c.project, brief: read(path.join(dir, 'BRIEF.md')),
     participants: c.participants, judges: agg.verdicts.map((v) => v.judge),
     scoreboard: scoreboardMarkdown(agg.rows, blind, Object.fromEntries(c.participants.map((p) => [p.id, p]))),
-    winner, runnerUp, shortlist: combined.length ? combined : shortlist, patterns, antiPatterns,
-    decision: combined.length ? `**Combined design** of ${combined.map((x) => `${x.label} "${x.concept}"`).join(', ')} - no single winner.
-
-${decision}` : decision,
+    winner, runnerUp, closed, earlier: earlierRecord(readIf(noteFile), decisionText), shortlist: combined.length ? combined : shortlist, patterns, antiPatterns,
+    decision: decisionText,
     panelPatterns: noteEvidence.map((p) => `${p.statement} _(${p.from})_`),
     costs: ['| Seat | Entry | Outcome | Wall | Reported cost | Turns |', '|---|---|---|--:|--:|--:|', ...costs].join('\n')
-      + `\n\n${winner ? `Winner artefact: \`${winner.path}\`` : `Shortlisted artefacts: ${shortlist.map((x) => `\`${x.path}\``).join(', ')}`}\nReported cost is the CLI's own figure, not an invoice; subscription seats report an API-equivalent price.`,
+      + `\n\n${winner ? `Winner artefact: \`${winner.path}\`` : closed ? 'No artefact was chosen.' : `${combined.length ? 'Combined' : 'Shortlisted'} artefacts: ${(combined.length ? combined : shortlist).map((x) => `\`${x.path}\``).join(', ')}`}\nReported cost is the CLI's own figure, not an invoice; subscription seats report an API-equivalent price.`,
   });
   fs.writeFileSync(noteFile, note);
   const indexFile = path.join(vaultDir, 'Contests.md');
   fs.writeFileSync(indexFile, upsertIndex(readIf(indexFile), {
     id: c.id, title: c.title, date: c.date, project: c.project,
-    winner: winner ? `${winner.label} ${winner.concept}` : combined.length ? `combined: ${combined.map((x) => `${x.label} ${x.concept}`).join('; ')}` : `shortlist: ${shortlist.map((x) => `${x.label} ${x.concept}`).join('; ')}`,
-    winnerSeat: winner ? winner.spec : combined.length ? combined.map((x) => x.spec).join('; ') : 'next round pending', participants: c.participants.length,
+    winner: winner ? `${winner.label} ${winner.concept}` : combined.length ? `combined: ${combined.map((x) => `${x.label} ${x.concept}`).join('; ')}` : closed ? 'closed, no winner' : `shortlist: ${shortlist.map((x) => `${x.label} ${x.concept}`).join('; ')}`,
+    winnerSeat: winner ? winner.spec : combined.length ? combined.map((x) => x.spec).join('; ') : closed ? '-' : 'next round pending', participants: c.participants.length,
   }));
   const patternsFile = path.join(vaultDir, 'Patterns.md');
-  fs.writeFileSync(patternsFile, upsertPatterns(readIf(patternsFile), c.id, patterns));
+  fs.writeFileSync(patternsFile, upsertPatterns(opts.force ? retractPatterns(readIf(patternsFile), c.id) : readIf(patternsFile), c.id, patterns));
   c.winner = winner; c.runner_up = runnerUp; c.shortlist = shortlist; c.combined = combined; c.decided = new Date().toISOString();
+  if (closed) c.closed = closed; else delete c.closed;
   // The design doc the decision produced - the artefact the next session builds from - is linked from the router.
   if (opts.design && opts.design !== true) c.design = path.resolve(cwd, opts.design);
   save(dir, c);
   writeRouters(c, dir);
-  console.log(`${winner ? `winner: ${winner.label} = ${winner.spec} - "${winner.concept}"` : combined.length ? `combined design of ${combined.map((x) => `${x.label} "${x.concept}" (${x.spec})`).join(', ')}` : `shortlist: ${shortlist.map((x) => `${x.label} (${x.spec})`).join(', ')} - run refine for the next round`}\nvault: ${noteFile}\n       ${indexFile}\n       ${patternsFile} (${patterns.length} pattern(s), ${patterns.filter((p) => p.winner).length} credited to a winner)`);
+  console.log(`${winner ? `winner: ${winner.label} = ${winner.spec} - "${winner.concept}"` : combined.length ? `combined design of ${combined.map((x) => `${x.label} "${x.concept}" (${x.spec})`).join(', ')}` : closed ? `closed with no winner: ${closed.reason}` : `shortlist: ${shortlist.map((x) => `${x.label} "${x.concept}" (${x.spec})`).join(', ')} - run refine or fuse for the next round`}\nvault: ${noteFile}\n       ${indexFile}\n       ${patternsFile} (${patterns.length} pattern(s), ${patterns.filter((p) => p.winner).length} credited to a winner)`);
 }
 
 // ---------------------------------------------------------------- refine
@@ -693,14 +749,84 @@ function refine() {
       .replaceAll('{{n}}', String(n)).replaceAll('{{feedback}}', section(key) || '_(the owner shortlisted this variant without further comment)_')
       .replaceAll('{{general}}', section('All') ? `### What the owner said about the field as a whole\n\n${section('All')}` : '')
       .replaceAll('{{panel}}', scrubIdentity(panel, names).text)
+      .replaceAll('{{bar}}', roundBar(c.preset))
       .replaceAll('{{references}}', refs.length ? refs.join('\n') : '_(none)_').replaceAll('{{timeout}}', String(timeout)));
   }
   save(childDir, {
     id: childId, title: `${c.title} - round ${round}`, date: today(), project: c.project, arena: c.arena,
-    brief_file: 'BRIEF.md', variants: 1, timeout_min: timeout, participants, expected, lineage,
+    brief_file: 'BRIEF.md', variants: 1, timeout_min: timeout, participants, expected, lineage, ...(c.preset ? { preset: c.preset } : {}), ...(c.keep_names ? { keep_names: true } : {}),
     parent: c.id, round, judges: [], vault: c.vault, vault_subdir: c.vault_subdir, created: new Date().toISOString(),
   });
   console.log(`round ${round} as contest "${childId}" at ${childDir}\n  ${participants.map((p) => `${p.spec} refines ${lineage[p.id].from}`).join('\n  ')}\n  next: run --id ${childId}`);
+}
+
+// ---------------------------------------------------------------- fuse
+// The owner chose one variant and named what to take from others, or asked for several seats on one
+// baseline. `refine` cannot say either (it gives every shortlisted variant back to its own seat), so
+// hosts scaffolded this round by hand in seven recorded runs. It is a child contest like refine's:
+// run, collect, the visual pass, verdict and wrap work on it unchanged. The pattern ledger is not
+// quoted: it would forbid the very idea the round is building on.
+function fuse() {
+  const { c, dir } = load();
+  const round = Number(opts.round ?? (c.round ?? 1) + 1);
+  const baseline = need('baseline');
+  const donors = opts.donors && opts.donors !== true ? String(opts.donors).split(',').map((k) => k.trim()).filter(Boolean) : [];
+  const feedbackText = read(path.resolve(cwd, need('feedback')));
+  let variants;
+  try { variants = resolveInit({ variants: opts.variants ?? '1' }).variants; } catch (e) { die(e.message); }
+  const blind = readJson(path.join(dir, 'runs', 'blind-map.json'));
+  const at = (key) => {
+    const m = String(key).match(/^([A-Z])\/(\d+)$/);
+    if (!m) die(`"${key}" is not <letter>/<n>`);
+    const seat = c.participants.find((p) => p.id === unblind(blind, m[1]));
+    if (!seat) die(`no entry "${m[1]}"`);
+    const src = path.join(dir, 'judging', 'entries', m[1], `variant-${m[2]}`);
+    if (!fs.existsSync(path.join(src, 'index.html'))) die(`${key} has no blinded copy - collect first, or it was never delivered`);
+    const concept = (readIf(path.join(src, 'NOTES.md'))?.match(/^#\s+(.+)$/m)?.[1] ?? 'untitled').trim();
+    return { key, seat, src, name: `${m[1]}-${m[2]}`, concept, words: feedbackSection(feedbackText, key) };
+  };
+  const base = at(baseline);
+  const from = donors.map(at);
+  // A seat that did not build the baseline finds defects its author missed twice; the owner picks.
+  const participants = parseParticipants(opts.participants && opts.participants !== true ? opts.participants : `${base.seat.engine}:${base.seat.model}@${base.seat.effort}#fuse`);
+  const childId = `${c.id}-r${round}`;
+  const childDir = path.join(path.dirname(dir), childId);
+  if (fs.existsSync(path.join(childDir, 'contest.json')) && !opts.force) die(`round ${round} exists at ${childDir} (use --force to rewrite the briefs; entries are kept)`);
+  fs.mkdirSync(path.join(childDir, 'entries'), { recursive: true });
+  fs.copyFileSync(path.join(dir, 'BRIEF.md'), path.join(childDir, 'BRIEF.md'));
+  const hasData = fs.existsSync(path.join(dir, 'data'));
+  if (hasData) copyDir(path.join(dir, 'data'), path.join(childDir, 'data'));
+  const timeout = minutes(c.timeout_min);
+  const boardFile = path.join(dir, 'judging', 'scoreboard.json');
+  const row = fs.existsSync(boardFile) ? readJson(boardFile).rows.find((r) => r.key === base.key) : null;
+  const general = feedbackSection(feedbackText, 'All');
+  const text = read(path.join(REFERENCES, 'fuse-brief.md'))
+    .replaceAll('{{title}}', c.title).replaceAll('{{round}}', String(round)).replaceAll('{{brief}}', read(path.join(dir, 'BRIEF.md')).trim())
+    .replaceAll('{{baseline}}', `${base.key} "${base.concept}"`)
+    .replaceAll('{{baseline_words}}', base.words ? `What the owner said about it:\n\n${base.words}` : '')
+    .replaceAll('{{donors}}', from.length ? from.map((d) => `### \`reference/${d.name}/\` - ${d.key} "${d.concept}"\n\n${d.words}`).join('\n\n') : '_(nothing: this round develops the baseline alone)_')
+    .replaceAll('{{general}}', general ? `## What the owner said about the field as a whole\n\n${general}` : '')
+    .replaceAll('{{panel}}', row?.notes?.length ? scrubIdentity(row.notes.map((x) => `- **${x.judge}**: ${x.weaknesses}`).join('\n'), c.participants.flatMap((x) => [x.id, x.model])).text : '_(no panel notes recorded)_')
+    .replaceAll('{{bar}}', roundBar(c.preset))
+    .replaceAll('{{variants}}', String(variants)).replaceAll('{{plural}}', variants === 1 ? 'y' : 'ies')
+    .replaceAll('{{layout}}', deliverableLines(null, { variants, hasData }).layout).replaceAll('{{timeout}}', String(timeout));
+  const lineage = {};
+  for (const p of participants) {
+    const ws = path.join(childDir, 'entries', p.id);
+    fs.mkdirSync(ws, { recursive: true });
+    copyDir(base.src, path.join(ws, 'reference', 'baseline'));
+    for (const d of from) copyDir(d.src, path.join(ws, 'reference', d.name));
+    if (hasData) { copyDir(path.join(childDir, 'data'), path.join(ws, 'data')); copyDir(path.join(childDir, 'data'), path.join(ws, 'reference', 'data')); }
+    fs.writeFileSync(path.join(ws, 'PARTICIPANT.md'), text);
+    lineage[p.id] = { from: base.key, parent: base.seat.id, donors: from.map((d) => d.key) };
+  }
+  save(childDir, {
+    id: childId, kind: 'fuse', title: `${c.title} - round ${round}`, date: today(), project: c.project, arena: c.arena,
+    brief_file: 'BRIEF.md', variants, timeout_min: timeout, participants, lineage, ...(c.preset ? { preset: c.preset } : {}), ...(c.keep_names ? { keep_names: true } : {}),
+    parent: c.id, round, judges: [], vault: c.vault, vault_subdir: c.vault_subdir, created: new Date().toISOString(),
+  });
+  const silent = from.filter((d) => !d.words).map((d) => d.key);
+  console.log(`round ${round} as contest "${childId}" at ${childDir}\n  baseline ${base.key} "${base.concept}"${from.length ? `, taking from ${from.map((d) => `${d.key} "${d.concept}"`).join(', ')}` : ''}\n  ${participants.map((p) => p.spec).join(', ')}, ${variants} variant(s) each${silent.length ? `\n  NO WORDS for ${silent.join(', ')}: add a "## ${silent[0]}" section saying what to take, or the seat will guess` : ''}\n  next: run --id ${childId}`);
 }
 
 // ---------------------------------------------------------------- reveal
@@ -756,7 +882,7 @@ function reveal() {
   if (!participants.length) die('no seat delivered anything in round one');
   const child = {
     id: childId, kind: 'reveal', title: `${c.title} - reveal`, date: today(), project: c.project, arena: c.arena,
-    brief_file: 'BRIEF.md', variants: 1, timeout_min: timeout, participants, lineage,
+    brief_file: 'BRIEF.md', variants: 1, timeout_min: timeout, participants, lineage, ...(c.keep_names ? { keep_names: true } : {}),
     parent: c.id, judges: [], vault: c.vault, vault_subdir: c.vault_subdir, created: new Date().toISOString(),
   };
   save(childDir, child);
@@ -1021,14 +1147,40 @@ function wrapNote(c, r) {
 }
 
 // ---------------------------------------------------------------- status
+/** Every contest family in this arena that still waits for something, newest first. */
+function statusAll() {
+  const arena = arenaRoot();
+  const ids = fs.existsSync(arena) ? fs.readdirSync(arena).filter((d) => fs.existsSync(path.join(arena, d, 'contest.json'))) : [];
+  const all = new Map(ids.map((d) => [d, readJson(path.join(arena, d, 'contest.json'))]));
+  const roots = [...all].filter(([, c]) => !c.parent || ![...all.values()].some((x) => x.id === c.parent));
+  const open = [];
+  for (const [d, c] of roots) {
+    const fam = familyState(familyMembers(arena, c.id));
+    if (fam.decided) continue;
+    for (const leaf of fam.open) {
+      const dir = path.join(arena, [...all].find(([, x]) => x.id === leaf)?.[0] ?? d);
+      const l = readJson(path.join(dir, 'contest.json'));
+      const stage = l.shortlist?.length ? `shortlist ${l.shortlist.map(label).join(', ')}: run refine or fuse, or close it`
+        : fs.existsSync(path.join(dir, 'manifest.json')) ? 'collected: waiting for the owner' : fs.existsSync(path.join(dir, 'runs')) ? 'seats started, not collected' : 'briefed, not run';
+      open.push({ date: l.date ?? '', line: `  ${leaf} (${l.date}) - ${l.title} - ${stage}${fs.existsSync(path.join(dir, 'router.html')) ? `\n      ${path.join(dir, 'router.html')}` : ''}` });
+    }
+  }
+  open.sort((a, b) => b.date.localeCompare(a.date));
+  console.log(`${arena}: ${roots.length} famil${roots.length === 1 ? 'y' : 'ies'}, ${open.length} round(s) waiting${open.length ? `\n${open.map((o) => o.line).join('\n')}` : ''}`);
+}
+
 function status() {
+  if (opts.id === undefined) { statusAll(); return; }
   const { c, dir } = load();
   console.log(`${c.id} - ${c.title} (${c.date}, ${c.project})`);
   for (const p of c.participants) {
     const r = readIf(path.join(dir, 'runs', p.id, 'record.json'));
     const ws = path.join(dir, 'entries', p.id);
     const built = fs.existsSync(ws) ? fs.readdirSync(ws).filter((n) => /^variant-\d+$/.test(n) && fs.existsSync(path.join(ws, n, 'index.html'))).length : 0;
-    console.log(`  ${p.spec.padEnd(28)} ${r ? JSON.parse(r).outcome : 'not run'}  variants on disk: ${built}/${c.expected?.[p.id]?.length ?? c.variants}`);
+    // command.json is written when the seat starts and record.json when it ends: one without the other
+    // is a seat whose host died (or one still running).
+    const started = fs.existsSync(path.join(dir, 'runs', p.id, 'command.json'));
+    console.log(`  ${p.spec.padEnd(28)} ${r ? JSON.parse(r).outcome : started ? 'started, no record (running, or the host died)' : 'not run'}  variants on disk: ${built}/${c.expected?.[p.id]?.length ?? c.variants}`);
   }
   const judging = path.join(dir, 'judging');
   const verdicts = fs.existsSync(judging) ? fs.readdirSync(judging).filter((x) => /^verdict-.*\.json$/.test(x)) : [];
@@ -1050,7 +1202,7 @@ function plan() {
     seats = participantSeats(c, dir);
     timeoutMin = minutes(c.timeout_min);
   } else if (kind === 'judges') {
-    seats = prepareJudges(c, dir, parseParticipants(need('judges')));
+    seats = prepareJudges(c, dir, parseParticipants(panelSpecs()));
     timeoutMin = minutes(30);
   } else die(`--kind must be participants or judges, not "${kind}"`);
   const out = {
@@ -1064,6 +1216,6 @@ function plan() {
 }
 
 // ---------------------------------------------------------------- dispatch
-const commands = { init, run, plan, collect, judge, aggregate: aggregateVerdicts, verdict, refine, reveal, router, status, wrap };
+const commands = { init, run, plan, collect, judge, aggregate: aggregateVerdicts, verdict, refine, fuse, reveal, router, status, wrap };
 if (!commands[cmd]) die(`usage: contest.mjs <${Object.keys(commands).join('|')}> --id <slug> ...`);
 Promise.resolve(commands[cmd]()).catch((e) => die(e.stack ?? String(e), 1));

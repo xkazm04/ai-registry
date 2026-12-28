@@ -1,31 +1,29 @@
 ---
 name: contest
-description: "Blind design contest between CLI agent seats (Claude Code, Codex CLI, Grok CLI, Antigravity agy, Muse). Each participant you name - engine:model@effort - builds three genuinely different prototype variants of one idea in its own workspace; a cross-family panel scores every variant blind on seven dimensions (wow, clarity at scale, wayfinding, interaction, craft, concept, utility); the host adds a visual pass in a browser; an optional reveal round lets every seat see the whole field, keep one of its own variants and master it with a comparison matrix; a router page links every blinded variant across the vault's contests; the owner declares the winner or sends a shortlist into a refinement round with their review; the winner and the design philosophies behind it land in an Obsidian vault, a promotion is held to fidelity and code-quality contracts (port-quality.md); a wrap step keeps every variant as notes and screenshots and the winner's source. Built for UI prototypes with a wow factor, usable for any solution design. Invoke with /contest \"<idea>\" [--participants <specs>] for a full round (the UI roster sonnet-5.5@max + opus-5.5@xhigh when none are named), /contest --landing \"<idea>\" for a graphically dominant landing or representative page decided by the owner without a panel, /contest --ideas \"<idea>\" for a researched board of ideas per seat, each row drawn through Codex image_gen, or /contest init|run|collect|judge|reveal|router|verdict|refine|wrap|status <id> to drive one step."
+description: "Design contest between CLI agent seats (claude, codex, grok, agy, muse): each builds several genuinely different variants of one idea in its own workspace, blinded, and the owner picks. Use when the problem is open and the owner wants range - a new surface, metaphor, landing page, architecture or concept with no agreed shape - not to polish a design already chosen, or to find what to build in a broad area (/hackathon). Runs /contest \"<idea>\" [--participants engine:model@effort,...]; --landing for a dominant landing page, --ideas for a board of drawn ideas, --report for design reports instead of UI. An optional cross-family panel scores blind, a reveal, refine or fuse round follows a shortlist, promotion holds the port to the winner's look and to code quality, and wrap archives the field; winners and patterns persist in a vault. Steps: init|run|collect|judge|reveal|router|verdict|refine|fuse|wrap|status <id>."
 category: workflow
 memory: vault
-version: 1.15.0
+version: 1.17.0
 tags: contest, prototyping, ui, landing, multi-model, blind-judging, vault
-argument-hint: "\"<idea>\" [--landing] [--participants engine:model@effort,...] | init|run|collect|judge|reveal|router|verdict|refine|wrap|status <id>"
+argument-hint: "\"<idea>\" [--landing|--ideas|--report] [--participants engine:model@effort,...] | init|run|collect|judge|reveal|router|verdict|refine|fuse|wrap|status <id>"
 ---
 
-# Contest - three seats, three ideas each, one blind panel
+# Contest - several seats, several ideas each, one owner
 
-> One model given one brief returns its first good idea. Three models given the same brief,
-> each forced to bring three different answers, return a field - and a blind panel scoring the
-> field says which idea was actually best, not which vendor the host prefers. `/contest` runs
-> that field: **participants build in isolation, judges score without names, the owner
-> decides, the vault remembers why.** Every contest quotes the ledger of what won before, so
-> the floor rises.
+> One model given one brief returns its first good idea. Several models given the same brief, each
+> forced to bring different answers, return a field. `/contest` runs that field: **participants
+> build in isolation, the review is blind, the owner decides, the vault remembers why.** Every
+> contest quotes the ledger of what won before, so the floor rises.
 
-Everything runs through one file-backed instrument, `scripts/contest.mjs` (Node, builtins
-only; `node --test tests/test_contest.mjs` pins its pure half). Each step is idempotent: a killed session
-resumes by re-running the same command.
+Everything mechanical runs through one file-backed instrument, `<skill>/scripts/contest.mjs` (Node,
+builtins only; `<skill>` is `${CLAUDE_SKILL_DIR}`). Run it from the consuming repo's root. Each step is
+idempotent: a killed session resumes by re-running the same command.
 
 ## Roles
 
 - **Host** - the session running this skill. Frames the brief, stages the data, runs the
   seats, does the visual pass, recommends, writes the vault. The host never builds an entry
-  and never scores one it can identify.
+  and never scores one it can identify, except in its own visual verdict, where it says so (step 6).
 - **Participants** - CLI agent seats named as `engine:model@effort[#label]` (`claude:opus@xhigh`,
   `grok:grok-4.6@high`, `codex:gpt-5.6-sol@high`, `agy:gemini-3.8-flash@medium`). `agy` is the
   Antigravity CLI that replaced the Gemini CLI; its model slugs carry the effort, so the engine
@@ -33,120 +31,53 @@ resumes by re-running the same command.
   (`muse:muse-wonder-1.0@high`), run as `muse exec --yolo` through its PowerShell launcher on Windows. Each gets its own workspace holding only
   `PARTICIPANT.md` and `data/`, runs headless with the operator's user configuration excluded,
   and must leave exactly N variant directories behind.
-- **Judges** - CLI seats reading the blinded copies with the rubric in
-  `references/judge-brief.md`. They see code and notes, not pixels; the visual pass is the
-  host's.
-- **Owner** - the person. The scoreboard is evidence; the winner is their call, and their review
-  outranks the panel. On the first contest the owner filed the panel's unanimous first place under
-  "not practical" and shortlisted three variants the panel had ranked fourth to sixth.
+- **Judges** - optional CLI seats that read the blinded copies. They see code and notes, not pixels.
+- **Owner** - the person. The winner is their call, and their review outranks the panel and the host.
 
 ## When not to run a contest
 
 A contest buys **range**: several minds answering an open problem in ways the owner had not
-thought of. It is the wrong tool, and an expensive one, when the answer's shape is already
-chosen:
-- **Evolving or fine-tuning a chosen winner** (the owner said what is wrong with it, element by
-  element) -> `/prototype` on those elements, in the product. Measured 2026-10-23 (Grinex Portal,
-  releases-player-r2): one seat asked for "the winner with the owner's notes + five evolutions"
-  returned six near-identical pages, about $18, and the owner called the creativity "marginal and
-  not worth the contest and spending".
+thought of. It is the wrong tool, and an expensive one, when the answer's shape is already chosen:
+
+- **Evolving or fine-tuning a chosen winner**, element by element -> change those elements in the
+  product (with `/prototype` where the repo has it). One seat asked for "the winner with the notes,
+  plus five evolutions" returned six near-identical pages, and the owner called it not worth the
+  spending.
 - **One fixed direction** the owner already named -> build it.
-- Run a contest when the problem is open: a new surface, a new metaphor, a design question with no
-  agreed shape. A refinement round (7b) is for a shortlist of *different* ideas, not for variations
-  of one.
+- **A broad area with no idea yet** -> `/hackathon`.
+- **A deliverable that is committed app code** -> worktrees of the real app. The arena, the blinding
+  and the router all assume a variant that opens from disk.
 
-## Invocation
+## Which kind
 
-```
-/contest "<idea>" --participants claude:opus@xhigh,grok:grok-4.6@high,codex:gpt-5.6-sol@high
-/contest "<idea>"                      # UI roster: claude:claude-sonnet-5-5@max,claude:claude-opus-5-5@xhigh
-/contest --landing "<idea>"            # landing / representative page preset (see Landing contests)
-/contest --ideas "<idea>"              # a board of drawn ideas per seat, owner-judged (see Ideas contests)
-/contest init|run|collect|judge|aggregate|reveal|router|verdict|refine|wrap|status <id>
-```
+Decide it before step 1 and read the host notes for it. A plain UI contest needs none of these files.
 
-**The UI roster.** When a call names no participants (and the overlay sets none), `init` seats
-`claude:claude-sonnet-5-5@max,claude:claude-opus-5-5@xhigh` and says so (`[UI default]`). On the
-first landing contest Sonnet at max effort held level with Opus at xhigh - the owner took two of
-its three variants forward - at about 1.4x the wall time and cost. Name participants explicitly for
-a design (backend) contest or a cross-family field.
+| Kind | Flag | Read before step 1 |
+|---|---|---|
+| UI prototype, tool surface, dashboard | none | - |
+| landing or representative page | `--landing` | `<skill>/references/kind-landing.md` |
+| ideas judged by reading and looking (sketches, episodes, ads) | `--ideas` | `<skill>/references/kind-ideas.md` |
+| a report: architecture, business case, game pitch, article | `--report` | `<skill>/references/kind-report.md` |
 
-The full form runs steps 1 to 8 below with a pause before the verdict, and ends with step 10 (wrap). The step form drives one
-step and is what a resumed session uses. Under the hood every step is:
+The full form runs steps 0 to 7 and stops for the owner; 7 to 10 follow the verdict. The step form
+(`/contest <step> <id>`) drives one step and is what a resumed session uses.
+
+## 0. What is still open, overlay, vault
 
 ```
-node <skill>/scripts/contest.mjs <step> --id <slug> [options]
+node <skill>/scripts/contest.mjs status        # no --id: every round in this arena still waiting for a decision
 ```
 
-Run it from the consuming repo's root; the arena defaults to `.contest/arena/<id>/` there.
+**Settle before you start.** Most recorded runs end at "waiting for the owner", and half of the contests
+that read as undecided had in fact been decided in conversation. Show the owner the waiting rounds
+in one line each and ask for the ones they can answer now: a winner, "take X from Y", or "stop
+there". Record each answer (step 7) before a new contest on the same surface. If they decline, go on.
 
-## Landing contests - `--landing`
-
-For a representative or landing page, where the prize is a stranger's first three seconds:
-visual quality, motion and creativity are judged hardest, and utility is the floor. `--landing`
-sets, under any option the call names explicitly:
-
-- the UI roster as participants, 3 variants each, a **90 min** ceiling (graphics-heavy variants
-  took 46 and 66 min on the first run);
-- `--review owner`: the seats are told the owner reviews every variant in a browser, blind. There
-  is no judge panel by default; the host's visual pass (step 6) and the owner decide;
-- `references/landing-bar.md` appended to the brief. That is the owner's bar in their words:
-  **visually dominant, with nested layers and custom illustrative elements**, motion that carries
-  the story, a composition that holds at every size, and the item under attention taking the
-  dominant space.
-
-Host work that made the first landing contest land:
-
-- **When a current page exists, stage it**: screenshots of its states at 1600x900 plus its source
-  under `data/current-landing/`, with its known faults named in the brief. A seat that can see what
-  it has to beat builds a recognisable successor.
-- **Consider a fixed shape**: variant-1 is the direct successor (keep the concepts and upgrade every
-  one), and variants 2 and 3 succeed the concept, not the layout. The owner fused the two successors
-  and took three of the four free variants forward as parallel views.
-- **Keep the successor slot when the complaint is legibility, not identity.** On a GitHub-profile
-  brief whose fault was 6 px type in too many figures, the owner chose a successor over five new
-  art directions, two of them the host's own top picks: "Other went into art directions which
-  degraded the results". Recommend the successor first when the owner's words name a fault in the
-  page rather than in its look, and say which free variant's ideas could be fused into it.
-- **Give the honesty rule for imagery**: only real screenshots may be presented as real, and
-  designed key art is labelled as stylised. Warn that a `file://` image cannot become a WebGL
-  texture.
-- **Probe the visual pass by role, not by text**: open each item through its accessible button
-  (`get_by_role('button', name=...)`), because a text click lands on captions and external links.
-  Screenshot the intro at about 0.7, 1.8 and 3.2 s, then the overview, then an opened live item
-  and an opened in-progress item, at 1920x1080, 1280x800 and 390x844.
-
-## Ideas contests - `--ideas`
-
-For a field of creative ideas that a person judges by reading and looking (sketches, episodes,
-ad concepts), not a page that works. `--ideas` sets, under any option the call names:
-
-- **one board per seat** (`--variants 1`): `variant-1/index.html`, one row per idea, the idea in
-  words beside its own generated images, plus `boards.json` (the drawing queue), `NOTES.md` and
-  `SOURCES.md` (the seat's research log). The seat brief is `references/ideas-brief.md`, not the UI
-  template: no divergence-of-layout contract, no seven-dimension rubric;
-- **own research first**: every seat searches the web before it writes (Codex seats run with
-  `--search`); the brief asks for dated, linked sources on anything topical;
-- **one drawer for every seat**: `scripts/codex-draw.mjs` is copied into each seat's `data/` and
-  draws through `codex exec` image_gen on the operator's ChatGPT seat, 16:9, resumable, at most
-  8 minutes a call (under an agent shell's ceiling), a machine-wide slot cap (`CODEX_DRAW_SLOTS`,
-  default 6) so three seats drawing at once do not stampede the plan, and a refused prompt logged to
-  `failed.jsonl` and never resent unchanged;
-- **no judge panel** (`--review owner`) and a **150 min** ceiling: the owner reads every row.
-
-Host work: stage the owner's verdicts on the last round verbatim in `data/TASTE.md`, with the
-rejected premises listed so no seat resubmits them; put the content's hard limits (the channel's
-rules, what the image tool refuses) in the brief; draw one smoke image through the drawer before
-`run`. After collect, the router links each seat's blinded board.
-
-## 0. Overlay and vault
-
-Read `.claude/contest/config.md` (see **Project overlay**); every key has a default, and say in
-the opening line when defaults are in force. Resolve the vault: first existing `vault:`
-candidate, else `<repo>/.contest/`; use `<vault>/<vault_subdir>/` (default `Contest`). The vault
-is Obsidian-openable and not version-controlled; `references/vault-schema.md` is its shape. Make
-sure `.contest/` is git-ignored in the consuming repo before the first run - entries are large
-and belong to no commit.
+`init` reads `.claude/contest/config.md` (see **Project overlay**): vault, seats, panel, ceilings and
+Taste. Check its printout, because a wrong line here is silent later: the vault path, `prior
+patterns quoted` (0 in a vault that has had winners means the path is wrong), and `[from: overlay]`
+seats, whose model names go stale. Make sure `.contest/` is git-ignored in the consuming repo before
+the first run: entries are large and belong to no commit.
 
 ## 1. Frame the brief
 
@@ -159,69 +90,61 @@ with, in this order and in plain prose:
 3. **The wow** - what a stranger should feel in the first three seconds, and the one thing that
    must never break (readability, latency, a legal constraint).
 4. **Freedoms** - what the participant may choose (framework or none, artifact type, palette).
-5. **Hard constraints** - opens from disk, no build step, offline-capable, size cap, licence.
+5. **Hard constraints** - opens from disk, no build step, offline-capable, size cap, licence, sizes.
 
 **A creative brief does not pre-shape the answers.** Every constraint the host adds removes range,
 so in a first round add only the material, the honesty rules and the hard runtime limits. Do not:
-- fix the variants' shapes ("v1 = the current page evolved, v2 = ..."). Use the landing section's
-  successor slot only when the owner's complaint is legibility (see Landing contests), and then
-  for one variant at most;
-- list example axes or directions - a menu is built back verbatim (see Design contests);
-- demand port-ready code (tokens once, state tables, one keymap). That belongs to fusion and
-  refinement rounds after a verdict (7b), where the shape is already chosen.
 
-Measured 2026-10-23 (releases-player): a brief with a fixed v1/v2 shape, the current design's
-stylesheets staged as "the visual voice", and port-ready rules produced six variants of the same
-list-plus-player page across two seats.
+- fix the variants' shapes ("v1 = the current page evolved, v2 = ..."). The one exception is a
+  successor slot, for one variant at most, when the owner's complaint is a fault such as legibility;
+- list example axes or directions - a menu is built back verbatim;
+- demand port-ready code (tokens once, state tables, one keymap). That belongs to a round after a
+  verdict, where the shape is already chosen.
 
-Stage the material under a directory the host owns (`--data <dir>`): the real data in a form a
-static page can load (`data/<name>.js` setting a global, plus the same as `.json`) and a
-`data/SCHEMA.md` that names every field. A prototype scored on invented data scores as empty,
-so staging is not optional when data exists.
+**Name the range you want when the subject is an existing surface.** "Preserve the layout" returned the
+same components; "invent new objects" left the product's style. Say what is fixed, what is open, and
+the band between.
 
-### Design contests - when the variants are reports
+**Stage the material** under a directory the host owns (`--data <dir>`). This is most of the host's
+work and decides most runs; a prototype on invented data scores as empty.
 
-A backend or architecture brief runs the same instrument; a variant is a design report that opens
-in a browser. What changes is host work, all of it outside the instrument:
-
-- **Stage the real system**, not a dataset: spec, source, schema, numbers read off the machine,
-  and a `data/SCHEMA.md` carrying the honesty rules (which table is empty, which identity does not
-  exist, which snapshot is stale). Never stage personal content; stage its shape.
-- **Give the brief no menu.** Listing example bets made eight of nine variants build exactly those;
-  name the axes a bet may differ on instead.
-- **Append the owner's report bar**: the `## The bar for the report itself` section of
-  `references/design-report-craft.md`, plus the repo's design Taste, to the brief. After `init`,
-  replace the rendered template's UI-only lines (the runtime data example, "load the real data")
-  identically in every `PARTICIPANT.md`.
-- **Use a separate vault subdir** (`--vault-subdir Backend`) so the UI pattern ledger is not quoted
-  at an architecture seat.
-- **Weight verified claims over totals.** On a design brief the host's visual pass measures
-  legibility, not soundness; before recommending, check the sharpest defects a code-reading judge
-  names against `data/`.
-- The owner may skip the panel and decide on the reveal alone.
+- Real data in a form a static page can load: `<name>.js` setting a global, plus the same as `.json`,
+  and a `SCHEMA.md` that names every field and says what is synthetic, stale or absent. Never stage
+  personal content; stage its shape. When the real data is smaller than the scale the design must
+  survive, add a marked synthetic set at that scale.
+- For an existing surface: screenshots of it now, its measured faults, and the product's real tokens.
+- **Parse every staged file before `init`.** A stylesheet cut mid-rule once reached six variants.
+- **Look for the anchor.** Seats open on the first row of a list, name things after your token names,
+  and all build on the one rich file. Shuffle lists; say in the brief when the evidence has one centre.
+- **If the brief names a hard content constraint, build its number now** ("every title in full", "no
+  text under 12 px"), run it on the current surface to see it fail, and use it in step 6.
 
 ## 2. Init
 
 ```
-node <skill>/scripts/contest.mjs init --id <slug> --title "<title>" --brief BRIEF.md \
-  [--participants <specs>] [--landing] [--review panel|owner] [--variants 3] [--data <dir>] [--timeout-min 60] [--vault <root>] \
-  [--deliverable <file>]
+node <skill>/scripts/contest.mjs init --id <slug> --title "<title>" --brief BRIEF.md [--data <dir>] \
+  [--participants <specs>] [--landing|--ideas|--report] [--review panel|owner] [--variants 3] \
+  [--timeout-min 60] [--offline] [--deliverable <file>] [--vault <root>] [--vault-subdir <name>]
 ```
 
-**When a variant is not a page that opens from disk** (a GitHub README and its SVGs, a document
-rendered by a staged tool), pass `--deliverable <file>`: a Markdown file with any of `## Layout`
-(the directory listing), `## Entry` (what the artefact is), `## Data` (how it reads `data/`) and
-`## Test` (what the seat checks before stopping). Each replaces the matching line of the
-participant brief; an omitted section keeps the page default. `index.html` stays the page the
-owner, the router and `wrap` open, so the Entry section must say how each variant's `index.html`
-is produced - for a README contest, a preview tool staged in `data/` that renders it the way the
-platform does.
+`--review owner` tells the seats a person decides, with no panel. Pass it unless the owner wants the
+panel: the default promises the seats a blind panel. `--offline` replaces the CDN line. With no seats
+named by the call, the kind or the overlay, `init` seats the UI roster,
+`claude:claude-sonnet-5-5@max,claude:claude-opus-5-5@xhigh`; name seats from different families when
+range matters more than polish, because same-family seats converge.
 
-`init` writes `contest.json`, the participants' workspaces, and each `PARTICIPANT.md` from
-`references/participant-brief.md` - the idea, the deliverable contract, the rubric, and **What
-has won before**: the top of the vault's `Patterns.md`, quoted as the floor with an explicit
-instruction not to copy it. Read one rendered `PARTICIPANT.md` before running: if a sentence in
-it would surprise the owner, fix the brief and re-init with `--force`.
+**When a variant is not a page that opens from disk** (a README and its SVGs, a document rendered by a
+staged tool), pass `--deliverable <file>`: Markdown with any of `## Layout`, `## Entry`, `## Data` and
+`## Test`, each replacing that line of the seat brief. `index.html` stays the page the owner, the
+router and `wrap` open, so `## Entry` must say how it is produced. When the artefact renders inside
+someone else's frame, stage that frame.
+
+`init` writes each seat's `PARTICIPANT.md`: the idea, the deliverable contract, the rubric, the overlay's
+Taste, and the vault's winning patterns as ideas already solved. **Read one before you run.** If a
+sentence would surprise the owner, fix the brief and re-init with `--force`; do not patch workspaces.
+
+**Tell the owner the price before you spend it.** One seat building three variants has reported about
+$1 to $22 at `high` and $5 to $36 at `xhigh` or `max`, in 10 to 70 minutes; some CLIs report no price.
 
 ## 3. Run
 
@@ -229,363 +152,193 @@ it would surprise the owner, fix the brief and re-init with `--force`.
 node <skill>/scripts/contest.mjs run --id <slug> [--only <participant-id>] [--force]
 ```
 
-All seats run concurrently, each in its workspace, each under the wall-clock ceiling. Isolation
-is parity with a benchmark run: Claude with `--setting-sources project,local --strict-mcp-config
---no-session-persistence`, Codex with `--ignore-user-config --ignore-rules --ephemeral`, Grok
-with memory and the dashboard off. A seat's record lands in `runs/<id>/record.json` with outcome,
-wall, turns and the CLI's reported cost.
+All seats run concurrently, each under the ceiling, each cut off from the operator's own rules, plugins
+and memory. **It blocks for up to the whole ceiling, so start it as a background task**, or detached when
+the machine is short of memory: background shells are reaped under pressure, and every seat dies with
+them. Probe a seat you have not used on this machine with a one-line file write first. A host with its
+own seat queue uses `plan` (see `<skill>/references/panel.md`).
 
-**A host that queues its own agents** (Personas runs seats as fleet sessions, so they share the
-machine's parallel cap and show up in its monitor) calls `plan` instead of `run`:
+A seat's record is `runs/<id>/record.json`: outcome, wall, turns, the CLI's reported cost. Anything but
+`completed` is not a score:
 
-```
-node <skill>/scripts/contest.mjs plan --id <slug> [--kind participants|judges] [--judges <specs>] [--only <id>]
-```
+| `status` shows | What happened | Do |
+|---|---|---|
+| `seat-limit` | the subscription is exhausted | after the reset, `run --only <id>`; or collect what exists |
+| `timed-out` | the ceiling | collect what exists, and say so |
+| `errored` | read `runs/<id>/stderr.log`; under a second means a flag or a login, not the brief | fix, rerun |
+| `started, no record` | still running, or the host died | if no seat process is alive, re-run the same command |
+| `completed`, 0 variants | an infrastructure failure | read `stderr.log`, rerun with `--force` |
 
-It prints the seats as JSON (`id, spec, engine, model, effort, cwd, log_dir, prompt`) and spawns
-nothing; `--kind judges` also writes each `JUDGE-<id>.md` and records the panel, which is the half of
-`judge` that is not spawning. The host runs each seat headless in `cwd` with `prompt`, using the
-isolation flags `engineCommand` lists, and leaves behind what `run` would: `log_dir/record.json`
-(the same fields) and `log_dir/final.md`. `collect`, `aggregate` (which recovers a judge's verdict from
-its `final.md`), `verdict` and `refine` then work unchanged.
-
-Three outcomes are not scores: `seat-limit` (the subscription is exhausted - rerun that seat
-after the reset with `--only`), `timed-out` (collect scores what exists; say so), `errored`
-(read `runs/<id>/stderr.log` before rerunning - a refusal is a finding about the brief, not a
-zero). Never rerun a completed seat to get a better draw; that is selection, not measurement.
+A cut-off seat continues over its own partial work, so its total wall is longer than the others': say so
+in the report. **Never rerun a seat that delivered, to get a better draw**; that is selection, not
+measurement.
 
 ## 4. Collect
 
 ```
-node <skill>/scripts/contest.mjs collect --id <slug>
+node <skill>/scripts/contest.mjs collect --id <slug> [--keep-names]
 ```
 
-Validates every workspace (variants present, notes present, stray files named), assigns blind
-letters by a hash of the contest id, copies each variant under `judging/entries/<letter>/` with
-every vendor, model and participant name **redacted** (leaks are counted and reported - a
-participant that signed its work told the panel who it was) - except compound identifiers the
-staged `data/` itself contains (`anthropic/opus@xhigh` in a brief about judge identity), which are
-evidence and are kept and counted separately; a bare vendor word is always redacted - and writes `gallery.html`: the
-unblinded index for the host. Read the collect output before judging; a seat with zero variants
-is a rerun candidate, not an entry - and a seat that reports `completed` with zero variants is an
-infrastructure failure, so read its `stderr.log` before anything else.
+It validates every workspace, assigns blind letters, copies each variant to
+`judging/entries/<letter>/` with signatures **redacted**, and writes `gallery.html` (unblinded, for the
+host) and `router.html` (blinded, for the owner). A vendor or model word that the brief or `data/` uses
+is subject matter and is kept, except where a seat signs with it ("built with X").
+
+**Open one redaction per entry before anyone sees the copies.** The output names the files. A redacted
+word inside code breaks the page, and that is the instrument's fault, not the seat's. If the hits are
+subject matter, re-run with `--keep-names`; it is remembered for this contest and its rounds.
 
 **Check the field's divergence before the owner sees it.** Open every variant's first screen side
 by side and name each one's layout skeleton (what fills the screen, what is largest, where detail
 opens). If more than half of the field shares one skeleton, say so in the report before the
-router link, name the variants that are one idea, and offer a reveal round (6b) or a rerun with a
+router link, name the variants that are one idea, and offer a reveal round or a rerun with a
 cleaner brief. Do not present a field of variations as a field of ideas.
 
-Collect also writes the **router**: `<arena>/<id>/router.html` for this contest, and
-`<vault>/<subdir>/router.html` over every contest registered in that vault (`router.json` beside
-it). It links only the blinded copies - never the gallery or the scoreboard, which name the seats -
-so it is the page to hand the owner for review. `router --id <slug>` rebuilds both; `reveal`,
-its collect and `verdict` refresh them.
+**Hand the owner the router, never the gallery or the scoreboard**, which name the seats, and do not name
+seats beside findings in chat before the owner has opened it.
 
-## 5. Judge
+## 5. Judge - only with a panel
 
-```
-node <skill>/scripts/contest.mjs judge --id <slug> --judges <specs> [--timeout-min 30]
-```
-
-Choose the panel by the rule benchmark judging uses: **no judge shares a family with every
-participant, and two judges never share one family with each other.** When all three families
-compete, the rule cannot be met; use two judges from different families, blind them anyway, and
-disclose in the report that self-preference is possible. Judges write `verdict-<id>.json` (schema
-in `references/judge-brief.md`); the instrument validates each verdict, recovers one a judge left
-in its final message, and aggregates into `judging/scoreboard.md`: mean and spread per variant,
-the six dimension means, per-judge totals, and the patterns and anti-patterns the panel named.
-
-Judges work in a staged copy outside the arena (`<tmp>/contest-judging/<id>-<judge>-<rand>/`,
-recorded in `contest.json` as `judge_workspaces`), holding only the redacted `entries/` and the
-judge's own brief - no `runs/`, no `manifest.json`, no blind map - so the panel cannot unblind
-itself even with its permissions bypassed. `plan --kind judges` returns that copy as each seat's
-`cwd`; `aggregate` harvests every `verdict-<id>.json` back into `judging/` and deletes the copy
-(`--keep-workspaces` keeps it).
-
-A spread of 3 or more on one variant is not noise to average away: read both verdicts and say
-what they disagreed about. A variant marked `broken` by any judge sinks below every intact one.
+When the owner wants one, read `<skill>/references/panel.md` before you pick judges. Without one, go on:
+a verdict does not need a panel. Say in the report that no code reader saw the field.
 
 ## 6. The host's visual pass
 
-Run this pass **before** launching the judges when the machine is shared, or after they finish:
-a headless browser and two judge seats loading the same 2 MB page at once produced one false
-'broken' on the first contest. Judges read code. The owner will look at pixels. So the host looks at **every** variant at two
-window widths - through the harness's browser tool when one is attached, otherwise headless:
+The owner will look at pixels, so the host looks at **every** variant first, before any judge is
+launched: a browser and judge seats loading the same page at once once produced a false `broken`.
 
 ```
-python <skill>/scripts/visual-pass.py .contest/arena/<id> [--widths 1280x800,1920x1080]
+node <skill>/scripts/visual-pass.mjs .contest/arena/<id> [--widths 1280x800,1920x1080] [--drive drive.json] \
+  [--titles titles.json] [--keys "j,Enter,Escape"] [--browser <chrome.exe>]
 ```
 
-which needs Playwright for Python and writes, per blinded variant and width, a load screenshot,
-a screenshot after one neutral probe (centre hover, one zoom tick, one click, a typed query) and
-`runs/visual/report.json` with page errors and structural counts - under `runs/`, not `judging/`,
-because a judge working in `judging/` must never see the host's eyes. A host that drives its own
-probe instead (the landing section's Playwright-by-role pass) writes under `runs/visual/` too and
-names every image `<letter>-<n>-<what>.png` (or `<letter><n>-<what>.png`): `wrap` finds a variant's
-screenshots by that prefix and keeps a variant's source until it does. The host reads the images
-and writes its own verdict on the panel's schema to `runs/verdict-host-visual.json` -
-`judge: "host-visual"`, `broken: true` for anything that does not render, the screenshot name in
-`strengths`. The host knows who made what, so it scores **before** reading the panel's verdicts
-and says so. Then:
+It needs Playwright for Node in the consuming repo (`visual-pass.py` is the Python twin, without
+`--drive`). Per variant and width it writes screenshots under `runs/visual/` and `report.json`: page
+errors, the smallest text a user must read, the share under 12 px, clipped and hidden text, page overflow.
 
-```
-node <skill>/scripts/contest.mjs aggregate --id <slug>
+**The load frame is one state; the brief named others.** The neutral probe usually changes nothing.
+Write a drive file that takes each variant to every page, level, dataset and failure state the brief
+names, and shoots each one (step syntax is in the script's header):
+
+```json
+{ "*": ["press:Enter", "shot:level-1"], "B/2": ["role:button=Open run", "wait:800", "shot:run"] }
 ```
 
-## 6b. Reveal - each seat keeps one variant, knowing the field
+A step that fails is a finding about the variant or about your step: check which. Add 390x844 when the
+page may be opened on a phone. If you drive a browser another way, save images as
+`runs/visual/<letter>-<n>-<what>.png`, never under `judging/`: `wrap` finds them by that prefix, and a
+judge must never see the host's eyes.
 
-Optional, after collect and before the verdict. It turns three ideas per seat into one argued
-choice per seat, and it is the round where a seat can close a defect the field exposed.
+Then **read the images**, because the numbers miss an unreadable badge and a hidden fade. Do not relay a
+seat's own claim ("raised to 12 px", "round-trips cleanly"): measure it or drive it. With a panel, write
+your scores on its schema to `runs/verdict-host-visual.json` (`judge: "host-visual"`) **before** reading
+the panel's verdicts, say that you know who made what, and run `aggregate --id <slug>`.
 
-```
-node <skill>/scripts/contest.mjs reveal  --id <slug> [--timeout-min 60]
-node <skill>/scripts/contest.mjs run     --id <slug>-reveal
-node <skill>/scripts/contest.mjs collect --id <slug>-reveal
-```
+## 7. Decide - the owner's step, and where a session usually ends
 
-`reveal` makes a child contest `<slug>-reveal` with one seat per participant that delivered (same
-engine, model and effort, labelled `#reveal`). Each workspace holds `own/` (that seat's variants,
-unredacted), `others/<letter>/` (every other seat's variants, blinded) and `data/`, under
-`references/reveal-brief.md`: keep one of your own, master it, deliver it as `variant-<n>/` under
-its original number, and add a section `id="reveal"` titled **Why this design** with a comparison
-matrix against at least three competing variants from two other seats, where another variant is
-better, what was taken from the field (credited by label), and why the other own variants were cut.
+Give the owner a packet they can answer in one message:
 
-The reveal keeps the parent's letters, so B/2 is B/2 in both rounds. After its collect, the router
-marks each seat's cut variants **eliminated** - struck through, still clickable until the verdict -
-and links the mastered version beside the kept one. A seat whose reveal delivered nothing keeps all
-its variants open. Judge the reveal with the panel when the owner wants a second opinion; the
-owner's verdict can name a mastered variant or a first-round one.
+1. The router link, and whether the field holds several ideas or a few.
+2. **One line per variant: its structural bet, what it costs to use every day, and its worst defect.**
+   Not the ranking of means. The owner has rarely picked the host's or the panel's top score; they pick
+   the structure they want to build on, and on a work surface the most practical one.
+3. Your pick with its reason and, when it is another one, the variant a team could most easily extend.
+4. The answers that close it: *a winner* / *a baseline plus named parts of others* / *a shortlist with a
+   sentence each* / *stop there*.
 
-Do not share the panel's scores with reveal seats: the round measures each seat's own judgement of
-the field, and a scoreboard in the workspace would turn it into chasing the judges.
+If the owner is not there, the session ends here. Finish it: write that packet to
+`<arena>/<id>/OWNER.md` with the command each answer maps to, log the run as `parked`, and say in the
+last line that the contest is waiting and `status` will list it.
 
-## 7. Decide
-
-Present the scoreboard to the owner with a recommendation: the top variant, the runner-up,
-where the panel and the visual pass disagreed, and which entry brought three ideas versus one.
-The owner names the winner. Then:
+**Before you record a key, say back its concept name** ("A/2 = The Light Table?"). Owners also write seat
+and variant ids, letters change between rounds, and one full round was built on the wrong variant.
 
 ```
 node <skill>/scripts/contest.mjs verdict --id <slug> --winner B/2 [--runner-up A/1] \
-  --note "<why, in the owner's words>" [--pattern "slug|statement|evidence"]... [--design <file>]
+  --note "<why, in the owner's words>" [--pattern "slug|statement|evidence[|A/2|seen]"]... [--design <file>]
 ```
 
-`--design` links the design doc the decision produced - the artefact the next session builds
-from - in both routers. Two other decisions are first-class:
+| The owner says | Record with | Closes it? |
+|---|---|---|
+| one variant wins | `--winner B/2` | yes |
+| one design fuses several, and it is the decision | `--combine A/2,B/3 --design <doc>` | yes |
+| no winner, stop | `--close "<their reason>"` | yes |
+| these few, improved; or a baseline plus parts | `--shortlist A/1,C/3`, then read `<skill>/references/rounds.md` | **no**: it stays open until a round is decided |
 
-- `--combine A/2,B/3,D/3 --design <doc>` - no single winner; one design fuses several variants that
-  answer different parts of the problem. The router marks them *in the combined design* and closes
-  the contest.
-- `--shortlist A/1,C/3` with a note - the decision waits on something outside the contest (a
-  business consult, a measurement). The contest stays open, the router shows *shortlisted, decision
-  pending* and links the note, and eliminated variants stay clickable.
+`contest.json` is the only place a contest's state lives, and only its keys `winner`, `combined` and
+`closed` mean settled. Shipping the winner, a commit, or telling the owner "done" touches none of them.
+**Record the verdict in the same turn the owner gives it.** Never `--close` on your own judgement.
+A corrected verdict takes `--force`; it replaces this contest's ledger lines and keeps the earlier record.
 
-A verdict does not need a panel: an owner deciding on the reveal reports alone is a valid contest.
+`verdict` unblinds, writes the vault note and index, and updates `Patterns.md` (read
+`<skill>/references/vault-schema.md` before you edit any of them by hand). Curate with `--pattern`:
+*why the winner won, phrased so it transfers to a different dataset*. Three strong patterns beat ten
+restatements of the rubric. End a pattern with the variant it comes from, or `seen` for a defect or an
+idea that lost: only then does the ledger not credit it as a win.
 
-### Three markers settle a contest, and nothing else does
+## 7b. Another round
 
-`contest.json` is the only place a contest's state lives - there is no separate status field and
-nothing to keep in step. Exactly three keys mean *settled*, and they are the three this skill's
-own predicate reads (`scripts/lib/wrap.mjs`, `const decided = (c) => !!c.winner ||
-!!c.combined?.length || !!c.closed`):
-
-| key | written by | meaning |
-| --- | --- | --- |
-| `winner` | `verdict --winner` | one variant won |
-| `combined` | `verdict --combine` | several were fused; **`winner` stays null on purpose** |
-| `closed` | `wrap --close "<reason>"` | the owner ended it with no winner |
-
-Two consequences, both of which have bitten:
-
-- **`--shortlist` deliberately leaves the contest OPEN.** It is a deferral, not a verdict. Any
-  consumer reading the arena will keep asking the owner for a decision until a later round records
-  one of the three markers above, or `wrap --close` ends the family. If the shortlist is in fact
-  the end of the story, close it; do not leave it as the last word.
-- **A decision taken anywhere other than `verdict`/`wrap` does not exist.** Shipping the winner,
-  writing a commit, telling the owner "done" - none of them touch `contest.json`. Measured on
-  Personas 2026-10-06: **8 of the 10 contests its ledger reported as needing the owner's verdict
-  were finished**, because the deciding step was `--combine`, a `wrap --close`, a reveal round, or
-  a promotion that wrote nothing back. Record the verdict in the same turn you act on it.
-
-`verdict` unblinds, writes `contests/<id>.md`, upserts the `Contests.md` index, and updates
-`Patterns.md`: a pattern the winner carried gains a **win**, every pattern a judge named gains a
-**sighting**. Curate with `--pattern` - the panel's tally is evidence, the host's statement of
-*why the winner won, phrased so it transfers to a different dataset* is the ledger's value. Three
-strong patterns beat ten restatements of the rubric.
-
-## 7b. Another round - when the owner shortlists instead of choosing
-
-The owner opens the variants themselves and may answer with a sorting rather than a winner:
-failures, readable-but-impractical, and a shortlist with a sentence or two on each. That answer is
-worth more than the scoreboard; act on it in this order.
-
-1. **Delete what the owner called a failure**, after listing it, and re-run `collect` so the
-   manifest and gallery match the disk. Keep the run records; they are the cost history.
-2. **Write the owner's review to a file**: `## All` for what they said about the field, then one
-   `## <letter>/<n>` section per shortlisted variant. Quote the owner verbatim first; add your
-   reading of what the words ask for beneath, marked as yours. A participant must be able to tell
-   the owner's sentence from the host's interpretation.
-3. **Record the shortlist** - the ledger gains sightings, no wins, and the note says a round is pending:
-
-```
-node <skill>/scripts/contest.mjs verdict --id <slug> --shortlist A/2,C/1 --note <review-file> \
-  [--pattern "slug|statement|evidence"]... [--force]
-```
-
-   Curate the patterns from the owner's words, not the panel's: what they praised and what they
-   rejected is the taste the next brief must quote.
-
-4. **Create the round**:
-
-```
-node <skill>/scripts/contest.mjs refine --id <slug> --shortlist A/2,C/1 --feedback <review-file> [--round 2]
-```
-
-   `refine` makes a child contest `<slug>-r<round>` with **one seat per shortlisted variant** - the
-   same engine, model and effort that built it, labelled `#v<n>` - so two variants by one seat each
-   get a full time budget. Each workspace holds the variant as the owner saw it (also kept under
-   `seed/` for a before/after), the owner's section of the review, the panel's weaknesses for that
-   variant as a defect list, and redacted copies of the other shortlisted variants under
-   `reference/` so a seat can borrow what the owner praised elsewhere. The brief
-   (`references/refine-brief.md`) says the owner outranks the panel and sets the practical bar:
-   type-size floors, levels instead of one layer, heavy content on its own surface.
-5. `run`, `collect`, the visual pass and `verdict` work on the child id unchanged. Judge the
-   round with the panel only if the owner wants a second opinion; a refinement round is decided
-   by the person who wrote the review.
-
-**When the round's winner will be ported into a product** (a fusion or refinement round after an
-owner verdict - never a first round, see Frame the brief), the brief also asks for code that is
-ready to port. That means:
-- one component per visual thing;
-- tokens declared once, with no re-typed literals;
-- state machines as tables;
-- one keymap declaration;
-- no duplicated helpers.
-
-The host reads the delivered code against `references/port-quality.md` Q0 before the promotion
-starts. Port-ready code shortens the port; it never replaces it.
+Read `<skill>/references/rounds.md` before you act on a shortlist, a fusion or a reveal. In short:
+`reveal` lets each seat see the field, keep one variant and argue for it; `refine` gives each shortlisted
+variant its own seat; `fuse` puts one or more seats on one baseline with the parts the owner named.
 
 ## 8. Report
 
-Say, in this order: the winner and its concept; the runner-up; the scoreboard; the seats' wall
-time and reported cost (the CLI's figure, never an invoice); which seats did not complete and
-why; the panel's composition and the self-preference disclosure when it applies; the patterns
-written to the ledger; and the path of the winning artefact. A winner is promoted into a product
-by a separate, reviewed change - never by copying it out of the arena inside this run.
+Say, in this order: the winner and its concept, or that the owner has not decided; the runner-up; the
+owner's words; the seats' wall time and reported cost (the CLI's figure, never an invoice); which seats
+did not complete and why; who reviewed (panel and any self-preference, or none); the patterns written to
+the ledger; and the path of the winning artefact. A winner is promoted into a product by a separate,
+reviewed change - never by copying it out of the arena inside this run.
 
 ## 9. Promote - hold the port to the winner
 
-**A winner is chosen from pixels and ported from memory, and the port is where the win is lost.**
-The first promotion measured under this method passed every gate its product had - typecheck,
-lint, tests, a 205-rule census, a production build - and carried 69 computed-style deviations
-from the winner, including all three properties the owner had named as the reason for choosing
-it. No product gate reads a computed style or drives an interaction; this step does. The full
-procedure, and the drifts it has already caught, are in **`references/promotion.md`**. In short:
+**A winner is chosen from pixels and ported from memory, and the port is where the win is lost.** The
+first promotion measured passed every gate its product had and carried 69 computed-style deviations from
+the winner, including all three properties the owner had chosen it for. A port is a rebuild, not a
+copy, and it is held to two contracts. Read both files before the first ported line:
 
-1. Turn each *why* in the owner's verdict into a **role** and capture the winner's contract:
-   `python <skill>/scripts/style-contract.py capture <winner> roles.json contract.json`.
-2. Render the **real** product component with the **real** stylesheet and data in a harness served
-   by the product's own dev server (a git-ignored folder), and port the look in the form the winner
-   expressed it - a stylesheet when it is gradients and pseudo-elements, not the nearest tokens.
-3. `style-contract.py check <harness> roles.json contract.json` until **0 deviations**. A structural
-   deviation is fixed in the selector and said out loud; a tolerance is never widened to pass.
-4. **Drive every interaction the owner named** in a browser and assert on what the product writes.
-   A still frame cannot tell a selected row from one with a caret in it.
-5. `scripts/side-by-side.py` for the eyes, then the **live product**, whose containers impose
-   widths no harness has.
+- **`<skill>/references/promotion.md`** - fidelity. The parity table (what the current surface does that
+  the winner omits, what the winner fakes), the winner's style contract at **0 deviations** with no
+  tolerance ever widened, every interaction the owner named **driven** in a browser against what the
+  product writes, then the live product.
+- **`<skill>/references/port-quality.md`** - code quality and performance. The winner's code inventoried,
+  the structure designed first, gates at zero for new code and each proven red once, tokens and
+  components extracted, budgets by count, the old code deleted in the same change.
 
-When the owner names an existing product surface as the style reference, extract it into shared
-components, migrate that surface onto them, and prove the migration with the same instrument.
-Report the before/after deviation counts; "it compiles and the tests pass" is not a promotion.
-
-**A port is a rebuild, not a copy, and it is held to a second contract: code quality and
-performance.** A seat builds to show a design inside a wall-clock ceiling, and its code shows it.
-The first winner read this way (2026-10-14) measured:
-- 433 string-HTML `esc(` calls;
-- the same status mapping 5 times;
-- signal colours re-typed about 144 times past their tokens;
-- no state machine kept as a table;
-- keys that changed meaning from page to page.
-
-The product it was promoted into had already accumulated 55 layer inversions, 22 import cycles and
-53 `as unknown as` casts from earlier copied ports. Before the first ported line,
-**`references/port-quality.md`** runs five steps:
-- **Q0:** inventory the winner's code, duplicates first.
-- **Q1:** design the structure: boundaries enforced by the build, one schema door per boundary, one
-  error taxonomy, transition tables as data, a test ladder, a styling form that keeps pixels.
-- **Q2:** put the gates at **zero** for the new code, each proven red once on a seeded violation.
-- **Q3:** extract tokens and components; never copy them.
-- **Q4:** gate performance budgets by counts, not timings.
-
-Then **Q5**: characterise, cut over, and delete the old code in the same change. A promotion exits
-only when the fidelity contract (0 deviations, interactions driven) and the quality contract (gates
-green at zero, budgets held, old code gone) both hold.
-
-**6. Record the verdict before you finish, if nobody has.** Promotion is the step most likely to
-happen without one: the owner picks in conversation, the port ships, and `contest.json` is never
-touched. Check before you close the task, and act:
-
-```
-node <skill>/scripts/contest.mjs status --id <slug>     # is a marker recorded?
-node <skill>/scripts/contest.mjs verdict --id <slug> --winner <key> --note "<the owner's words>"
-```
-
-A promoted contest with no recorded marker is an open contest as far as every consumer is
-concerned, and it will sit in the owner's queue asking for a decision he already made.
+A promotion exits only when both hold; "it compiles and the tests pass" is not a promotion. Before you
+finish, run `status --id <slug>` and record the verdict if nobody has: promotion is the step most
+likely to happen without one.
 
 ## 10. Wrap - archive the field, keep the winner
-
-**A decided contest is an audit record, not a gallery.** The first fleet survey found 18 GB of
-arenas behind 84 contests. One losing seat's stray Unity project took 9 GB, and an 800 MB
-`node_modules` sat beside a 15 MB variant. Every contest ends with this step, right after the
-verdict:
 
 ```
 node <skill>/scripts/contest.mjs wrap --id <slug>            # dry run: what goes, what stays, bytes
 node <skill>/scripts/contest.mjs wrap --id <slug> --apply [--lessons <file|text>]
 ```
 
-It works on the whole family (first round, reveal, refinement and fuse rounds), and only when
-every last round is decided. A pending round leaves everything untouched (exit 3). An owner who
-ended a contest with no winner is recorded with `--close "<their reason>"`. Per variant it keeps
-the seat's Markdown, the page's text, the reveal's **Why this design** and the screenshots, under
-`archive/<letter>-<n>/`. It also keeps the decision, verdicts, run records and briefs, plus the
-**winner's source** for the promotion (`--release-winner` after it). It removes every other
-implementation, the copies, staged data, losing seats' strays and rebuildable trees. It never
-enters a link. **No screenshot, no deletion:** a variant without one keeps its source until the
-visual pass has run and `wrap` runs again. The full contract is in **`references/wrap.md`**.
-
-**Wrap is also the family's self-healing pass, which is why it is not optional.** It is the only
-step that reads the whole family at once, and it refuses to run (exit 3) unless every leaf round
-is settled - so a `wrap --apply` that succeeds is proof the family's state is recorded, and a
-`wrap` that exits 3 names the round whose marker is missing. Run it on every contest you touch,
-including old ones: it costs a dry run to find out, and it is the cheapest way to discover that a
-contest everyone considers finished still reads as open.
-
-Order matters at the end of a family:
-
-1. last round decided with `verdict` (`--winner` or `--combine`), **or** ended with
-   `wrap --close "<reason>"`;
-2. `wrap --id <slug>` dry run - read what it says about the family;
-3. `wrap --id <slug> --apply`.
-
-Skipping 1 makes 3 impossible, and skipping 3 means nobody ever discovers that 1 was skipped.
+Every decided contest ends with this step. It works on the whole family (first round, reveal and later
+rounds) and refuses (exit 3, naming the round) while any last round is undecided, so a wrap that succeeds
+is also the proof that the verdict was recorded. It keeps every variant as notes, page text and
+screenshots under `archive/`, the decision, the run records and the **winner's source**
+(`--release-winner` after the promotion), and removes the rest. **No screenshot, no deletion**: a variant
+without one keeps its source until the visual pass has run. Read the dry run before `--apply`. The full
+contract, and `wrap --close` for a family the owner ended, are in `<skill>/references/wrap.md`.
 
 ## Project overlay
 
 Everything one repository is lives in **`.claude/contest/config.md`** (tracked). The contest
-runs with no overlay at all; say when defaults are in force. YAML frontmatter for scalars,
-`##` sections for prose. Keys (default in brackets):
+runs with no overlay at all; `init` says when defaults are in force. The call beats the kind's preset,
+the preset beats the overlay, the overlay beats the default. YAML frontmatter for scalars, `##`
+sections for prose. Keys (default in brackets):
 
 ```yaml
 ---
 vault: ["<abs obsidian root>", ...]   # candidate roots, first existing wins  [<repo>/.contest]
-vault_subdir: Contest                 # namespace inside the vault; "" = the root itself  [Contest]
+vault_subdir: Contest                 # namespace inside the vault  [Contest]
 arena: .contest/arena                 # where contests and entries live, git-ignored  [.contest/arena]
-participants: ""                      # default seats when the call names none  [the UI roster: claude:claude-sonnet-5-5@max,claude:claude-opus-5-5@xhigh]
+participants: ""                      # default seats when the call and the kind name none  [the UI roster]
 judges: ""                            # default panel  [none - the call must name them]
+review: ""                            # panel | owner  [panel]
 variants: 3                           # per participant  [3]
 timeout_min: 60                       # per seat  [60]
 ---
@@ -593,28 +346,21 @@ timeout_min: 60                       # per seat  [60]
 
 | Section | What it carries | Default when absent |
 |---|---|---|
-| `## Engines` | where a CLI lives when it is not on PATH: `CONTEST_CLAUDE_BIN`, `CONTEST_CODEX_BIN`, `CONTEST_GROK_BIN` values, and any seat-specific env | PATH lookup, then `~/.local/bin/claude`, `~/.grok/bin/grok`; an npm shim resolves to its entry script |
+| `## Engines` | where a CLI lives when it is not on PATH: `CONTEST_CLAUDE_BIN`, `CONTEST_CODEX_BIN`, `CONTEST_GROK_BIN` values for the shell that starts `run` | PATH lookup, then each CLI's usual per-user folder; an npm shim resolves to its entry script |
 | `## Data` | how this repo stages material for a brief (which script builds the snapshot, what it must include) | none - the host stages by hand and says how |
-| `## Taste` | what the owner wants judged harder here (motion, accessibility, density, print) - appended to every brief | none |
+| `## Taste` | what the owner wants judged harder here; `init` adds it to the brief. `## Taste - UI contests` and `## Taste - design contests` reach only their own kind | none |
 | `## Skill improvement log` | dated lines from the reflection clause | empty |
 
-<!-- clause: skill-reflection v6 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
+<!-- clause: skill-reflection v7 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
 ## Skill Reflection
 
-After the work, record only useful observations supported by this run. No lesson is
-a valid result. Reflection inherits the task's authorization; it grants no additional
-permission to edit another repository, send data, commit, or publish.
+Do this after the work. A run that went as the method describes has no lesson, and that is a
+valid result. Nothing here grants permission to edit another repository, send data, commit
+or publish.
 
-**Run log.** Unlike a lesson, this is written on every run that started work - failed and
-aborted runs included; skip read-only info modes and runs cancelled before any work. Append
-ONE line to `.ai/skill-runs.local.jsonl` at the root of the task's MAIN checkout: local,
-gitignored run output inside the task's own repository, never a write into the registry.
-A run that worked in a linked worktree logs in the main checkout that worktree belongs to
-(`git rev-parse --git-common-dir`, minus `/.git`) - a disposable worktree takes the line
-with it when it is removed. `log-run.mjs` resolves this on its own.
-The registry pulls it later (`/librarian skills` on the same machine). When a registry
-checkout is reachable (`registry.local` in `.ai/manifest.yaml`), prefer its writer, which
-stamps project, device and version for you:
+**Run log.** Every run that started work writes ONE line, failed and aborted runs included.
+Read-only info modes and runs cancelled before any work write none. When a registry checkout
+is reachable (`registry.local` in `.ai/manifest.yaml`):
 
 ```sh
 node <registry>/scripts/log-run.mjs --skill contest --outcome <o> --difficulty <1-5> \
@@ -622,57 +368,41 @@ node <registry>/scripts/log-run.mjs --skill contest --outcome <o> --difficulty <
   [--tokens-est <n>] --result "<one sentence>" --comment "<self-reflection>"
 ```
 
-Otherwise write the line yourself: `{"ts":"<ISO, UTC Z>","skill":"contest","outcome":…,
-"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
+It appends to the gitignored `.ai/skill-runs.local.jsonl` in the task's MAIN checkout, also when
+run from a linked worktree, and never writes into the registry. Without the script, append the
+line there yourself (`git rev-parse --git-common-dir`, minus `/.git`, is the main checkout):
+`{"ts":"<ISO, UTC Z>","skill":"contest","outcome":…,"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
 
-- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to
-  do) / `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
-- `difficulty` rates the task as this run met it: 1 trivial - mechanical; 2 routine - the
-  method as written; 3 demanding - real judgment calls or one detour; 4 hard - dead ends,
-  rework or an operator course-correction; 5 at the edge - partial or failed on the merits.
-- `model`/`effort` as your harness states them (`null` effort when you cannot see it).
-  `tokensEst` is the drop in the harness's remaining-token counter since this skill was
-  invoked, or `null` (with `log-run.mjs`, omit `--tokens-est`); exact figures are measured
-  later from transcripts - never guess one.
-- `result` is one line (max 240 chars). `comment` (max 2000) is the self-reflection a
-  reviewer reads: what worked, what the method made harder, where its instructions were
-  wrong, missing or ignored. No filesystem paths or email addresses.
-- Never read run logs during a run. They are evidence ABOUT this skill for its reviewer;
-  an executor that reads its own diagnosis contaminates the next measurement.
+- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to do) /
+  `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
+- `difficulty`: 1 mechanical; 2 the method as written; 3 real judgment calls or one detour;
+  4 dead ends, rework or an operator course-correction; 5 partial or failed on the merits.
+- `effort` and `tokens-est` (the drop in the harness's remaining-token counter since the skill
+  was invoked) only when your harness shows them. Never guess one.
+- `result` is at most 240 characters. `comment`, at most 2000, tells a reviewer what worked,
+  what the method made harder, and which instructions were wrong, missing or ignored. No
+  filesystem paths or email addresses in either.
+- Never read run logs during a run. They are evidence about this skill for its reviewer, and
+  reading them contaminates the next measurement.
 
-**Project learning.** Only when this run produced an observation that would change how a
-future run behaves. A run that went as the method describes writes nothing: an entry that
-restates the procedure, records "no issues", or repeats the task is a defect, not a
-deliverable. When there is such an observation and local edits are within scope, put one
-dated line in the overlay this skill's `## Project overlay` section names, under
-`## Skill improvement log`. **Write only into an overlay that already exists.** If the
-project has none, put the observation in the response instead - creating a new tracked
-file for a reflection is scope the task did not ask for, and a reader who never asked for
-the skill has to review it. If the overlay is a structured config (YAML, TOML, JSON),
-record the note as comments so the file keeps parsing, or use the response.
-Use a supplied memory contract only when its destination and writes are authorized.
-Keep project details out of the shared method.
+**Project learning.** Only an observation that would change a future run: one dated line under
+`## Skill improvement log` in the overlay that `## Project overlay` names, as a comment if that
+file is YAML, TOML or JSON. Write only into an overlay that already exists, and only when local
+edits are in scope; otherwise put it in the response. Write to a memory store only when that
+is authorized.
 
-**Method learning.** Identify the installation before editing anything. A local
-`.ai/registry-installation.local.json` receipt can identify development versus release,
-the registry revision, and selected skill versions. Verify any link's actual target;
-do not assume a skill directory is a writable registry link.
+**Method learning.** Identify the installation before editing anything. Read
+`.ai/registry-installation.local.json`. Verify any link's actual target. For a pinned release, a
+marketplace cache, a copy or an unknown installation, report a proposal and do not edit or
+relink it. For a development link, edit the registry only when that checkout is within the task's
+scope, run its gates, and commit only when authorized; otherwise report a proposal.
+- A lesson goes into `LESSONS.md` as `## <version used> - <YYYY-MM-DD> - <project>` with short
+  bullets. Label a proposal as a proposal. Passing structural checks is not field evidence.
+- Every applied change bumps the version: patch for wording, minor for a changed step, major
+  for a redesign. A lesson alone needs no bump. Stamped clauses are edited in the registry's
+  `docs/skill-clauses/` and re-stamped, never in one skill.
+- Keep project details out of the shared method.
 
-- For a pinned release, marketplace cache, ordinary copy, or unknown installation,
-  keep a proposal in the project overlay or response. Do not edit the installed method
-  or silently relink it. Adoption and rollback are explicit installation operations.
-- For a development link, edit the registry only when that checkout is already within
-  the accepted task scope. Otherwise report a proposal. Authorized changes belong in
-  the source checkout, followed by its gates; commit only when the task authorizes it.
-- Record an actual lesson in `LESSONS.md` against the version **used**:
-  `## <version-used> - <YYYY-MM-DD> - <project-name>` and concise bullets. A proposal
-  must be labeled as such; structural checks are not evidence of field effectiveness.
-- Applied skill changes require a version bump: patch for wording, minor for a step
-  refinement, major for method redesign. A lesson alone needs no bump. Shared stamped
-  clauses are edited in the registry's `docs/skill-clauses/` and regenerated with
-  `scripts/apply-skill-clauses.mjs`, never patched in individual installed skills.
-
-**Domain learning.** Follow `## Knowledge sync` when present, within the same scope
-and privacy boundaries. A method lesson and a domain knowledge lead are different
-artifacts; do not fabricate either to fill a reflection quota.
+**Domain learning** follows `## Knowledge sync` when present. Never invent a lesson or a lead to
+fill a quota.
 <!-- /clause: skill-reflection -->

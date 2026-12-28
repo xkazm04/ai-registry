@@ -15,7 +15,35 @@ export const PRESETS = {
   // images. The seat researches first, draws through the staged Codex drawer, and the owner judges
   // alone - a code-reading panel cannot judge a joke or a picture.
   ideas: { variants: 1, timeout_min: 150, review: 'owner', template: 'ideas-brief.md', tools: ['codex-draw.mjs'] },
+  // A design report that opens in a browser: an architecture, a business case, a pitch. Ten recorded
+  // runs replaced the UI template's lines by hand, identically in every PARTICIPANT.md; this is
+  // that edit, plus the owner's bar for how a report carries its argument.
+  report: { variants: 3, timeout_min: 60, review: 'owner', template: 'report-brief.md', bar: 'design-report-craft.md#The bar for the report itself' },
 };
+
+/** The bar a refine or fuse round restates. A report or a board of ideas is held to its own brief, not to UI rules. */
+export function roundBar(preset) {
+  if (preset === 'report' || preset === 'ideas') return "- **The brief's own bar applies unchanged**, and the owner's review above outranks it.";
+  return `- **Practical first.** The owner will use this to find and read real material. A view that is
+  beautiful and slow to read has failed. Body text at 14 px or larger at a 1280 x 800 window;
+  nothing the user must read below 12 px; no label truncated mid-word where a shorter label or
+  a second line would fit.
+- **Levels, not one layer.** Do not fit the whole corpus into one frame at the cost of type
+  size. Give each level the space it needs and make moving between levels obvious and smooth.
+- **Heavy content gets its own surface.** Anything the reader has to read through is a document, not
+  a sidebar. Give it room.`;
+}
+
+/** The text of a preset's bar: a whole reference file, or one `## ` section of it (`file.md#Heading`). */
+export function barText(bar, readFile) {
+  const [file, heading] = bar.split('#');
+  const text = readFile(file).replace(/\r\n/g, '\n');
+  if (!heading) return text.trim();
+  const at = text.indexOf(`## ${heading}`);
+  if (at === -1) throw new Error(`${file} has no "## ${heading}" section`);
+  const next = text.indexOf('\n## ', at + 3);
+  return text.slice(at, next === -1 ? undefined : next).trim();
+}
 
 /**
  * A seat ceiling in minutes from `opts[key]`, or `fallback` when the call does not name it.
@@ -45,22 +73,27 @@ function countOpt(opts, key, fallback) {
 }
 
 /**
- * Merge a preset under the explicit options: an option the call names always wins.
- * Returns the resolved init shape plus where each value came from, so init can say so.
+ * The init shape. An option the call names wins, then the preset, then the repo's overlay
+ * (`overlay`: its parsed frontmatter), then the default. `from` says where the seats came from, so
+ * init can print it: an overlay's seat list goes stale silently when models move.
  */
-export function resolveInit(opts) {
-  const name = opts.landing ? 'landing' : opts.ideas ? 'ideas' : (opts.preset && opts.preset !== true ? String(opts.preset) : null);
+export function resolveInit(opts, overlay = {}) {
+  const flag = ['landing', 'ideas', 'report'].find((k) => opts[k]);
+  const name = flag ?? (opts.preset && opts.preset !== true ? String(opts.preset) : null);
   if (name && !PRESETS[name]) throw new Error(`unknown preset "${name}" (${Object.keys(PRESETS).join(', ')})`);
   const preset = name ? PRESETS[name] : {};
   const given = (k) => opts[k] !== undefined && opts[k] !== true;
-  const review = given('review') ? String(opts.review) : (preset.review ?? 'panel');
+  const over = (k) => (overlay[k] === undefined || overlay[k] === '' ? undefined : String(Array.isArray(overlay[k]) ? overlay[k].join(',') : overlay[k]));
+  const review = given('review') ? String(opts.review) : (preset.review ?? over('review') ?? 'panel');
   if (!['panel', 'owner'].includes(review)) throw new Error(`--review is panel or owner, got "${review}"`);
+  const from = given('participants') ? 'call' : preset.participants ? 'preset' : over('participants') ? 'overlay' : 'UI default';
   return {
     preset: name,
-    participants: given('participants') ? String(opts.participants) : (preset.participants ?? UI_DEFAULT_PARTICIPANTS),
+    participants: { call: () => String(opts.participants), preset: () => preset.participants, overlay: () => over('participants'), 'UI default': () => UI_DEFAULT_PARTICIPANTS }[from](),
     participantsDefaulted: !given('participants'),
-    variants: countOpt(opts, 'variants', preset.variants ?? 3),
-    timeout_min: minutesOpt(opts, 'timeout-min', preset.timeout_min ?? 60),
+    from,
+    variants: countOpt(opts, 'variants', preset.variants ?? countOpt({ variants: over('variants') }, 'variants', 3)),
+    timeout_min: minutesOpt(opts, 'timeout-min', preset.timeout_min ?? minutesOpt({ 'timeout-min': over('timeout_min') }, 'timeout-min', 60)),
     review,
     bar: preset.bar ?? null,
     template: preset.template ?? null,
@@ -76,9 +109,11 @@ export function resolveInit(opts) {
 // identical hand edits to every PARTICIPANT.md.
 const DELIVERABLE_DEFAULTS = {
   layout: (n) => Array.from({ length: n }, (_, i) => `variant-${i + 1}/index.html     variant-${i + 1}/NOTES.md`).join('\n'),
-  entry: () => '`index.html` opens directly from disk (`file://`), with no build step and no server. Inline\n  your CSS and JS, or keep them in files beside it. Libraries only from a public CDN\n  (jsdelivr, cdnjs, unpkg) and only when they earn their weight; a variant that also works\n  offline is worth more than one that does not.',
+  entry: (_, __, offline) => `\`index.html\` opens directly from disk (\`file://\`), with no build step and no server. Inline\n  your CSS and JS, or keep them in files beside it. ${offline
+    ? 'It must work with no network: every library\n  and font is inlined or kept beside it, and nothing loads from a CDN.'
+    : 'Libraries only from a public CDN\n  (jsdelivr, cdnjs, unpkg) and only when they earn their weight; a variant that also works\n  offline is worth more than one that does not.'}`,
   data: (_, hasData) => (hasData
-    ? 'The input data is in `data/` beside the variant directories, with `data/SCHEMA.md` describing it. Reference it by relative path from `index.html` (for example `<script src="../data/knowledge.js">`), or inline it. Never modify `data/`.'
+    ? 'The input data is in `data/` beside the variant directories, with `data/SCHEMA.md` describing it. Reference it by relative path from `index.html` (for example `<script src="../data/<name>.js">`), or inline it. Never modify `data/`.'
     : 'No input data is provided; build your own realistic dataset inside the variant and say in `NOTES.md` how it was made.'),
   test: () => 'Test what you can without a browser: the file exists, the script parses, the data path\n  resolves relative to `index.html`.',
 };
@@ -87,7 +122,7 @@ const DELIVERABLE_DEFAULTS = {
  * The deliverable lines of the participant brief: the defaults, with any section of an override
  * file (`## Layout`, `## Entry`, `## Data`, `## Test`) replacing its line. Unknown sections throw.
  */
-export function deliverableLines(override, { variants, hasData }) {
+export function deliverableLines(override, { variants, hasData, offline = false }) {
   const sections = {};
   if (override) {
     for (const part of String(override).split(/^## +/m).slice(1)) {
@@ -97,7 +132,7 @@ export function deliverableLines(override, { variants, hasData }) {
       sections[key] = body.join('\n').trim();
     }
   }
-  const line = (k) => sections[k] || DELIVERABLE_DEFAULTS[k](variants, hasData);
+  const line = (k) => sections[k] || DELIVERABLE_DEFAULTS[k](variants, hasData, offline);
   return { layout: line('layout'), entry_line: line('entry'), data_line: line('data'), test_line: line('test') };
 }
 

@@ -38,13 +38,13 @@ variant-1/SOURCES.md      your research log
 - **Write all the ideas before you draw any of them**, then draw them all in one queue. Drawing
   takes most of your wall clock; an idea rewritten after its images exist has images that no longer
   match it.
-- `NOTES.md`, under 400 words: `## What I researched` (what you looked for and what it changed),
+- `NOTES.md`, under 400 words: `# <a name for this board>`, `## What I researched` (what you looked for and what it changed),
   `## The bet` (what this field of ideas does that the obvious one would not), `## What I threw out`
   (the ideas you wrote and cut, and why, one line each), `## Known limits`.
 - `SOURCES.md`: every page you read, as `- <url> - <what it taught, one line>`. Research is part
   of the entry; a field written from memory alone is the thing this contest exists to beat.
-- Do not name yourself, your model or your vendor anywhere in the files. The review is blind and a
-  leak is redacted.
+- Do not sign the work: no file says which model or vendor made it. The review is blind and a
+  signature is redacted. Naming a vendor as subject matter is fine, and a source URL always stays.
 - Leave nothing else at the top level: no scratch files and no notes outside `variant-1/`.
 
 {{patterns_section}}

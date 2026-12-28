@@ -637,3 +637,15 @@ The project's overlay log, moved here before the checkout is deleted (field obse
 ## 1.15.0 - 2026-11-17 - plumbline (Plumbline Desk, landing preset, sonnet-5.5@max + opus-5.5@xhigh)
 - The host chose `--landing` for a working tool page (five tools, a chat panel). Its bar (visually dominant, nested layers, custom illustration) pushed five of six variants into showing every tool and result on one screen; the owner rejected them as "creativity winning over practical use" and chose the host-ranked 4th of 6 (B/3), the calmest, because it split content into focused views. A tool surface is not a landing page: use the standard UI brief, or say in the brief that each task gets its own view.
 - The host visual pass ranked by wow first and agreed with the owner on nothing above 4th place. For a tool surface, score balance and buildability before wow, and name the variant a team can extend, not only the most striking one.
+
+## 1.15.0 - 2026-12-28 - ai-registry
+
+Text review of the method and instrument against 41 run records and the 23 blocks above. No contest was run and no seat was called; 1.17.0 has no field run yet.
+
+- **Runs stop short because the owner's decision is a separate sitting, and the method never said so.** Of 41 recorded runs, 30 ended `partial` or `parked`, most of them with the variants delivered and "awaiting owner verdict". Step 7 now treats that as the normal end: a packet the owner can answer in one message, the command for each answer, and `parked`. `status` without an id lists what still waits, and step 0 settles it first.
+- **Redaction damaged the entries it was meant to blind.** Replayed read-only over the 38 past contests that had hits and still have files: the old rule made 1,168 replacements, 118 of them in code positions, and none was a signature. The new rule keeps words the brief or the data use, except where a seat signs. It makes 279 and 3. The rest are vendor names nobody staged; `--keep-names` covers a brief about vendors.
+- **`init` never read the project overlay.** The vault, seats and taste a project had written down were ignored, and hosts retyped them or lost them. It now reads them and prints where each value came from.
+- **Hosts patched every `PARTICIPANT.md` by hand for reports, offline briefs and fusions.** These are now `--report`, `--offline` and `fuse`.
+- **The visual pass photographed the load state twice.** `--drive` takes each variant to the states the brief names and says which step it could not reach.
+- **Ledger credit follows the variant a pattern came from**, and a corrected verdict takes its old evidence back.
+- **Watch in the next runs:** whether hosts write drive files at all, whether a vendor word kept as subject matter ever gives a seat away, and whether the shorter body loses a landing or panel rule that was only useful in place.

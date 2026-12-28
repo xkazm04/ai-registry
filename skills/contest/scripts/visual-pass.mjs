@@ -11,11 +11,19 @@
  *   --query canvas                what to type into the first text input, if any
  *   --click-text "<label>"        a label to click for a descent screenshot
  *   --keys "j,j,Enter,Escape"     a keyboard probe, for keyboard-first subjects
+ *   --drive <file.json>           reach the states the brief names, per variant (below)
+ *   --browser <path>              a Chrome or Edge executable, when Playwright's own is missing
  *   --from entries|judging        which tree to read (default: judging/entries when it
- *                                 exists, else entries/). Read `entries/` when the
- *                                 blinder's IDENTITY_WORDS collide with staged material.
+ *                                 exists, else entries/)
  *   --titles <file.json>          a JSON array of strings, or {notes:[{title}]}; the pass
  *                                 reports how many are rendered in full at load
+ *
+ * The drive file maps a variant key, or "*" for every variant, to steps run in order after load:
+ *   { "*": ["press:Enter", "shot:level-1"], "B/2": ["role:button=Open run", "wait:800", "shot:run"] }
+ * Steps: goto:<file in the variant> | click:<css> | text:<visible text> | role:<role>=<name> | press:<key> | type:<text> |
+ * wait:<ms> | shot:<name>. A step that fails stops that variant's drive and is reported as
+ * `reached`, because a state that cannot be reached is a finding about the variant or the step:
+ * check which before scoring it. A shot is saved as <letter>-<n>-<size>-<name>.png and measured.
  *
  * Writes screenshots and `runs/visual/report.json` under `runs/`, never under `judging/`:
  * a judge working in that directory must not see the host's eyes. This script scores
@@ -39,6 +47,8 @@ const settle = Number(opt('settle', 3)) * 1000;
 const query = opt('query', 'canvas');
 const clickText = opt('click-text', '');
 const keys = opt('keys', '').split(',').map((k) => k.trim()).filter(Boolean);
+const driveFile = opt('drive', '');
+const drives = driveFile ? JSON.parse(fs.readFileSync(driveFile, 'utf8')) : {};
 const sizes = opt('widths', '1280x800,1920x1080').split(',').map((w) => {
   const [x, y] = w.split('x').map(Number);
   return { width: x, height: y };
@@ -138,7 +148,16 @@ function MEASURE() {
     const v = el.scrollHeight > el.clientHeight + 1 && (cs.webkitLineClamp !== 'none' || /hidden|clip/.test(cs.overflowY + cs.overflow));
     if (h || v) clipped.push({ axis: h ? 'x' : 'y', px: Math.round(parseFloat(cs.fontSize)), text: t.slice(0, 70) });
   }
-  counts.clipped = { count: clipped.length, samples: clipped.slice(0, 12) };
+  // Text cut by a box with children (a fade over a list) never shows in a leaf test: sum what clipping boxes hide.
+  let hiddenPx = 0; let hiddenIn = 0;
+  for (const el of document.querySelectorAll('body *')) {
+    if (!el.children.length || !(el.innerText || '').trim()) continue;
+    const cs = getComputedStyle(el);
+    if (!/hidden|clip/.test(cs.overflowY) || !vis(el, el.getBoundingClientRect(), cs)) continue;
+    const px = el.scrollHeight - el.clientHeight;
+    if (px > 8) { hiddenPx += px; hiddenIn += 1; }
+  }
+  counts.clipped = { count: clipped.length, samples: clipped.slice(0, 12), hiddenPx, hiddenIn };
   return counts;
 }
 
@@ -156,7 +175,24 @@ function TITLES(titles) {
 
 // ---------------------------------------------------------------- the pass
 const report = {};
-const browser = await chromium.launch();
+const exe = opt('browser', '');
+const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+
+/** One step of a drive file; returns the name of a shot it took, else null. */
+async function step(page, s, dir) {
+  const [, kind, arg] = String(s).match(/^(\w+):([\s\S]+)$/) ?? [];
+  if (kind === 'goto') await page.goto(pathToFileURL(path.join(dir, arg)).href, { waitUntil: 'load' });
+  else if (kind === 'click') await page.locator(arg).first().click({ timeout: 4000 });
+  else if (kind === 'text') await page.getByText(arg, { exact: false }).first().click({ timeout: 4000 });
+  else if (kind === 'role') { const [role, ...name] = arg.split('='); await page.getByRole(role, { name: name.join('=') }).first().click({ timeout: 4000 }); }
+  else if (kind === 'press') await page.keyboard.press(arg);
+  else if (kind === 'type') await page.keyboard.type(arg);
+  else if (kind === 'wait') await page.waitForTimeout(Number(arg));
+  else if (kind === 'shot') return arg.replace(/[^A-Za-z0-9_-]+/g, '-');
+  else throw new Error(`unknown step "${s}"`);
+  if (kind !== 'wait') await page.waitForTimeout(500);
+  return null;
+}
 for (const { key, tag, index } of pages) {
   report[key] = {};
   for (const { width, height } of sizes) {
@@ -226,7 +262,23 @@ for (const { key, tag, index } of pages) {
           searched = true;
         } catch (e) { consoleErrors.push(`search probe skipped: ${String(e).slice(0, 120)}`); }
       }
-      report[key][size] = { loadS, errors, consoleErrors: consoleErrors.slice(0, 10), failedRequests: failed.slice(0, 10), counts, searched };
+      // The states the brief names, on a fresh page so the neutral probe cannot have moved it.
+      const steps = drives[key] ?? drives['*'];
+      const states = [];
+      if (steps?.length) {
+        await page.goto(pathToFileURL(index).href, { waitUntil: 'load' });
+        await page.waitForTimeout(settle);
+        for (const s of steps) {
+          try {
+            const name = await step(page, s, path.dirname(index));
+            if (!name) continue;
+            await page.screenshot({ path: path.join(out, `${tag}-${size}-${name}.png`) });
+            const m = await page.evaluate(MEASURE);
+            states.push({ name, reached: true, minPx: m.type.minPx, clipped: m.clipped.count });
+          } catch (e) { states.push({ name: String(s), reached: false, why: String(e).split('\n')[0].slice(0, 160) }); break; }
+        }
+      }
+      report[key][size] = { loadS, errors, consoleErrors: consoleErrors.slice(0, 10), failedRequests: failed.slice(0, 10), counts, searched, ...(states.length ? { states } : {}) };
     } catch (e) {
       report[key][size] = { broken: String(e).slice(0, 300), errors, consoleErrors: consoleErrors.slice(0, 10) };
     } finally {
@@ -237,7 +289,7 @@ for (const { key, tag, index } of pages) {
     if (v.broken) return `${s}: BROKEN ${v.broken}`;
     const c = v.counts;
     const t = c.titles ? ` titles ${c.titles.rendered}/${c.titles.of}` : '';
-    return `${s}: ${v.errors.length} err, min type ${c.type.minPx}px, ${Math.round(c.type.shareUnder12px * 100)}% under 12px, clipped ${c.clipped.count}, page ${c.page.overflowRatio}x${t}`;
+    return `${s}: ${v.errors.length} err, min type ${c.type.minPx}px, ${Math.round(c.type.shareUnder12px * 100)}% under 12px, clipped ${c.clipped.count}${c.clipped.hiddenIn ? ` (+${c.clipped.hiddenPx}px hidden in ${c.clipped.hiddenIn} box(es))` : ''}, page ${c.page.overflowRatio}x${t}${(v.states ?? []).map((x) => ` | ${x.reached ? `${x.name} ok, min ${x.minPx}px` : `STOPPED at ${x.name}`}`).join('')}`;
   }).join('; ');
   console.log(`${key}: ${line}`);
 }

@@ -38,14 +38,7 @@ praised in them when the review above points there; do not converge on them. Nev
 
 ## The bar for this round
 
-- **Practical first.** The owner will use this to find and read real material. A view that is
-  beautiful and slow to read has failed. Body text at 14 px or larger at a 1280 x 800 window;
-  nothing the user must read below 12 px; no label truncated mid-word where a shorter label or
-  a second line would fit.
-- **Levels, not one layer.** Do not fit the whole corpus into one frame at the cost of type
-  size. Give each level the space it needs and make moving between levels obvious and smooth.
-- **Heavy content gets its own surface.** A technique's rule, triggers, laws and evidence are a
-  document, not a sidebar. Give them room.
+{{bar}}
 - **Keep what was praised.** Do not trade away the thing that got this variant shortlisted.
 - Everything in the first brief's hard constraints still holds.
 
@@ -54,8 +47,8 @@ praised in them when the review above points there; do not converge on them. Nev
 - You have about {{timeout}} minutes. Spend them on this one variant.
 - Decide everything yourself; there is no one to ask.
 - When done, add a `## What changed in round {{round}}` section to `variant-{{n}}/NOTES.md`: each
-  change, and which sentence of the owner's review it answers. Do not name yourself, your model
-  or your vendor anywhere.
+  change, and which sentence of the owner's review it answers. Do not sign the work with your model
+  or vendor.
 - Leave nothing else at the top level.
 
 Your final message is one line per change you made.

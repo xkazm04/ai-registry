@@ -37,8 +37,8 @@ was dropped under `## Known limits`.
 - `NOTES.md` per variant, under 300 words, with these headings: `# <Concept name>`,
   `## Philosophy` (the one idea this variant bets on), `## How it stays readable at scale`,
   `## The wow moment`, `## Known limits`. Write for a judge who has not seen the other variants.
-- Do not name yourself, your model, or your vendor anywhere in the files. The panel is blind
-  and a leak is redacted before judging.
+- Do not sign the work: no file says which model or vendor wrote it. The review is blind and a
+  signature is redacted. Naming a vendor as subject matter is fine, and a source URL always stays.
 - Leave nothing else at the top level. No scratch files, no build output, no notes outside
   the variant directories.
 

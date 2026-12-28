@@ -45,8 +45,8 @@ export function identityPattern(extra = []) {
 // An identifier that the staged material itself contains - `anthropic/opus@xhigh` as a judge id in
 // the data a tracklight brief is ABOUT - is evidence, not a signature: redacting it mangled the core
 // quote of the second design contest and hit the most thorough entry hardest (125 redactions against 3).
-// Only compound identifiers are protected (a `/ @ . - _ :` or a digit beside the word); a bare vendor
-// word stays redacted even when the material uses it, because that is how a seat signs its work.
+// This list holds compound identifiers (a `/ @ . - _ :` or a digit beside the word). A bare vendor word
+// the material uses is handled by subjectWords below: kept, except where a seat would sign its work.
 // So is a product name the material spells with a space - `Claude Code`, `CLAUDE CODE` in an owner's
 // toolbox (xkazm04, 2026-10-15: 128 redactions, every one of them the owner's own tool name, in the
 // copies the owner reviewed). The exact casing must occur in the material, and the second word must
@@ -82,20 +82,59 @@ export function materialPhrases(texts, extra = []) {
   return [...found].sort((a, b) => b.length - a.length);
 }
 
-/** Returns the scrubbed text, how many replacements were made, and how many material phrases were kept. */
-export function scrubIdentity(text, extra = [], protect = []) {
+/**
+ * The identity words the brief or the staged material itself uses, lower-cased. In such a contest
+ * the word is the SUBJECT: `codex` as a provider id in the app's own data, `Claude` in the copy of a
+ * product that runs on it. Redacting it corrupted entries in more than a dozen recorded contests
+ * (a JS key became `[redacted]:`, which throws at load) and never once caught a signature.
+ */
+export function subjectWords(texts, extra = []) {
+  const re = identityPattern(extra);
+  const found = new Set();
+  for (const t of texts) for (const m of String(t).matchAll(re)) found.add(m[0].toLowerCase());
+  return found;
+}
+
+// Where a seat signs its work: "built by X", "made with X", an author or generator field, "I am X".
+// A subject word standing here is still a signature and is still redacted.
+const SIGNATURE = /(?:\b(?:built|made|created|generated|written|designed|crafted|coded|drawn|authored|produced|submitted|prepared)\s+(?:by|with|using)\b|\b(?:author|generator|co-authored-by|signed|byline)\b["'\s:=]*(?:content=["'])?|\bI(?: am|'m|\u2019m)\b)[^\n.<>]{0,24}$/i;
+const URL_RE = /https?:\/\/[^\s"'`<>)\]]+/g;
+
+/**
+ * Returns the scrubbed text, how many replacements were made, and how many material phrases were
+ * kept. `subject` (from subjectWords) keeps those bare words except in a signature position;
+ * `keepNames` treats every identity word as subject. A URL is a source, never a signature, and is
+ * always kept. `onSignature` receives a short excerpt of each subject word redacted as a signature.
+ */
+export function scrubIdentity(text, extra = [], protect = [], { subject = null, keepNames = false, onSignature = null } = {}) {
   let count = 0;
   let kept = 0;
   let masked = text;
+  const word = identityPattern(extra);
+  const slots = [...protect];
   protect.forEach((phrase, i) => {
     const parts = masked.split(phrase);
     kept += parts.length - 1;
     masked = parts.join(`\u0000${i}\u0000`);
   });
-  const out = masked
-    .replace(identityPattern(extra), () => { count += 1; return '[redacted]'; })
-    .replace(/\u0000(\d+)\u0000/g, (_, i) => protect[Number(i)]);
-  return { text: out, count, kept };
+  masked = masked.replace(URL_RE, (u) => {
+    word.lastIndex = 0;
+    if (!word.test(u)) return u;
+    kept += 1;
+    slots.push(u);
+    return `\u0000${slots.length - 1}\u0000`;
+  });
+  const restore = (s) => { let t = s; while (/\u0000\d+\u0000/.test(t)) t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => slots[Number(i)]); return t; };
+  const out = masked.replace(word, (m, at, whole) => {
+    if (keepNames || subject?.has(m.toLowerCase())) {
+      const before = whole.slice(Math.max(0, at - 64), at);
+      if (!SIGNATURE.test(before)) { kept += 1; return m; }
+      onSignature?.(restore(`${before.slice(-28)}${m}`).replace(/\s+/g, ' ').trim());
+    }
+    count += 1;
+    return '[redacted]';
+  });
+  return { text: restore(out), count, kept };
 }
 
 // ---------------------------------------------------------------- verdicts

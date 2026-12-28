@@ -623,3 +623,141 @@ test('contest.mjs keeps no resolver or runner of its own: both come from lib/sea
   assert.doesNotMatch(src, /taskkill/);
   assert.doesNotMatch(src, /node_modules\/@openai\/codex/);
 });
+
+// ------------------------------------------------------------------ 1.17.0
+
+test('overlay: a comment after a quoted or bracketed value is not part of it, and Taste reaches its own kind', async () => {
+  const { parseFrontmatter, sections, tasteFor, firstVault } = await import('../scripts/lib/overlay.mjs');
+  const { data, body } = parseFrontmatter('---\nvault: ["C:/none", "/v#1"]   # first wins\nparticipants: ""      # empty: the default\njudges: "codex:gpt-x@high" # one\ntimeout_min: 90\n---\n## Taste\nCalm.\n## Taste - UI contests\nHover.\n## Taste - design contests (vault subdir `Backend`)\nCite.\n');
+  assert.deepEqual(data, { vault: ['C:/none', '/v#1'], participants: '', judges: 'codex:gpt-x@high', timeout_min: '90' });
+  assert.equal(tasteFor(sections(body)), 'Calm.\n\nHover.');
+  assert.equal(tasteFor(sections(body), { report: true }), 'Calm.\n\nCite.');
+  const v = firstVault(['gone', 'here'], { cwd: '/r', exists: (p) => /here$/.test(p) });
+  assert.match(v.root, /here$/);
+  assert.equal(v.missing.length, 1, 'a listed vault that is not there is named, not skipped in silence');
+  assert.equal(firstVault('', { cwd: '/r', exists: () => true }).root, null);
+});
+
+test('presets: the call beats the kind, the kind beats the overlay, the overlay beats the default', async () => {
+  const { resolveInit, barText, deliverableLines, UI_DEFAULT_PARTICIPANTS } = await import('../scripts/lib/presets.mjs');
+  const over = { participants: 'grok:g@high', variants: '2', timeout_min: '45', review: 'owner' };
+  const plain = resolveInit({}, over);
+  assert.deepEqual([plain.participants, plain.from, plain.variants, plain.timeout_min, plain.review], ['grok:g@high', 'overlay', 2, 45, 'owner']);
+  const landing = resolveInit({ landing: true }, over);
+  assert.deepEqual([landing.participants, landing.from, landing.timeout_min], [UI_DEFAULT_PARTICIPANTS, 'preset', 90]);
+  assert.equal(resolveInit({ participants: 'claude:opus@high' }, over).from, 'call');
+  assert.equal(resolveInit({}, { participants: '' }).from, 'UI default');
+  assert.throws(() => resolveInit({}, { variants: 'many' }), /whole number/, 'a bad overlay value is refused, not ignored');
+  const report = resolveInit({ report: true });
+  assert.deepEqual([report.template, report.review], ['report-brief.md', 'owner']);
+  const { readFileSync } = await import('node:fs');
+  const bar = barText(report.bar, (f) => readFileSync(new URL(`../references/${f}`, import.meta.url), 'utf8'));
+  assert.match(bar, /^## The bar for the report itself/);
+  assert.doesNotMatch(bar, /The owner's notes, verbatim/, 'only the section, not the file');
+  assert.throws(() => barText('x.md#Gone', () => '# x\n'), /has no "## Gone"/);
+  assert.match(deliverableLines(null, { variants: 1, hasData: true, offline: true }).entry_line, /no network/);
+  assert.doesNotMatch(deliverableLines(null, { variants: 1, hasData: true, offline: true }).entry_line, /only from a public CDN/);
+});
+
+test('blinding: a vendor word the brief is about survives in code and prose; a signature and a stray name do not', async () => {
+  const { subjectWords } = await import('../scripts/lib/judging.mjs');
+  const extra = ['opus', 'claude-opus_high'];
+  const subject = subjectWords(['[{"id":"codex","label":"Lore"}]', 'The app runs on Claude.'], extra);
+  assert.deepEqual([...subject].sort(), ['claude', 'codex']);
+  const seen = [];
+  const scrub = (t, o = {}) => scrubIdentity(t, extra, [], { subject, onSignature: (x) => seen.push(x), ...o });
+  assert.equal(scrub('const RATE = { codex: 1, lore: 2 };').text, 'const RATE = { codex: 1, lore: 2 };', 'a JS key is not turned into [redacted]');
+  assert.equal(scrub('Your Claude plan. Made by Claude. Grok did not.').text, 'Your Claude plan. Made by [redacted]. [redacted] did not.');
+  assert.equal(scrub('<meta name="author" content="Claude">').text, '<meta name="author" content="[redacted]">');
+  assert.equal(seen.length, 2);
+  // A URL is a source, whoever owns it; keepNames keeps every name except a signature.
+  assert.equal(scrubIdentity('See https://www.anthropic.com/pricing for Anthropic.', extra).text, 'See https://www.anthropic.com/pricing for [redacted].');
+  assert.equal(scrub('Gemini and Grok. Built with Gemini.', { keepNames: true }).text, 'Gemini and Grok. Built with [redacted].');
+});
+
+test('the ledger: a pattern is credited to where it came from, and a corrected verdict takes its evidence back', async () => {
+  const { parsePatternArg, retractPatterns, earlierRecord } = await import('../scripts/lib/vault.mjs');
+  const won = { decided: true, winners: ['A/2'] };
+  assert.equal(parsePatternArg('a|s|e', won).winner, true);
+  assert.equal(parsePatternArg('a|s|e|A/2', won).winner, true);
+  assert.equal(parsePatternArg('a|s|e|B/1', won).winner, false, 'an idea from a losing variant is a sighting');
+  assert.equal(parsePatternArg('a|s|e|seen', won).winner, false);
+  assert.equal(parsePatternArg('a|s|e|win', { decided: false, winners: [] }).winner, false, 'a shortlist awards nothing');
+  assert.throws(() => parsePatternArg('a|s|e|maybe', won), /credit is/);
+  let t = upsertPatterns(null, 'c1', [{ slug: 'x', statement: 'S.', evidence: 'e1', winner: true }]);
+  t = upsertPatterns(t, 'c2', [{ slug: 'x', statement: 'S.', evidence: 'e2', winner: true }, { slug: 'y', statement: 'Y.', evidence: 'only c2', winner: true }]);
+  const back = retractPatterns(t, 'c2');
+  assert.deepEqual(readPatterns(back).map((p) => [p.slug, p.wins, p.seen]), [['x', 1, 1]], 'x keeps c1; y, known only from c2, leaves');
+  assert.deepEqual(readPatterns(upsertPatterns(back, 'c2', [{ slug: 'x', statement: 'S.', evidence: 'e3', winner: false }])).map((p) => [p.wins, p.seen]), [[1, 2]]);
+  const note = '# T\n\n**Winner:** A/1 - s - "One"\n\n## Why the winner won\n\nthe owner\'s first words\n\n## Anti-patterns\n\nz\n';
+  assert.match(earlierRecord(note, 'new words'), /A\/1[\s\S]*first words/);
+  assert.equal(earlierRecord(note, "the owner's first words"), '', 'the same decision written twice is not history');
+});
+
+test('a fuse round, the round router, the open list and a closed round work end to end', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'contest.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'contest-fuse-'));
+  const cli = (...a) => {
+    const r = spawnSync(process.execPath, [script, ...a], { cwd: root, encoding: 'utf8' });
+    assert.equal(r.status, 0, `${a[0]} failed: ${r.stderr}`);
+    return r.stdout;
+  };
+  const deliver = (id, body) => {
+    for (const s of JSON.parse(cli('plan', '--id', id)).seats) {
+      const v = path.join(s.cwd, 'variant-1');
+      fs.mkdirSync(v, { recursive: true });
+      fs.writeFileSync(path.join(v, 'index.html'), `<title>${s.engine}</title>${body}`);
+      fs.writeFileSync(path.join(v, 'NOTES.md'), `# Concept ${s.id.length}\n`);
+      fs.mkdirSync(s.log_dir, { recursive: true });
+      fs.writeFileSync(path.join(s.log_dir, 'record.json'), JSON.stringify({ id: s.id, spec: s.spec, outcome: 'completed', wall_s: 60 }));
+    }
+    return cli('collect', '--id', id);
+  };
+  try {
+    fs.mkdirSync(path.join(root, '.claude', 'contest'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'notes'));
+    fs.writeFileSync(path.join(root, '.claude', 'contest', 'config.md'), '---\nvault: ["notes"]\nvault_subdir: C\nparticipants: "claude:opus@high,codex:gpt-x@high"\nvariants: 1\n---\n## Taste\nCalm screens win here.\n');
+    fs.writeFileSync(path.join(root, 'BRIEF.md'), 'An app whose provider list names codex.\n');
+    const out = cli('init', '--id', 'f', '--title', 'Fuse', '--brief', 'BRIEF.md');
+    assert.match(out, /from: overlay/);
+    assert.ok(out.includes(path.join(root, 'notes', 'C')), 'the overlay vault is used');
+    assert.match(fs.readFileSync(path.join(root, '.contest', 'arena', 'f', 'BRIEF.md'), 'utf8'), /Calm screens win here/);
+    deliver('f', '<script>const M={codex:1}</script>');
+    const arena = path.join(root, '.contest', 'arena');
+    for (const l of ['A', 'B']) assert.match(fs.readFileSync(path.join(arena, 'f', 'judging', 'entries', l, 'variant-1', 'index.html'), 'utf8'), /\{codex:1\}/);
+    fs.writeFileSync(path.join(root, 'review.md'), '## All\nLess text.\n\n## A/1\nThe base.\n\n## B/1\nTake its header.\n');
+    const fused = cli('fuse', '--id', 'f', '--baseline', 'A/1', '--donors', 'B/1', '--feedback', 'review.md', '--participants', 'grok:g@high');
+    assert.doesNotMatch(fused, /NO WORDS/);
+    const [seat] = JSON.parse(cli('plan', '--id', 'f-r2')).seats;
+    const brief = fs.readFileSync(path.join(seat.cwd, 'PARTICIPANT.md'), 'utf8');
+    assert.match(brief, /Take its header\./);
+    assert.doesNotMatch(brief, /\{\{\w+\}\}/, 'every placeholder is filled');
+    assert.ok(fs.existsSync(path.join(seat.cwd, 'reference', 'baseline', 'index.html')) && fs.existsSync(path.join(seat.cwd, 'reference', 'B-1', 'index.html')));
+    deliver('f-r2', 'x');
+    assert.ok(fs.existsSync(path.join(arena, 'f-r2', 'router.html')), 'a later round gets its own blinded page');
+    assert.match(cli('status'), /1 round\(s\) waiting[\s\S]*f-r2/);
+    cli('verdict', '--id', 'f-r2', '--close', 'stop there');
+    assert.match(cli('status'), /0 round\(s\) waiting/);
+    assert.match(fs.readFileSync(path.join(root, 'notes', 'C', 'contests', 'f-r2.md'), 'utf8'), /Closed with no winner\.\*\* stop there/);
+    // The report kind fills its own template.
+    cli('init', '--id', 'rep', '--title', 'R', '--brief', 'BRIEF.md', '--report');
+    const rep = fs.readFileSync(path.join(JSON.parse(cli('plan', '--id', 'rep')).seats[0].cwd, 'PARTICIPANT.md'), 'utf8');
+    assert.doesNotMatch(rep, /\{\{\w+\}\}/);
+    assert.match(rep, /The bar for the report itself/);
+    // A later round of a report contest is held to the report's bar, not to pixel sizes.
+    deliver('rep', 'x');
+    fs.writeFileSync(path.join(root, 'rep.md'), '## A/1\nShorter.\n');
+    cli('refine', '--id', 'rep', '--shortlist', 'A/1', '--feedback', 'rep.md');
+    const again = fs.readFileSync(path.join(JSON.parse(cli('plan', '--id', 'rep-r2')).seats[0].cwd, 'PARTICIPANT.md'), 'utf8');
+    assert.match(again, /own bar applies unchanged/);
+    assert.doesNotMatch(again, /14 px or larger at a 1280|\{\{\w+\}\}/);
+    assert.match(brief, /Practical first/, 'a UI round keeps the UI bar');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
