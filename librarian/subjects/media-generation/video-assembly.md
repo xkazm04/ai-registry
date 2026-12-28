@@ -1,7 +1,7 @@
 ---
 subject: video-assembly
 domain: media-generation
-last_touched: 2026-12-12
+last_touched: 2026-12-28
 touched_by: shift
 dry_streak: 0
 ---
@@ -408,3 +408,8 @@ property.
 - Held at +2 in the note: "a check that has never fired guards nothing" as an amendment to `silent-defects-get-a-code-or-an-error`. A boundary of the technique's class (the checks themselves), converging with earlier runs in other bundles; the source showed three inert after-render gates (a black-frame byte threshold below a black frame's size, a downgrade key nobody writes, status raised by phrases the violations never contain). Read beside `join-measured-against-its-parts` when it returns.
 - Held at +3, render-bound: trim inside the motion (take the window where the clip moves, end before the settle, generate handles), as the CPU replica `shift-replica-omtm-trim-inside-the-motion` after the seven-cut verdict. Its voices disagree on whether an out-point may sit inside a move.
 - Catch: the qingshan deep sweep's "no J- or L-cut in knowledge" is wrong; "Sound leads, picture confirms" in the golden path holds it.
+
+## 2026-12-28 - /shift `code-built-nature-film` ([[2026-12-28-code-built-nature-film]])
+
+- Nothing landed. Banked at +2 under the +3 bar: check each frame where it is rendered, and discard the process that failed (`cbnf-check-frame-where-rendered`). It is the half `silent-defects-get-a-code-or-an-error` leaves out: correct input, renderer state gone bad. One maker's code shows it; the second voice was struck because Claude models wrote both renderers and the checks differ. It returns with a voice from outside that family.
+- Proposal, a rewrite: `verify-cheapest-artifact-first` says "do not render a video to look at motion", which a defect living only between consecutive frames would make false. The source inferred that defect and never watched it.

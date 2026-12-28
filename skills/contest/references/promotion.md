@@ -91,6 +91,9 @@ cost the owner a review to catch it.
    Every deviation is either **real** (fix the port) or **structural** (the winner's `<p>` *is* the
    clickable block while the port wraps it: fix the *selector* so both sides name the equivalent
    element, and say so). Never widen a tolerance to pass. The instrument exits non-zero on drift.
+   Colours are compared as the pixels they paint, so two spellings of one colour are no deviation. A
+   part the owner decided to leave out carries `"dropped": "<reason>"` on its role and is named on every
+   run. `--state` and `--init` reach a port behind a sign-in or one that needs the winner's own data.
    When a role's only deviation is `width` on an element that sizes to its text, the product's words
    are longer than the design's slot: shorten the string before you touch the CSS.
 

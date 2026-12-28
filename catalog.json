@@ -269,16 +269,16 @@
     },
     {
       "name": "cx",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "category": "workflow",
       "path": "skills/cx/SKILL.md",
-      "contentHash": "sha256-n1:d262b79372f24ef0",
+      "contentHash": "sha256-n1:29331dfff017ce84",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 16,
+      "lessons": 17,
       "lessonsPath": "skills/cx/LESSONS.md",
-      "lessonsHash": "sha256-n1:33deb24d88a0e594",
+      "lessonsHash": "sha256-n1:285d79e05a43444a",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -833,10 +833,10 @@
     },
     {
       "name": "scan-sweep",
-      "version": "4.15.0",
+      "version": "4.16.0",
       "category": "workflow",
       "path": "skills/scan-sweep/SKILL.md",
-      "contentHash": "sha256-n1:f31b6bfefef9dccb",
+      "contentHash": "sha256-n1:11242be5313633e6",
       "adopters": [
         "ascent@plugin:1.0.0",
         "kp@plugin:1.0.0",
@@ -1232,7 +1232,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 472
+    "lessons": 473
   },
   "bundles": [
     {
@@ -1268,11 +1268,11 @@
       "okfVersion": "0.1",
       "profile": "rkb/0.1",
       "purity": "game",
-      "subjects": 95,
-      "techniques": 647,
-      "applications": 402,
-      "files": 1148,
-      "contentHash": "sha256-b2:9c163be2706ddb48"
+      "subjects": 96,
+      "techniques": 655,
+      "applications": 407,
+      "files": 1162,
+      "contentHash": "sha256-b2:c6423431cb2636ba"
     },
     {
       "name": "grant-funding",
@@ -1337,7 +1337,7 @@
       "techniques": 359,
       "applications": 215,
       "files": 632,
-      "contentHash": "sha256-b2:bbd94c6ceb1da951"
+      "contentHash": "sha256-b2:032dd4099403a817"
     },
     {
       "name": "recruiting",

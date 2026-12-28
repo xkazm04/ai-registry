@@ -1,8 +1,8 @@
 ---
 domain: game-production
 subject: rigid-body-simulation-stability
-last_touched: 2026-10-14
-touched_by: intake-px1014
+last_touched: 2026-12-28
+touched_by: shift
 dry_streak: 0
 ---
 
@@ -22,3 +22,9 @@ fleet integrator. Category `engine-integration` is now full (10 of 10).
 Unverified in this subject: the N-squared growth of cloned-scene contacts (inference),
 reflected-inertia from a secondary source, mass-ratio limits (not stated as rules).
 Return: re-verify against a second tree that runs a constraint solver.
+
+## 2026-12-28 - round2-1228-games
+
+Added technique `loose-load-on-a-sprung-vehicle` with a node application ([[../../sources/2026-12-28-two-agent-built-games]]). It absorbs the banked rows on ray-wheel
+friction and separate-load suspension, and the loose-cargo lead, whose return condition was met. Fourteen arms in the game's own physics,
+nine runs each, scripted driver. Return: a person's runs, or a second engine.

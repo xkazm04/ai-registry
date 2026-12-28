@@ -167,7 +167,7 @@
       "name": "cx",
       "source": "./skills/cx",
       "description": "Use when a prototype or app already exists and the job is to make its user experience good, or to finish it. Walks the running product one user journey at a time: reaches each screen by the user's own steps, performs its main action, reads the stop against the user's goal and the project's design doc, and proposes at most 6 graded improvements, each with what was observed and the heuristic it…",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "category": "workflow",
       "tags": [
         "cx",
@@ -460,7 +460,7 @@
       "name": "scan-sweep",
       "source": "./skills/scan-sweep",
       "description": "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every…",
-      "version": "4.15.0",
+      "version": "4.16.0",
       "category": "workflow",
       "tags": [
         "sweep",

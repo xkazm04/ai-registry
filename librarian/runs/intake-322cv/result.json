@@ -1,0 +1,30 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "intake-322cv",
+  "skill": "intake",
+  "skill_version": "2.23.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-28T16:31:00Z",
+  "ended_at": "2026-12-28T17:34:00Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 0
+  },
+  "subjects": [],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-28-code-previs-camera-options.md",
+    "librarian/runs/intake-322cv/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "One same-day video. Nothing accepted; four rows banked, two leads. Two rows are in a look test on the music-clip ad."
+}
