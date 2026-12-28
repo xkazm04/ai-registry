@@ -5,7 +5,7 @@ argument-hint: "[--stabilize|--develop|--optimize|--challenge|--moonshot] [--coh
 category: workflow
 contexts: tracked
 memory: project
-version: 4.16.0
+version: 4.17.0
 tags: sweep, quality, stabilization, backlog, coverage, registry, atomic-commits
 ---
 # Context Sweep
@@ -212,6 +212,10 @@ techniques that touch its concern, judges against them, and names the technique 
      number). List every input a good one needs, and check at the last place before use that each arrives: what the
      prompt, query or call really holds, not what the code above it knew. Then follow the result back out: where can it
      be cut, dropped, relabelled or left on an old page? A step that passes only an id is the first suspect.
+   - **What a write destroys.** For each write to stored data: call it with one field and read the whole row back. What it
+     was not told to change must still be there. Do the same with the exact call that the product's own advice, repair text
+     or tool guide tells people to make. Then let two writers meet: what does the second erase that it never read? A loss
+     that nothing can restore outranks a wrong label.
    - **A rule or value that nothing honours.** Read comments, docstrings and docs as a spec and check
      that the code keeps each promise: "so X cannot drift", "used to ... now ...", a count stated in
      prose, a claim about another file (which may also describe a defect since fixed). A computed field,

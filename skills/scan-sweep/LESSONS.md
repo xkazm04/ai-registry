@@ -1781,3 +1781,16 @@ put the plain run first, about 90% sure. The run did open the product first, as 
 - **Impact did not say how often.** Fixes for a failed seat and for a second server scored as high as faults on the default path. Changed: §4 step 5 multiplies by how often ordinary use meets it.
 - **It called its largest finding `unmeasurable`**, because nobody can measure a wiser answer. That the input was missing could be observed. Changed: §4 step 11 "Claim what you can observe".
 - Changed as well: §4 step 6 hunts first for what the main result depends on, up to the last place before use.
+
+## 4.16.0 - 2026-12-28 - pof
+
+Third blind comparison, again on a context no earlier run had worked on. Two judges. Plain sentence: 10 and 9 points, $6.52, one minor new
+defect. This skill: 9 and 7 points, $7.04, one narrow new defect by one of the two judges. Both put the plain run first, 55% and 65%
+sure (90% and 90% in the round before). Three rounds, three times the plain sentence, the last two on different contexts: for one
+context, once, this skill has not been shown to be worth its extra cost.
+
+- **All five fixes were real and lay on the path of ordinary use**; the round before had spent itself on rare failures. Scoring by "how often" seems to have done that. One of five was called rare by one judge, two by the other.
+- **It missed what both judges called the best single change**: an import that names some fields erased the others, licence and source among them, and the product's own repair advice made exactly that call. It also missed that an agent could replace an answer the owner had just given. Both are losses by a write. Changed: §4 step 6 "What a write destroys".
+- It found what the plain run did not: an agent's reason printed under the owner's different answer, and a write that answered "proven" while the page said blocked, closed with a test that compares the two in nine situations.
+- The full card form was heavy for a round of 12 findings that nobody would triage. Open.
+- The suggested ledger commit message names the method, which a repo may forbid. Open.

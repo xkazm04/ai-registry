@@ -2152,6 +2152,13 @@
           "Claim what you can observe",
           "What the main result depends on"
         ]
+      },
+      "4.16.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "4.17.0",
+        "anchor": [
+          "What a write destroys"
+        ]
       }
     },
     "ship-loop": {
