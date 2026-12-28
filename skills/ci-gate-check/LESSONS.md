@@ -30,3 +30,11 @@
 - ~11 verdicts split 5 defect / 6 credit over gate runs that left regenerated files and line-ending
   churn in the tree - the split itself being the evidence the rule was missing. 1.6.0 makes a gate
   run a read: `git status` first, restore what the gates wrote, or name the touched files.
+
+## 1.7.2 - 2026-12-28 - ai-registry
+
+- Text review for 1.8.0. No field run.
+- Kept apart from `test-before-commit`. They have different units (one push, one change), and a routing probe on 2026-12-08 recorded 0 wrong starts in 177. Both descriptions now say where the other begins.
+- The things an agent does not do unasked are now one table: a pipe that reports the wrong exit status, a pass over zero files, a stage that does not cover its name, a hook that never ran in a fresh worktree, and a working tree that differs from the pushed commits.
+- `--fix` was in the argument hint and defined nowhere. It is defined now.
+- "Restore what the gate wrote" could have thrown away work that was modified before the run. It now covers only files that were clean at the first `git status`.
