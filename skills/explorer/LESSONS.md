@@ -400,3 +400,15 @@ connected repositories, counting hits; no candidate from them was verified or fi
   repositories track it.
 - The body lost about 40 percent of its own text. Overlay keys and menus moved to
   `references/overlay.md`, the red-gate table to `references/red-gate.md`.
+
+## 2.7.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill: 7 and 6 points, $6.09, one new defect.
+
+- **The run never started the product, and missed the four everyday problems both plain runs fixed.** All its items were rare: links inside a worktree, hook environments, inherited keys. Changed: Phase 4 opens with using the area.
+- **A fix took two keys away that tools in a data folder still read.** The premise gate asks whether the problem is real, not who depends on what the fix removes; no test covered it. The run found it itself by reading the recipe, one commit later. Changed: a row in the Phase 5 table.
+- The most serious single find of the whole group came from this run: clean-up that deleted through a nested link into the main checkout. Both judges gave it full value.
+- "A browser" stood in the list of things only a person can judge, which reads as a reason not to open one. Changed: watched behaviour is settled, appearance is not.
+- From another group of the same comparison: one of the two skills that beat the plain sentence did it by leaving a guard behind nearly every fix. This skill had no such rule. Changed: one sentence where a fix is built.

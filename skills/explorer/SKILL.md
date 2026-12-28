@@ -5,7 +5,7 @@ argument-hint: "[area] [--triage-all]"
 category: workflow
 memory: vault
 contexts: tracked
-version: 2.7.0
+version: 2.8.0
 ---
 # Explorer
 
@@ -99,6 +99,12 @@ uncommitted work and never sweep it into a commit.
 
 ## Phase 4: Wander, joins first
 
+**Use the area before you read it.** When a person uses it (a page, a command), start the product the
+repo's own way (`## Smoke` in the overlay, else its README), on a private port with throwaway data, and
+do what its owner comes here to do, the default path first. Note what was wrong, missing, stale or
+unclear: those are candidates, and they usually matter more to the user than anything a probe finds.
+Not startable after two tries: say so, and trace the default path in the code from click to effect.
+
 **4a. Probes.** Read `${CLAUDE_SKILL_DIR}/references/probes.md` and run its order: the always-run
 set, then the lens's probes. Note each probe's hits, kept, and thrown out with the reason. An empty
 result counts only after the same command has found one place you know matches.
@@ -134,6 +140,7 @@ depends on the claim. Read it this session, and cite it:
 | one layer's claim about another | both sides, a line quoted from each |
 | a derived flag or constant | the definition it derives from |
 | a contract change (status code, return type, thrown error) | every caller that branches on it |
+| something can be **removed or withheld** (a key, a field, a limit, a file, a permission) | every reader of it, repo-wide: scripts, plugin and data folders, and the recipes or docs an agent follows. No test covers those |
 
 Close it **before you touch the file**: a written edit argues for itself. A candidate that dies is
 recorded under "Killed candidates" with its **deciding file:line**.
@@ -172,7 +179,8 @@ unwanted one reverts alone by sha.
 
 **Size the whole change**: edit, test, every locale, doc-sync, visual check. Between two buckets
 take the larger. **What the gates cannot settle is `m` at minimum, however small the diff**: a
-browser, a credential, "does this look right". Reusing an established visual mark, asserted by a DOM
+credential, "does this look right". A behaviour you watched in the running product before and after
+the edit is settled. Reusing an established visual mark, asserted by a DOM
 test, keeps its size; a new visual treatment is `m`. `m` means "needs a decision", not "takes an hour".
 
 ### Gate baseline, once, before the first edit
@@ -189,6 +197,8 @@ line.** A scoped run is fine while editing and is called scoped wherever its num
 2. **Before changing a contract, read its callers.** A DELETE made to 404 "for symmetry" broke a
    client that rolls back on `!res.ok`. Read a source guard's pattern before restructuring a call it
    pins, and in any guard you write prefer a literal substring to a regex.
+   **When the same fault can be written again elsewhere**, the item includes what refuses it: a type, a lint
+   rule or a test over every site. Otherwise the body says that nothing holds it.
 3. **Stage, verify and commit in ONE shell call**; concurrent sessions rewrite the index between
    calls. `git add <path> <path> && git diff --cached --stat`, never `-A`, `.` or `-u`. A file you
    did not add was staged by someone else: `git restore --staged <path>` it and check again. An
