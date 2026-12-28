@@ -311,7 +311,7 @@
       "name": "kpi-sim",
       "source": "./skills/kpi-sim",
       "description": "KPI simulation for a repo managed by the Personas app: check every KPI's stored measurement against the real tree, simulate user behavior with UAT-style Characters, and propose real-world targets from cited benchmarks. Use when a KPI dashboard shows values nobody trusts, KPIs with no working measurement, or targets with no source. Needs kpi-sim/snapshot.json, which only the app writes. Produces a…",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "category": "testing"
     },
     {
@@ -379,7 +379,7 @@
       "name": "mvp",
       "source": "./skills/mvp",
       "description": "Launch-readiness verdict and work loop for taking one dev project (typically Next.js) from advanced work in progress to its first release. Use when the question is whether a stranger can find it, use it, and what happens next. Asks what kind of launch this is, assesses 21 checklist items across 7 phases (Define, Rails, Automate, Harden, Polish, Market, Launch gate), opens with a go / no-go answer…",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "workflow"
     },
     {
@@ -401,7 +401,7 @@
       "name": "npm-updates",
       "source": "./skills/npm-updates",
       "description": "Review available npm package updates and find where a new release would replace or fix code this app already has. Use when the user wants to know what is new in the dependencies, plan upgrades, or look for improvements they enable.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "workflow"
     },
     {
@@ -476,7 +476,7 @@
       "name": "ship-loop",
       "source": "./skills/ship-loop",
       "description": "Milestone-driven ship-readiness loop for any app repo, resumable across sessions. Use when a product needs many sessions of work toward a stated ship bar and each session must continue where the last one stopped. Boots by profiling the stack, running the verification gate once and fanning out read-only audit lenses into a 9-dimension scorecard and an append-only numbered backlog; when the repo's…",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "category": "workflow",
       "tags": [
         "loop",
@@ -569,7 +569,7 @@
       "name": "value-ledger",
       "source": "./skills/value-ledger",
       "description": "Rank a product's work by what it is worth to the user instead of by what a code scan found. Models value per user journey from the UAT Characters a repo already has: time and money saved against doing the job without the product, plus risk avoided, with buying gates kept separate. Use when a backlog needs an order, when choosing which journey to invest in next, or when KPIs are being proposed…",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "tags": [
         "value",

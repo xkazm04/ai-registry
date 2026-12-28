@@ -507,18 +507,18 @@
     },
     {
       "name": "kpi-sim",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "category": "testing",
       "path": "skills/kpi-sim/SKILL.md",
-      "contentHash": "sha256-n1:22e59d71dd6a40db",
+      "contentHash": "sha256-n1:b67da7f42edccdd3",
       "adopters": [
         "personas@plugin:1.0.0"
       ],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 2,
+      "lessons": 3,
       "lessonsPath": "skills/kpi-sim/LESSONS.md",
-      "lessonsHash": "sha256-n1:51c533c9c99881a8",
+      "lessonsHash": "sha256-n1:2d5d74bc1da71b29",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -641,18 +641,18 @@
     },
     {
       "name": "mvp",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "workflow",
       "path": "skills/mvp/SKILL.md",
-      "contentHash": "sha256-n1:8d69ec507d6d813c",
+      "contentHash": "sha256-n1:5ca8496d2a7fe19b",
       "adopters": [
         "personas@plugin:1.0.0"
       ],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 2,
+      "lessons": 3,
       "lessonsPath": "skills/mvp/LESSONS.md",
-      "lessonsHash": "sha256-n1:050fa5e1d72315da",
+      "lessonsHash": "sha256-n1:9a658ac768144527",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -683,19 +683,19 @@
     },
     {
       "name": "npm-updates",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "workflow",
       "path": "skills/npm-updates/SKILL.md",
-      "contentHash": "sha256-n1:3e89e3cd6a50669f",
+      "contentHash": "sha256-n1:b7dfff17bca37ab4",
       "adopters": [
         "personas-web@plugin:1.0.0",
         "pof@plugin:1.0.0"
       ],
       "invokes30d": 0,
       "reportedInvokes": 1,
-      "lessons": 2,
+      "lessons": 3,
       "lessonsPath": "skills/npm-updates/LESSONS.md",
-      "lessonsHash": "sha256-n1:6f92bf0d85fb5048",
+      "lessonsHash": "sha256-n1:e6f70c30a4bd4dd8",
       "usageContributors": [],
       "usageStaleContributors": [
         "wolf"
@@ -864,10 +864,10 @@
     },
     {
       "name": "ship-loop",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "category": "workflow",
       "path": "skills/ship-loop/SKILL.md",
-      "contentHash": "sha256-n1:91f0e1cd83e415dd",
+      "contentHash": "sha256-n1:4a3163d13d6c9eb5",
       "adopters": [
         "ascent@plugin:2.1.0",
         "kp@plugin:2.1.0",
@@ -876,9 +876,9 @@
       ],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 4,
+      "lessons": 5,
       "lessonsPath": "skills/ship-loop/LESSONS.md",
-      "lessonsHash": "sha256-n1:3e5cbfc63731cf16",
+      "lessonsHash": "sha256-n1:1745fcc4ef469941",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -1039,16 +1039,16 @@
     },
     {
       "name": "value-ledger",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "workflow",
       "path": "skills/value-ledger/SKILL.md",
-      "contentHash": "sha256-n1:0e1d675a5b233b67",
+      "contentHash": "sha256-n1:2d4290f9354e45d4",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,
-      "lessons": 2,
+      "lessons": 3,
       "lessonsPath": "skills/value-ledger/LESSONS.md",
-      "lessonsHash": "sha256-n1:d7fb6a48998f0fa5",
+      "lessonsHash": "sha256-n1:4a80aa3af2190790",
       "usageContributors": [],
       "usageStaleContributors": [],
       "runs30d": 0,
@@ -1232,7 +1232,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 467
+    "lessons": 472
   },
   "bundles": [
     {
