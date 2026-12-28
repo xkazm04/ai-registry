@@ -3,9 +3,9 @@
   "generated_by": "scripts/build-index.mjs",
   "bundle": "game-production",
   "source": "knowledge/game-production/ (frontmatter only)",
-  "subjects": 95,
-  "techniques": 648,
-  "applications": 403,
+  "subjects": 96,
+  "techniques": 655,
+  "applications": 407,
   "laws": 16,
   "categories": [
    "systems-canon",
@@ -20,7 +20,7 @@
    "narrative-and-dialogue"
   ],
   "layout": "nested",
-  "use_when_coverage": "648/648",
+  "use_when_coverage": "655/655",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -781,6 +781,93 @@
      "technique": "perception-before-decision",
      "file": "knowledge/game-production/systems-canon/agent-behaviour-authoring/applications/process--perception-before-decision.md",
      "verified_on": "2026-09-02"
+    }
+   ]
+  },
+  "agent-built-browser-game": {
+   "category": "production-governance",
+   "subcategory": null,
+   "status": "forged",
+   "file": "knowledge/game-production/production-governance/agent-built-browser-game/agent-built-browser-game.md",
+   "digest": "sha256-b2:8ba42fcaa4acd1cf",
+   "revision": 1,
+   "changedAt": "2026-12-28",
+   "techniques": [
+    {
+     "slug": "look-passes-behind-keys",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "no-gate-self-certifies",
+      "declaring-an-input-is-not-consuming-it"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "improving the look of an outdoor scene in several passes",
+      "shade under trees is nearly black and lifting it makes the scene flat",
+      "deciding which look change is worth keeping",
+      "an agent claims a visual change helped"
+     ]
+    },
+    {
+     "slug": "motion-jerk-trace",
+     "status": "forged",
+     "laws": [
+      "an-instrument-proves-it-had-input",
+      "a-number-carries-its-unit-and-basis"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a game runs at full frame rate and still jerks",
+      "a camera snaps when the player changes from walking to riding or flying",
+      "finding motion faults without a person watching the whole run",
+      "screenshots look fine and the recording jumps"
+     ]
+    },
+    {
+     "slug": "opens-from-disk-with-no-server",
+     "status": "forged",
+     "laws": [
+      "grade-against-what-ships-not-on-a-curve",
+      "compiling-is-not-wiring"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "handing a small browser game to someone who will double-click it",
+      "a browser game works from the development server and shows a blank page from disk",
+      "packaging a 3D game with textures sounds and a physics module",
+      "choosing between a hosted page and a folder"
+     ]
+    },
+    {
+     "slug": "scripted-player-to-the-ending",
+     "status": "forged",
+     "laws": [
+      "an-instrument-proves-it-had-input",
+      "structural-proof-is-never-sufficient",
+      "compiling-is-not-wiring"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "proving an agent-built game can be finished from title to ending",
+      "a game works step by step but nobody has run it whole",
+      "deciding which awkward cases to test with real key presses",
+      "a player gets stuck and no test fails"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "node",
+     "technique": "opens-from-disk-with-no-server",
+     "file": "knowledge/game-production/production-governance/agent-built-browser-game/applications/node--opens-from-disk-with-no-server.md",
+     "verified_on": "2026-12-28"
+    },
+    {
+     "stack": "node",
+     "technique": "scripted-player-to-the-ending",
+     "file": "knowledge/game-production/production-governance/agent-built-browser-game/applications/node--scripted-player-to-the-ending.md",
+     "verified_on": "2026-12-28"
     }
    ]
   },
@@ -6796,9 +6883,9 @@
    "subcategory": "geometry",
    "status": "forged",
    "file": "knowledge/game-production/asset-production/geometry/mesh-finishing-for-engine-readiness/mesh-finishing-for-engine-readiness.md",
-   "digest": "sha256-b2:bd6e6c12a4bcea7a",
-   "revision": 5,
-   "changedAt": "2026-11-10",
+   "digest": "sha256-b2:7dbd37c00a49cd56",
+   "revision": 6,
+   "changedAt": "2026-12-28",
    "techniques": [
     {
      "slug": "conform-target-is-not-a-remap-row",
@@ -6933,6 +7020,21 @@
       "an unwrap hangs or never finishes",
       "ordering a retopology and unwrap stage",
       "a finishing run reports success with no usable texture coordinates"
+     ]
+    },
+    {
+     "slug": "worn-piece-replaces-the-part-under-it",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "structural-proof-is-never-sufficient"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "hair or a sleeve pokes through a hat or a jacket",
+      "characters pick up and wear equipment during play",
+      "fitting one garment to several bodies",
+      "preparing a character mesh so clothes can be swapped"
      ]
     }
    ],
@@ -10130,9 +10232,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/engine-integration/rigid-body-simulation-stability/rigid-body-simulation-stability.md",
-   "digest": "sha256-b2:6eb09f312d5bd430",
-   "revision": 1,
-   "changedAt": "2026-10-14",
+   "digest": "sha256-b2:f717253fe4bd8909",
+   "revision": 2,
+   "changedAt": "2026-12-28",
    "techniques": [
     {
      "slug": "bound-actuation-by-the-lightest-coupled-body",
@@ -10178,6 +10280,21 @@
      ]
     },
     {
+     "slug": "loose-load-on-a-sprung-vehicle",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "one-authority-per-quantity"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "cargo must ride loose in a vehicle and fall off only when driven badly",
+      "logs or crates fly off a truck bed or never move at all",
+      "a loaded truck sits on its belly",
+      "wheels cast as rays slide or grip the same on every surface"
+     ]
+    },
+    {
      "slug": "replicated-environments-share-unbounded-geometry",
      "status": "forged",
      "laws": [
@@ -10212,6 +10329,12 @@
      "technique": "spring-by-frequency-and-damping-ratio",
      "file": "knowledge/game-production/engine-integration/rigid-body-simulation-stability/applications/kotlin--spring-by-frequency-and-damping-ratio.md",
      "verified_on": "2026-10-14"
+    },
+    {
+     "stack": "node",
+     "technique": "loose-load-on-a-sprung-vehicle",
+     "file": "knowledge/game-production/engine-integration/rigid-body-simulation-stability/applications/node--loose-load-on-a-sprung-vehicle.md",
+     "verified_on": "2026-12-28"
     },
     {
      "stack": "process",
@@ -12089,9 +12212,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/balance-validation/terrain-synthesis-acceptance/terrain-synthesis-acceptance.md",
-   "digest": "sha256-b2:8a4a050129e7cb88",
-   "revision": 1,
-   "changedAt": "2026-09-02",
+   "digest": "sha256-b2:5a90b4b0a4de3ec2",
+   "revision": 2,
+   "changedAt": "2026-12-28",
    "techniques": [
     {
      "slug": "biome-mask-cross-consistency",
@@ -12122,6 +12245,22 @@
       "checking a heightfield for internal consistency before anyone dresses it",
       "ordering the passes of a terrain generation pipeline",
       "deciding what a cheap terrain check may and may not conclude"
+     ]
+    },
+    {
+     "slug": "drawn-surface-against-solid-surface",
+     "status": "forged",
+     "laws": [
+      "one-authority-per-quantity",
+      "a-number-carries-its-unit-and-basis",
+      "an-instrument-proves-it-had-input"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "wheels or feet sink into the ground or float above it",
+      "one height array feeds both the drawing and the physics",
+      "a vehicle drives through a rock that looks solid",
+      "proving that what is seen is what is hit"
      ]
     },
     {
@@ -12189,6 +12328,12 @@
     }
    ],
    "applications": [
+    {
+     "stack": "node",
+     "technique": "drawn-surface-against-solid-surface",
+     "file": "knowledge/game-production/balance-validation/terrain-synthesis-acceptance/applications/node--drawn-surface-against-solid-surface.md",
+     "verified_on": "2026-12-28"
+    },
     {
      "stack": "node",
      "technique": "heightfield-resolution-and-vertical-basis",
@@ -13229,6 +13374,7 @@
     "aaa-craft-rubric-authoring/criterion-with-a-cited-source",
     "aaa-craft-rubric-authoring/deliberately-overlapping-criteria",
     "aaa-craft-rubric-authoring/named-benchmark-anchors-per-level",
+    "agent-built-browser-game/opens-from-disk-with-no-server",
     "asset-class-poly-budgeting/budget-shapes-output-not-just-caps",
     "asset-class-poly-budgeting/class-ceiling-vs-requested-budget",
     "branching-narrative-graph-validation/false-choice-and-convergence-audit",
@@ -13658,6 +13804,7 @@
     "mesh-finishing-for-engine-readiness/crease-angle-and-custom-normals",
     "mesh-finishing-for-engine-readiness/rig-preset-and-bone-remap-binding",
     "mesh-finishing-for-engine-readiness/texture-pass-must-consume-the-bake",
+    "mesh-finishing-for-engine-readiness/worn-piece-replaces-the-part-under-it",
     "motion-quality-gating/genre-response-latency-norms",
     "phone-controller-input-protocol/absolute-state-over-event-frames",
     "phone-controller-input-protocol/indexed-not-toggled-commands",
@@ -13704,6 +13851,7 @@
     "resource-network-simulation/efficiency-is-the-scarcest-input",
     "resource-network-simulation/merged-network-one-satisfaction-ratio",
     "rigid-body-simulation-stability/bound-actuation-by-the-lightest-coupled-body",
+    "rigid-body-simulation-stability/loose-load-on-a-sprung-vehicle",
     "runtime-observation-evidence/observation-spine-contract",
     "seated-in-world-reading/angular-legibility-floor",
     "seated-in-world-reading/fade-the-content-not-the-view",
@@ -13731,6 +13879,7 @@
     "subsystem-review-doctrine/trace-one-interaction-end-to-end",
     "subtext-and-voice-differentiation/voice-bible-per-speaker",
     "terrain-synthesis-acceptance/biome-mask-cross-consistency",
+    "terrain-synthesis-acceptance/drawn-surface-against-solid-surface",
     "terrain-synthesis-acceptance/heightfield-resolution-and-vertical-basis",
     "terrain-synthesis-acceptance/terrain-to-room-graph-handoff",
     "tiling-texture-acceptance/biome-themed-tile-prompting",
@@ -13765,6 +13914,8 @@
     "agent-behaviour-authoring/blackboard-as-declared-shared-state",
     "agent-behaviour-authoring/commitment-and-recovery-windows",
     "agent-behaviour-authoring/perception-before-decision",
+    "agent-built-browser-game/look-passes-behind-keys",
+    "agent-built-browser-game/motion-jerk-trace",
     "arpg-systems-canon/added-increased-more-stacking",
     "arpg-systems-canon/ailments-scale-off-the-hit",
     "arpg-systems-canon/ilvl-gated-affix-tiers",
@@ -13950,6 +14101,7 @@
     "resource-network-simulation/due-time-stamp-over-countdown",
     "resource-network-simulation/efficiency-is-the-scarcest-input",
     "rigid-body-simulation-stability/bound-actuation-by-the-lightest-coupled-body",
+    "rigid-body-simulation-stability/loose-load-on-a-sprung-vehicle",
     "rigid-body-simulation-stability/spring-by-frequency-and-damping-ratio",
     "runtime-observation-evidence/behavioural-discriminators-over-symbolic-pass",
     "runtime-observation-evidence/bounded-evidence-with-provenance",
@@ -13984,6 +14136,7 @@
     "steering-feel-profile-shaping/five-profile-trace-bands",
     "steering-feel-profile-shaping/throttle-instant-release-progressive-rise",
     "subsystem-review-doctrine/severity-by-consequence",
+    "terrain-synthesis-acceptance/drawn-surface-against-solid-surface",
     "terrain-synthesis-acceptance/heightfield-resolution-and-vertical-basis",
     "terrain-synthesis-acceptance/playable-area-versus-backdrop-ratio",
     "terrain-synthesis-acceptance/slope-traversability-envelope",
@@ -14017,6 +14170,7 @@
     "acceptance-verdict-spine/ungraded-marker-doctrine",
     "adaptive-music-authoring/music-acceptance-beyond-decode-checks",
     "agent-behaviour-authoring/decision-trace-as-evidence",
+    "agent-built-browser-game/look-passes-behind-keys",
     "catalog-pipeline-authoring/direction-as-first-class-produce-input",
     "catalog-pipeline-authoring/producer-facts-are-observed-not-declared",
     "catalog-pipeline-authoring/seed-entities-and-walker-coverage",
@@ -14102,6 +14256,7 @@
     "adaptive-music-authoring/music-acceptance-beyond-decode-checks",
     "agent-behaviour-authoring/decision-trace-as-evidence",
     "agent-behaviour-authoring/no-double-grip-penalty",
+    "agent-built-browser-game/scripted-player-to-the-ending",
     "arpg-systems-canon/layered-defenses-and-the-ehp-floor",
     "branching-narrative-graph-validation/dead-end-versus-authored-ending",
     "branching-narrative-graph-validation/false-choice-and-convergence-audit",
@@ -14164,6 +14319,7 @@
     "mesh-finishing-for-engine-readiness/export-proven-by-read-back",
     "mesh-finishing-for-engine-readiness/headless-dcc-capability-limits",
     "mesh-finishing-for-engine-readiness/rig-preset-and-bone-remap-binding",
+    "mesh-finishing-for-engine-readiness/worn-piece-replaces-the-part-under-it",
     "motion-quality-gating/asset-reality-ledger",
     "motion-quality-gating/filmstrip-sampling-discipline",
     "motion-quality-gating/join-seam-continuity",
@@ -14296,6 +14452,8 @@
    "techniques": [
     "aaa-craft-rubric-authoring/deliberately-overlapping-criteria",
     "adaptive-music-authoring/intensity-mapping-from-declared-game-state",
+    "agent-built-browser-game/motion-jerk-trace",
+    "agent-built-browser-game/scripted-player-to-the-ending",
     "branching-narrative-graph-validation/reachability-and-orphan-detection",
     "combat-pacing-and-dramatic-arc/division-wide-damage-multiplier",
     "combat-pacing-and-dramatic-arc/lead-car-wreck-before-lap-one-rate",
@@ -14359,6 +14517,7 @@
     "standalone-headset-frame-budgets/stereo-draw-call-budget",
     "steering-feel-profile-shaping/five-profile-trace-bands",
     "terrain-synthesis-acceptance/biome-mask-cross-consistency",
+    "terrain-synthesis-acceptance/drawn-surface-against-solid-surface",
     "unattended-build-loop/confirmation-inherits-the-gates-limits",
     "vehicle-archetype-balance/identity-pair-via-authored-band",
     "vehicle-archetype-balance/winner-share-over-declared-course-mix"
@@ -14436,6 +14595,8 @@
     "ability-authoring-to-engine/server-derived-codegen-report",
     "acceptance-verdict-spine/hardcoded-pass-antipattern",
     "agent-behaviour-authoring/decision-trace-as-evidence",
+    "agent-built-browser-game/opens-from-disk-with-no-server",
+    "agent-built-browser-game/scripted-player-to-the-ending",
     "ally-bond-and-found-family-systems/design-the-finale-need-first",
     "arpg-systems-canon/rarity-is-an-affix-budget",
     "branching-narrative-graph-validation/reachability-and-orphan-detection",
@@ -14474,6 +14635,7 @@
    "statement": "A field a producer fills and no consumer ever reads is, from the producing side, indistinguishable from one that governs everything downstream: it validates, it round-trips, it appears in the schema, and the artifact carrying it looks configured. From the consuming side it does not exist. So the question a pipeline must be able to answer about every declared input is not whether something wrote it but whether something *reads* it — a census of readers, never of writers — and an input with no reader is reported as ignored at the moment it is declared, not discovered later by whoever trusted it. A generator states which of its declared parameters the selected algorithm actually consumes; an authored vocabulary is audited in both directions, for names referenced but never declared and for names declared but never referenced; and a constraint stored as prose in a field no checker parses is worse than an absent one, because absence is visible and prose reads as authored. This is the mirror of the rule that compiling is not wiring: that one governs a produced artifact nothing can reach, this one governs a declared input nothing consults, and they are the same disease at opposite ends of the pipe.",
    "techniques": [
     "ability-authoring-to-engine/declared-vs-referenced-tag-audit",
+    "agent-built-browser-game/look-passes-behind-keys",
     "ally-bond-and-found-family-systems/bond-pays-in-play-not-vending",
     "antagonist-fair-grievance-craft/one-protected-thing",
     "catalog-pipeline-authoring/producer-facts-are-observed-not-declared",

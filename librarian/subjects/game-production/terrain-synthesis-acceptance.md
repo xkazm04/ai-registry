@@ -1,8 +1,8 @@
 ---
 domain: game-production
 subject: terrain-synthesis-acceptance
-last_touched: 2026-09-10
-touched_by: architecture-review
+last_touched: 2026-12-28
+touched_by: shift
 dry_streak: 0
 ---
 
@@ -166,3 +166,8 @@ that adopts the cards has eliminated one class of composition failure and improv
   }
 }
 ```
+
+## 2026-12-28 - round2-1228-games
+
+Added technique `drawn-surface-against-solid-surface` with a node application, and a fin scan beside cut roads in
+`slope-traversability-envelope` ([[../../sources/2026-12-28-two-agent-built-games]]). Both measurements of the gap share one drawing library and one physics engine. Return: a second engine.

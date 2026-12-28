@@ -134,3 +134,7 @@ never watched, so it is inferred. Proposed wording, for the operator:
   narrator's reading. That the ant film used Blender is his guess ([00:06:02]).
 - Neither film was watched and no source code was run.
 - SQ's 10 h 40 min of model time comes from press, not its repository.
+
+## Replica verdict, 2026-12-28
+
+Dropped by the operator: "The quality is visibly buggy, the content itself not practical to exercise as nobody would ever watch it". Nothing was landed from it.

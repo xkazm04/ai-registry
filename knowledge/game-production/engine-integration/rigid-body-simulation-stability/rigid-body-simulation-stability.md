@@ -10,6 +10,7 @@ techniques:
   - bound-actuation-by-the-lightest-coupled-body
   - replicated-environments-share-unbounded-geometry
   - filter-the-pair-after-proving-the-class
+  - loose-load-on-a-sprung-vehicle
 ---
 
 # Rigid-body simulation stability
@@ -98,6 +99,14 @@ and the same rule applies to a hand-written correction term: a force that can re
 velocity than exists in one step overshoots into reversal, exactly as a real drive does. Large
 mass or inertia ratios across a joint or a contact are a defect in the model and are fixed
 there; no solver setting repairs a ratio, it only postpones its symptom.
+
+## A load that is its own body
+
+A truck with loose cargo is two systems, and the springs may know only one of them: many vehicle controllers scale spring force by
+their own body's mass. The cargo, in turn, is held by geometry first. In one finished game the height of the side
+posts decided how much arrived, friction mattered only below a cliff, and a wheel cast as rays took no
+grip from the ground's friction at all. Adjust in that order. See
+[loose-load-on-a-sprung-vehicle](./techniques/loose-load-on-a-sprung-vehicle.md).
 
 ## Scope: cloned scenes and self-contact
 

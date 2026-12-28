@@ -1,8 +1,8 @@
 ---
 subject: mesh-finishing-for-engine-readiness
 domain: game-production
-last_touched: 2026-09-10
-touched_by: architecture-review
+last_touched: 2026-12-28
+touched_by: shift
 dry_streak: 0
 ---
 
@@ -378,3 +378,8 @@ and why this was not counted as a rewrite.
 decides", the operator's), and deriving maps from an unwrapped atlas rather than a tile
 (island borders are edges, so wrap-around sampling is wrong there). Both are untriaged in the
 source note.
+
+## 2026-12-28 - round2-1228-games
+
+Added technique `worn-piece-replaces-the-part-under-it` ([[../../sources/2026-12-28-two-agent-built-games]]). The row waited for a subject that owns character assembly; the triangle mark is
+made on this bench, so it lands here. The tension with `posed-see-through-render` is stated as closed against open pieces and is untested.

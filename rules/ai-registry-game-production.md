@@ -1,6 +1,6 @@
 # Game production - the subjects this registry carries
 
-`game-production` - 95 subjects, 648 techniques, 403 applications.
+`game-production` - 96 subjects, 655 techniques, 407 applications.
 Slugs only; open one with `registry_subject` (or `node <registry>/scripts/registry-query.mjs --subject <slug>`), never by reading `index.json` - the access rule beside this file describes the loop.
 
 ### systems-canon
@@ -25,7 +25,7 @@ Slugs only; open one with `registry_subject` (or `node <registry>/scripts/regist
 - aaa-craft-rubric-authoring, design-doc-compliance-scoring, playtest-signal-to-defect, quality-verdict-integrity, subsystem-review-doctrine, unattended-build-loop
 
 ### production-governance
-- ability-authoring-to-engine, generative-provider-auditing, machine-builder-kit, production-coverage-measurement, production-prompt-architecture, production-work-prioritization, prompt-fitness-and-evolution
+- ability-authoring-to-engine, agent-built-browser-game, generative-provider-auditing, machine-builder-kit, production-coverage-measurement, production-prompt-architecture, production-work-prioritization, prompt-fitness-and-evolution
 
 ### racing-vehicles
 - mass-based-arcade-collision, racing-track-authoring-and-lint, steering-feel-profile-shaping, top-down-vehicle-handling-model, vehicle-archetype-balance

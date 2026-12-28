@@ -63,6 +63,15 @@ in the same way one that violates the ceiling is.
 7. **Emit findings that name places.** "The eastern third is above the walker ceiling and is
    disconnected from the start component" is actionable; "slope out of range" is not.
 
+## Scan again after roads are cut
+
+Cutting roads into finished ground makes a defect the distribution hides: **thin fins** of old hill left standing
+between two cuts or beside one. They are a few samples wide, so they barely move any percentage, and they stand exactly where
+the player goes. Scan for the shape itself: near each road, list every sample that stands more than a set height above the
+ground on **both** sides at a short distance. In one valley, with 1.6 m measured at 3 m, 508 samples within 11 m of a road
+matched. Lowering such samples after the cut left 38, all at a gully and a dam that were meant to be steep. Keep that remainder as
+a declared list, so a new fin is seen.
+
 ## Decision rules
 
 - **When a map hosts more than one locomotion class, compute one envelope per class and keep

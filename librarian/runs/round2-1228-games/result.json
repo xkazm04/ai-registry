@@ -1,0 +1,92 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "round2-1228-games",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "game-production",
+  "started_at": "2026-12-28T09:26:45Z",
+  "ended_at": "2026-12-28T09:43:54Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 4,
+    "declined": 0,
+    "idled": 0,
+    "contended": 0,
+    "held": 0
+  },
+  "subjects": [
+    {
+      "id": "game-production/agent-built-browser-game",
+      "at": "2026-12-28",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/terrain-synthesis-acceptance",
+      "at": "2026-12-28",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/rigid-body-simulation-stability",
+      "at": "2026-12-28",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "game-production/mesh-finishing-for-engine-readiness",
+      "at": "2026-12-28",
+      "engine": "shift",
+      "outcome": "landed",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "knowledge/game-production/asset-production/geometry/mesh-finishing-for-engine-readiness/mesh-finishing-for-engine-readiness.md",
+    "knowledge/game-production/asset-production/geometry/mesh-finishing-for-engine-readiness/techniques/worn-piece-replaces-the-part-under-it.md",
+    "knowledge/game-production/balance-validation/terrain-synthesis-acceptance/applications/node--drawn-surface-against-solid-surface.md",
+    "knowledge/game-production/balance-validation/terrain-synthesis-acceptance/techniques/drawn-surface-against-solid-surface.md",
+    "knowledge/game-production/balance-validation/terrain-synthesis-acceptance/techniques/slope-traversability-envelope.md",
+    "knowledge/game-production/balance-validation/terrain-synthesis-acceptance/terrain-synthesis-acceptance.md",
+    "knowledge/game-production/engine-integration/rigid-body-simulation-stability/applications/node--loose-load-on-a-sprung-vehicle.md",
+    "knowledge/game-production/engine-integration/rigid-body-simulation-stability/rigid-body-simulation-stability.md",
+    "knowledge/game-production/engine-integration/rigid-body-simulation-stability/techniques/loose-load-on-a-sprung-vehicle.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/agent-built-browser-game.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/applications/node--opens-from-disk-with-no-server.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/applications/node--scripted-player-to-the-ending.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/techniques/look-passes-behind-keys.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/techniques/motion-jerk-trace.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/techniques/opens-from-disk-with-no-server.md",
+    "knowledge/game-production/production-governance/agent-built-browser-game/techniques/scripted-player-to-the-ending.md",
+    "knowledge/game-production/taxonomy.json",
+    "librarian/runs/round2-1228-games/result.json",
+    "librarian/sources/2026-12-28-code-built-nature-film.md",
+    "librarian/sources/2026-12-28-picture-to-walkable-place.md",
+    "librarian/sources/2026-12-28-timber-haul-game-tests.md",
+    "librarian/sources/2026-12-28-two-agent-built-games.md",
+    "librarian/sources/2026-12-28-world-look-rework.md",
+    "librarian/subjects/game-production/agent-built-browser-game.md",
+    "librarian/subjects/game-production/mesh-finishing-for-engine-readiness.md",
+    "librarian/subjects/game-production/rigid-body-simulation-stability.md",
+    "librarian/subjects/game-production/terrain-synthesis-acceptance.md",
+    "librarian/sources/index.md",
+    "librarian/applied.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "Operator closed valley-world and timber-haul with a request to forge know-how, and dropped ant-film and picture-to-place. One subject founded, seven techniques, one amendment."
+}

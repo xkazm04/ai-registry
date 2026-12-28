@@ -8,12 +8,12 @@ words: 2551
 extracted: 7
 accepted: 0
 declined: 0
-leads: 2
+leads: 1
 already_covered: 1
-untriaged: 3
+untriaged: 0
 currency: 1
 held: 0
-measuring: 1
+measuring: 0
 dispatched: 0
 applied: 0
 shipped: 0
@@ -53,10 +53,10 @@ so a new technique without convergence stops at +2.
 
 | # | Row | Home | Voices | G/R/C | Decision |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Compare the drawn ground with the collision ground at the same points, and gate on the largest gap | game-production/terrain-synthesis-acceptance | engine source; scratch simulation | 2/0/2 | untriaged, banked |
-| 2 | A ray-cast wheel ignores the ground collider's friction; grip must be set per wheel from the surface | game-production/top-down-vehicle-handling-model (surface-grip-drag-ladder) | engine source; scratch simulation | 1/0/1 | untriaged, banked |
-| 3 | Suspension scaled by chassis mass does not know about a separate load | game-production/rigid-body-simulation-stability (spring-by-frequency-and-damping-ratio) | engine source; scratch simulation | 1/0/1 | untriaged, banked |
-| 4 | Loose cargo is kept by stakes and friction first; a finer step only helps after that | game-production/rigid-body-simulation-stability | scratch simulation only | 2/2/2 | lead |
+| 1 | Compare the drawn ground with the collision ground at the same points, and gate on the largest gap | game-production/terrain-synthesis-acceptance | engine source; scratch simulation | 2/0/2 | landed later, run round2-1228-games |
+| 2 | A ray-cast wheel ignores the ground collider's friction; grip must be set per wheel from the surface | game-production/top-down-vehicle-handling-model (surface-grip-drag-ladder) | engine source; scratch simulation | 1/0/1 | merged into loose-load-on-a-sprung-vehicle, run round2-1228-games |
+| 3 | Suspension scaled by chassis mass does not know about a separate load | game-production/rigid-body-simulation-stability (spring-by-frequency-and-damping-ratio) | engine source; scratch simulation | 1/0/1 | merged into loose-load-on-a-sprung-vehicle, run round2-1228-games |
+| 4 | Loose cargo is kept by stakes and friction first; a finer step only helps after that | game-production/rigid-body-simulation-stability | scratch simulation only | 2/2/2 | landed later, return condition met, run round2-1228-games |
 | 5 | Keep the physics hard and make the failure cheap | game-production/difficulty-design-and-adaptation | one developer | 2/2/2 | lead |
 | 6 | A hit needs a readable reaction | exaggerate-at-the-contact-frames | the video | - | already covered (miner's mapping) |
 | 7 | Tester prefers Opus 5.6 for mechanics and Astra 6.3 for backgrounds and shading | none | the video | table rule | currency, weak: one run per model and a sponsor. It resets no clock |
@@ -127,6 +127,8 @@ The miner read the interviews through a summarising fetch. The lander fetched th
   mass that is too low "under steers something terrible"; a user who halved its height reports "really stable".
 
 ## Replica
+
+**Closed 2026-12-28 by the operator** and forged; see [the verdict note](2026-12-28-two-agent-built-games.md). The text below is as written before.
 
 `shift-replica-1228-timber-haul` is being built from this video tonight and is banked once, as `measuring`. Its result
 is unknown here, and nothing from it lands before the operator's verdict.

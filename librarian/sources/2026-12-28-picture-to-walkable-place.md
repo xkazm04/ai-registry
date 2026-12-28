@@ -12,7 +12,7 @@ already_covered: 3
 untriaged: 6
 currency: 1
 held: 0
-measuring: 1
+measuring: 0
 dispatched: 0
 applied: 0
 shipped: 0
@@ -163,3 +163,7 @@ unknown here, and nothing from it lands before the operator's verdict.
 - Every number from the maker is their own and unrepeated. Nothing in the source compares projection with placing by eye.
 - The lander read the named lines, the camera and placement lessons, and the thesis sections cited; not the footage.
 - The maker says running without the sponsor's tools is "untested so far".
+
+## Replica verdict, 2026-12-28
+
+Dropped by the operator: "Not valuable or interesting". Nothing was landed from it.

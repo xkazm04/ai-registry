@@ -11,6 +11,7 @@ techniques:
   - biome-mask-cross-consistency
   - playable-area-versus-backdrop-ratio
   - terrain-to-room-graph-handoff
+  - drawn-surface-against-solid-surface
 ---
 
 # Terrain synthesis acceptance
@@ -189,6 +190,14 @@ play boundary, and **connected to where the player starts**. The third clause is
 everybody omits, and it is the one that turns a comfortable-looking number into an honest
 one — a plateau nobody can climb to is not playable area, however gentle its slopes
 (playable-area-versus-backdrop-ratio).
+
+## The ground that is seen and the ground that is hit
+
+Everything above judges the height data. The player meets two things made from it: a drawn mesh and a solid. Each
+library reads the same array by its own rules, and a swapped axis order mirrors the solid land under a picture that
+looks right. Cast the same rays at both and gate on the largest gap. Where possible remove the second artifact, for example by drawing a
+rock from the points of its own solid. See
+[drawn-surface-against-solid-surface](./techniques/drawn-surface-against-solid-surface.md).
 
 ## What terrain hands the level planner, and what it may not decide
 

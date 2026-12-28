@@ -14,6 +14,7 @@ techniques:
   - headless-dcc-capability-limits
   - texture-pass-must-consume-the-bake
   - export-proven-by-read-back
+  - worn-piece-replaces-the-part-under-it
 ---
 
 # Mesh finishing for engine readiness
@@ -170,6 +171,11 @@ list with one mapping field and the empty table means "not authored yet" on one 
 Structural success is not the end of the ladder here. A rig that imports, resolves and
 binds can still deform incorrectly, and only played animation shows it — a rig test is not
 complete until real motion data has run on it and been looked at.
+
+A character that changes clothes during play needs one more thing from the bench: a mark on every triangle saying which worn
+piece covers it. The game can then remove covered skin and hair while the piece is worn, instead of letting them poke
+through. The mark is made here because this is the last stage that knows the body's parts. See
+[worn-piece-replaces-the-part-under-it](./techniques/worn-piece-replaces-the-part-under-it.md).
 
 ## The write is an arrow too
 

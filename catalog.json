@@ -1266,11 +1266,11 @@
       "okfVersion": "0.1",
       "profile": "rkb/0.1",
       "purity": "game",
-      "subjects": 95,
-      "techniques": 648,
-      "applications": 403,
-      "files": 1150,
-      "contentHash": "sha256-b2:b1402b71a870dcf1"
+      "subjects": 96,
+      "techniques": 655,
+      "applications": 407,
+      "files": 1162,
+      "contentHash": "sha256-b2:c6423431cb2636ba"
     },
     {
       "name": "grant-funding",

@@ -10,9 +10,9 @@ accepted: 0
 declined: 0
 leads: 1
 already_covered: 3
-untriaged: 6
+untriaged: 3
 held: 0
-measuring: 1
+measuring: 0
 dispatched: 0
 applied: 0
 shipped: 0
@@ -49,12 +49,12 @@ Highest net score here: +2. No home below is in `librarian-scan`'s top 15.
 
 | # | Row | Home | G/R/C | Decision |
 | --- | --- | --- | --- | --- |
-| 1 | A worn piece replaces the body part under it | none owns it; nearest mesh-finishing-for-engine-readiness and generated-mesh-acceptance | 3/1/2 | untriaged, banked |
-| 2 | Figures keep a lighter shade than the world | contested: concept-scene-parity or shader-budget-authoring | 3/1/2 | untriaged, banked |
+| 1 | A worn piece replaces the body part under it | none owns it; nearest mesh-finishing-for-engine-readiness and generated-mesh-acceptance | 3/1/2 | landed later at the operator's request, run round2-1228-games |
+| 2 | Figures keep a lighter shade than the world | contested: concept-scene-parity or shader-budget-authoring | 3/1/2 | merged into look-passes-behind-keys, run round2-1228-games |
 | 3 | Effects are offsets from the clip's hit time | generated-video-motion-extraction/contact-window-travels-with-the-clip | 1/0/1 | untriaged, banked |
 | 4 | Several kinds of ground detail with staggered fades | distance-tiered-stand-ins/ground-detail-falloff | 1/0/1 | untriaged, banked |
 | 5 | A quality level changes how a far thing is drawn, not whether it is there | distance-tiered-stand-ins | 1/0/1 | untriaged, not banked |
-| 6 | A shade fix overshoots to flat; put contrast back next | concept-scene-parity/isolate-the-light-before-the-surface | 1/0/1 | untriaged, banked |
+| 6 | A shade fix overshoots to flat; put contrast back next | concept-scene-parity/isolate-the-light-before-the-surface | 1/0/1 | merged into look-passes-behind-keys, run round2-1228-games |
 | 7 | Switch a light off to learn what it carries | isolate-the-light-before-the-surface | - | already covered |
 | 8 | Haze is a look decision that gives depth | haze-set-before-the-tiers | - | already covered |
 | 9 | One actor owns sun, sky, clouds and fog | machine-builder-kit/one-look-authority | - | already covered |
@@ -146,6 +146,8 @@ technique's "darkness is subtraction" section describes the opposite swing, dark
   scatter or equipment in the same engine.
 
 ## Replica
+
+**Closed 2026-12-28 by the operator** and forged; see [the verdict note](2026-12-28-two-agent-built-games.md). The text below is as written before.
 
 `shift-replica-1228-valley-world` is banked once, as `measuring`, because a builder starts it tonight. It had not started
 when this note was written. No result exists, and nothing from it lands before the operator's verdict.
