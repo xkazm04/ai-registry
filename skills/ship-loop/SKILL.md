@@ -3,7 +3,7 @@ name: ship-loop
 description: "Milestone-driven ship-readiness loop for any app repo, resumable across sessions. Use when a product needs many sessions of work toward a stated ship bar and each session must continue where the last one stopped. Boots by profiling the stack, running the verification gate once and fanning out read-only audit lenses into a 9-dimension scorecard and an append-only numbered backlog; when the repo's overlay declares value journeys, one readiness light per journey sits above the scorecard and milestones are slices of a journey. Work runs in user-gated milestones: one backlog item is one atomic, premise-checked, pathspec-scoped commit, and the repo's ordered gate certifies each milestone. State lives in .claude/ship-loop/ of the consuming repo. For a one-time can-we-launch verdict use mvp instead. Invoke with /ship-loop (resume), /ship-loop boot (fresh loop, prior state archived), /ship-loop gate | audit | recall."
 category: workflow
 memory: project
-version: 2.5.0
+version: 2.6.0
 tags: loop, ship-readiness, scorecard, backlog, milestones, gate, checkpoints, value-ledger
 argument-hint: "[boot|gate|audit|recall]"
 ---
@@ -64,6 +64,7 @@ Read `${CLAUDE_SKILL_DIR}/references/lenses.md` first. It holds the boot steps, 
 
 ### Resume (default)
 
+0. No `state.md` here, in a linked worktree: git ignores it in many repos, so look in the main checkout (`git rev-parse --git-common-dir`, minus `/.git`). Read that copy, never write to it, and say in the journal here where the state came from. None there either: say so and offer `boot`; asked for one item only, rank from the README, the open work list and one walk through the product.
 1. Read `state.md`, `backlog.md` and the tail of `journal.md`. Do not re-audit what the scorecard already scores. If many commits have landed since the last journal entry, re-run the gate and premise-check open items before you trust it.
 2. Compare with reality before proposing anything: `git status`, and the branch against the default branch. Parallel sessions ship commits outside the loop and leave uncommitted work that is not the loop's.
 3. If the repo keeps a parallel-session ledger (overlay `Conventions`), register there.
@@ -74,7 +75,7 @@ Read `${CLAUDE_SKILL_DIR}/references/lenses.md` first. It holds the boot steps, 
 Present, in this order, on one screen:
 
 1. The ledger delta if any, then the scorecard delta. If no light moved, say so first.
-2. The recommended milestone: 3-8 items that form one coherent batch (a journey's next slice, or one theme), each with why it ranks here (frequency x reachability x cost of the failure, not the severity word).
+2. The recommended milestone: 3-8 items that form one coherent batch (a journey's next slice, or one theme), each with why it ranks here (frequency x reachability x cost of the failure, not the severity word). **Before a first release, reachability means someone new**: what stops, harms or exposes a person who installs it the documented way today comes before what pays after weeks of use or needs a file only the owner has.
 3. **The next items you did not pick**, at least three, each with the reason. A list without its rejects cannot be challenged.
 4. Open decisions, one question at a time, each answerable with one key.
 
@@ -88,6 +89,7 @@ Under **continuous** cadence, work down the backlog by impact without asking; st
 
 - **Premise-check first.** Audits overstate, backlogs go stale, and parallel sessions close items outside the loop. Verify the claim against current code before you change anything, and correct the backlog item if the premise moved.
 - **Prove each item.** Name the check that shows it is done, see it fail on the old code, then see it pass. If nothing can fail for this item (a doc, a config), say what you observed instead. The journal line carries this.
+- **An item that fills an empty place** first notes what the empty state offers there (a request, a first step) and keeps it until the user no longer needs it.
 - **One backlog item is one atomic commit**, small and reversible, with its SHA in `journal.md`. Fan out subagents only over disjoint paths.
 - **Never bundle foreign work in progress.** Treat any modified file you did not touch as someone's live work. Commit by path, so that files another session staged cannot slip into your commit:
 

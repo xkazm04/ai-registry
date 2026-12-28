@@ -20,3 +20,14 @@
 - Three loops deferred the same question for many checkpoints (a ship bar unset across 8, a key rotation open across 10) and filled the time with hygiene. A question deferred twice now goes first, no third milestone starts without a ship bar, and the loop has a stated end and a stated waiting state.
 - An item now needs a check seen red on the old code and green after, or an observation when nothing can fail. A checkpoint shows the items not picked.
 - Boot steps moved to references/lenses.md, since only boot and audit need them. The origin history and incident notes left the body.
+
+## 2.5.0 - 2026-12-28 - pof
+
+Blind comparison on one question, same commit: "What should we do next to get this product ready to release? Do the most
+important thing." Four skills against that plain sentence; every run picked a different thing. Two judges who did not know the
+makers. Plain: first for both, 4 and 4 points, $6.82 (it closed reads that anyone on the same network could make). This skill:
+2 and 3 points, one new defect, $7.24; last for both.
+
+- **Well made, and for the wrong moment**: a page of results that shows nothing until a game writes one special file, in the largest diff of the five (752 lines). A new user has no such file. Changed: Checkpoint step 2 says what reachability means before a first release.
+- **Its new tile hid the request that an empty plan shows a new user.** Another run had met the same case and kept it. Changed: a rule under Execute.
+- The loop's state is ignored by git, so a new worktree has none, and the text did not say what then. Changed: Resume step 0.
