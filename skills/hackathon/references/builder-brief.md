@@ -20,9 +20,13 @@ no panel and no partial credit for plans.
   the clock, so measure it.
 - **At the hard stop your process is killed.** Commit after every working step, and at
   least every 30 minutes. Anything uncommitted is snapshotted as-is and judged as-is.
-- **If you judge the project finished before the clock**, say why in `HACKLOG.md` and
-  write that one-line reason to `.hackathon/DONE`. The host then stops starting new sessions
-  for you. Without that file, a session that ends early is followed by another one.
+- **Before you call the project finished**, write the "What I would do next" list in `DEMO.md`.
+  Do its first item that the walls allow, then the next, while more than a quarter of the clock is
+  left. Then use your own demo from a fresh shell as a stranger would, and fix what is weak. A
+  long clock was given for depth: a working demo is safe in its commits, so further work cannot
+  lose it. When every item left is behind a wall, say so in `HACKLOG.md` and write one line to
+  `.hackathon/DONE`: what is left, and the wall in front of each. The host then starts no new
+  session for you. Without that file, a session that ends early is followed by another one.
 
 ## The track
 
@@ -45,6 +49,8 @@ one.
   switch branches, never touch other worktrees or the main checkout.
 - The host scouted the area: `{{dossier_path}}`. Read the repository's own agent
   instructions (CLAUDE.md / AGENTS.md) before your first edit, and follow them.
+- If you need a directory from another checkout, copy it. Never link (junction or symlink) a
+  directory that a build writes to: the build then writes into that checkout.
 - Dependencies are already installed. Use port **{{port}}** for any dev server or service
   you start, and stop it before you finish a session. Other entries are running on the
   ports next to yours.
@@ -71,11 +77,13 @@ the cheapest insurance you have.
 - `.hackathon/DEMO.md` - written for the owner, kept current from the baseline on:
   1. **What it is**, in two sentences.
   2. **Run it**: the exact commands, from a fresh shell in this worktree, and the URL or
-     entry point on port {{port}}.
+     entry point on port {{port}}. Name every local file the demo needs that git does not carry
+     (a config, a sample folder, a database), and how to make it again. If you wrote a script that
+     sets the environment, it must work in a fresh shell with nothing else sourced.
   3. **Show me**: a numbered path through the demo, three to seven steps, each one naming
      what the owner should see or hear.
   4. **Real vs stubbed**: an honest list.
   5. **What I would do next** with another day.
 
-Don't name your model or vendor in any deliverable. End each session with a one-line
+Don't sign any deliverable with your model or vendor. End each session with a one-line
 summary of where the project stands.

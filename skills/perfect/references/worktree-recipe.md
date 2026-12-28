@@ -11,7 +11,7 @@ the current branch with `git commit --only <paths>` scoping.)
 ```powershell
 git worktree add .claude/worktrees/perfect-wave -b perfect/<YYYY-MM-DD> <base_branch>
 $root = "<abs repo root>"; $link = "$root\.claude\worktrees\perfect-wave\node_modules"
-if (Test-Path $link) { Remove-Item $link -Force -Recurse -Confirm:$false }
+if (Test-Path $link) { cmd /c rmdir "$link" }   # drops a link only; refuses a real, non-empty folder
 New-Item -ItemType Junction -Path $link -Target "$root\node_modules" | Out-Null
 Test-Path "$link\.bin\tsc"    # MUST print True before you brief anyone
 ```
@@ -20,6 +20,11 @@ Test-Path "$link\.bin\tsc"    # MUST print True before you brief anyone
 against the **current** directory, not the link's — from the repo root it silently creates
 `C:\Users\node_modules` and still prints "Junction created", and the failure only surfaces as a builder
 that cannot find `tsc`. **"Junction created" is not evidence — the `Test-Path …\.bin\tsc` assertion is.**
+
+**A junction is not enough in two cases; install for real instead.** In a workspace monorepo, the
+junctioned `node_modules` resolves the workspace packages to the MAIN checkout, so builders test code they
+are not editing. And a production build that rejects a junction (some bundlers do) fails or tests nothing.
+Restore the lockfile right after such an install.
 
 Agent-tool worktree isolation is not a substitute: those worktrees lack `node_modules`. Prepare the
 worktree yourself. A Python toolchain needs no per-worktree install; run its gates from the worktree
@@ -44,13 +49,3 @@ Test-Path "<abs repo root>\node_modules\.bin\tsc"    # the main checkout's real 
 
 Removing the worktree before the junction deletes the real `node_modules` through the link. Delete the
 wave branch only after its commits are on the base branch.
-
-## Why this is the exception, not the shape
-
-Rounds 1–4 of the original loop gave each builder its own worktree and branch. The bill: 3 worktree
-setups + 3 junctions, single compiles of **24m05s and 28m29s** because three *different source paths*
-thrashed one shared `CARGO_TARGET_DIR`, a stale core artifact that let `cargo check` pass while
-`cargo test` failed, siblings clobbering the shared test exe twice, N cherry-picks with union-merge
-hazards that turned master red for two picks, a whole extra cross-builder integration phase, and
-junction-ordered teardown. All of it bought protection against a collision that correct write-set
-grouping prevents for free.

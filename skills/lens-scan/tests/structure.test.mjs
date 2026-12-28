@@ -235,3 +235,26 @@ test('lens: builtin keeps its method, a scan block makes judgement with the nume
   await assert.rejects(main(['lens', '--structure', path, '--id', 'tmp.none']), (e) => e.code === 2);
   await assert.rejects(main(['nonsense', '--structure', path]), /unknown subcommand/);
 });
+
+test('(1.18) a --lenses folder that is gone keeps the embedded manifests and says so; with none embedded it is refused', async () => {
+  const dir = mkdtempTracked(join(tmpdir(), 'lens-scan-structure-gone-'));
+  const mapFile = join(dir, 'context-map.json'), out = join(dir, 'app-structure.json'), lenses = join(dir, 'lenses');
+  writeFileSync(mapFile, JSON.stringify(MAP));
+  mkdirSync(lenses);
+  writeFileSync(join(lenses, 'security.json'), JSON.stringify(LENS('security')));
+  const args = ['--map', mapFile, '--db', join(dir, 'scan.db'), '--out', out];
+  await assert.rejects(main([...args, '--lenses', join(dir, 'nowhere')]), (e) => e.code === 2 && /no lens manifest folder/.test(e.message));
+  await main([...args, '--lenses', lenses]);
+  const r = await main([...args, '--lenses', join(dir, 'nowhere')]);
+  assert.match(r.warning, /kept the 1 the map already embeds/);
+  assert.deepEqual(JSON.parse(readFileSync(out, 'utf8')).lenses.map((l) => l.id), ['security']);
+});
+
+test("(1.18) a context's api_surface becomes the string v3 wants: a list is joined, an empty one left out", () => {
+  const map = { ...MAP, contexts: [{ name: 'list-form', group: 'Loose Ends', api_surface: [] }, { name: 'text-form', group: 'Loose Ends', api_surface: 'GET /x' },
+    { name: 'filled-list', group: 'Loose Ends', api_surface: ['GET /a', 'POST /b'] }] };
+  const [a, b, c] = toAppStructure(map).structure.contexts;
+  assert.equal('api_surface' in a, false);
+  assert.equal(b.api_surface, 'GET /x');
+  assert.equal(c.api_surface, 'GET /a; POST /b');
+});

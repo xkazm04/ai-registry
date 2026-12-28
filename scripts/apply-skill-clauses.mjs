@@ -79,9 +79,9 @@ if (bumpIdx !== -1 && !['minor', 'patch'].includes(bump)) { console.error(`FATAL
  * consult ARE the knowledge sync) - stamping the generic block there would say it twice.
  */
 const CLAUSES = [
-  { id: 'skill-reflection', version: 6, all: true },
+  { id: 'skill-reflection', version: 7, all: true },
   {
-    id: 'knowledge-sync', version: 2,
+    id: 'knowledge-sync', version: 3,
     skills: ['architect', 'council', 'explorer', 'friend', 'perfect', 'ship-loop', 'spark', 'tiger', 'uat', 'mvp',
       'research', 'project-populate', 'i18n-translate', 'kpi-sim', 'ci-triage', 'promote', 'straighten', 'maintain', 'kit', 'illustrate', 'lens-scan', 'daybreak'],
   },

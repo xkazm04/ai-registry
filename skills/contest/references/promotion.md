@@ -27,6 +27,22 @@ cost the owner a review to catch it.
 
 ## The procedure
 
+0. **Write the parity table before the first ported line.** Two lists. What the current surface does
+   that the winner does not show: every action, empty state, error state, consent and record. And what
+   the winner fakes: a feed, a score, an endpoint, the meaning of a status. Each row gets a decision:
+   port, add, drop with the owner's word, or build the missing seam. A port made without it deletes
+   features quietly, and prototypes have been wrong about what a null status meant.
+
+   **When the port is not meant to match one winner** (a fusion with no rendered result, a redesign the
+   owner simplified in conversation), the contract below would mostly measure agreed departures. Prefer
+   a `fuse` round first, so a rendered artefact exists to hold the port to. If the owner wants the port
+   now, capture only the roles whose look they named, each from the variant they named it on; list the
+   other departures before you port; and report "no fidelity contract for the rest" as a gap, not a pass.
+   Step 6 still applies in full.
+
+   **When the owner calls the winner a layer on the product**, not a new screen, port only that layer. The
+   product panes a prototype rebuilt around it are evidence of the setting, not code to bring over.
+
 1. **Write the reasons down first, in the owner's words.** Every sentence of the verdict that says
    *why* ("for its book wrapping", "the best row focus on click") becomes one or more **roles**. A
    role the owner did not name is still worth measuring, but the named ones are the pass condition.
@@ -48,7 +64,10 @@ cost the owner a review to catch it.
    It records what a reader sees: type (size, weight, line-height, tracking, case, family, colour),
    surface (background, gradient presence, border, radius, shadow presence, padding), rendered
    width, and — for roles marked `"position": true` — where the element sits inside its parent.
-   Give the port **stable `data-role` hooks** as you build it; the contract names them.
+   Give the port **stable `data-role` hooks** as you build it; the contract names them. A role that
+   exists only after an interaction (a layer that opens on click) needs `--drive click:<sel>`,
+   `--drive press:<key>` or `--drive wait:<ms>` on both sides. Read the winner's class names from its
+   stylesheet and render code, never from a screenshot: NOT FOUND means a wrong selector.
 
 3. **Build a harness, not a guess.** Render the *real* product component, with the product's *real*
    stylesheet and the contest's *real* data, outside the product shell — served by the product's
@@ -72,6 +91,11 @@ cost the owner a review to catch it.
    Every deviation is either **real** (fix the port) or **structural** (the winner's `<p>` *is* the
    clickable block while the port wraps it: fix the *selector* so both sides name the equivalent
    element, and say so). Never widen a tolerance to pass. The instrument exits non-zero on drift.
+   Colours are compared as the pixels they paint, so two spellings of one colour are no deviation. A
+   part the owner decided to leave out carries `"dropped": "<reason>"` on its role and is named on every
+   run. `--state` and `--init` reach a port behind a sign-in or one that needs the winner's own data.
+   When a role's only deviation is `width` on an element that sizes to its text, the product's words
+   are longer than the design's slot: shorten the string before you touch the CSS.
 
    **When the owner reviews the port and asks for a change the winner did not have** ("the rail
    titles more dominant", "a wider column on large screens"), record it as an owner-accepted

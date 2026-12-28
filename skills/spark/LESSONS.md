@@ -255,3 +255,22 @@ Phase 4's `### Work packages` schema should carry a doc-ownership field alongsid
 - Parallel packages sharing a theme contract still drifted on a SEMANTIC value: one package's test hard-coded "cloud chip = purple" while the other's brand made it pink. Contract completeness covers names and shapes; it must also name where a semantic value comes from (here: the fallback brand's hue), or a test will invent it.
 - When the operator rejects creative output twice, the brief was wrong, not the generator: round 1 inherited the audience's calm from the product framing; round 2 told every direction "the mark forms a D". Write the brief from the operator's words, and make N directions N different concepts (symbol, format, world), not N styles of one mark.
 - A merged-but-unproven core is the riskiest backlog item and the easiest to defer: after a day of building, the hybrid on-device path - the thing the contest judges - had never been observed. Name the unobserved core claim in every stand-up until it is observed.
+
+## 1.7.2 - 2026-12-28 - ai-registry
+- Text review against 30 open lessons and 146 run comments. No field run of 1.8.0 yet; nothing here is evidence that it works better.
+- Why 41 runs ended `partial`, read one by one: about a third shipped one stage of an idea larger than a run, over a third waited on a person (a pick, a merge, a key, a login), and about eight were blocked at landing by foreign WIP or never got their live proof. The go-gate now asks which stage this run reaches and what only a person can supply.
+- Waves are no longer the default for every idea. At least 10 runs settled in one wave, 9 skipped the waves because the request had decided everything, and 8 took every recommendation. The dialog is now sized by the number of open items: up to two are asked together with the go-gate beside a numbered list to veto. Waves stay for three or more, because about 30 comments record an override, an "Other" or a doctrine that changed the design.
+- There was no path for a run nobody can answer, though 11 comments describe one and several say so. Added: the operator's own words can be the go-gate, open items take the choice cheapest to reverse, a list is never decided alone, and the report opens with the decisions taken.
+- New step: test the claims the idea rests on before the first question. In at least 8 runs a measurement refuted the premise and changed the design more than any answer did.
+- The most repeated scout miss (14 comments) is another reader, writer or pinned copy of what the design edits. The scout rules moved to `references/scout-brief.md`, which the scouts read themselves, with that item and the gates a new file will trip.
+- The registry read before the waves was skipped in at least 5 runs. It sat in the middle of Phase 2; it is now the first thing the Director does while the scouts run.
+- "Visual verification is never a blocking phase" contradicted "UI work gets observed". A spark whose deliverable is visible, or that changes routes, is now looked at before it ships; with no browser it ships labelled `not observed`.
+
+## 1.8.0 - 2026-12-28 - pof
+
+Blind comparison on one request in the owner's words, same commit: this skill against the plain sentence. Two judges who did not
+know the makers: 8 and 7 points for this skill ($7.47), 12 and 10 for the plain run ($7.32).
+
+- **It considered the change the judges valued most, and dropped it**: handing many open questions to the agent in one step was "too many of your decisions in one press". The plain run built it with a list that names each question and leaves the owner's own ones unticked. Changed: Phase 3 shapes the safe form before a bold option is dropped.
+- **It was the safer of the two.** The plain run could hide a question asked a second time; this one tested the exact state. Both judges would have merged this one if nothing could be fixed first, and the plain one after a one-line fix.
+- The project's overlay said interface checks cannot run in a worktree. That was no longer true, and the overlay line cost time.

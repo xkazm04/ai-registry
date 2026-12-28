@@ -76,7 +76,7 @@ are judged harder in this round:
 - Decide everything yourself; there is no one to ask.
 - Never modify `own/`, `others/` or `data/`. Leave nothing at the top level except the one
   `variant-<n>/` directory.
-- Do not name yourself, your model or your vendor anywhere in the files.
+- Do not sign the work: no file says which model or vendor made it.
 
 Your final message is three lines: the variant you kept, the variant in the field you consider
 the strongest competitor, and the one sentence that says why yours should still win.

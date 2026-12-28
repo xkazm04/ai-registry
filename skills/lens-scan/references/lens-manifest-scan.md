@@ -1,9 +1,8 @@
 # The lens manifest `scan` block - how lens-scan measures a lens with no built-in method
 
-Read from `SKILL.md` phase 2 ("Lenses with a scan block"). The contract is the blueprint's
-(bp `src/lib/standard/types.ts`, `docs/standard/schema/lens-manifest-1.schema.json`); this
-page restates it **name for name** and says what lens-scan does with each part. When the two
-disagree, bp's types win and this page is the bug.
+Read before measuring any lens with a scan block (alone or inside `--lens all`), and before
+drafting one. `<skill>` is the skill's directory. The types are the blueprint's (bp,
+`lens-manifest/1`), restated name for name; `scripts/structure.mjs` enforces them here.
 
 ## The types
 
@@ -26,7 +25,7 @@ type LensScanStep =
 
 A lens's **metric fields** are its `fields[]` entries with a `metric` block and a numeric
 `type` (`integer`, `number`, `percent`, `money`). Every reading of the lens fills one of
-them, and only them. `node scripts/structure.mjs lens --id <lens>` prints the method, the
+them, and only them. `node <skill>/scripts/structure.mjs lens --id <lens>` prints the method, the
 instructions or the steps, and those fields with their `unit`.
 
 ## Which lenses use it
@@ -42,20 +41,34 @@ instructions or the steps, and those fields with their `unit`.
 Refused before run-start (`structure.mjs lens` exits 1; headless: `lens-scan refused: <why>`):
 no scan block; a steps list that is empty or longer than 8; a step of an unknown kind; a
 `script` step without `run` or whose `yields` names a field that is not a metric field; a
-`skill` step naming anything but `conform` - `step skill <x> is not allowed`.
+`skill` step naming anything but `conform` - `step skill <x> is not allowed`. Stop and say so;
+never improvise a method. A lens with a scan block needs none of scan-sweep's files.
 
 ## `judgement`
 
-Per scoped feature: read its code footprint once, judge it against `instructions` and only
-those, write one measurement per metric field it can judge (`--method judgement`, evidence
-`file:line, ...`, unit from the field, `--commit-sha` the checkout's HEAD). A feature the
-instructions do not touch gets no reading and a facet `applicable: false` with a one-line reason (SKILL.md, steps 1-4).
+Per feature in scope:
 
-The facet command edits only that facet's `applicable` and `reason` (every other facet,
-value and lens entry is kept) and rewrites the file atomically. Re-running phase 1
-afterwards keeps both. Judgement numbers on an author's instructions drift like any
-judgement: same instructions, same reading, and a run note when the manifest's
-instructions changed since the last measurement.
+1. `activity --kind reading --feature <f> --lens <lens>`, and read the feature's code footprint
+   once: the files its contexts list in the map's code tree (a directory entry means its tracked
+   files). A file outside the footprint that the feature plainly runs may be read and cited; say
+   `outside the map` in the evidence, so the context map gets fixed.
+2. Judge the files against `scan.instructions`, and only that: the instructions are the whole
+   lens. Each site you count has `file:line`, one per distinct case. A site two features share is
+   counted once, in the feature that owns it.
+3. **Touched** (the feature has something the instructions look for): one measurement per listed
+   field, `--method judgement --evidence "<file:line, ...>" --commit-sha <HEAD>` (`measure --json`
+   for several), unit from the field. A field you cannot judge gets no row. If the map's facet for
+   this lens says `applicable: false`, clear it first:
+   `structure.mjs facet --feature <f> --lens <lens> --applicable true`.
+4. **No impact** (not "zero problems", but "the question does not arise here"): write **no**
+   reading, and record it on the map instead:
+   `structure.mjs facet --feature <f> --lens <lens> --applicable false --reason "<why, one line>"`,
+   plus `activity --kind note --text "no impact: <reason>"`. The feature reads `na` in that lens.
+   A feature that has the thing and none of the bad cases is touched and gets its `0`s.
+
+The facet command edits that facet only, atomically, and phase 1 keeps it. Judgement numbers on
+an author's instructions drift with the reader: same instructions, same counting unit, and a run
+note when either changed since the last measurement.
 
 ## `steps`
 
@@ -67,7 +80,7 @@ steps in its note) when no step wrote anything, else `done` with them named in t
 ### `script`
 
 ```
-node ${CLAUDE_SKILL_DIR}/scripts/steps.mjs run --lens <id> --step <i> --run-id <run> [--scope a,b]
+node <skill>/scripts/steps.mjs run --lens <id> --step <i> --run-id <run> [--scope a,b]
 ```
 
 `steps.mjs` (its header is the full reference) replaces the placeholders, runs the command
@@ -101,12 +114,21 @@ fails the step: an `error` activity, nothing written, `steps.mjs` exits 1.
 
 ### `skill`
 
-Only `conform` (since 1.3.0). The measuring session runs `/conform` itself, headless, with the
+Only `conform`. The measuring session runs `/conform` itself, headless, with the
 step's `args` and `--budget <budget>` (conform's own default, 3-6 pairs, when absent), then
 continues with the next step. conform writes verdicts into `.ai/registry-map.json`; it writes
 no measurement. That is why the registry lens composes `script -> skill -> script`: the
 second script re-reads the map conform just changed. The session never runs any other skill
 from a step and never asks conform to edit the registry.
+
+- **With a feature scope, the budget goes to the scope first**: one `/conform <context> --budget 1`
+  per scoped feature that has no judged pair yet (its `primary_context`, else its first context
+  with a mapped pair), and only what is left as conform picks. Within a feature, prefer the pair
+  whose precondition fits the code over the one with the highest lexical score.
+- When conform is not loaded in this session, read `<registry>/skills/conform/SKILL.md` and follow it.
+- A map rebuilt since the last run may have orphaned its verdicts. Let conform adopt them before it
+  judges anything new, or the series silently loses verdicts already paid for.
+- When the product's rules forbid the commit conform asks for, leave the map uncommitted and say so.
 
 ### `judgement`
 

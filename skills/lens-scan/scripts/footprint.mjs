@@ -5,8 +5,10 @@
 // so an onboarding baseline and every later scan are one series.
 //
 //   node footprint.mjs --run <id> [--structure .ai/lens-scan/app-structure.json] [--map <context-map.json>]
-//                      [--root .] [--feature a,b] [--lens development|security|design|all] [--db .ai/lens-scan/scan.db] [--dry]
+//                      [--root .] [--features a,b] [--lens development|security|design|all] [--db .ai/lens-scan/scan.db] [--dry]
 //                      [--commit-sha s] [--exclude <path prefix,...>]
+// --features (or --feature): only these slugs. Without it, the features the run's own scope names; a run with no
+// feature list in its scope covers every feature.
 // --exclude: vendored or generated code the product may not change (the overlay's `vendored:` list) is left out of
 // every count, so a copy-do-not-change folder does not inflate loc, unsafeSinks or secretHits of the feature that ships it.
 //
@@ -239,7 +241,9 @@ export async function main(argv) {
   const lensArg = typeof a.lens === 'string' ? a.lens : 'development';
   const lenses = lensArg === 'all' ? ['development', 'security', 'design'] : lensArg.split(',').map((s) => s.trim());
   for (const l of lenses) if (!['development', 'security', 'design'].includes(l)) throw new store.StoreError(`--lens ${l}: footprint measures development, security, design or all`, 2);
-  const only = typeof a.feature === 'string' ? new Set(a.feature.split(',').map((s) => s.trim()).filter(Boolean)) : undefined;
+  const named = a.features ?? a.feature;
+  if (named === true) throw new store.StoreError('--features names at least one feature slug', 2);
+  let only = typeof named === 'string' ? new Set(named.split(',').map((s) => s.trim()).filter(Boolean)) : undefined;
   if (only) {
     const known = new Set((structure.features ?? []).map((f) => f.slug));
     const unknown = [...only].filter((s) => !known.has(s));
@@ -248,6 +252,9 @@ export async function main(argv) {
   const db = a.dry ? null : store.openStore(typeof a.db === 'string' ? a.db : store.DEFAULT_DB);
   try {
     if (db && !a.run) throw new store.StoreError('--run is required (start one with store.mjs run-start --phase measure)', 2);
+    // a scoped run counts its own features: rows for the others were written into scoped runs three times
+    const scoped = !only && db ? store.getRun(db, a.run)?.scope?.features : undefined;
+    if (Array.isArray(scoped)) only = new Set(scoped);
     const exclude = typeof a.exclude === 'string' ? a.exclude.split(',').map((s) => s.trim()).filter(Boolean) : [];
     return { written: !!db, excluded: exclude.length ? exclude : undefined, features: measureFeatures({ structure, map, root, lenses, only, store, db, run: a.run, commitSha: typeof a.commitSha === 'string' ? a.commitSha : undefined, exclude }) };
   } finally { db?.close(); }

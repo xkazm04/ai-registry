@@ -52,3 +52,14 @@ Run shape: three ideators (`claude-opus-5-5@high`, `claude-sonnet-5-5@high`, `ag
 - **A host-written machine-wide lock made a single-instance toolchain shareable.** A small `ue-turn.mjs` provided build/editor/release/status, a lock file, a check for foreign UE processes, and a 45 min give-up. Only e3 had the UE wiring. It landed two VR commits (follower and publisher) with rendered captures, and no build collided. A pattern worth naming for any exclusive resource (UE, a GPU, a device).
 - **The packs warning misfires on titles containing commas.** `shortlist --packs` printed "ideas in more than one pack: C8, A8" when each sat in one pack. `hackathon.mjs` tests `v.includes(',')` on `shortlistLabels()`'s joined string, and the pack title "One morning, one place" contains a comma. The fix is to count the label array, not search the joined string. Not applied in this run; the 1.2.0 paypal run hit it too and it is fixed upstream.
 - **A delegated demo pass kept the host's context clean.** A Sonnet subagent ran the three demos sequentially, following Phase 6's rules as its brief. It took 66 screenshots in 17 min with all ports freed. It reported each step as PASS, PARTIAL or FAIL against the DEMO's own numbers, which is what made e3's two partials visible to the owner.
+
+## 1.2.1 - 2026-12-28 - ai-registry
+
+Text review of the method and instrument against the run records and the four blocks above. No hackathon was run and no seat was called; 1.3.0 has no field run yet.
+
+- **A long clock was bought and not used.** Three builders stopped at 15-20% of an 8.6 h night. The builder brief now asks for the first "What I would do next" items inside the walls before DONE, and for the wall in front of each item that is left. `run` prints the unused time, the pack shows the share used, and step 2 says to choose the clock from the work.
+- **Three facts were left to the host's eye and each was lost once.** `collect` now states when the `baseline:` commit landed against its deadline, how much of the clock was used, and which git-ignored local files the DEMO needs.
+- **The demo pass is a reference now**, written so that it can be handed to a subagent as its brief. It sets the environment from the overlay, never from a script the seat wrote for something else.
+- **Two setup rules moved to step 4:** copy, never link, a directory that a build writes to; and give an exclusive tool one lock before the clock.
+- **A credit night started after midnight** asks for the clock in the evening sync.
+- **Watch in the next runs:** whether the DONE rule makes seats pad instead of deepen. The DONE line and the commits after it will show which.

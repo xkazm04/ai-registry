@@ -28,3 +28,10 @@ not an instruction to execute every discipline on each run.
 Cross-cutting invariants: no bulk rewrite, unsolicited redesign, weakened gates,
 unmeasured speed claim, artificial finding quota, or silent expansion into external
 publishing. Tool absence narrows the applicable menu and is recorded explicitly.
+
+## Provenance
+
+Synthesized from all 19 skills in `ceptln/quota-burner` at revision
+`64d0ad12d3078dbca59d53ea0e673e7e474e38a6`; the upstream MIT notice is in [LICENSE](../LICENSE). Local
+state, project budgets and existing delivery policy replace upstream quota meters and GitHub hub
+prerequisites. No upstream checkout, tracker or paid provider is required.

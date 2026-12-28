@@ -8,6 +8,7 @@
 //   node tiger.mjs init    --root <repo> --area <path[,path]> [--slug s] run dir + brief/prompt templates
 //   node tiger.mjs convene --run <dir> [--round 1|2] [--seats <specs>] [--ceiling-min 40] [--only <seat-id>] [--force]
 //   node tiger.mjs pool    --run <dir>                                   parse seats, check anchors, write pool.{json,md}
+//   node tiger.mjs agree   --run <dir>                                   seats and labs behind each verdict.json item, as counts
 //   node tiger.mjs ledger  --run <dir>                                   per-seat numbers from verdict.json -> tiger/seats.jsonl
 //   node tiger.mjs clean   --run <dir>                                   remove the seats' worktree
 import fs from 'node:fs';
@@ -17,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseParticipants, engineCommand, parseEnvelope, classifyOutcome } from '../../contest/scripts/lib/participants.mjs';
 import { resolveBin, runSeat } from '../../contest/scripts/lib/seat.mjs';
-import { huntAreas, huntGroups, parseTouches, parseSeatOutput, buildPool, poolMarkdown, checkAnchors, seatStats } from './lib/hunt.mjs';
+import { huntAreas, huntGroups, parseTouches, parseSeatOutput, buildPool, agreement, poolMarkdown, checkAnchors, seatStats } from './lib/hunt.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(HERE, '..');
@@ -76,7 +77,7 @@ async function probe() {
   if (flag('json')) { console.log(JSON.stringify(rows, null, 2)); return; }
   for (const r of rows) console.log(`${r.available ? 'ok     ' : 'SKIP   '} ${r.spec.padEnd(40)} ${r.available ? `${r.wall_s}s` : r.reason}`);
   const live = rows.filter((r) => r.available).map((r) => r.spec);
-  console.log(`\nseats: ${live.join(',') || '(none - the caller brainstorms alone and says so)'}`);
+  console.log(`\nseats: ${live.join(',') || '(none - there is no council; the caller works alone and says so)'}`);
 }
 
 // =================================================================================== hunt
@@ -107,6 +108,11 @@ function hunt() {
       const bytes = new Map(files.map((f) => [f.path, f.bytes]));
       groups = huntGroups(readJson(cmap), touches, (f) => bytes.get(f) ?? 0, { top });
     } catch (e) { console.error(`tiger: context-map.json unreadable (${e.message}); directory areas only`); }
+  }
+  // A map whose paths match no tracked file ranks nothing; say so instead of printing zeros.
+  if (groups?.length && groups.every((g) => !g.kb && !g.commits)) {
+    console.error('tiger: context-map.json names no tracked file (stale paths, or an unknown field); directory areas only');
+    groups = null;
   }
   const sources = VALUE_SOURCES.filter(([f]) => fs.existsSync(path.join(root, f))).map(([f, what]) => ({ path: f, what }));
   let features = null;
@@ -147,7 +153,9 @@ function init() {
   if (fs.existsSync(path.join(dir, 'run.json')) && !flag('force')) die(`${posix(dir)} exists (--force to re-init the templates)`);
   const head = git(root, ['rev-parse', 'HEAD']).trim();
   fs.mkdirSync(dir, { recursive: true });
-  saveRun(dir, { id, area: area.split(','), head, created: new Date().toISOString(), rounds: {} });
+  // `shuffle` marks a run whose pool ids are mixed across seats. A run started before 3.7.0 has no
+  // such key and keeps its old order, because its round-2 ratings and verdict name the old ids.
+  saveRun(dir, { id, area: area.split(','), head, created: new Date().toISOString(), shuffle: true, rounds: {} });
   const tpl = (f) => fs.readFileSync(path.join(SKILL, 'references', f), 'utf8');
   if (!fs.existsSync(path.join(dir, 'brief.md')) || flag('force')) fs.writeFileSync(path.join(dir, 'brief.md'), tpl('brief-template.md').replaceAll('{{area}}', area).replaceAll('{{head}}', head.slice(0, 10)).replaceAll('{{date}}', today()));
   const gi = path.join(root, 'tiger', '.gitignore');
@@ -172,6 +180,11 @@ function worktree(run) {
     fs.mkdirSync(base, { recursive: true });
     git(run.root, ['-c', 'core.longpaths=true', 'worktree', 'add', '--detach', ws, run.head], { stdio: 'ignore' });
   }
+  // The path carries only date and slug, so another repository's run of the same day and area
+  // name would be reused here and every seat would read the wrong code.
+  let at = null;
+  try { at = git(ws, ['rev-parse', 'HEAD'], { stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* not a checkout */ }
+  if (at !== run.head) die(`${posix(ws)} is not this run's checkout (at ${at ?? 'no commit'}, expected ${run.head}) - clean the run that owns it, or set TIGER_WORK to another directory`);
   return ws;
 }
 
@@ -187,6 +200,18 @@ async function convene() {
   const timeoutMs = positive('ceiling-min', 40) * 60_000;
   const ws = worktree(run);
   const only = opt('only');
+  if (only && !seats.some((p) => p.id === only)) die(`--only ${only} is not a seat of this run (${seats.map((p) => p.id).join(', ')})`);
+  const recOf = (p) => path.join(dir, '_logs', `r${round}`, p.id, 'record.json');
+  const isDone = (p) => !flag('force') && fs.existsSync(recOf(p)) && readJson(recOf(p)).outcome === 'completed';
+  // Round 2 rates pool ids that round 1 produced. Running a round-1 seat again changes the pool,
+  // so ratings already collected would land on the wrong proposals: set them aside.
+  const r2 = path.join(dir, '_logs', 'r2');
+  if (round === 1 && fs.existsSync(r2) && seats.some((p) => (!only || p.id === only) && !isDone(p))) {
+    const aside = `${r2}-stale-${Date.now()}`;
+    fs.renameSync(r2, aside);
+    delete run.rounds[2];
+    console.log(`round 2 set aside as ${path.basename(aside)}: it rated the old pool. Run pool, then round 2 again.`);
+  }
   // The rendered prompt holds absolute paths (the brief, the seats' worktree), so it lives in
   // the ignored _logs/ beside the seat output, never in the committed run directory.
   const promptFile = path.join(dir, '_logs', `prompt-r${round}.md`);
@@ -198,8 +223,8 @@ async function convene() {
   saveRun(dir, run);
   const jobs = seats.filter((p) => !only || p.id === only).map(async (p) => {
     const logDir = path.join(dir, '_logs', `r${round}`, p.id);
-    const rec = path.join(logDir, 'record.json');
-    if (fs.existsSync(rec) && !flag('force') && readJson(rec).outcome === 'completed') { console.log(`${p.id}: round ${round} already completed`); return; }
+    const rec = recOf(p);
+    if (isDone(p)) { console.log(`${p.id}: round ${round} already completed`); return; }
     const bin = resolveBin(p.engine);
     if (!bin) { writeJson(rec, { id: p.id, spec: p.spec, outcome: 'skipped', reason: `no ${p.engine} CLI` }); console.log(`${p.id}: skipped (no CLI)`); return; }
     const command = engineCommand(p, bin, short, { workspace: '.' });
@@ -218,6 +243,9 @@ async function convene() {
   run.rounds[round].stray_changes = stray.length;
   saveRun(dir, run);
   if (stray.length) console.log(`WARNING: ${stray.length} change(s) in the seats' read-only worktree:\n${stray.slice(0, 10).join('\n')}`);
+  const failed = seats.filter((p) => !fs.existsSync(recOf(p)) || readJson(recOf(p)).outcome !== 'completed');
+  for (const p of failed) console.log(`no answer from ${p.id}; retry once: convene --run ${posix(dir)} --round ${round} --only ${p.id}`);
+  if (failed.length === seats.length) { console.log(`no seat completed round ${round}: there is nothing to pool`); process.exitCode = 1; return; }
   console.log(`next: node ${posix(path.join(HERE, 'tiger.mjs'))} pool --run ${posix(dir)}`);
 }
 
@@ -252,9 +280,10 @@ function pool() {
       const final = fs.existsSync(path.join(rdir, id, 'final.md')) ? fs.readFileSync(path.join(rdir, id, 'final.md'), 'utf8') : '';
       const parsed = parseSeatOutput(final);
       if (parsed.problems.length) problems[`r${round}/${id}`] = parsed.problems;
+      if (r.outcome !== 'completed') problems[`r${round}/${id}`] = [`${r.outcome}${r.reason ?? r.errors?.[0] ? `: ${r.reason ?? r.errors[0]}` : ''}`, ...parsed.problems];
       results.push({ seat: id, spec: r.spec, round, proposals: parsed.proposals, ratings: parsed.ratings });
     }
-    current = buildPool(results, current);
+    current = buildPool(results, current, { salt: run.shuffle ? run.id : null });
   }
   if (!current || !current.proposals.length) die('no proposals parsed from any seat - read _logs/r*/<seat>/final.md and stderr.log');
   for (const p of current.proposals) p.anchor_check = checkAnchors(p.anchors, count);
@@ -262,8 +291,22 @@ function pool() {
   writeJson(path.join(dir, 'pool.json'), current);
   fs.writeFileSync(path.join(dir, 'pool.md'), poolMarkdown(current, { title: `Tiger pool - ${run.area.join(', ')}` }));
   const unanchored = current.proposals.filter((p) => p.anchor_check.ok === 0).length;
-  console.log(`pool: ${current.proposals.length} proposals from ${Object.keys(current.seats).length} seats, ${unanchored} with no valid anchor -> ${posix(path.join(dir, 'pool.md'))}`);
+  console.log(`pool: ${current.proposals.length} proposals from ${new Set(current.proposals.map((p) => p.seat)).size} of ${Object.keys(current.seats).length} seats, ${unanchored} with no valid anchor -> ${posix(path.join(dir, 'pool.md'))}`);
   for (const [k, v] of Object.entries(problems)) console.log(`  ${k}: ${v.join('; ')}`);
+}
+
+// =================================================================================== agree
+function agree() {
+  const dir = path.resolve(opt('run') ?? die('--run is required'));
+  const vf = path.join(dir, 'verdict.json');
+  const items = fs.existsSync(vf) ? readJson(vf).items : null;
+  if (!items || !Object.keys(items).length) die('verdict.json needs `items: { "C1": [lead id, ...member ids] }` - write the clusters first (references/verdict.md)');
+  const a = agreement(readJson(path.join(dir, 'pool.json')), items);
+  if (flag('json')) { console.log(JSON.stringify(a, null, 2)); return; }
+  console.log(`council: ${a.seats} seat(s) from ${a.labs} lab(s) answered\n\n| item | seats | labs | round-2 members |\n|---|---|---|---|`);
+  for (const r of a.rows) console.log(`| ${r.item} | ${r.seats} | ${r.labs} | ${r.later} |${r.unknown.length ? ` unknown ids: ${r.unknown.join(', ')}` : ''}`);
+  console.log(`\nleads come from ${a.lead_labs} of ${a.labs} lab(s)`);
+  if (a.unplaced.length) console.log(`in no item (each needs a drop reason or a backlog line): ${a.unplaced.join(', ')}`);
 }
 
 // =================================================================================== ledger
@@ -321,9 +364,10 @@ function clean() {
   try { git(run.root, ['worktree', 'remove', '--force', ws], { stdio: 'ignore' }); } catch { /* fall through to prune */ }
   if (fs.existsSync(ws) && !fs.existsSync(path.join(ws, '.git'))) fs.rmSync(ws, { recursive: true, force: true });
   git(run.root, ['worktree', 'prune'], { stdio: 'ignore' });
+  if (fs.existsSync(ws)) die(`${posix(ws)} is still there: it is not a worktree of ${run.root}, or a process holds it open`);
   console.log(`removed ${posix(ws)}`);
 }
 
-const CMDS = { probe, hunt, init, convene, pool, ledger, clean };
+const CMDS = { probe, hunt, init, convene, pool, agree, ledger, clean };
 if (!CMDS[cmd]) die(`usage: tiger.mjs <${Object.keys(CMDS).join('|')}> ... (see the header of this file)`);
 await CMDS[cmd]();

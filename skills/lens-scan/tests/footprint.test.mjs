@@ -189,3 +189,29 @@ test('isExcluded: vendored prefixes are left out of every count (folder or file,
   assert.equal(isExcluded('vendor.js', ['vendor.js']), true);
   assert.equal(isExcluded('a.js', []), false);
 });
+
+test("(1.18) a run scoped to features counts only those; --features and --feature narrow it by hand", async () => {
+  const dir = mkdtempTracked(join(tmpdir(), 'lens-scan-footprint-scope-'));
+  mkdirSync(join(dir, 'src'));
+  for (const f of ['a', 'b', 'c']) writeFileSync(join(dir, 'src', `${f}.ts`), 'export const x = 1;\n');
+  const structure = {
+    $schema: 'app-structure/3', version: 3, project: { slug: 'x', name: 'X' },
+    contexts: ['a', 'b', 'c'].map((n) => ({ name: n, file_paths: [`src/${n}.ts`] })),
+    features: ['a', 'b', 'c'].map((n) => ({ slug: n, name: n, contexts: [n] })),
+  };
+  const sp = join(dir, 'app-structure.json');
+  writeFileSync(sp, JSON.stringify(structure));
+  const dbPath = join(dir, 'scan.db');
+  const db = openStore(dbPath);
+  const known = new Set(['a', 'b', 'c']);
+  const { id: scoped } = runStart(db, { phase: 'measure', lenses: 'development', features: 'a,b', knownFeatures: known });
+  const { id: whole } = runStart(db, { phase: 'measure', lenses: 'development' });
+  db.close();
+  const args = ['--structure', sp, '--root', dir, '--db', dbPath];
+  const slugs = async (...a) => (await main([...a, ...args])).features.map((f) => f.feature);
+  assert.deepEqual(await slugs('--run', scoped), ['a', 'b'], "the run's scope is the default");
+  assert.deepEqual(await slugs('--run', scoped, '--features', 'b'), ['b'], '--features was ignored, so every feature was measured');
+  assert.deepEqual(await slugs('--run', scoped, '--feature', 'b'), ['b']);
+  assert.deepEqual(await slugs('--run', whole), ['a', 'b', 'c'], 'no feature list in the scope: every feature');
+  await assert.rejects(main(['--run', scoped, '--features', 'nope', ...args]), /not features of the structure: nope/);
+});

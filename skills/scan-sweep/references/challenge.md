@@ -1,121 +1,81 @@
-# `--challenge` - the proving-ground strategy
+# `--challenge`: the proving ground
 
-Read from `SKILL.md` § "Challenge mode". This file is the long form: the cohort
-rule, the two challenge lenses, the card, the critic, the deck gate, the build
-waves, the integration step and the scorecard.
+Read all of it before the first scout goes out. The other strategies land safe work and leave every L to a
+person. This one asks a different question on purpose: **how good is this model, or this builder setup, at
+the hard half of the job**, seeing the structural move a context needs, arguing it from the tree, and landing
+a risky multi-file change without breaking anything. Few ideas, big ones, each built, and the run scored.
 
-The other three strategies are tuned to land SAFE work: S and M, measured, routed
-by evidence, with every L parked for a human. That tuning is right for a standing
-quality loop and wrong for one specific question: **how good is this model (or
-this builder setup) at the hard half of the job** - seeing the structural move a
-context needs, arguing it from the tree, and then landing a multi-file, risky
-change without breaking anything. `--challenge` asks that question on purpose. It
-is the moonshot shape (see LESSONS 2.8.0, four runs) turned into a method: fewer
-ideas, bigger ones, each one built, and the run scored.
+It replaces SKILL.md §1, §4.4 to §4.8, §5's lanes and §7's one-at-a-time queue. Still binding: §0 speaks first,
+§2's never-re-propose lists, §4.10's card and its `<path>:<line>` anchors, §5's deletion check, §6, §7.2's gates,
+§7.3's staging, §8's method line, §9.1's hand-off, one §10 snapshot per context. Every subagent rule in
+`director.md` applies.
+
+**The run in one line each:** cohort (§2), two cards per context from one read-only scout (§3, §4), an independent
+critic (§5), one human decision on the deck (§6), build waves with a full gate after each (§7), a scorecard (§8).
 
 ## 1. What a challenge candidate is
 
 | Field | Floor | Why |
 | --- | --- | --- |
-| size | **M or L** - never S | an S is not a challenge; it is the stabilize loop's job |
-| effort | **>= 5** (1-10) | multi-file, a real design decision inside it |
-| impact | **>= 7** | a user or an operator notices, or a whole class of defect closes |
-| risk | **4-8** | moderate to high. Under 4 it belongs to `--stabilize`/`--develop`. Over 8 is an irreversible-grade change and is never built here |
-| write set | **<= ~15 files, <= ~800 changed lines**, declared up front | one builder, one wave. Bigger is **XL**: a staged plan, backlogged as `architecture` |
+| size | M or L, never S | an S is the stabilize loop's job |
+| effort | 5 or more | several files, with a real design decision inside |
+| impact | 7 or more | a user or operator notices, or a whole class of defect closes |
+| risk | 4 to 8 | under 4 belongs to another strategy; over 8 is irreversible-grade and is never built here |
+| write set | about 15 files and 800 changed lines, tests not counted, declared up front | one builder, one wave. More is an XL: a staged plan, handed off as `architecture` |
 
-A card below any floor is not rejected - it is **re-homed**: written to the
-ordinary backlog under the strategy it belongs to, and the slot is re-scouted.
+A card under a floor is not rejected. It goes to the ordinary backlog under the strategy it belongs to, and the slot is
+scouted once more.
 
-## 2. Cohort - which contexts get challenged
+## 2. Cohort: which contexts
 
-The loop picks ONE context; a challenge run picks a **cohort** (default 6,
-`--cohort N`, or `--one <context>`, or `--group <name>` for one group's contexts).
-`scripts/coverage.mjs --challenge [--cohort N]` computes it:
+`node ${CLAUDE_SKILL_DIR}/scripts/coverage.mjs --challenge [--cohort N] [--riders N]` picks N (default 6; `--one` and
+`--group <name>` override): contexts of 10 files or more, never challenged first, then the oldest challenge; at most one
+per group, so two builders rarely share a file; larger first. Skip `neverSweep` contexts. Print the cohort and the reason
+for each pick.
 
-1. contexts with **>= 10 files** (below that there is no structure to challenge -
-   the size rule of §1 in SKILL.md, applied harder);
-2. **never challenged** first (no snapshot with `strategy: "challenge"`), then the
-   oldest challenge;
-3. **at most one context per group**, so the cohort spreads over the product and
-   two builders in one wave rarely share a seam;
-4. among equals, the larger context first - more surface, harder test.
+### 2.1 Riders
 
-State the cohort and why in the run header. `neverSweep` contexts are skipped.
+The floor of 10 files would leave every small context unchallenged for good. So each host carries up to 3 riders: small,
+never-challenged contexts of its group. The host's scout reads them in full. The host still returns exactly two cards, and
+either may target a rider. For each rider the scout records what it checked (files, the hypothesis, why no card went
+there), and the rider gets its own snapshot, `"note":"rider of <host>"`. A group with no large context left promotes its
+small ones to hosts.
 
-### 2.1 Riders - how the small contexts get covered
+### 2.2 `--until-covered`
 
-The >= 10-file floor alone would leave every small context unchallenged forever
-(measured on kp: 40 of 210). So each host carries up to `--riders N` (default 3)
-**riders**: never-challenged contexts under 10 files from the host's group, in map
-order. A small context is never a host while its group still has an unchallenged
-large one; once none is left, the group's small contexts are promoted to hosts,
-largest first, and the rest ride with them.
+Cohort after cohort until the script reports `0 context(s) never challenged`.
 
-The host's scout reads every rider in full alongside the host. Riders do not add
-cards - the host still returns exactly two - but either card MAY target a rider, and
-the scout records for each rider one line of what it checked (the files read, the
-hypothesis it traced, why no card went there). That line is the rider's coverage
-record (§4.9 of SKILL.md: a lens counts only when pointed at a named artefact), and
-the rider gets its own §10 snapshot with `"note":"rider of <host>"`.
+- Scouts and the critic of run N+1 may read while run N builds. Only one run's BUILDS are in flight. Pick the next cohort
+  with `--in-flight <run>/cohort.json`, or the unfinished run is picked again.
+- One deck approval covers the loop when the operator asked for coverage. Each run's deck is still written, and §6's
+  exclusions still hold.
+- Several cohorts already graded by the critic may be packed into one deck and one wave plan: fewer, fuller waves.
+- Each run's scorecard row, snapshots and integration gate land before the next run's first builder starts.
 
-### 2.2 `--until-covered` - the coverage loop
+## 3. Two lenses, two slots
 
-Runs cohort after cohort until `coverage.mjs --challenge` reports `0 context(s)
-never challenged`. Two rules keep it affordable:
+- **Slot A, `architecture-challenger`**: the structural move that stops this context being the reason something else is
+  hard. The seam that caps it, the duplicated rule that should be one module, the synchronous path that should be a job,
+  the hand-kept list that should be derived.
+- **Slot B, `ux-elevation`**: the leap in experience, not a polish. A flow of five steps that should be one, a decision made
+  blind that the app has the data for, a surface that reports state it should let you act on. An admin page or a CLI's
+  output is a user surface. With no surface at all, slot B is a second architecture card on a DIFFERENT seam,
+  `slot: "B-architecture (no UI surface)"`.
 
-- **Pipeline the read-only stages.** Scouts and the critic of run N+1 read the tree
-  while run N's builders write it - they change nothing, and their premises are
-  re-verified by the builder at build time anyway (§7 step 1). Only one run's
-  BUILDS are ever in flight. Pick the next cohort with `coverage.mjs --challenge
-  --in-flight <run>/cohort.json`: a run whose snapshots are not yet written would
-  otherwise be picked again, host and riders both.
-- **One deck approval covers the loop** when the operator asked for coverage; each
-  run's deck is still written, and `irreversible` / `policy-loosen` stay out.
-
-Each run is a complete run: its scorecard row, snapshots and integration gate land
-before the next run's first builder starts.
-
-## 3. The two lenses and the two slots
-
-Every context in the cohort yields **exactly two candidates**, one per slot:
-
-- **Slot A - `architecture-challenger`.** The structural move this context needs
-  to stop being the reason something else is hard: the seam that caps it, the
-  duplicated rule that should be one module, the synchronous path that should be
-  a job, the hand-list that should be derived, the state machine hiding in
-  booleans. Supported by reads from `architecture-analyst`, `risk-assessor`,
-  `parity-auditor`, `tech-debt-tracker`.
-- **Slot B - `ux-elevation`.** The experience leap, not a polish: a flow that
-  takes five steps and should take one, a decision the user makes blind that the
-  app already has the data for, a surface that reports state it should let you
-  act on, a missing mode (compare, bulk, undo, preview). Supported by
-  `ux-reviewer`, `state-coverage`, `onboarding-designer`, `visual-craft`.
-
-A context with no user surface (a library, a store module) fills slot B with a
-second `architecture-challenger` card on a DIFFERENT seam, and the card says so
-(`slot: "B-architecture (no UI surface)"`). An operator-facing UI (an admin page,
-a CLI's output) IS a user surface.
-
-**Two cards, not two ideas per lens.** The scout may consider many; it returns its
-best two and names the runner-up of each slot in one line, so the critic can see
-what was traded away.
-
-**Never re-propose.** Every open backlog of §0, the digest and prior challenge
-decks are read first; a card that restates one of their titles is void. A card
-MAY adopt an open backlog item that is itself high-effort (an escalated L the
-drain left behind) - say so and cite it; that is the best kind of card, because
-the premise already survived one reader.
+The scout returns its best two and names each slot's runner-up in one line, so the critic can see what was traded away. It
+reads the context, its registry subject and the open backlogs first; a card that restates an open title is void. It may
+ADOPT an open high-effort item, citing it: that premise already survived one reader. **It writes its cards to the run
+directory before it replies.**
 
 ## 4. The card
 
-The §4.10 body (Summary / Description / Flow / Expected impact / Evaluation),
-plus these fields, all required:
+SKILL.md §4.10's body plus these fields, all required:
 
 ```json
 {"context":"<ctx>","slot":"A|B|B-architecture (no UI surface)","lens":"architecture-challenger|ux-elevation",
  "title":"<= 80 chars","size":"M|L","effort":7,"impact":8,"risk":6,
  "write_set":["<repo-relative path>", "..."],"new_files":["<path>"],
- "shared_surfaces":["messages/en.json"],
+ "shared_surfaces":["<a file every builder may append to>"],
  "acceptance":["<behaviour case 1 - input -> expected>", "... 3-8 cases"],
  "premise":"<the file:line facts the idea stands on, as a list>",
  "rollback":"<how it comes out: the commit series reverts cleanly because ...>",
@@ -124,202 +84,103 @@ plus these fields, all required:
  "body":"<the five sections>","evidence":"<proof block>"}
 ```
 
-- **`acceptance` is the heart of the card.** 3-8 concrete behaviour cases, each an
-  input and an expected result, written so a builder can turn each one into a test
-  BEFORE touching the implementation. Before = `0 of N pass`, After = `N of N`, the
-  `gate` rung of the ladder. A UX card's cases are behaviour of the logic module
-  under the surface (the state it enters, the action it enables, the call it makes)
-  plus, where the repo can drive a browser, one journey. A card whose claim cannot
-  be written as cases is `unmeasurable` and does not reach the deck.
-- **`write_set` is a promise.** The builder may shrink it; growing it past the
-  declared set by more than the tests and one coupled doc is a demotion (§7).
+- **`acceptance` is the heart of it.** Each case is an input and an expected result that a builder can turn into a test
+  before touching the code: Before `0 of N pass`, After `N of N`. At least one case goes through the production entry
+  point, not a helper extracted for the test. A UX card's cases cover the logic under the surface, plus one browser journey
+  where the repo can drive one. A claim that cannot be written as cases does not reach the deck.
+- **`write_set` is a promise.** The builder may shrink it. Growing it by more than the tests and one coupled doc is a
+  demotion.
 
-## 5. The critic - an independent reader grades every card
+## 5. The critic: an independent reader grades every card
 
-Idea generation is half of what this mode measures, so the cards are not graded by
-the model that wrote them. A **critic** (a separate subagent; the coordinator when
-no subagents exist, and the run is then marked `critic: self`) receives the cards
-and the tree - **never the scout's reasoning or transcript** - and for each card:
+A separate subagent (or the coordinator when there are none; the run is then marked `critic: self`). It gets the cards and
+the tree, **never the scout's reasoning**. For each card:
 
-1. **Re-verifies the premise** at every cited `file:line`. A false premise voids
-   the card (count it: `premise_false`).
-2. **Checks the floors** of §1 and the never-re-propose lists.
-3. **Grades** 1-5 on three axes, each with one sentence:
-   - **ambition** - is this the move a principal would make here, or a big-sounding
-     tidy-up?
-   - **grounding** - does every claim stand on the tree as it is?
-   - **falsifiability** - would the acceptance cases catch a wrong build?
-4. **Verdicts** `build` / `revise` (one concrete change, applied by the
-   coordinator, no second scout round) / `void` (with the reason).
+1. Re-verify the premise at every cited line. A false premise voids the card (`premise_false`).
+2. Check §1's floors and the never-re-propose lists.
+3. **Question the `gate` field.** Does the code after this change admit, grant, store or send more than today? Then it is
+   `policy-loosen`, whatever the card says. Can it be rolled back once data exists? If not, `irreversible`.
+4. **Question the cases.** Would they catch a wrong build? Does one of them drive the production implementation?
+5. Grade 1 to 5, one sentence each: **ambition** (the move a principal would make, or a big-sounding tidy-up),
+   **grounding** (every claim stands on the tree), **falsifiability**.
+6. Verdict: `build`, `revise` (one concrete change, applied by the coordinator, no second scouting) or `void`.
 
-The critic never adds a card of its own. `idea_score` for the run is the mean of
-the three axes over all cards, void included - a model that writes void cards
-should score for them.
+The critic adds no card of its own. `idea_score` is the mean of the three axes over all cards, void ones included.
 
-## 6. The deck gate - one human decision for the whole run
+## 6. The deck: one human decision for the whole run
 
-The deck is the surviving cards, one line each, ranked by `impact x critic mean`,
-with size, risk, slot, write-set size and the critic's one-line reason. The
-escalations then route like this:
+One line per surviving card, ranked by impact times critic mean, with size, risk, slot, write-set size and the critic's
+reason.
 
-| Gate | In challenge mode |
+| Gate | In this mode |
 | --- | --- |
-| `none`, `policy-tighten`, `contract` (in-tree, verifier listed) | built if the deck is approved |
-| `architecture`, `direction` (inside the manifest's scope) | **the deck approval IS the human decision** - that is the point of this mode; the card must be named on the deck |
-| `irreversible`, `policy-loosen`, a contract another repo consumes, `direction` outside the declared scope | **never built here.** Backlogged with the card, and counted on the scorecard as `excluded` |
+| `none`, `policy-tighten`, in-tree `contract` with its verifier listed | built if the deck is approved |
+| `architecture`, `direction` inside the declared scope | **the deck approval IS the human decision**; the card must be named on the deck |
+| `irreversible`, `policy-loosen`, a contract another repo consumes, `direction` outside the scope | **never built here**, even when the operator says "build everything". Handed off, counted as `excluded` |
 
-Attended: present the deck and ask once - build all / a subset / none. `--go` (or
-an operator who invoked the run with an explicit instruction to execute) is the
-approval in advance, and the report says which it was. Unattended with no `--go`:
-stop at the deck, write it as an open backlog (§9 register), do not build.
+Attended: present it and ask once (all, a subset, none). `--go`, or an instruction that explicitly asks for execution, is
+the approval in advance; the report says which. Unattended with neither: stop at the deck and register it as an open
+backlog.
 
 ## 7. Build waves
 
-**Wave planning.** Partition the approved cards into waves of at most `waveSize`
-(default 4) builders whose `write_set`s are **disjoint**. `shared_surfaces` (the
-overlay lists them: locale catalogs, generated references, ratchet ceilings, tab
-registries) do not break disjointness - they are handled by the lock below. A card
-whose write set overlaps another's goes to a later wave. A card that changes a
-signature other cards call runs ALONE in its wave, first (LESSONS 2.8.0 lighttrack).
+**Plan.** Waves of at most `waveSize` (default 4) builders with disjoint write sets. `shared_surfaces` do not count; the
+lock below handles them. Two cards of one context, or two that want one code file, never share a wave. A card that changes
+a signature others call runs alone, first. Before each later wave, tell its builders what the earlier ones changed near
+their files.
 
-**The builder brief** - one subagent per card, and the brief's first lines are:
+**The brief**, one subagent per card:
 
-- the base sha, the branch, and "commit on this branch, never push";
-- the card verbatim, including `acceptance` and `write_set`;
-- the repo law it will trip (the overlay's `## Challenge mode` block);
-- the order: **(1)** re-verify the premise on the current tree - false is a
-  `demoted` return, no code; **(2)** write the acceptance cases as tests and watch
-  them fail; **(3)** build; **(4)** the tests pass, then every gate the overlay
-  names for the touched surface, each asserted by exit code (§7.2 of SKILL.md) -
-  **and, before the last commit, the repo's FULL unit suite and any whole-tree
-  budget (import graph, bundle size), not only the tests in the touched folders.**
-  Repos keep their guards away from what they guard: a repo-wide ratchet over
-  hand-typed literals, a source-guard test in a sibling feature folder, a
-  per-route import budget. Measured on the first run (kp, 2026-09-22): all six
-  integration breaks were exactly that class, every builder's folder-scoped run was
-  green, and the wave after this clause was added had zero test failures.
-  **The brief names those whole-tree commands verbatim, per surface** - "the full
-  suite" is read as "my package's tests". A change to a shared package (a contract, a
-  UI kit, a scene engine) owes the build and budget check of EVERY app that bundles
-  it, not only its own suite. Measured on overlord (2026-10-21, 65 builders): every
-  route-budget overrun of the run surfaced at integration or in a sibling's build,
-  never in the builder whose diff caused it - a stage-kit change that pushed a console
-  route over had run the stage-kit gates and stopped there.
-  **When the repo states how a ratchet is raised, the brief quotes that rule and
-  supersedes any blanket "never raise" instruction.** A repo whose budget file says
-  "the page builder who needs more raises its own line, measured, in the same change"
-  expects exactly that; a brief that forbids it makes every honest overrun a red
-  hand-off and a coordinator fix (measured: the same run's first wave). The builder
-  raises only the line its own diff pushed over, to the measured figure, with the
-  measurement written where the repo keeps it, after trying to trim first;
-  **(5)** commit as a short series (`test(<ctx>): ...` then `feat|refactor(<ctx>): ...`),
-  each commit green;
-- the demotion rule: past the write set, past L, or a gate it cannot turn green in
-  two attempts -> revert its own uncommitted work and return `demoted` with why;
-- **which artefacts are GENERATED, and by what.** A builder told to hand-edit a
-  generated file either breaks its guard or is stopped by it, and both outcomes cost
-  a wave. Measured on lighttrack 2026-10-05: the brief listed a backend parity doc
-  among the `shared_surfaces`, but that file is generated from the backends' own
-  manifests and pinned by a guard test, so a hand-written note in it goes red unless
-  the change actually adds a declared surface. The builder read the guard, refused
-  the instruction and used the changelog instead - the right call, and one the brief
-  should not have cost it. Two more of the same class in the same run: a published
-  client baseline, which snapshots the WHOLE surface and would have baked three
-  siblings' half-finished schemas into a release artefact (two builders declined it
-  independently and left it to the coordinator), and a route matrix that is safe to
-  touch only through its generator's env var. So the brief classifies every file in
-  the write set and every shared surface as one of: hand-edited, generated-by-X (and
-  how to regenerate), or release-artefact-the-coordinator-owns;
-- the return shape: `{card, status: landed|demoted|partial, shas[], tests_added,
-  cases_red_before, cases_green_after, gates:{name: exit}, files_changed,
-  lines_changed, deviations_from_card, notes}` - written to the run directory
-  BEFORE the agent replies, so a dead agent's work is recoverable.
+- The base sha, the branch, "commit here, never push", and a scratch directory of its own.
+- The card verbatim, and the repo rules it will trip: the overlay's `## Challenge mode` block, including conventions no
+  gate checks.
+- **Every file classified**: hand-edited, generated (by which command), or a release artefact the coordinator owns. A
+  builder told to hand-edit a generated file breaks its guard or stops, and both cost a wave.
+- The gate commands verbatim, per surface. "The full suite" is read as "my package's tests".
+- The order:
+  1. Re-verify the premise on today's tree. False: return `demoted`, no code.
+  2. Write the acceptance cases as tests and see them fail on their assertions.
+  3. Build.
+  4. The tests pass, then every gate for the touched surface, exit asserted. **Before the last commit, the repo's full unit
+     suite and every whole-tree budget** (import graph, bundle size): guards live away from what they guard. A change to a
+     shared package owes the build and the budget check of EVERY app that bundles it.
+  5. Commit a short series by path. **Every commit leaves the branch compiling and green**, so tests that fail or do not
+     compile without the change go in the SAME commit as it. A shared type is committed with every caller it breaks.
+- When the repo states how a budget may be raised, quote that rule; it wins over a blanket "never raise". The builder tries
+  to trim first, then raises only the line its own diff pushed over, to the measured figure.
+- Demotion: past the write set, past L, or a gate still red after two attempts. Revert its own uncommitted work and return
+  `demoted` with the reason.
+- **Never end the turn with a gate still running.** Run it in the foreground or wait for it.
+- The return, written to the run directory BEFORE replying: `{card, status: landed|demoted|partial, shas[], tests_added,
+  cases_red_before, cases_green_after, gates:{name: exit}, files_changed, lines_changed, deviations_from_card, notes}`.
 
-**Shared checkout.** When builders share one working tree (worktrees cannot run the
-repo's gates - the overlay says so), two rules replace isolation:
+At most two full suites run at once on one machine. More of them time out and read as failures.
 
-- **Commit with `git commit -- <paths>`** (only-paths semantics), never a bare
-  `git commit` after `git add`: a sibling's staged file must not ride along.
-- **The shared-surface lock.** Before editing any `shared_surfaces` file, a builder
-  takes the lock with an atomic `mkdir <git-dir>/scan-sweep-challenge.lock`
-  (retry every few seconds; stale after 10 minutes), makes the edit, commits it
-  IMMEDIATELY, and `rmdir`s the lock. Append at the END of a list, never reflow a
-  file (LESSONS 2.8.0: that is what keeps additive hunks unionable).
-- **Every commit leaves the committed branch compiling.** "Commit the shared edit
-  immediately" means immediately WITH every caller and initializer it breaks, in one
-  commit - never alone. A shared type that gains a required field, committed without
-  the constructor that must set it, leaves the branch uncompilable for as long as the
-  builder keeps working; anyone who builds, branches or merges from it in that window
-  inherits a red tree. Measured on overlord (2026-10-21): a lone `RuleState.locked`
-  commit left `main` failing `cargo check` for a peer session that was waiting to
-  merge. The tree that must typecheck is the one the commit creates, not the
-  working tree around it: when unsure, check it in a throwaway worktree outside the
-  repo before handing off.
-- A whole-tree gate that goes red on a path the builder did not touch is a
-  sibling's in-flight work: re-run it once after a short wait, then report it
-  rather than "fixing" a file outside the write set.
+**Shared checkout** (the default: `challenge.worktrees` is `false`). `director.md`'s rules apply, plus the lock: before
+editing a `shared_surfaces` file, `mkdir <git-dir>/scan-sweep-challenge.lock` (atomic; retry every few seconds; stale after
+10 minutes), edit, commit at once, `rmdir`. Append at the END of a list and never reflow the file. A gate red on a path
+outside the write set is a sibling's work in flight: re-run once after a short wait, then report it. Do not fix it, and do
+not call it cleared: integration settles it. Where the repo's gates do run in a worktree, give each builder its own from the
+base sha and merge as in `ab-lane.md`.
 
-**A peer session on the same branch.** Another session - an unrelated agent, a
-human, a second skill - may be committing to, or merging into, the branch the run
-builds on. Check for it before wave 1 (`git worktree list`, the session roster when
-the harness has one, commits on the branch that no builder made) and again whenever
-an integration gate goes red on paths no write set names. Its uncommitted edits in
-the shared checkout make every whole-tree gate lie for every builder, in both
-directions. So:
+**A peer session on the same branch.** Look before wave 1 (`git worktree list`, commits no builder made) and whenever a gate
+goes red on paths no write set names. Its uncommitted edits make every whole-tree gate lie, in both directions. Ask which
+dirty paths are its own. Between waves, tell it the checkout is clean and hold the next wave until it has merged. Tell it
+what the next wave touches. Never revert, reformat or fix its lines: a peer commit that turns the gate red is reported to the
+peer.
 
-- **Ask, do not guess.** Message the peer with the dirty paths that are not the
-  run's, and ask whether they are its. A peer that works in its own worktree and
-  merges only when green is the arrangement to ask for.
-- **Offer merge windows.** A peer's `git merge` into the shared checkout aborts while
-  any path it touches is dirty, and the run's builders keep paths dirty all wave. So
-  between waves - after the integration gate, before the next wave starts - tell the
-  peer the checkout is clean and hold the next wave until it says it has merged. Its
-  merge then lands inside the next integration gate, where it is measured like any
-  wave.
-- **Tell the peer what the next wave touches,** and ask it to name what it will
-  touch; sequence the overlapping cards behind its merge rather than racing it.
-- **Never revert, reformat or "fix" a peer's lines,** committed or not; a peer commit
-  that turns the integration gate red is reported to the peer, not reverted by the
-  run. Builders re-verify their premise at HEAD, which already includes the peer's
-  merges.
+**Integrate after EVERY wave, before the next.** Run the full gate on the combined tree: each builder's green was true of a
+different tree. Re-run the counts you are about to relay. Red: one attempt to fix forward; still red: `git revert --no-edit
+<shas>` for that builder's series, mark it `reverted`, go on. Never start a wave on a red tree.
 
-Measured on overlord (2026-10-21): a peer session merged six branches into `main`
-during a 65-card run. Three merge windows were negotiated by message, one peer edit
-set was moved out of the shared checkout into the peer's worktree on request, and
-every integration gate after a peer merge was green.
+**Do not say whose red it is until the control has run.** It may be a builder's, the combined growth of the wave, or a test
+that was flaky before the run. First, does the failing test or the code it runs appear in ANY write set? If not, no builder
+owns it. Then run the gate N times at the BASE sha in a worktree outside the repo, and N times on the merged tree, one after
+the other, never in parallel. Compare the rates and the exact assertion. Take the numbers first and write the verdict second.
 
-With worktrees available (a repo whose gates run in one), give each builder its own
-worktree from the base sha and let the coordinator merge; the LESSONS 2.8.0
-lighttrack merge rules then apply.
+## 8. The scorecard
 
-**Integration - after EVERY wave, before the next.** The coordinator runs the
-repo's full gate on the combined tree (the builders' green was true for the tree
-each one stood in; the combined tree is a different tree). Red on the combined tree:
-one fix-forward attempt by the coordinator or a single finisher agent; still red ->
-revert that builder's series (`git revert --no-edit <shas>`), mark it `reverted`,
-and continue. Never start wave n+1 on a red tree.
-
-**Do not write the attribution until the control has run.** A red combined tree has a
-third possible owner besides this wave and combined growth (section 8): a test that was
-already flaky before the run started. Telling those apart is a MEASUREMENT, not a
-reading of the diff. So before blaming or absolving any builder: **(a)** check whether
-the failing test, and the code path it exercises, appear in ANY of the run's write
-sets - if neither does, no builder can own it; and **(b)** run the failing gate N times
-at the BASE sha in a worktree OUTSIDE the repo, and N times on the merged tree,
-sequentially and never in parallel (a parallel run changes the timing the flake depends
-on), then compare the rates and the exact assertion.
-
-Measured on lighttrack 2026-10-05: a soak lane failed its own planted-red self-check on
-the merged tree. A first control of 5 runs at base came back clean, and the disposition
-had already been written as "pre-existing flaky instrument" off 3 merged samples - which
-that clean control had just contradicted. The honest figure needed 8 against 8: base 1
-in 13, merged 2 in 11, same assertion, and no causal path from any landed change. The
-conclusion survived, but the write-up had to be retracted first, in front of the
-operator. Take the numbers, then write the verdict - never the other way round.
-
-## 8. The scorecard - the run measures the model
-
-Append one line per run to `.claude/scan-history/challenge-runs.jsonl`:
+One line per run in `.claude/scan-history/challenge-runs.jsonl`:
 
 ```json
 {"at":"<ISO>","run":"challenge-<date>","models":{"scout":"<id>","critic":"<id>","builder":"<id>","coordinator":"<id>"},
@@ -331,40 +192,27 @@ Append one line per run to `.claude/scan-history/challenge-runs.jsonl`:
  "tokens":{"scouts":0,"critic":0,"builders":0},"wall_clock_min":0,"note":"<= 120 chars"}
 ```
 
-- **`flawless`** = landed, every acceptance case red-before and green-after, every
-  gate green at hand-off, no coordinator fix at integration, not reverted. It is the
-  headline execution number; `landed` without it is a partial credit.
-  A **guard case** - one that pins behaviour the change must NOT alter ("a
-  non-overlapping booking is still accepted") - is green before by design. It
-  counts toward flawless only when the card or the builder DECLARED it a guard
-  before building; report `flawless_strict` (no exceptions) beside `flawless`, so
-  the two readings stay comparable across runs.
-- **Attribute a combined-growth break to no one.** A whole-tree budget that only the
-  combined wave exceeds (each builder under, the sum over) is an integration failure
-  with no builder penalty; a break one builder's own diff causes is that builder's.
-- `execution_score = flawless / approved`, `idea_score` from §5. Report both in the
-  run's closing lines, and the delta against the previous `challenge-runs.jsonl`
-  row when one exists - the same cohort under a different model is the fairest
-  comparison the file can give, and the row says which models ran which role.
-- Token and wall-clock figures come from the agents' own usage reports; write `null`
-  when a figure was not reported, never an estimate dressed as a count.
+- **`flawless`**: landed, every case red before and green after, every gate green at hand-off, no coordinator fix, not
+  reverted. A guard case (it pins what must NOT change) is green before by design, and counts only when it was declared a
+  guard before the build. `flawless_strict` allows no such exception.
+- A whole-tree budget that only the combined wave exceeds is an integration failure with no builder penalty. A break one
+  builder's diff causes is that builder's.
+- `execution_score` = `flawless / approved`. Close the report with it, `idea_score`, and the change since the previous row.
+- Tokens and time come from the agents' own usage reports; `null` when not reported, never estimated.
 
-Per context, the ordinary §10 snapshot is still written (`strategy: "challenge"`,
-`lens_keys: ["architecture-challenger","ux-elevation"]` for the lenses actually
-pointed at the context). Challenge lenses do NOT count toward the stabilize
-coverage denominator (`coverage.mjs` excludes `Group: challenge`), so a challenge
-run cannot make a context look swept.
+Each context also gets SKILL.md §10's snapshot, with `strategy: "challenge"` and the challenge lenses that were really
+pointed at it. They never count toward stabilize coverage. A card shrunk to an S once read properly is moved out under §1,
+and counts against `ambition`.
 
-**A fallback wake-up names no stage.** A coordinator that schedules a heartbeat while
-agents run writes the prompt as "resume the challenge run from its run directory's
-state", never as the stage it is in at the time - a heartbeat that says "proceed to
-the critic" fires hours later into wave 3 and reads as an instruction.
+**A scheduled wake-up names no stage.** Its prompt is "resume the challenge run from its run directory", never "proceed to
+the critic", which reads as an order when it fires hours later in wave 3.
 
-## 9. What a challenge run is not
+## 9. Overlay keys only this mode reads
 
-- Not a backlog drain: it builds only its own approved cards.
-- Not a replacement for the escalations: `irreversible` and `policy-loosen` stay
-  out even when the operator says "build everything" - they are asked for by name
-  in a separate conversation, not approved in bulk on a deck.
-- Not a place to shrink a card to pass. A card that turns out to be an S once read
-  properly is re-homed (§1), and the scorecard counts it against `ambition`.
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `challenge.cohort` | 6 | Contexts per run. |
+| `challenge.waveSize` | 4 | Builders at once. |
+| `challenge.sharedSurfaces` | none | Files every builder may append to under the lock. |
+| `challenge.integrationGate` | the overlay's full gate list | What runs on the combined tree. |
+| `challenge.worktrees` | `false` | Whether builders may take worktrees: only when the repo's gates run in one. |

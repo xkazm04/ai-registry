@@ -61,3 +61,19 @@
 ## 1.3.0 - 2026-09-09 - ai-registry
 
 - Architecture review: the shared reflection clause assumed a writable registry link in every installation. Replaced that assumption with installation-aware scope and explicit adoption. This records an instruction audit, not a field effectiveness result.
+
+## 1.5.1 - 2026-12-28 - ai-registry
+
+- Text review with offline tests; no cycle was run. 1.6.0 is unproven.
+- **The manifest contract had drifted from the app that reads it.** `media`, `log`, `lease` and
+  `judge_agreement` had other shapes, and the blind gate and ledger schema 2 were missing. Corrected
+  against the app's type file, which is now read before every manifest.
+- **A declared runner was taken for a working one.** The only overlay still names a local model that
+  is no longer installed. The loop now probes engine, weights and judges, writes one plan when they
+  are absent, and stops.
+- **Four pairs per improvement is the floor of the app's blind gate.** Fewer are recorded as
+  `unmeasurable`; the skill never said so.
+- **Every cycle now ends in `compare.html`**, in scrambled order with the arms and picks folded away,
+  so that looking at it does not spoil the blind gate.
+- **This is a project skill in the shared lane.** It needs one app's gate surface and overlay to do
+  anything, and no cycle is newer than 2026-09-05. Move it to that repo or retire it.

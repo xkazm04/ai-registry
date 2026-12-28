@@ -7,7 +7,7 @@
 //    no state, effects, CSS animation, clocks or unseeded randomness on the render path)
 // 2. collisions from source: two plates overlapping on one beat; a moment outliving its beat; a rect
 //    component naming a selector absent from the take; footage components on a pure motion beat;
-//    an unknown component; the film longer than script.maxMs
+//    an unknown component; the film longer than script.maxMs; a KineticClaim text the plate would cut
 // 3. promise ledger: a moment with a `claim` sits in a capture beat or the beat right before one
 // 4. take errors: any take beat with `error` fails (the recorder already failed; the film is diagnostic)
 // 5. phrase cues: every phrase has one honest time, and its landing has CUE_TAIL_MS before the cut
@@ -16,7 +16,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AudioManifest, FilmScript, MAX_TIER, Take, momentsFor } from './src/contract.ts';
-import { FOOTAGE_COMPONENTS, RECT_COMPONENTS, buildTimeline, momentWindow, msToFrames, roleOf } from './remotion/timeline.ts';
+import { FOOTAGE_COMPONENTS, KINETIC_MAX_WORDS, RECT_COMPONENTS, buildTimeline, momentWindow, msToFrames, roleOf } from './remotion/timeline.ts';
 import { isMain } from './lib/entry.mjs';
 import { localEntry, localImports } from './lib/imports.mjs';
 
@@ -105,6 +105,9 @@ export function collisions({ script, take, balance, timeline, localDir }) {
       if (roleOf(m) !== 'transition' && atMs + durMs > beat.holdMs)
         errors.push(`moment outlives its beat: ${b.id}/${m.id} ends at ${atMs + durMs} ms, beat holds ${beat.holdMs} ms`);
       if (roleOf(m) === 'transition' && i === 0) errors.push(`transition on the first beat: ${b.id}/${m.id} has nothing to cut from`);
+      const words = m.component === 'KineticClaim' && typeof m.props?.text === 'string' ? m.props.text.split(/\s+/).filter(Boolean) : [];
+      if (words.length > KINETIC_MAX_WORDS)
+        errors.push(`text cut by its plate: ${b.id}/${m.id} has ${words.length} words, KineticClaim draws ${KINETIC_MAX_WORDS} (lost: "${words.slice(KINETIC_MAX_WORDS).join(' ')}")`);
       if (FOOTAGE_COMPONENTS.includes(m.component) && !b.capture)
         errors.push(`footage component on a pure motion beat: ${b.id}/${m.id} (${m.component})`);
       if (RECT_COMPONENTS.includes(m.component) && b.capture) {

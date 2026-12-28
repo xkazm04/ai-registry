@@ -405,3 +405,30 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - **Proven-to-fire is per scope, not per gate.** The envelope ratchet fired inside `app/api` and was silent outside it; pre-push ran neither error-handling test guard, so both fire only when someone runs them. The `fires / silent / partial` vocabulary needed a fourth result, `unprobed (<why>)`, for gates with no safe probe (push-only hooks); left out, they drift into "fires" by default.
 - **A strong pattern recorded as a proven negative was refuted.** The 2026-09-01 entry "prose matching is absent" was wrong: 13 sites classify errors by message text. Deleting the entry would have erased the evidence that the earlier predicate was too narrow; a dated `Conflict:` line keeps both the claim and the refutation for triage.
 - **Status needs the command, and no pre-1.10.0 ADR had one.** 13 pending decisions came back 8 still-valid, 3 re-sized, 1 done-elsewhere, 1 unverified. All three re-sizes rested on rebuilt reach commands, because no older ADR carried a `reach_cmd`. A re-size measured with a reconstructed predicate is only as good as the reconstruction, so status records the rebuilt command in the backlog's `Refreshed:` line rather than writing it silently into the ADR.
+
+## 1.11.0 - 2026-12-28 - ai-registry
+
+Text review of this file and the logged runs. No field run of 1.12.0 yet.
+
+- The body lost more than half of its own text. Gates mode and the overlay tables moved to
+  `references/`; menus and output templates were condensed. Phase numbers stayed, because project
+  overlays point at them.
+- **Verification is now a named step in Phase 3c**: re-run headline counts, open headline examples,
+  read the smallest class of a census, check history with `git log -S`, and give evidence for a site
+  you exclude. Four of the lessons above each paid for one of these.
+- **A shared `node_modules` can give a false green in a workspace repo**, because the workspace's own
+  packages resolve to the main checkout. Phase 7a says how to link and how to prove the gate looks at
+  the right tree.
+- **The cleanup order in 7a could empty the main checkout's dependencies**: it removed the worktree
+  before the link. The link now goes first.
+- The overlay's theme-to-subject row is a hint in the text too, after three lessons said so.
+- Vehicle names differed between the menu, the mini-ADR and the final summary. They now match.
+
+## 1.12.0 - 2026-12-28 - pof
+
+Blind comparison on one database and API area, same commit: `architect`, `conform` with its deviations repaired, and the plain
+sentence "improve the architecture of the database and API foundation". Two judges who did not know the makers. This skill: 10 and 9 points, ranked first by both (60% and 65% sure), $12.07 against $6.71 for the plain run.
+
+- **What won was that nearly every fix came with a guard**: two lint rules and a test that calls every handler with a broken request and a broken database. The plain run fixed as much, in over twice the changed lines, and one of its fixes had nothing to stop the next offender.
+- The cap of 8 findings met 13 real ones; five were built and eight queued, and nothing of value was lost by it.
+- Triage by drop reason had nothing to do when the answers were given in advance.

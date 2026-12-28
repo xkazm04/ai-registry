@@ -37,12 +37,13 @@ from recon, with versions.>
 | API & LLM calls | ... |
 | Backend performance | ... |
 | Money & privacy | ... |
-| Development / Security / Design / Performance (built-in) | ... |
+| Development / Security / Design (built-in) | ... |
+| Performance | not measured | - | - | 0/<m> | needs `## Probes` in the lens-scan overlay |
 
 ## Tier 0 - stop-ship
-Per item: **<id> <title>** (<risk class>, <feature>) - what is wrong, the `file:line`,
-the entry point that reaches it, the consequence in business terms, the proposed fix and
-its size. ADO items carry their `ADO #<n>` link.
+Only items re-read in the code at <sha> (P6). Per item: **<id> <title>** (<risk class>,
+<feature>) - what is wrong, the `file:line`, the entry point that reaches it, the
+consequence in business terms, the proposed fix and its size. ADO items carry their `ADO #<n>` link.
 
 ## Tier 1 - before production
 The same shape, one paragraph each.

@@ -7,7 +7,9 @@
  *   node capture-variants.mjs --url http://localhost:3000/ --section use-cases \
  *     --tabs current,console,relay,switchboard --out ./illustrate-run
  *
- * Output: <out>/<section>-<tab>-<width>-<motion>.png, report.json, contact.html.
+ * Output: <out>/<section>-<tab>-<width>-<motion>.png, report.json, contact.html (a side-by-side row
+ * at the widest width first, each with a "cold read" line to fill in, then every capture per tab).
+ * The tab buttons are invisible in the captures: their one-line hints would tell a cold reader the idea.
  * Exit 0 = captured, 2 = instrument failure (no browser library, page unreachable,
  * section or tab not found; a failure mid-run still writes report.json with the rows
  * captured so far plus `error` and `at` {tab,width,motion}, and no contact sheet), 3 = a
@@ -18,9 +20,9 @@
  * is UNBALANCED the other way: SPARSE art (mostly empty; --max-empty), TINY-LABELS
  * (--min-label) or TEXT-THIN (too few words in the whole section; --min-section-words).
  *
- * No dependencies of its own: it resolves the browser automation library from the
- * consuming project (the current working directory), because that project already
- * pins it and has its browsers installed.
+ * No dependencies of its own: it resolves the browser automation library (playwright,
+ * @playwright/test or playwright-core) from the consuming project (the current working
+ * directory), because that project already pins it and has its browsers installed.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,12 +34,17 @@ if (args.error) { console.error(args.error); process.exit(2); }
 const limits = { ...TEXT_LIMITS, ...args.limits };
 const balance = { ...BALANCE_LIMITS, ...args.balance };
 
+// Three names for one library: a project that only has the test runner cannot resolve `playwright`
+// under a strict package layout, but the runner exports the same launcher.
 let chromium;
-try {
-  chromium = createRequire(path.join(process.cwd(), 'package.json'))('playwright').chromium;
-} catch {
-  console.error('capture-variants: no browser automation library resolvable from ' + process.cwd() +
-    ' - run from the consuming project root, where it is installed.');
+const fromProject = createRequire(path.join(process.cwd(), 'package.json'));
+for (const name of ['playwright', '@playwright/test', 'playwright-core']) {
+  try { chromium = fromProject(name).chromium; } catch { /* try the next name */ }
+  if (chromium) break;
+}
+if (!chromium) {
+  console.error('capture-variants: no browser automation library (playwright, @playwright/test, playwright-core) resolvable from ' + process.cwd() +
+    ' - run from a directory where one is installed.');
   process.exit(2);
 }
 
@@ -66,6 +73,8 @@ async function reach(page, sel) {
 }
 // Built once: the words are counted by capture-core's own countWords, shipped into the page.
 const textProbe = buildTextProbe();
+// Applied only while a screenshot is taken, so the buttons stay clickable between captures.
+const HIDE_TABS = '[data-illustrate-tab]{visibility:hidden!important}';
 const rows = [];
 let failed = false;
 // Where the run is, so a mid-run error can say where it stopped.
@@ -95,7 +104,7 @@ try {
         await root.scrollIntoViewIfNeeded();
         await page.waitForTimeout(args.settle);
         const file = captureName(args.section, tab, width, motion);
-        const buf = await root.screenshot({ path: path.join(args.out, file) });
+        const buf = await root.screenshot({ path: path.join(args.out, file), style: HIDE_TABS });
         const blank = blankScore((await pixels(buf)).data);
         const infinite = await page.evaluate((sel) => {
           const r = document.querySelector(sel);
@@ -144,11 +153,15 @@ const cell = (r) => r.hidden ? `<figure><figcaption>${r.tab} · ${r.width}px · 
   `${r.blank ? ' · <b>BLANK</b>' : ''}${r.textHeavy ? ` · <b>TEXT-HEAVY: ${r.textReasons.join('; ')}</b>` : ` · ${r.words} words in art, ${r.sectionWords} in section`}` +
   `${r.empty === null ? '' : ` · ${Math.round(r.empty * 100)}% empty`}${r.minLabelPx ? ` · labels ≥${r.minLabelPx}px` : ''}` +
   `${r.unbalanced ? ` · <b>${r.balanceReasons.join('; ')}</b>` : ''}${r.motion === 'reduce' && (r.infinite || r.smil) ? ` · <b>moving under reduce (${r.infinite}+${r.smil})</b>` : ''}</figcaption></figure>`;
+// The comparison a person opens: every tab once, same width, same motion setting, next to each other.
+const widest = Math.max(...args.widths);
+const side = args.tabs.map((t) => rows.find((r) => r.tab === t && r.width === widest && r.motion === 'no-preference')).filter(Boolean)
+  .map((r) => cell(r).replace('</figure>', `<p class="read" data-cold-read="${r.tab}"><b>Cold read:</b> not run</p></figure>`)).join('');
 const byTab = args.tabs.map((t) => `<section><h2>${t}</h2><div class="g">${rows.filter((r) => r.tab === t).map(cell).join('')}</div></section>`).join('');
 fs.writeFileSync(path.join(args.out, 'contact.html'), `<!doctype html><meta charset="utf-8"><title>${args.section} variants</title>
 <style>body{font:14px system-ui;margin:24px;background:#f4f5f7}h2{margin:24px 0 8px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
-figure{margin:0;background:#fff;padding:8px;border-radius:8px}img{width:100%;display:block}figcaption{font:12px ui-monospace,monospace;margin-top:6px;color:#444}b{color:#b00}</style>
-<h1>${args.section}</h1>${byTab}`);
+figure{margin:0;background:#fff;padding:8px;border-radius:8px}img{width:100%;display:block}figcaption{font:12px ui-monospace,monospace;margin-top:6px;color:#444}b{color:#b00}.read{font:14px system-ui;margin:8px 0 0}</style>
+<h1>${args.section}</h1><h2>side by side at ${widest}px</h2><div class="g">${side}</div>${byTab}`);
 
 for (const r of rows) if (r.hidden) console.log(`${r.tab.padEnd(14)} ${String(r.width).padEnd(5)} ${r.motion.padEnd(14)} hidden-by-layout`); else console.log(`${r.tab.padEnd(14)} ${String(r.width).padEnd(5)} ${r.motion.padEnd(14)} ${r.blank ? 'BLANK ' : 'ok    '} infinite=${r.infinite} smil=${r.smil} words=${r.words}${r.artScoped ? '' : '(section)'} run=${r.longestRun} text=${Math.round(r.textRatio * 100)}% section=${r.sectionWords} empty=${r.empty === null ? '-' : Math.round(r.empty * 100) + '%'} label=${r.minLabelPx ?? '-'}px${r.textHeavy ? ' TEXT-HEAVY' : ''}${r.unbalanced ? ' ' + r.balanceReasons.map((x) => x.split(':')[0]).join(' ') : ''}`);
 console.log(`contact sheet: ${path.join(args.out, 'contact.html')}`);

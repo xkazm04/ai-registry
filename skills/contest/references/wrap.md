@@ -23,8 +23,10 @@ so its parent's verdict covers it.
 | winner, plus a `-reveal` with no verdict | yes |
 | first round marked `--close "<reason>"` | yes: closed with no winner is a decision |
 
-An undecided family is left untouched; `wrap` exits 3 and names the open rounds. Never `--close`
-on the host's own judgement. Use it only when the owner said the contest is over, and quote them.
+An undecided family is left untouched; `wrap` exits 3 and names the open rounds. `wrap --close` ends the
+whole family; `verdict --id <round> --close` ends one round of it, such as a fusion built on the wrong
+baseline. Never `--close` on the host's own judgement. Use it only when the owner said it is over,
+and quote them.
 
 ## What stays, per member
 
@@ -94,5 +96,5 @@ the applied figure lands a few hundred KB higher.
 - each vault note `contests/<id>.md` that exists gains or replaces a `## Wrapped` section, with
   the bytes, the archive link, the kept sources and the lessons;
 - both routers link the kept source, else the screenshot, else the archive page;
-- the contest refuses `run`, `plan`, `collect`, `judge`, `reveal`, `refine` and `verdict`.
+- the contest refuses `run`, `plan`, `collect`, `judge`, `reveal`, `refine`, `fuse` and `verdict`.
   `status`, `router`, `aggregate` and `wrap` still work.

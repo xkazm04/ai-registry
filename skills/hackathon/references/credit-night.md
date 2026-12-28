@@ -59,11 +59,15 @@ four questions, and keep the owner's words verbatim:
    as a new module or by reshaping an existing one". This becomes the track.
 2. **Walls**: what must not break, the data and spend walls, the surfaces allowed.
 3. **The night's cap**: a dollar figure, or "until the key is spent". It becomes `--credit-usd`, or
-   is left out.
+   is left out. **When it is already past midnight, ask for the clock here too**: `--until 08:00` then
+   means a few hours or a whole day, and a run more than 16 h before its `--until` is refused.
+   `--cloud --hours 8` keeps the key funding with a fixed clock.
 4. **Seats**: the pre-round defaults to `claude:claude-opus-5-5@high,claude:claude-sonnet-5-5@high`.
    Builders are the proposing seat at `xhigh`.
 
-Then write `TRACK.md` (approved by the owner) and the dossier, exactly as in steps 1-2.
+Then write `TRACK.md` (approved by the owner) and the dossier, exactly as in steps 1-2. **Match the packs to the clock**: three builders
+once stopped at 15-20% of an 8.6 h night because what was left stood behind a wall. A long night
+needs deep packs whose mastery path has several hours of work inside the walls.
 
 ## The sequence
 

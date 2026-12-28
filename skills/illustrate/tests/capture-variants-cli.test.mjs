@@ -72,7 +72,7 @@ const root = {
   evaluate: async (fn) => evaluate(fn),
   screenshot: async (opts) => {
     shots++;
-    log({ kind: 'screenshot', n: shots });
+    log({ kind: 'screenshot', n: shots, style: opts && opts.style, path: opts && opts.path });
     if (throwAt && shots === throwAt) throw new Error('fake screenshot failure #' + shots);
     const buf = Buffer.from('fake-png');
     if (opts && opts.path) fs.writeFileSync(opts.path, buf);
@@ -101,12 +101,12 @@ module.exports = { chromium: { launch: async () => browser } };
 const DEFAULT_TEXT = ['one two three  four five six seven', 'eight   nine ten eleven', 'twelve thirteen fourteen fifteen'];
 
 /** Run capture-variants in a fresh temp project that carries the fake library. */
-function runCapture({ env = {}, extra = [] } = {}) {
+function runCapture({ env = {}, extra = [], libName = 'playwright' } = {}) {
   const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'capture-variants-'));
-  const lib = path.join(proj, 'node_modules', 'playwright');
+  const lib = path.join(proj, 'node_modules', ...libName.split('/'));
   fs.mkdirSync(lib, { recursive: true });
   fs.writeFileSync(path.join(proj, 'package.json'), '{"type":"commonjs"}');
-  fs.writeFileSync(path.join(lib, 'package.json'), '{"name":"playwright","main":"index.js"}');
+  fs.writeFileSync(path.join(lib, 'package.json'), JSON.stringify({ name: libName, main: 'index.js' }));
   fs.writeFileSync(path.join(lib, 'index.js'), FAKE_PLAYWRIGHT);
   const out = path.join(proj, 'out');
   const logFile = path.join(proj, 'evaluated.jsonl');
@@ -116,11 +116,11 @@ function runCapture({ env = {}, extra = [] } = {}) {
       env: { ...process.env, FAKE_PW_TEXT: JSON.stringify(DEFAULT_TEXT), FAKE_PW_LOG: logFile, ...env },
     });
   const read = (f) => (fs.existsSync(path.join(out, f)) ? fs.readFileSync(path.join(out, f), 'utf8') : null);
-  const evaluated = fs.existsSync(logFile)
-    ? fs.readFileSync(logFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((e) => e.kind === 'evaluate').map((e) => e.src)
-    : [];
+  const logged = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const evaluated = logged.filter((e) => e.kind === 'evaluate').map((e) => e.src);
+  const shots = logged.filter((e) => e.kind === 'screenshot' && e.path);
   const result = {
-    status: r.status, stdout: r.stdout, stderr: r.stderr, out, evaluated,
+    status: r.status, stdout: r.stdout, stderr: r.stderr, out, evaluated, shots,
     reportText: read('report.json'), contact: read('contact.html'),
     files: fs.existsSync(out) ? fs.readdirSync(out).sort() : [],
   };
@@ -206,4 +206,28 @@ test('a section hidden at only one width is a fact about the layout: the other w
 
 test('the product file holds no whitespace-split word counter of its own', () => {
   assert.equal(fs.readFileSync(SCRIPT, 'utf8').includes('split(/\\s+/)'), false);
+});
+
+test('the captures a cold reader sees carry no tab hints, and the hiding is scoped to the screenshot', () => {
+  const r = runCapture();
+  assert.equal(r.shots.length, 8);
+  for (const s of r.shots) assert.match(s.style, /\[data-illustrate-tab\]\{visibility:hidden/);
+});
+
+test('the contact sheet opens with one side-by-side row: every tab once at the widest width, each with a cold-read line to fill', () => {
+  const { contact } = runCapture();
+  const side = contact.slice(contact.indexOf('side by side'), contact.indexOf('<section>'));
+  assert.equal(side.split('<img').length - 1, 2);
+  assert.ok(side.includes('demo-current-1280-motion.png') && side.includes('demo-alpha-1280-motion.png'));
+  assert.deepEqual([...contact.matchAll(/data-cold-read="([^"]+)"/g)].map((m) => m[1]), ['current', 'alpha']);
+});
+
+test('a project that has only the test runner installed is enough', () => {
+  assert.equal(runCapture({ libName: '@playwright/test' }).status, 0);
+});
+
+test('no browser library at all is exit 2 and names what was looked for', () => {
+  const r = runCapture({ libName: 'something-else' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /@playwright\/test/);
 });

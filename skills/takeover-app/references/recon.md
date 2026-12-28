@@ -44,15 +44,26 @@ git ls-files | grep -E '\.(ts|tsx|js|jsx|mjs|cs|py|java|kt|go|vue|svelte|sql)$' 
 
 ## 2. Entry points, routes and API handlers
 
-| Stack | Where routes live | Command |
-| --- | --- | --- |
-| Next.js app router | `app/**/page.tsx`, `app/**/route.ts` | `git ls-files \| grep -E '(^\|/)app/.*/(page\|route)\.(t\|j)sx?$'` |
-| Next.js pages router | `pages/**`, `pages/api/**` | `git ls-files \| grep -E '(^\|/)pages/'` |
-| Express / Fastify / Hono / Nest | `app.get(`, `router.post(`, `@Get(` | `git grep -nE "\.(get\|post\|put\|patch\|delete)\(\s*['\"]/\|@(Get\|Post\|Put\|Patch\|Delete)\("` |
-| ASP.NET Core | controllers, minimal APIs | `git grep -nE '\[(Http(Get\|Post\|Put\|Patch\|Delete)\|Route)\b\|Map(Get\|Post\|Put\|Patch\|Delete)\('` |
-| FastAPI / Flask / Django | decorators, `urls.py` | `git grep -nE '@(app\|router)\.(get\|post\|put\|patch\|delete)\(\|@app\.route\(\|path\(\|re_path\('` |
-| Spring | annotations | `git grep -nE '@(Get\|Post\|Put\|Patch\|Delete\|Request)Mapping'` |
-| Background work | cron, queues, webhooks | `git grep -nE 'cron\|schedule\|BackgroundService\|IHostedService\|celery\|bull\|queue\|webhook'` |
+Run the lines for the stack section 1 found.
+
+```
+# Next.js app router: pages and route handlers
+git ls-files | grep -E '(^|/)app/(.*/)?(page|route)\.(t|j)sx?$'
+# Next.js pages router
+git ls-files | grep -E '(^|/)pages/'
+# Express, Fastify, Hono, Nest
+git grep -nE "\.(get|post|put|patch|delete)\(\s*['\"]/|@(Get|Post|Put|Patch|Delete)\("
+# ASP.NET Core: controllers and minimal APIs
+git grep -nE '\[(Http(Get|Post|Put|Patch|Delete)|Route)\b|Map(Get|Post|Put|Patch|Delete)\('
+# FastAPI, Flask, Django
+git grep -nE '@(app|router)\.(get|post|put|patch|delete)\(|@app\.route\(|path\(|re_path\('
+# Spring
+git grep -nE '@(Get|Post|Put|Patch|Delete|Request)Mapping'
+# Next.js server actions: writes that have no route of their own
+git grep -nE "^\s*['\"]use server['\"]"
+# Background work: cron, queues, webhooks (files only; open each one)
+git grep -lE '[cC]ron|BackgroundService|IHostedService|celery|[bB]ull(mq|MQ)?\b|[wW]ebhook' -- ':!*.md' ':!*lock*' ':!*test*'
+```
 
 For each route record: method, path, handler `file:line`, and whether it checks a session
 or role before it reads or writes (`auth`, `getServerSession`, `[Authorize]`,

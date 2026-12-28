@@ -58,6 +58,11 @@ test('gaps: unmeasured until a done run covers a feature, unmeasurable after, st
   writeFileSync(file, JSON.stringify({ ...structure, provenance: { context_map_generated_at: '2999-01-01T00:00:00.000000000+00:00' } }));
   assert.equal(gaps(db, { lens: LENS, structure: file }).totals.stale, 3);
   assert.throws(() => gaps(db, { lens: 'nope', structure: file }), /not in/);
+  // (1.18) "the lens does not apply here" is an answer: never listed as a gap, so cover --retry stops re-queuing it
+  writeFileSync(file, JSON.stringify({ ...structure, facets: { c: { [LENS]: { applicable: false, reason: 'no UI' } } } }));
+  g = gaps(db, { lens: LENS, structure: file });
+  assert.deepEqual(g.features, [{ feature: 'b', unmeasurable: ['conf'] }]);
+  assert.deepEqual([g.totals.cells, g.totals.not_applicable], [4, 1]);
 });
 
 test('decide: a caller decision is recorded with who, only on proposed items; status moves are compare-and-set', () => {

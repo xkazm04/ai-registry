@@ -1,8 +1,8 @@
 # Doctrine seed - the rules a kit campaign earned
 
-Every builder brief carries this file's rules verbatim, plus the project's own doctrine and the
-owner's quotes from `gates.md`. Each rule names the gate that earned it in the forging campaign, so a
-reader can tell a measured lesson from a preference.
+**Builder rules: 1-11, 15 and 16.** Every builder brief carries them verbatim, plus the project's own
+doctrine and the owner's quotes from `gates.md`. Rules 12-14 and 17 are the Director's, for the setup
+track. Each rule names the gate that earned it, so a reader can tell a measured lesson from a preference.
 
 ## Identity and taste
 

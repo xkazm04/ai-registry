@@ -1,5 +1,6 @@
 // Pure half of tiger: the hunt table, seat prompts, proposal parsing, the anonymised pool
 // and anchor checks. Nothing here spawns a process, so tests/ import it with `node --test`.
+import { createHash } from 'node:crypto';
 
 const SKIP = /(^|\/)(node_modules|dist|build|out|target|vendor|coverage|\.next|\.turbo|\.venv|__pycache__|\.git|\.ai|tiger|\.claude|\.agents|\.github)(\/|$)/;
 const NOISE = /(\.lock|lock\.json|lock\.yaml|\.min\.[a-z]+|\.map|\.snap|\.svg|\.png|\.jpe?g|\.gif|\.webp|\.ico|\.woff2?|\.ttf|\.pdf|\.mp[34]|\.wav|\.glb|\.gltf|\.bin|\.onnx|\.csv|\.jsonl)$/i;
@@ -77,6 +78,8 @@ export function huntAreas(files, touches, { minFiles = 6, maxShare = 0.25, depth
  * Two shapes are read: a flat `contexts[]` whose entries carry `group`, and a nested
  * `groups[].contexts[]` whose group is the parent's `name` (measured 2026-10-15 on firetv: the
  * nested map printed an empty groups table, and the hunt fell back to directory areas).
+ * Paths are read from `file_paths` or `filePaths`; a map using the second spelling printed a
+ * groups table of zeros.
  */
 export function contextsOf(contextMap) {
   const flat = (contextMap?.contexts ?? []).map((c) => ({ ...c }));
@@ -92,7 +95,7 @@ export function huntGroups(contextMap, touches, bytesOf = () => 0, { top = 12 } 
     const g = c.group ?? '(ungrouped)';
     const row = groups.get(g) ?? { group: g, contexts: [], files: new Set(), use_cases: new Set(), major: new Set() };
     row.contexts.push(c.name);
-    for (const f of c.file_paths ?? []) row.files.add(String(f).replace(/\\/g, '/'));
+    for (const f of c.file_paths ?? c.filePaths ?? []) row.files.add(String(f).replace(/\\/g, '/'));
     groups.set(g, row);
   }
   const ctxGroup = new Map(contexts.map((c) => [c.name, c.group ?? '(ungrouped)']));
@@ -179,6 +182,7 @@ export function parseSeatOutput(text) {
       parents: (Array.isArray(p.parents) ? p.parents : []).map(String),
     };
     if (!out.title) problems.push(`proposal ${i + 1}: no title`);
+    if (!out.outcome || !out.mechanism) problems.push(`proposal ${i + 1}: no ${[!out.outcome && 'outcome', !out.mechanism && 'mechanism'].filter(Boolean).join(' or ')}`);
     if (!out.verify) problems.push(`proposal ${i + 1}: no verify check`);
     if (!out.anchors.length) problems.push(`proposal ${i + 1}: no anchors`);
     if (!KINDS.includes(p.kind)) problems.push(`proposal ${i + 1}: kind "${p.kind}" is not ${KINDS.join('|')}`);
@@ -216,23 +220,59 @@ export function checkAnchors(anchors, lineCount) {
 }
 
 /**
- * Seat results -> the pool. ids are global and stable in submission order (P01..), seats are
- * hidden behind letters the caller never needs; `seat` stays in pool.json for the ledger only.
+ * Seat results -> the pool. ids are global and stable (P01..), seats are hidden behind letters
+ * the caller never needs; `seat` stays in pool.json for `agree` and the ledger only.
  * prior: an existing pool (round 2 appends fusions after round-1 ids).
+ * salt: a string that mixes the round's proposals across seats before ids are given. Without it
+ * ids run seat by seat in alphabetical order, so P01-P05 names its seat to anyone who knows the
+ * roster. The order depends only on the salt and the round's content, so a rebuild is identical.
  */
-export function buildPool(seatResults, prior = null) {
+export function buildPool(seatResults, prior = null, { salt = null } = {}) {
   const pool = prior ? structuredClone(prior) : { proposals: [], ratings: [], seats: {} };
   let n = pool.proposals.length;
   const letters = 'ABCDEFGHIJKLMNOP';
+  const incoming = [];
   for (const r of seatResults) {
     if (!pool.seats[r.seat]) pool.seats[r.seat] = { letter: letters[Object.keys(pool.seats).length], spec: r.spec };
-    for (const p of r.proposals) {
-      n += 1;
-      pool.proposals.push({ id: `P${String(n).padStart(2, '0')}`, seat: r.seat, round: r.round, ...p });
-    }
+    r.proposals.forEach((p, i) => incoming.push({ seat: r.seat, round: r.round, ...p, key: salt == null ? '' : createHash('sha256').update(`${salt}|${r.seat}|${i}|${p.title}`).digest('hex') }));
     for (const x of r.ratings) pool.ratings.push({ ...x, by: r.seat });
   }
+  if (salt != null) incoming.sort((a, b) => (a.key < b.key ? -1 : 1));
+  for (const { key, ...p } of incoming) {
+    n += 1;
+    pool.proposals.push({ id: `P${String(n).padStart(2, '0')}`, ...p });
+  }
   return pool;
+}
+
+const LABS = { claude: 'Anthropic', codex: 'OpenAI', grok: 'xAI', agy: 'Google', muse: 'Meta' };
+const labOf = (spec) => { const e = String(spec ?? '').split(':')[0]; return LABS[e] ?? e; };
+
+/**
+ * Cross-seat agreement per scope item, as counts: how many seats and labs stand behind it. No
+ * seat is named, so the caller can read it before the verdict is final. Only round-1 members
+ * count - a round-2 seat has read the pool, so its fusion is a second opinion, not agreement.
+ * items: verdict.json's `{ C1: [lead, ...members] }`.
+ */
+export function agreement(pool, items = {}) {
+  const byId = new Map(pool.proposals.map((p) => [p.id, p]));
+  const lab = (seat) => labOf(pool.seats[seat]?.spec);
+  const leadLabs = new Set();
+  const rows = Object.entries(items).map(([item, ids]) => {
+    const members = ids.map((id) => byId.get(id)).filter(Boolean);
+    const first = members.filter((p) => p.round === 1);
+    if (members[0] && members[0].id === ids[0]) leadLabs.add(lab(members[0].seat));
+    return {
+      item, seats: new Set(first.map((p) => p.seat)).size, labs: new Set(first.map((p) => lab(p.seat))).size,
+      later: members.length - first.length, unknown: ids.filter((id) => !byId.has(id)),
+    };
+  });
+  const answered = [...new Set(pool.proposals.map((p) => p.seat))];
+  const used = new Set(Object.values(items).flat());
+  return {
+    rows, seats: answered.length, labs: new Set(answered.map(lab)).size, lead_labs: leadLabs.size,
+    unplaced: pool.proposals.map((p) => p.id).filter((id) => !used.has(id)),
+  };
 }
 
 /** Ratings from other seats only (a seat scoring its own idea is not a signal). */
@@ -251,7 +291,7 @@ export function peerScores(pool) {
 /** The caller's reading copy: no seat names, no letters, peer scores and anchor results inline. */
 export function poolMarkdown(pool, { title = 'Tiger pool' } = {}) {
   const peers = peerScores(pool);
-  const lines = [`# ${title}`, '', `${pool.proposals.length} proposals from ${Object.keys(pool.seats).length} seats. Seats are hidden; judge the idea, not the vendor.`, ''];
+  const lines = [`# ${title}`, '', `${pool.proposals.length} proposals from ${new Set(pool.proposals.map((p) => p.seat)).size} seats. Seats are hidden; judge the idea, not the vendor.`, ''];
   for (const p of pool.proposals) {
     const peer = peers[p.id] ? ` - peers ${peers[p.id].mean}/10 (n=${peers[p.id].n})` : '';
     const anc = p.anchor_check ? ` - anchors ${p.anchor_check.ok}/${p.anchor_check.total}` : '';

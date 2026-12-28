@@ -116,7 +116,7 @@ export function parseOverlay(md) {
   return out;
 }
 
-// coverage.md rows. Format (SKILL.md Phase 9f):
+// coverage.md rows. Format (references/vault.md, "Coverage row"):
 //   ### <area-slug>  (optional trailing note)
 //   - Last visited: YYYY-MM-DD
 //   - Contexts: <exact map name> | <exact map name>
@@ -299,7 +299,7 @@ export function why(r) {
   return [ex, sw, ls, cov, ns.length ? `no surface: ${ns.join(',')}` : null, r.alsoOpen.length ? `also open: ${r.alsoOpen.join(',')}` : null].filter(Boolean).join('; ') + (swLenses.length ? ` [${swLenses.length} sweep key(s)]` : '');
 }
 
-// The one line Phase 2b quotes verbatim: the pair, and why, citing both ledgers.
+// The one line Phase 2 quotes verbatim: the pair, and why, citing both ledgers.
 export function pickLine(r) {
   return `pick: ${r.context} / ${r.lens} - ${why(r)}`;
 }

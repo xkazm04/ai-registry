@@ -73,3 +73,13 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - 1.5.2, set before any 1.5.2 result: the golden bar reads the pooled score of three fresh runs (`golden-score --census a,b,c`), and the gate refuses fewer. Pooled 1.5.1 baseline: 84.1% accuracy, 65 of 74 accusations right (87.8%); still fails. The rejudge and settle briefs now say a hand-run script owns a rule only when it already attempts it, aimed at the seed script; the campaign loop, which retries badly, should stay accused. The DataCharts demo map row now accepts `reinvents` or `not-governed` (its connections are hidden from screen readers in a fixed demo); this counts only from the 1.5.2 runs on.
 - 1.5.2, three fresh golden runs: accuracy 86.9%, 86.2%, 87.7%; accusations 26 of 28, 23 of 25, 25 of 28. Pooled: 86.9% and 74 of 81 (91.4%), the first pooled pass of both golden bars. Against the truths as they stood before 1.5.2 it is 86.4% and 72 of 81 (88.9%): the DataCharts row, widened before these runs, decides the inbound bar, so the margin is two accusations.
 - The hand-run-script sentence did exactly its job: the seed script went from accused in 3 of 3 runs to not-governed in 3 of 3, and the campaign loop, which retries badly, stayed accused in 3 of 3. The steady wrong accusations moved instead of vanishing: the live cockpit and the local transport, accused 2 of 3 and 1 of 3 under 1.5.1, are now 3 of 3.
+
+## 1.5.2 - 2026-12-28 - ai-registry
+- Text review for 1.6.0. No Codex run was made. Every recorded run so far is a census or a golden-set run: `stabilize` and `optimize` have never had a field run, so Phases 3 to 6 are still unproven.
+- Census mode moved to `references/census.md`. A stabilize run no longer loads it, and a census reads it in full.
+- `codex-run.mjs` reports only files that were clean before the run, so a second builder in a worktree that still holds a rejected diff can read as `no-diff`. One builder per worktree at a time, on a clean tree, and a rebuild starts from a restored tree.
+- The 1.0.0 lesson about re-running a builder's "could not test" items had never reached the method. It is now in Phase 6.
+- The gate also fails at more than 30% wrong on `unverified`, which the text did not say. `sample --exclude` existed and was not mentioned.
+- The census read step needs a git checkout (`git ls-files`), and the judges need a copy no cleanup will remove. Step 1 now asks for both.
+- A pre-push hook can be absent in a fresh worktree. A push that prints no hook output is not a passed gate.
+- The build brief had no field for the project's gate, although the failure table relied on one. Added as `Keep green`.

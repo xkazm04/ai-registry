@@ -1,9 +1,8 @@
 # Lens onboarding - `/lens-scan onboard`
 
-Read from `SKILL.md` "Onboard". This is the one onboarding contract: the blueprint's lens chat
-(bp `POST /api/lens-draft`) runs `/lens-scan onboard --draft-only` and follows this page instead
-of carrying its own copy (it lived in bp `src/lib/scan/lens-draft.ts` until 1.3.0). The draft is
-checked by `structure.mjs`'s `checkManifest`, the twin of bp's `checkLensManifest`.
+Read before anything else in `/lens-scan onboard`: it drafts a lens and adds it to the map.
+`<skill>` is the skill's directory. A blueprint's lens chat runs `--draft-only` on this same page.
+The draft is checked by `structure.mjs`'s `checkManifest`.
 
 ```
 /lens-scan onboard "<description>" [--id com.x.y] [--temporary] [--draft-only] [--first-scan]
@@ -11,8 +10,7 @@ checked by `structure.mjs`'s `checkManifest`, the twin of bp's `checkLensManifes
 
 ## 1. Read the map
 
-Read `.ai/lens-scan/app-structure.json` (the Kettle sample in the bp repo:
-`src/data/kettle.app-structure.json`) for:
+Read `.ai/lens-scan/app-structure.json` for:
 
 - the features (`features[].slug`, `name`, `capability`), to know what the lens will judge;
 - the lenses (`lenses[]`): their ids (an id is never reused), and the **looks taken** - the
@@ -88,7 +86,7 @@ in a reply wins.
 **Otherwise** (interactive or headless onboarding that keeps the lens):
 
 1. Write the manifest to a temporary file and add it:
-   `node ${CLAUDE_SKILL_DIR}/scripts/structure.mjs lens-add --manifest <file>`.
+   `node <skill>/scripts/structure.mjs lens-add --manifest <file>`.
    It checks the manifest (the rules above, the id's form for its mode, the look) and appends
    `{id, version, source: 'project', enabled: true, created_at, manifest}` (`temporary: true`
    for a `tmp.` id) to `lenses[]` atomically. A refusal prints why: fix the draft and add

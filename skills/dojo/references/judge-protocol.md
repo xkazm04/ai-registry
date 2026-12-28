@@ -6,7 +6,7 @@ Two doctrine lines govern everything below:
 > **The disagreement between score and eye is the finding worth keeping.**
 
 A machine judge exists to ORDER the human's attention, not to replace it. The
-human's pick in Foundry -> Dojo is the only verdict; everything a judge emits is
+human's pick in the app is the only verdict; everything a judge emits is
 evidence about which pairs deserve eyes first and whether the challenger is even
 worth parking.
 
@@ -24,6 +24,13 @@ worth parking.
   a scale invites averaging, and averaging is where the interesting
   disagreements go to die. A judge that cannot name a reason picks `tie`.
 
+- **The blind is weak when the claim names the visible difference** (an emblem against a
+  document). Say so beside the result instead of implying a strong blind.
+- **Give the judge each pair's authored intent**, for example "this shot is meant to be still". A
+  general standard punishes a deliberate choice.
+- **A second judge that did not answer is absent.** Leave its fields out; never fill in `tie`. If
+  the person has banned a judge for a medium, the other judge's pick rate stands alone.
+
 Per-pair fields (see `cycle-contract.md` for the full shapes): `judge_pick` +
 `reason` from the chokepoint judge; `gemini_pick` + `gemini_reason` from the
 joint judge while both run.
@@ -32,7 +39,7 @@ joint judge while both run.
 
 1. **Chokepoint judge** — per-image readback through the consuming repo's
    recognize router (what is actually in each image, in words), then a reasoned
-   pairwise pick through its reason router or a dispatched Fable subagent that
+   pairwise pick through its reason router or a fresh subagent that
    sees the two readbacks plus the claim. Strength: the reasoning is legible and
    the routers are the repo's own instrumented chokepoints.
 2. **Gemini joint judge** — both images plus the improvement's claim in ONE
@@ -68,7 +75,7 @@ doctrine lines forbid.
 
 **The cycle count is not the sample; the pairs are.** Three cycles is a guard
 against a single lucky cycle, and it is not a guard against noise, because a
-cycle carries only 3-6 pairs and the judges agree on most of them — so the
+cycle carries only a few pairs and the judges agree on most of them — so the
 decision actually rests on the handful of pairs where they *disagreed*. Measured
 on this loop's own first four gated cycles (15 pairs; mean agreement 0.625, which
 implies two judges each 75% accurate), the "3 of 4 cycles" rule alone pins a

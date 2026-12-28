@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""lens-scan harness - the generic browser capture behind the overlay's `## Harness` section (SKILL.md "Harness").
+"""lens-scan harness - the generic browser capture behind the overlay's `## Harness` section (references/harness.md).
 
     python -I harness.py --root <product root> --run <run id> [--overlay .claude/lens-scan/config.md]
                          [--features a,b] [--lens design] [--port n] [--dry]

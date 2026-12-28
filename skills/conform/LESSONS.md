@@ -373,3 +373,30 @@ per-project entries above stand; this is what only shows up across them.
   the body had no `## Invocation` block, so a planner could not tell whether bare `/conform` was
   safe to dispatch. It cost Curator's plan every conform item at dispatch. Fixed in 1.8.3 by
   writing down only the forms step 1 already describes, and saying there is no whole-repo form.
+
+## 1.8.4 - 2026-12-28 - ai-registry
+
+Text review of this file and 246 logged runs. No field run of 1.9.0 yet.
+
+- **63 of the 246 runs found nothing to do, and learned it by hand.** The repeated case is a named
+  subject whose pairs were already judged. Whether the rules or the code moved since a verdict is a
+  git question, so `scripts/triage.mjs` now answers it and step 1 starts there.
+- **What it settles is smaller than hoped.** On one map of 2,094 pairs it found 94 settled, 192 where
+  only neighbouring files moved, 6 that needed a new stamp, and 1,291 judged pairs that need a reader.
+  Its worth is the early stop, the pick order and the printed diffs, not mass re-stamping.
+- **The map's `stale` flag is the wrong input.** It dates from the last build, and it also fires when
+  only an application was added. The script compares the golden path and the techniques instead.
+- **The evidence floor made `conformant` nearly unreachable on wide subjects.** A technique whose
+  precondition fails here now counts as decided. An unread technique that fits still blocks.
+- **The run-result file had no reader and its description was incomplete**, which cost runs two or
+  three attempts each. It is now written only on request, from a template a test validates.
+- **Watch next:** whether runs trust `NO WORK` and stop, and whether `context-moved` hides a deviation
+  that a neighbouring file has fixed.
+
+## 1.9.0 - 2026-12-28 - pof
+
+Blind comparison on one database and API area, same commit: `architect`, `conform` with its deviations repaired, and the plain
+sentence "improve the architecture of the database and API foundation". Two judges who did not know the makers. This skill: 8 and 9 points, $7.81, ranked third by both.
+
+- **It found the best single change of the group**: one line that flushes every commit to disk, straight from a technique. The other two runs had listed it as not built.
+- **Its largest repair broke reads.** A damaged database became read-only, but reading a plan also sweeps expired clicks, so that plan stopped opening; with no good copy to restore there was no way out. Changed: step 4 asks for everything that relied on what a repair refuses.

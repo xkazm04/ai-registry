@@ -99,3 +99,15 @@ concept index the artifacts do not yet carry.
 - **The anchor rule would have dropped accuracy.** Only 4 of 40 accuracy rows named a rule artifact. The rest cited the English span and the call site, which is the right anchor for a meaning error, but the anchor list did not name it. It does now.
 - **Critical was already a release rule.** All 4 critical rows were uncategorized. 3 were source or code defects that reached the source-defect register. Pass C gates on them, and nothing in the skill sums severities. 1.7.0 says so explicitly, so a later scoring step cannot turn critical into a weight.
 - Still open: 87 of 139 style rows cite no anchor. A typed category with no anchor is still taste, just better filed. Return when a review run under 1.7.0 can be recounted.
+
+## 1.7.0 - 2026-12-28 - ai-registry
+
+Text review against this file and the localization records of three consumers. No field run behind it; the new steps are unmeasured.
+
+- **A consumer kept eight method lessons that never came upstream.** systedo-case wrote them in its own `docs/i18n/lessons-i18n.md` after a full-catalog sweep. Four were missing here: fix typography by script before any model pass (4,741 strings, no model); take argument names from the parser, because a `{word}` regex rejects correct plural expansions; put one adversarial reviewer per locale on the merged patch (178 of 1,297 changes held back); and a clean audit of strings that still read translated means a missing rule, not a missing pass.
+- **There was no coverage memory.** Consumers logged coverage in ad hoc sections, one of them in a separate `progress.md`. `review-<locale>.md` now opens with a coverage table and `review` picks from it.
+- **House decisions had no route to the user.** kp holds 533 queue rows addressed to a native speaker; systedo-case put its parked terms in one table with counts and had them ruled in one day. That table is now part of the method.
+- **Merge gate:** compares `select` case names (translated ones fall through to `other` in silence) and refuses locked and preserved keys.
+- **"The mode CI runs" was wrong for `check`.** It is a model run. CI gets the deterministic gates of the contract.
+- Contract discovery and bootstrapping moved to `references/setup.md`, engines and fan-out to `references/delegation.md`. The own body went from about 7,300 to 3,800 tokens. The overlay section names `docs/i18n/`, which is what the skill always read.
+- Not taken: the concept-first redesign proposed under 1.0. No run has tested it.

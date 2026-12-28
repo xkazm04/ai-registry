@@ -39,7 +39,7 @@ Pick 1 or 2 (Enter = 1).
 **Test the worktree before committing to it.** A fresh worktree has no installed dependencies, so the gates that make a high-rigor rollout *high-rigor* may not run there at all. Decide with evidence, not by default:
 
 1. Create it, then run ONE cheap gate (the typecheck) inside it.
-2. If it fails for want of dependencies, try the cheap share first — a junction/symlink of `node_modules` from the main checkout. This is usually enough for `tsc`, the linter and the unit runner.
+2. If it fails for want of dependencies, try the cheap share first — a junction/symlink of `node_modules` from the main checkout. This is usually enough for `tsc`, the linter and the unit runner. **In a workspace repo, do not link the folder whole**: the workspace's own packages would resolve to the main checkout, and the gates would pass on code you are not editing. Link the third-party entries one by one and point the workspace's own scope at the worktree. Prove it: break one workspace file in the worktree and see the gate fail.
 3. **Re-test EVERY gate class you will rely on, not just a cheap one and a slow one.** The link that satisfies one runner routinely fails another, and which one breaks is not predictable from cost: a shared `node_modules` can satisfy the type gate and still break the bundler (Turbopack: *"Symlink [project]/node_modules is invalid, it points out of the filesystem root"*) — or satisfy the type gate and break the TEST runner instead (observed separately: 106 failures across 21 files, all route-handler imports resolving to `undefined`, with the local env ruled out as the cause). Run one of each class — typecheck, lint, unit, build — before trusting the worktree. Discovering this at Phase 7e means the final gate never ran.
 4. If a gate cannot run in the worktree, say which one, and choose deliberately: run that gate from the main checkout after merge, or work on the main checkout from the start. **Never report a gate as passing that you could not run** — and never read an exit code through a pipe (`… | tail`), which reports the exit status of `tail` and will happily show `0` for a build that died.
 
@@ -50,7 +50,11 @@ If option 1:
 git worktree add {worktree_root}/architect-{slug} -b worktree-architect-{slug}
 cd {worktree_root}/architect-{slug}
 ```
-Work and commit inside the worktree; vault writes and ledger edits still target the main checkout/vault paths. After the branch is merged into `{base_branch}` and confirmed in `git log {base_branch}`, clean up (Phase 12 ritual): `git worktree remove {worktree_root}/architect-{slug}` then `git branch -D worktree-architect-{slug}`.
+Work and commit inside the worktree; vault writes and ledger edits still target the main checkout/vault paths. After the branch is merged into `{base_branch}` and confirmed in `git log {base_branch}`, clean up in this order:
+
+1. **Remove any dependency link first**, as a link: `rmdir` on a Windows junction, `rm` without `-r` on a symlink. A recursive delete, and `git worktree remove` on Windows, can follow the link and empty the main checkout's `node_modules`. If the link turned into a real folder during the run, it goes with the worktree.
+2. `git worktree remove {worktree_root}/architect-{slug}`, then `git branch -D worktree-architect-{slug}`.
+3. Check that the main checkout's dependencies are still there.
 
 Option 2 is legitimate only for genuinely single-file changes. If the user insists on the main checkout for a multi-file rollout, warn once (citing the repo law's isolation rule if it has one), then honor it — the ADR is what gives the change its identity either way.
 
@@ -135,6 +139,8 @@ In a fresh worktree (7a option 1) the tree starts clean — skip straight to ste
 
 4. **If the decision turns on an enforcement, measure what already violates it — BEFORE wiring it.** Any change shaped "switch on a check" (a schema validator, a database constraint, a lint rule at `error`, a stricter parser, a required field) has a second baseline that the gate commands above do not capture: **how much existing data or code fails the new rule.** That number decides whether the change is additive or an outage, and it is not inferable — measure it with a throwaway read-only script against production-shaped data, and record the count in the ADR beside the gate numbers.
 
+   **Measure with the check itself, not with a search that approximates it, and read its hits, not only its count.** For a lint rule, run the linter with the rule tightened. A false positive found here is free; found after the merge, it costs the gate its credibility. Let what you read shape the check: a difference that does not matter (column order, a match inside a comment) must not turn it red.
+
    Two traps this catches, both observed:
    - **Fixtures are not evidence about live data.** A seeded corpus validating 100% is a false all-clear; it is precisely the data that never drifted. One run's seeds passed 66/66 while the live table failed 50 of 121 — enforcing as planned would have silently dropped 41% of a user-facing list.
    - **Live data is not evidence about the full range of legal shapes.** A live corpus passing 100% still says nothing about shapes the application deliberately tolerates but rarely stores — legacy records, partial payloads, fixtures the code is written to accept. Check what the *consumers and their tests* treat as valid, not only what the producer currently emits. The same run's live data passed 121/121 and enforcement still broke a test asserting that a deliberately thin payload stays readable.
@@ -156,13 +162,15 @@ If the working tree contains a path that conflicts with your edits and the user 
 For each step in the ADR's Rollout section:
 
 1. Apply the changes for that step.
-2. Run the validation listed for that step.
+2. Run the validation listed for that step. Between steps, a slow linter may run on the touched paths only; the full lint is owed at 7e.
 3. **Compare to baseline** — TS errors must not increase, lint warnings must not exceed baseline + small rounding (5 max), tests must pass at the baseline rate. Note: if the baseline already had non-zero errors/warnings from in-flight other-author work, those propagate forward — that's fine; the metric is *delta*, not absolute.
 4. If validation regresses → fix inline. Do NOT stack failing commits. Do NOT use `--no-verify` or `--amend`.
 5. Stage **only the paths this step touched** — `git add path/one path/two`. Never `git add -A`, `git add .`, or `git add -u` — those would sweep up in-flight work from other CLIs or the user's editor. If you can't enumerate the paths, you don't know what you changed; stop and re-inspect with `git status --short` and `git diff --name-only`.
 6. **Verify the staged index before committing:** compare `git diff --cached --name-only` against the list of paths you just `git add`-ed — names, not the summary line's count (a `git rm` pre-stages a deletion that a glance at `--stat | tail -1` reads as fine). Any extra name is foreign or pre-staged — `git restore --staged <path>` each unrelated file first. Never trust the index; even worktrees can carry foreign pre-staged content. **Then check line endings** (on Windows always): compare `git diff --cached --stat` with `git diff --cached --ignore-cr-at-eol --stat`; a file whose changed-line count is far above its content change was rewritten whole by an editor's line-ending conversion. Restore the file's original endings (`git ls-files --eol <path>` shows them) before committing — a whole-file rewrite hands every concurrent session a conflict on lines it never touched.
 7. **Commit in the repo's own convention.** Read the `commit-msg` hook, the contributing guide or `git log --oneline -20` first and use the type/scope shape it accepts; `architect: <step title>` only where the repo has no convention. Attribution goes in the body: an `Architect-decision: [[<ADR>]]` trailer plus any Co-Authored-By footer. A hook that rejects the message is repo law — read the hook and comply; **never `--no-verify`**, which is itself the violation.
 8. Record the commit SHA in the ADR's Rollout section as you go.
+
+**A long mechanical step can go to parallel builders in the one worktree**, when their folders do not overlap. Tell each one: its folder, no git, any name the others depend on, check in place, report the files touched and every premise that turned out wrong. You then run the gate and commit one step at a time. The ADR still owns the order.
 
 ### 7e. Final regression sweep
 

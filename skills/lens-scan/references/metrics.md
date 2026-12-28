@@ -1,12 +1,12 @@
-# Metric catalog v1.1 - what /lens-scan (and /adopt-bp's baseline) measures
+# Metric catalog - what /lens-scan (and /adopt-bp's baseline) measures
 
-Read from `SKILL.md` phase 2. Each metric is a **lens field key**: the store writes it
+Read before phase 2 measures anything, the sections of the lenses in scope. Each metric is a **lens field key**: the store writes it
 as `measurements.metric`, phase 1 writes its latest value into
 `facets[feature][lens].values[key]`, and a v3.1 lens manifest declares it as a field
 with `metric: { better, method, target?, warn_at? }`. Measure only keys listed here; a
 new metric is a catalog change (and a skill version bump), not a run-time invention.
 
-**Lenses with a scan block** (1.2; steps 1.3) are the exception to "measure only keys listed
+**Lenses with a scan block** are the exception to "measure only keys listed
 here": their keys are their own manifest's numeric metric fields, measured by `judgement`
 against `scan.instructions`, or by the composed steps of a steps scan (`static` for a
 script's rows) ([lens-manifest-scan.md](lens-manifest-scan.md)). The rules below apply to
@@ -50,7 +50,7 @@ them unchanged, plus one: a feature the lens does not touch gets no row and a fa
 | `findingsMedium` | findings | down | judgement | Weakens a control without a known exploit path (missing rate limit, verbose errors). |
 | `findingsLow` | findings | down | judgement | Hygiene: defence in depth, hardening the code would read better with. |
 | `secretHits` | hits | down | static | `footprint.mjs --lens security`: `SECRET_PATTERNS` (key prefixes, private-key headers, long literal credentials) over the feature's non-test files. A hit a human has confirmed as a fixture is still counted until it is moved out of source. |
-| `unsafeSinks` | sinks | down | static | `footprint.mjs --lens security`: `SINK_PATTERNS` (dynamic code evaluation, raw HTML injection, document.write, interpolated exec, `shell: true`) over the feature's non-test js/ts files. A judgement pass may remove a false positive with `file:line` and a reason. |
+| `unsafeSinks` | sinks | down | static | `footprint.mjs --lens security`: `SINK_PATTERNS` (dynamic code evaluation, raw HTML injection, document.write, interpolated exec, `shell: true`) over the feature's non-test js/ts files. The pattern also matches inside comments. The count stands as counted; a judgement pass names a false positive with `file:line` and a reason in a `note` activity and files nothing for it. |
 | `standardsPct` | % | up | judgement | See [standardsPct](#standardspct). |
 
 Severity follows the house profile when it defines one (`house.md`, profile
@@ -60,9 +60,9 @@ Severity follows the house profile when it defines one (`house.md`, profile
 
 | Key | Unit | Better | Method | How it is measured |
 | --- | --- | --- | --- | --- |
-| `axeViolations` | violations | down | harness | Accessibility-engine violations on the feature's screens, summed over the overlay's sizes and themes. |
+| `axeViolations` | violations | down | harness | Accessibility-engine violations on the feature's screens, summed over the overlay's sizes and themes. `harness.py` ships no such engine: unmeasured unless the overlay names a command that counts them. |
 | `undesignedStates` | states | down | judgement | States the feature can reach with no designed presentation: loading, empty, error, partial, offline, permission-denied. Count per missing state per surface; evidence names the surface and the state. Through `ux-reviewer` / `error-handler`. |
-| `rawLiterals` | literals | down | static | `footprint.mjs --lens design`: raw colours (`#hex`, `rgb()`/`rgba()`) written in UI component files (`.tsx .jsx .vue .svelte .html`) instead of tokens. Absent (and the feature named `no_ui`) when it has no component file. Raw sizes and strings are not counted in 1.1. |
+| `rawLiterals` | literals | down | static | `footprint.mjs --lens design`: raw colours (`#hex`, `rgb()`/`rgba()`) written in UI component files (`.tsx .jsx .vue .svelte .html`) instead of tokens. Absent (and the feature named `no_ui`) when it has no component file. Raw sizes and strings are not counted, nor are stylesheets: a 0 is about component files only. |
 | `minTextPx` | px | up | harness | The smallest computed font size of visible text on the feature's screens. |
 | `consoleErrors` | errors | down | harness | Console errors and unhandled rejections logged while the harness drives the feature. |
 | `standardsPct` | % | up | judgement | See [standardsPct](#standardspct). |
@@ -112,8 +112,10 @@ booking-checkout startupMs: node scripts/probes/startup.mjs --route /book --runs
 - The row is written with `method: probe`; its evidence is the command, verbatim, and the
   sample count (`node scripts/probes/interaction.mjs --feature booking-checkout --runs 30; n=30`).
 - A `metric` or `feature` in the output that differs from the entry fails the probe: no row.
-- Before and after a change, the same entry runs at the base and at the item's commit; the
-  pair is the comparison. A probe edited between the two breaks the series (say it in the
+- **Probes run alone.** Readers, builds or another probe on the same machine skew the times.
+- Before and after a change, the same entry runs at the base (twice) and at the item's commit; the
+  pair is the comparison, and a base that disagrees with itself by the claimed delta makes it
+  `inconclusive`. A probe edited between the two breaks the series (say it in the
   run's note).
 
 ## standardsPct
@@ -130,55 +132,10 @@ unmeasured, no row. A house line (`house:<subject>/<line-id>`) and a registry te
 (`<subject>/<technique>`) count the same; when a house line overrides a technique,
 only the house line is judged.
 
-## Proof and control (scan-finding/1)
+## Proofs and confidence
 
-An executed item's before/after readings become its `proof` (`store.mjs proof`, SKILL.md
-5. Execute step 7): `{metric, method, unit, before, after, verdict, control, base_sha,
-head_sha}` plus `control_value` for a red control. The rules this catalog adds:
-
-- **Same method, same instrument.** `before` at the base sha and `after` at the item's
-  commit are read by one instrument; the store refuses a proof whose numbers are not the
-  item's recorded `before`/`after` rows, whose two rows were recorded with different methods,
-  or whose `method` is not theirs. The method is the instrument that produced the number: a
-  count read by running a command (a test file, a check or drive script, the steps script) is
-  `static` with the command as its evidence, even for a metric this table or a lens manifest
-  calls `judgement` - only a reader's count is `judgement`.
-- **`verdict`** follows the metric's Better column: `better` moved that way (any amount for
-  a count; outside the probe's spread for a probe), `not-better` did not, `inconclusive`
-  when the method cannot tell (a p95 inside its own noise, a judgement re-read that
-  disagrees with itself).
-- **The red control** answers "would this instrument have noticed the defect?". It exists
-  per method:
-
-| Method | Red control | Without it |
-| --- | --- | --- |
-| `static` | the same script, in a scratch worktree at the item's commit with the item's diff reverse-applied (the defect re-seeded) or on a known-bad fixture; it must read on the before side of the after | `control: absent` |
-| `harness` | the same harness entry against the re-seeded worktree (or a fixture page with the defect); same rule | `control: absent` |
-| `probe` | none: a probe's samples have no trustworthy re-seeded twin, and noise can fake one | always `absent` |
-| `judgement` | none: a reader's count is not an instrument | always `absent` |
-| `test` (proof only) | the item's new or extended test, green at its commit, re-run with the guarded production line reverted (`--revert-production`) or drifted (`--patch`): it must exit non-zero on an assertion (`control.mjs run`); `control_value` counts the failing assertions, `test_control {command, mutation, exit, assertion}` records the run | not a `test` proof: write the count's own method, `absent` |
-
-  `test` is a proof method, never a reading's: the item's rows keep the method the count was
-  read with (`judgement` or `static`; the store refuses a `test` proof over `probe` or
-  `harness` rows). Any item whose diff adds or extends a test file proves itself this way
-  (`control.mjs classify` decides; bp's `scripts/check-*.ts` are test files).
-
-  A `control: absent` item can be accepted only by a person: the store's L2 machine accept
-  takes `better` + `red` alone, so probe and judgement items cap at L1. A `static` or
-  `harness` proof written `absent` is answered with `control_owed`: that control exists and
-  was not run.
-- **lens-scan's own proof keys** (outside scan-finding/1; a consumer that does not know them
-  ignores them): `gates` `{"<command>": <exit code>}` - the overlay's gates the item ran;
-  `stacked` - `true` when the after was read with earlier items of the pack applied, `false`
-  when isolated; `secondary` `[{metric, unit?, before, after, better: up|down}]` - another
-  recorded reading of the item, for a change the metric's grain cannot credit (an instrument
-  repaired: `checksRun 0 -> 28` while `brokenTests` stays `1 -> 1`); `test_control` - the red
-  control of a `test` proof, above. The store states each
-  secondary's `verdict`; it never changes the proof's. The L2 machine accept also needs `gates`
-  non-empty and all `0`, and `stacked` not `true`; it never reads `secondary`. A person's accept
-  of a `failed` item names the secondary reading in its note.
-- **Re-measure.** A later reading of an accepted or released item that is `not-better` is
-  written as a new proof; the store demotes the item's autonomy slice.
+How an executed item's before and after become its proof, and which method has a red control, is
+[execute.md](execute.md#5-the-proof-and-its-red-control).
 
 **Confidence from a measurement.** A finding whose harm is a stored measurement of a
 metric here (counted by its rule, in this tree) meets the contract's `confidence: high`

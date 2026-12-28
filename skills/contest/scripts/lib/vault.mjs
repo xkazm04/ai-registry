@@ -26,7 +26,7 @@ export function renderContestNote(c) {
   const body = [
     `# ${title}`,
     '',
-    `**Winner:** ${winner ? `${winner.label} - ${winner.spec} - "${winner.concept}"` : (shortlist.length ? 'not declared - the owner sent a shortlist into another round' : 'not declared')}`,
+    `**Winner:** ${winner ? `${winner.label} - ${winner.spec} - "${winner.concept}"` : (c.closed ? 'none - the owner closed it' : shortlist.length ? 'not declared - the owner sent a shortlist into another round' : 'not declared')}`,
     ...shortlist.map((x) => `**Shortlisted:** ${x.label} - ${x.spec} - "${x.concept}"`),
     runnerUp ? `**Runner-up:** ${runnerUp.label} - ${runnerUp.spec} - "${runnerUp.concept}"` : '',
     '',
@@ -48,6 +48,7 @@ export function renderContestNote(c) {
     ...(patterns.length ? patterns.map((p) => `- [[Patterns#${p.slug}|${p.slug}]] - ${p.statement}${p.from ? ` _(${p.from})_` : ''}`) : ['_(none recorded)_']),
     '',
     ...(c.panelPatterns?.length ? ['## What the panel also named', '', ...c.panelPatterns.map((p) => `- ${p}`), ''] : []),
+    ...(c.earlier ? ['## Earlier record', '', c.earlier, ''] : []),
     '## Anti-patterns',
     '',
     ...(antiPatterns.length ? antiPatterns.map((p) => `- ${p}`) : ['_(none recorded)_']),
@@ -94,6 +95,50 @@ export function upsertPatterns(existing, contestId, patterns) {
     }
   }
   return text.replace(/\n*$/, '\n');
+}
+
+/**
+ * Take one contest's evidence back out of the ledger, so a corrected verdict (`--force`) replaces it.
+ * upsertPatterns is idempotent per contest: without this, the evidence of a mistaken winner stayed
+ * credited and was hand-edited twice. A pattern only this contest had seen leaves with it.
+ */
+export function retractPatterns(existing, contestId) {
+  if (!existing) return existing;
+  return existing.replace(/\r\n/g, '\n').replace(/\n## [^\n]+\n[\s\S]*?(?=\n## |$)/g, (block) => {
+    const mine = block.split('\n').filter((l) => l.startsWith(`- ${contestId}:`));
+    if (!mine.length) return block;
+    const won = mine.some((l) => l.endsWith(' (winner)'));
+    const dec = (b, key) => b.replace(new RegExp(`^${key}: (\\d+)$`, 'm'), (_, n) => `${key}: ${Math.max(0, Number(n) - 1)}`);
+    let out = dec(block.split('\n').filter((l) => !mine.includes(l)).join('\n'), 'seen');
+    if (won) out = dec(out, 'wins');
+    return /^- /m.test(out) ? out : '';
+  });
+}
+
+/**
+ * `--pattern "slug|statement|evidence[|credit]"`. The credit says what the evidence is FROM: a
+ * variant key (`A/2`) wins only when that variant won or was combined, `seen` never wins, `win`
+ * always does. Without it every pattern of a decided contest is credited, which taught the ledger
+ * an idea from a losing variant and, once, the winner's own defect.
+ */
+export function parsePatternArg(arg, { decided, winners }) {
+  const [slug, statement, evidence, credit] = String(arg).split('|').map((x) => x.trim());
+  if (!slug || !statement) throw new Error(`--pattern needs "slug|statement|evidence[|win|seen|<letter>/<n>]", got "${arg}"`);
+  if (credit && !/^(win|seen|[A-Z]\/\d+)$/.test(credit)) throw new Error(`--pattern credit is win, seen or a variant key like A/2, got "${credit}"`);
+  const winner = decided && (!credit || credit === 'win' || winners.includes(credit));
+  return { slug: slugify(slug), statement, evidence: `${evidence || statement}${credit && /\//.test(credit) ? ` [${credit}]` : ''}`, winner, from: 'host' };
+}
+
+/** What a note being rewritten said about the decision, so the owner's earlier words survive `--force`. */
+export function earlierRecord(note, now = '') {
+  if (!note) return '';
+  const text = note.replace(/\r\n/g, '\n');
+  const section = (h) => { const at = text.indexOf(`\n## ${h}\n`); if (at === -1) return ''; const from = at + h.length + 5; const end = text.indexOf('\n## ', from); return text.slice(from, end === -1 ? undefined : end).trim(); };
+  const was = text.match(/^\*\*Winner:\*\* .+$/m)?.[0] ?? '';
+  const words = section('Why the winner won') || section("The owner's review");
+  const older = section('Earlier record');
+  if (words === now.trim()) return older;  // the same decision written again is not history
+  return [[was, words].filter(Boolean).join('\n\n'), older].filter(Boolean).join('\n\n---\n\n');
 }
 
 /** Parse Patterns.md into rows for the brief: [{slug, statement, wins, seen}] sorted by wins then seen. */

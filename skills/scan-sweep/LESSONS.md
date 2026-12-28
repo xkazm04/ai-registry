@@ -1747,3 +1747,50 @@ builder brief, and the peer-session section.
 - **Sibling rounds collided.** Two rounds built the same `PERSONA_NULLABLE_FIELDS` parity test, and a Lane B deletion of 38 wrappers nearly removed `updateTrustedPeer`, the subject of an open Lane C card. The worker restored it before the merge. Fixed: findings carry `subject_key`, and `rank.mjs --siblings` drops a finding that a sibling round already holds (test failed before the fix). Any deletion is now checked against open cards first (local files plus Approvals' pending and accepted rows) and refused on a hit.
 - **No verdict existed for a half-superseded card.** Half of `personas-ts-comment-column-count` was fixed by a sibling commit. New verdict `partially_superseded`: the `remainder` is measured and decides the proof and outcome, and the note names `superseded_part` and the sibling sha. Test failed before the fix.
 - **The per-lens coverage nodes could not fit in the outbox.** About 180 nodes would have gone on top of 158 undrained lines, against a 200-line cap. Now per-lens coverage lives in the ledger (coverage.jsonl, `lens_keys`), and the outbox gets one aggregated coverage node per context. Briefs also forced a `fix(` prefix on docs- and test-only commits; now the commit type follows the change.
+
+## 4.13.0 - 2026-12-28 - ai-registry (text review of the skill, its 70 lesson blocks and its run comments; NO field run)
+
+- **The default invocation loaded every mode.** The body was about 31.6k tokens, and a plain stabilize loop read all of it. 4.14.0 makes SKILL.md a route table plus the default loop (about 12.5k tokens, of which 3.2k are the two stamped clauses). `--develop`, `--optimize`, `--challenge`, whole-map passes, Lane B, director-run waves, gate trouble and the hand-off each sit in one reference with a stated moment to read it. Gates, the evidence ladder, lane routing, the coverage ledger and every wire shape are unchanged.
+- **Three instructions were wrong.** Section 9.1 still said an app that is down means exit 3 and "delete nothing"; since 4.8.0 the cards are queued durably, exit 0. On the day of this review the queue on this machine held 171 cards nobody had seen, and section 0 looked everywhere except there: it now reads it. Section 6 sent readers into a bundle's `index.json`, which the query rule forbids. And `--develop` promised builds that product slices, which start at level 0, cannot get: the text now says those cards are measured and handed off.
+- **Warnings that kept losing are now commands.** A piped gate was committed over in at least seven recorded sessions, each time by someone who knew the rule: section 7.2 now gives a shell function that asserts each gate and hangs the commit on the last. "Stage with explicit pathspecs" became `git commit -F <file> -- <paths>`, because staging by path does not scope the commit. Both forms, and the private-index recipe in `director.md`, were run in a scratch repository first.
+- **Rules proposed in two or more blocks and never absorbed:** baseline the gates before round 1; check that the context is not being deleted; assert that a seed landed and went red; seed the call site of an extracted function; query the registry for the SHAPE of a fix; lead the hunt with rules and values nothing honours; reorder the lenses by the kind of context; give open out-of-scope cards to the round that owns the file.
+- **Redesign proposals:** eight are in the text now or were already (see the ledger), gravity's "veto 1 is too blunt" was settled by 4.0.0, and one stays open: an age limit for registry leads belongs to the librarian's standard, not to this skill.
+- **`references/lenses.md` diverged from its old source.** Twenty lenses were one generic sentence plus three generic examples; each is now the question that finds the defect. Keys, `Group:`, `Category:` and `Match:` are untouched. An old generator can rebuild this file from the app's lens list (see 2.3.0): running it would undo this.
+- `rank.mjs` now names a lens key that is not in `lenses.md` (it silently got level 0 and no coverage). One test added.
+- Owed: the first real rounds under 4.14.0 should say whether anything they needed was in a reference they were not told to open, and whether product-heavy rounds read as honest or as weak.
+
+## 4.14.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill: 11 and 10 points, $7.91, no new defect.
+
+- **Both plain runs opened the product in a browser before their first commit; this run never started it.** Four of its five fixes were the ones a plain run also found. What put the best plain run ahead was a stale picture, hand-ins with missing files and a page that said nothing about progress, all on the default path. Changed: §4 step 2 uses the product before reading.
+- **The fix of highest value was met while building, after the ranking had closed.** It was added and ranked again, which the text did not foresee. Changed: §4 step 4.
+- Confidence was given as a number and cost a second ranking run. Changed: §4 step 5 names the three words.
+- What the method did find that no plain run did: a half-made worktree that a resumed run would have worked in (977 of 6,000 files), proven on real git.
+- From another group of the same comparison: one of the two skills that beat the plain sentence did it by leaving a guard behind nearly every fix. This skill had no such rule. Changed: one sentence where a fix is built.
+
+## 4.15.0 - 2026-12-28 - pof
+
+Second blind comparison, on a context that no earlier run had worked on, against one run of the plain sentence "find and fix the
+most important problems in this area". Two judges. Plain: 14 and 17 points, $6.94. This skill: 5 and 6 points, $7.12. Both judges
+put the plain run first, about 90% sure. The run did open the product first, as 4.15.0 asks; that alone was not enough.
+
+- **It found the gap that decided the comparison and did not build it.** The area makes an answer by asking several models, and the question they got left out most of what a good answer needs. The run scored that impact 7, ranked it 12th of 18 and filed it as a product card, because product findings start at level 0. The plain run built it first. Changed: §5 "Attended: ask for the largest one before you build anything".
+- **Impact did not say how often.** Fixes for a failed seat and for a second server scored as high as faults on the default path. Changed: §4 step 5 multiplies by how often ordinary use meets it.
+- **It called its largest finding `unmeasurable`**, because nobody can measure a wiser answer. That the input was missing could be observed. Changed: §4 step 11 "Claim what you can observe".
+- Changed as well: §4 step 6 hunts first for what the main result depends on, up to the last place before use.
+
+## 4.16.0 - 2026-12-28 - pof
+
+Third blind comparison, again on a context no earlier run had worked on. Two judges. Plain sentence: 10 and 9 points, $6.52, one minor new
+defect. This skill: 9 and 7 points, $7.04, one narrow new defect by one of the two judges. Both put the plain run first, 55% and 65%
+sure (90% and 90% in the round before). Three rounds, three times the plain sentence, the last two on different contexts: for one
+context, once, this skill has not been shown to be worth its extra cost.
+
+- **All five fixes were real and lay on the path of ordinary use**; the round before had spent itself on rare failures. Scoring by "how often" seems to have done that. One of five was called rare by one judge, two by the other.
+- **It missed what both judges called the best single change**: an import that names some fields erased the others, licence and source among them, and the product's own repair advice made exactly that call. It also missed that an agent could replace an answer the owner had just given. Both are losses by a write. Changed: §4 step 6 "What a write destroys".
+- It found what the plain run did not: an agent's reason printed under the owner's different answer, and a write that answered "proven" while the page said blocked, closed with a test that compares the two in nine situations.
+- The full card form was heavy for a round of 12 findings that nobody would triage. Open.
+- The suggested ledger commit message names the method, which a repo may forbid. Open.

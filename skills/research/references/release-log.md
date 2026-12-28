@@ -1,10 +1,8 @@
-## Phase 12: Release Log Update ("What's New") — optional
+# Phase 12: Release log ("What's New")
 
-**Skip this phase entirely unless the overlay declares a `## Release log`** — say
-"no release log configured, skipping Phase 12" once and move on. The section names
-the surface: a structural config file, a content directory, the locale set, and the
-key shape items live under. Also skip if zero findings were accepted in Phase 8 —
-there is nothing to log.
+Runs only when the overlay declares a `## Release log` and at least one finding was
+accepted. That section names the surface: a structural config file, a content directory,
+the locale set, and the key shape items live under.
 
 Where a repo has one, this is what makes the work visible to future-you, to other
 contributors opening the app, and — most importantly — to **the actual users**, who
@@ -174,15 +172,7 @@ If the user replied `none`, print:
 Release log unchanged.
 ```
 
-### 12i. Add to the Phase 11 summary footer
+### 12i. Report it
 
-Append a `Release log:` line to the existing Phase 11 printout (re-print
-the summary so it stays canonical):
-
-```
-  Release log: {N} item(s) added to {version} (en + {L-1} locale placeholders)
-                | unchanged
-```
-
----
-
+Give the final summary its line: `Release log: {N} item(s) added to {version}` or
+`Release log: unchanged`.

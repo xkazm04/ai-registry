@@ -27,3 +27,20 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - **The Leonardo-hosted path could NOT follow, and saying so is the deliverable.** The account lists `GPT Image 2.5 Sunburst` and `Flare` in `productionApiAvailableModels`, with a wider quality enum (`XHIGH`, `MAX`) than 2's - but `/v2/generations` refused every slug tried (`gpt-image-2.5-sunburst`, `gpt-image-2-5-sunburst`, `gpt-image-25-sunburst`, `sunburst`, `gpt-image-2.5`, the display name, the UUID) with `value of tag "model" must be in oneOf`, v1 refused the UUID as "not supported in this API version", and Leonardo's public docs still only document `gpt-image-2`. The tool now FAILS with that finding and a next step instead of a bare validation error, and a `models --filter` subcommand answers "does this key even have it".
 - **Two token pools, discovered the hard way.** A generation died with 402 `Insufficient tokens` while the operator still had 8,500 credits in the web Studio: `subscriptionTokens` (Studio) and `apiSubscriptionTokens` (this tool) are separate, renew on different dates, and `GET /v1/me` shows both. The skill now says so, because the symptom reads as "my subscription ran out" and sends you to the wrong page.
 - **The documented Qwen fallback is not a style substitute.** With Leonardo's API pool empty, `qwen-image.mjs` ran the same prompt and returned a photorealistic face with skin, a literal star where a glow was asked for, and a neon frame the negative prompt explicitly forbade - beside two gpt-image-2 portraits it was a different brand. It stays useful for flat trace-friendly sources; it is not the fallback when a generation has to MATCH existing assets. When continuity matters and the pool is empty, hand the prompts to the person to run in Studio (that is what happened here) rather than swapping models.
+
+## 1.5.4 - 2026-12-28 - ai-registry
+
+- Text review with stubbed tests; no provider was called. The new model slugs and the new Qwen call
+  come from the vendors' reference pages and have not been run live.
+- **`qwen-image.mjs` could not work any more.** Its default model and its asynchronous endpoint were
+  retired on 2026-10-10. It now uses `qwen-image-2.0` on the synchronous endpoint.
+- **Leonardo's API documents the 2.5 slugs with an `openai/` prefix.** The 1.5.0 finding tried them
+  without it. The tool defaults to `openai/gpt-image-2.5-sunburst`; the first live run should record
+  whether it is accepted.
+- **`generate-best` deleted every candidate that lost the rating**, in the cloud too, even after a
+  failed download. It keeps them all, writes a comparison page, and says when nothing was rated.
+- **`gpt-image-2` is shut down on 2027-02-10.** The text said it was only older.
+- `export $(grep KEY .env)` does not survive to the next shell call. Commands use
+  `node --env-file-if-exists=.env`.
+- The procedures gave Leonardo flags although OpenAI is the default. They now follow the default,
+  and the Leonardo path is a reference.

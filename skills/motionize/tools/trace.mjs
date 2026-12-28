@@ -9,15 +9,16 @@
  *   node trace.mjs --input flat.png --output icon.svg \
  *     [--mode spline|polygon|pixel] [--color-precision 6] [--filter-speckle 4] \
  *     [--corner-threshold 60] [--path-precision 5] [--no-optimize] \
- *     [--emit data.ts --name GLYPH_NAME [--order radial|angular]]   # one-pass component data
+ *     [--emit data.ts --name GLYPH_NAME [--order radial|angular] [--type-import <module>]]   # one-pass component data
+ * With --emit it also writes <output>.compare.html: source, trace on dark, trace on light.
  * Prefer a FLAT source (solid fills, hard edges, no glow/gradients) — glow is a
  * later SVG/CSS filter, not something to trace.
  */
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
-import { dirname, resolve } from "path";
+import { dirname, relative, resolve } from "path";
 import { vectorize, ColorMode, Hierarchical, PathSimplifyMode } from "@neplex/vectorizer";
 import { optimize } from "svgo";
-import { glyphOptions, svgToGlyphData } from "./emit-glyph.mjs";
+import { buildCompareHtml, glyphOptions, svgToGlyphData } from "./emit-glyph.mjs";
 
 function parseArgs(argv) {
   const a = {};
@@ -72,11 +73,14 @@ async function main() {
 
   // One-pass component data: trace → animatable {d,fill,delay}[] TS module.
   if (args.emit && args.name) {
-    const { ts, elements, dropped } = svgToGlyphData(svg, glyphOptions(args));
+    const { ts, elements, dropped, viewBox, data } = svgToGlyphData(svg, glyphOptions(args));
     const emitAbs = resolve(args.emit);
     mkdirSync(dirname(emitAbs), { recursive: true });
     writeFileSync(emitAbs, ts);
-    result.emit = { output: emitAbs, elements, dropped };
+    const compare = `${abs}.compare.html`;
+    const source = relative(dirname(abs), resolve(args.input)).split(/[\\/]/).map(encodeURIComponent).join("/");
+    writeFileSync(compare, buildCompareHtml([{ name: args.name, source, viewBox, data }]));
+    result.emit = { output: emitAbs, elements, dropped, fills: new Set(data.map((p) => p.fill)).size, compare };
   }
 
   console.log(JSON.stringify(result, null, 2));

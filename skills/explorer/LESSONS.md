@@ -374,3 +374,41 @@ recorded findings landed on this skill. Applied in 2.4.0.
   names carry `&`, so the message now goes through a file and `git commit -F`. The consult
   line has to exist before the first commit: the repo's consult-check hook recorded a miss on
   the first one.
+
+## 2.6.2 - 2026-12-28 - ai-registry
+
+Text review with no field run of the new version. The probe commands were run read-only against seven
+connected repositories, counting hits; no candidate from them was verified or fixed.
+
+- **Two probes could not see files directly in the area.** `test-title-vs-assertion` and
+  `literal-attribute` used a plain pathspec `<area>/**/*.x`, which skips the top level of `<area>`. In
+  one real area it matched 0 of 28 test files and 0 of 44 components. With `:(glob)` it matches all of
+  them. Inside `:(glob)` a `[id]` directory is a character class and again matches nothing, so the
+  catalog names both traps and requires a known positive before an empty result counts.
+- **`comment-cites-gate` was mostly noise.** 173 of its 199 hits in one repository were "module under
+  test" and "under node". Dropping the bare `under` and adding `pinned by` and `caught by` left 175 hits,
+  nearly all real citations in two samples; in six other repositories the count fell by 38 to 89 percent.
+- **Every probe now says what to throw out.** `derived-flag`, `hand-maintained-list` and
+  `own-gates-vs-ci` had no command and now have one; `test-title-vs-assertion` has a Rust and Python form.
+- **The `perf` lens had no probe**, so a run could record it as covered on the always-run set alone.
+  Added `io-in-loop` (not yet used in a run), and a premise row: a cost claim needs a count or a timing
+  taken before the edit.
+- **Every item names its proof**, a check that is red now and green after, often the probe itself. An
+  item with none is one the gates cannot settle, so it is `m`.
+- **Contradictions removed.** The opening menus were both "ask" and "no arguments means Enter for both":
+  a missing input now takes its default unasked. `consults.jsonl` was called gitignored; six connected
+  repositories track it.
+- The body lost about 40 percent of its own text. Overlay keys and menus moved to
+  `references/overlay.md`, the red-gate table to `references/red-gate.md`.
+
+## 2.7.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill: 7 and 6 points, $6.09, one new defect.
+
+- **The run never started the product, and missed the four everyday problems both plain runs fixed.** All its items were rare: links inside a worktree, hook environments, inherited keys. Changed: Phase 4 opens with using the area.
+- **A fix took two keys away that tools in a data folder still read.** The premise gate asks whether the problem is real, not who depends on what the fix removes; no test covered it. The run found it itself by reading the recipe, one commit later. Changed: a row in the Phase 5 table.
+- The most serious single find of the whole group came from this run: clean-up that deleted through a nested link into the main checkout. Both judges gave it full value.
+- "A browser" stood in the list of things only a person can judge, which reads as a reason not to open one. Changed: watched behaviour is settled, appearance is not.
+- From another group of the same comparison: one of the two skills that beat the plain sentence did it by leaving a guard behind nearly every fix. This skill had no such rule. Changed: one sentence where a fix is built.

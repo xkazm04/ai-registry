@@ -25,3 +25,23 @@ Append-only reflection lane. One entry per run that taught something. Format:
 
 - **The review mixed truth into language quality.** Of 28 agreed findings on the money pages, 17 were escalated, 10 of them claims no EN-* rule can decide (tier names across pages, "nothing is ever sent to the cloud", an unsourced 94% test result, "Claude CLI" for a renamed product). The owner ruled on all of them in one line and said they are a fact-check notice, not translation or copy quality. Counted as findings they inflated the escalation list and the agreement figures of a review whose purpose is nativeness. Claims now go to a separate fact-check notice outside every count (1.3.0).
 - **Applying the rulings showed why the notice must list keys, not topics.** "No tiers" reached 14 locale files, a dead `pricing.*` block nothing rendered, a decorative SVG painting three prices, the FAQ JSON-LD, and guide bodies whose "Builder tier" may name an interface mode rather than a plan. A topic-level note would have been applied to the visible cards only.
+
+## 1.4.3 - 2026-12-28 - ai-registry
+
+Text review against this file, the scripts and five wired consumers. No field run behind it.
+
+- **Setup left the default path.** `init` and `wire` run once per repository, and their text was loaded on every `check`. They are now `references/setup.md`; the rule-record fields moved to `references/rule-records.md`. The own body went from about 4,800 to 3,000 tokens.
+- **Read the suppressed list first is now a step.** The 1.2.0 lesson said so, and step 4 of `review` still told the agent to work only from `kept`.
+- **"Those locales inherit the fix" was wrong.** Existing translations go stale when the English changes. The skill now lists the changed keys and names `/i18n-translate sync`.
+- **The hook snippet only printed the skip line.** It had no branch that ran the checker. It is now one complete block, the shape the wired consumers had to write themselves.
+- **The documented `--changed` base order was short.** The checker also tries `COPY_CHECK_BASE`, `origin/master` and `master`. `--baseline ignore` was missing from the table.
+- The fact-check notice now asks for every key that carries a claim, not a topic (1.2.1 lesson).
+
+## 1.5.0 - 2026-12-28 - pof
+
+Blind comparison on one marketing site, same commit: this skill against the plain sentence "fix the English copy on this site".
+Two judges who did not know the makers: 5 and 4 points for this skill ($10.48), 9 and 8 for the plain run ($5.76).
+
+- **The project had no contract, and the run declared UK English from the look of the text. The owner had chosen US English for every project months before.** It turned correct American words British and wrote "the site is written in British English" into a shared memory file, which would have steered every later run. The plain run looked for a decision and found it. Changed: "No contract" under Modes, and step 3 of `init`.
+- Three readers and a two-of-three rule gave careful edits (54 lines), but the largest fault, 77 words in the wrong variant, was never on the table because the contract said they were right. A panel cannot see past its contract.
+- The judges wanted six of its edits on top of the plain version: slips in grammar and sense that only slow reading finds.

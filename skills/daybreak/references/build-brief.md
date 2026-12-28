@@ -17,6 +17,8 @@ You are implementing one fully specified change. The design is decided; do not r
 
 **Proof:** {{the test to add or the command to run, and the result it must give}}
 
+**Keep green:** {{the project's fast gate command, and anything in it that was already red on the base commit}}
+
 Rules:
 
 1. Change only the files listed. If the change needs another file, stop and say which and why.

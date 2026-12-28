@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   huntAreas, huntGroups, parseTouches, parseSeatOutput, parseAnchor, checkAnchors,
-  buildPool, peerScores, poolMarkdown, seatStats, isCode, isTest,
+  buildPool, agreement, peerScores, poolMarkdown, seatStats, isCode, isTest,
 } from '../scripts/lib/hunt.mjs';
 
 const NOW = 1_800_000_000;
@@ -262,4 +262,107 @@ test('tiger.mjs keeps no resolver or runner of its own: both come from the conte
   assert.doesNotMatch(src, /function resolveBin\(/);
   assert.doesNotMatch(src, /function runSeat\(/);
   assert.doesNotMatch(src, /taskkill/);
+});
+
+test('huntGroups reads a map that spells its paths filePaths', () => {
+  const rows = huntGroups({ contexts: [{ name: 'demo', group: 'Demo', filePaths: ['src/d/a.ts'] }] }, new Map([['src/d/a.ts', { commits: 3, last_days: 1 }]]), () => 1024);
+  assert.equal(rows[0].commits, 3);
+  assert.equal(rows[0].files, 1);
+});
+
+const threeSeats = () => ['claude-f', 'claude-o', 'codex-g'].map((seat) => ({
+  seat, spec: `${seat.split('-')[0]}:m@high`, round: 1, ratings: [], proposals: [1, 2, 3, 4].map((n) => ({ title: `${seat} ${n}`, anchors: [] })),
+}));
+
+test('a salted pool mixes the seats before ids are given, and a rebuild is identical', () => {
+  const plain = buildPool(threeSeats());
+  assert.deepEqual(plain.proposals.map((p) => p.seat).slice(0, 4), Array(4).fill('claude-f'), 'unsalted order is unchanged for runs started earlier');
+  const a = buildPool(threeSeats(), null, { salt: '2026-12-28-area' });
+  assert.deepEqual(a, buildPool(threeSeats(), null, { salt: '2026-12-28-area' }));
+  assert.deepEqual(a.proposals.map((p) => p.id), plain.proposals.map((p) => p.id));
+  const order = a.proposals.map((p) => p.seat);
+  assert.ok(order.some((s, i) => i > 0 && order.indexOf(s) < i - 1 && order[i - 1] !== s), 'a seat\'s proposals are not one block');
+  assert.ok(!('key' in a.proposals[0]));
+});
+
+test('agreement counts round-1 seats and labs per item and never names one', () => {
+  let p = buildPool(threeSeats());
+  p = buildPool([{ seat: 'codex-g', spec: 'codex:m@high', round: 2, ratings: [], proposals: [{ title: 'fusion', anchors: [], parents: ['P01', 'P05'] }] }], p);
+  const id = (seat, n) => p.proposals.find((x) => x.title === `${seat} ${n}`).id;
+  const a = agreement(p, { C1: [id('claude-f', 1), id('claude-o', 1), 'P13'], C2: [id('claude-o', 2), id('codex-g', 1)], C3: ['P99'] });
+  assert.deepEqual(a.rows[0], { item: 'C1', seats: 2, labs: 1, later: 1, unknown: [] }, 'the codex fusion read the pool, so it is not agreement');
+  assert.deepEqual([a.rows[1].seats, a.rows[1].labs], [2, 2]);
+  assert.deepEqual(a.rows[2].unknown, ['P99']);
+  assert.deepEqual([a.seats, a.labs, a.lead_labs], [3, 2, 1]);
+  assert.equal(a.unplaced.length, 13 - 5);
+  assert.ok(!/claude|codex|anthropic|openai/i.test(JSON.stringify(a)));
+});
+
+test('a seat that answered nothing is not counted as a voice in pool.md', () => {
+  const p = buildPool([...threeSeats().slice(0, 1), { seat: 'codex-g', spec: 'codex:m@high', round: 1, proposals: [], ratings: [] }]);
+  assert.match(poolMarkdown(p), /4 proposals from 1 seats/);
+});
+
+test('a council degrades honestly: a limited seat is named, a retry sets stale ratings aside, no seat is an error', async () => {
+  // Both engines are replaced by a local script through CONTEST_<ENGINE>_BIN, so no CLI and no model runs.
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { spawnSync, execFileSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'tiger.mjs');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tiger-fake-'));
+  const root = path.join(tmp, 'repo');
+  const fake = path.join(tmp, 'fake.mjs');
+  // A git hook exports GIT_DIR and friends; left in, the fixture's git calls would hit the outer repository.
+  const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_') && k !== 'NODE_TEST_CONTEXT'));
+  const env = (claude, codex) => ({ ...clean, TIGER_WORK: path.join(tmp, 'work'), FAKE_CLAUDE: claude, FAKE_CODEX: codex, CONTEST_CLAUDE_BIN: `${process.execPath}|${fake}|claude`, CONTEST_CODEX_BIN: `${process.execPath}|${fake}|codex` });
+  const seats = 'claude:one@low,codex:two@low';
+  try {
+    fs.writeFileSync(fake, `const who = process.argv[2]; const mode = process.env['FAKE_' + who.toUpperCase()];
+const body = '\\u0060\\u0060\\u0060json\\n' + JSON.stringify({ proposals: [{ title: 'Move by ' + who, kind: 'deepen', outcome: 'o', mechanism: 'm', anchors: ['src/a.ts:1'], verify: 'v' }], ratings: [{ id: 'P01', score: 6 }] }) + '\\n\\u0060\\u0060\\u0060';
+if (who === 'claude') console.log(JSON.stringify(mode === 'ok' ? { result: body, subtype: 'success' } : { is_error: true, result: 'usage limit reached' }));
+else if (mode === 'ok') console.log([{ type: 'item.completed', item: { type: 'agent_message', text: body } }, { type: 'turn.completed' }].map((x) => JSON.stringify(x)).join('\\n'));
+else console.log(JSON.stringify({ type: 'error', message: 'usage limit reached' }));
+`);
+    fs.mkdirSync(path.join(root, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'src', 'a.ts'), 'export const a = 1;\n');
+    const git = (...a) => execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { env: clean, stdio: 'ignore' });
+    git('init'); git('add', '.'); git('commit', '-m', 'a');
+    const run = (e, ...a) => spawnSync(process.execPath, [script, ...a], { encoding: 'utf8', env: e });
+    assert.equal(run(env('ok', 'ok'), 'init', '--root', root, '--area', 'src').status, 0);
+    const dir = path.join(root, 'tiger', 'hunts', fs.readdirSync(path.join(root, 'tiger', 'hunts'))[0]);
+    fs.writeFileSync(path.join(dir, 'brief.md'), '# The territory\n');
+
+    const none = run(env('limit', 'limit'), 'convene', '--run', dir, '--seats', seats);
+    assert.equal(none.status, 1, none.stderr);
+    assert.match(none.stdout, /no seat completed round 1/);
+
+    const one = run(env('ok', 'limit'), 'convene', '--run', dir, '--seats', seats);
+    assert.equal(one.status, 0, one.stderr);
+    assert.match(one.stdout, /no answer from codex-two_low; retry once: .*--round 1 --only codex-two_low/);
+    const pooled = run(env('ok', 'ok'), 'pool', '--run', dir);
+    assert.match(pooled.stdout, /1 proposals from 1 of 2 seats/);
+    assert.match(pooled.stdout, /r1\/codex-two_low: seat-limit: usage limit reached/);
+
+    assert.equal(run(env('ok', 'ok'), 'convene', '--run', dir, '--round', '2').status, 0);
+    const retry = run(env('ok', 'ok'), 'convene', '--run', dir, '--round', '1', '--only', 'codex-two_low');
+    assert.match(retry.stdout, /round 2 set aside/);
+    assert.ok(!fs.existsSync(path.join(dir, '_logs', 'r2')), 'ratings of the old pool are not merged into the new one');
+    assert.equal(run(env('ok', 'ok'), 'pool', '--run', dir).status, 0);
+    fs.writeFileSync(path.join(dir, 'verdict.json'), JSON.stringify({ items: { C1: ['P01', 'P02'] } }));
+    const agree = run(env('ok', 'ok'), 'agree', '--run', dir);
+    assert.match(agree.stdout, /\| C1 \| 2 \| 2 \| 0 \|/);
+    assert.doesNotMatch(agree.stdout, /claude|codex/i);
+
+    git('commit', '--allow-empty', '-m', 'b');
+    const meta = path.join(dir, 'run.json');
+    const head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8', env: clean }).trim();
+    fs.writeFileSync(meta, JSON.stringify({ ...JSON.parse(fs.readFileSync(meta, 'utf8')), head }));
+    const wrong = run(env('ok', 'ok'), 'pool', '--run', dir);
+    assert.equal(wrong.status, 2, 'a checkout at another commit is refused, not reused');
+    assert.match(wrong.stderr, /is not this run's checkout/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
 });

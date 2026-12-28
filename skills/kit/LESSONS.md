@@ -30,3 +30,22 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - The default `sharedImport` appended `components/` to the kit path (`@/app/_components/components/`), so `sharedPer100` was 0 in every module and nothing said so. A zero column read as "nobody uses the kit". The default is now the system folder prefix, and a sharedImport that matches no import prints a WARNING.
 - Reachability reported app-router special files (error, loading, not-found, template) and metadata image routes as unreachable: the router mounts them by file name, not by import. `entryGlob` (preset `next-app`) adds them as entries.
 - `shoot --server dev` on Next rewrote `next-env.d.ts` and destroyed another session's uncommitted edit to it. A dev server that writes generated files is a write into a shared tree: check that file's status first, and prefer `--server start` on a fresh build or `--base-url` against a running server when it carries foreign WIP.
+
+## 0.3.2 - 2026-12-28 - ai-registry
+
+Text review against three lessons and five run comments. No field run; applied in 0.4.0.
+
+- The setup and adopt tracks were written out in the body and again in their references. Each runs once per
+  project, so the body keeps the order and the owner's gates and the reference keeps the procedure.
+- S0's join was printed without its two required inputs and the reachability output was never saved. The three
+  commands now chain, and were run against a real 179-module app into a scratch folder.
+- Adoption promised a first batch in 30 minutes; the one field run got as far as BEFORE shots. The goal is now
+  that the batch opens, and the text says when its build is the next sitting.
+- Added from run comments: the Director reshoots after the last builder lands, a visual option is rendered
+  before it is offered (one worded from token names cost two owner rounds), the ledger outranks `Kit.md` about
+  a batch, a shooter left running stalls the next one, and a damaged dependency folder is checked first when
+  many gates fail at once.
+- The doctrine seed told every builder to carry setup-only rules and the brief template had no place for the
+  seed at all. Builder rules are now named by number and the template asks for them.
+- `mark --status dead` is illegal for a sent-back module; the resume step told the Director to do it.
+- Added a definition of done for a module and for the campaign.

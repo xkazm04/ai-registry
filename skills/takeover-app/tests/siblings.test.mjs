@@ -27,7 +27,8 @@ test('every required sibling at project scope, passport only at user scope -> ok
   skill(join(home, '.claude/skills'), 'lens-scan', '0.1.0');
   const out = resolveSiblings({ root, home });
   assert.equal(out.missing, undefined);
-  assert.deepEqual(out.resolved['lens-scan'], { scope: 'project', version: '1.0.0' }, 'project scope wins');
+  assert.deepEqual(out.resolved['lens-scan'], { scope: 'project', version: '1.0.0', dir: join(root, '.claude/skills/lens-scan').replaceAll('\\', '/') },
+    'project scope wins, and dir says where its scripts are');
   assert.equal(out.resolved['passport-onboard'].scope, 'user');
   assert.match(out.notes[0], /passport-onboard resolves only at user scope/);
   assert.deepEqual(out.optional_missing.map((m) => m.name).sort(), ['project-populate', 'scan-sweep']);

@@ -1,8 +1,8 @@
 # Explorer vault templates
 
 Every file here is written with the file-writing tool, never through a shell heredoc:
-the notes carry backticks, apostrophes and `${}`, and a heredoc has failed on exactly that
-(LESSONS.md L206, L255). `$VAULT/Explorer/` below stands for `$VAULT/<vault_subdir>/`.
+the notes carry backticks, apostrophes and `${}`. `$VAULT/Explorer/` below stands for
+`$VAULT/<vault_subdir>/`.
 
 ## Bootstrap (Phase 0, once per vault)
 
@@ -61,7 +61,7 @@ _No patterns yet. Will be populated as runs accumulate._
 - **{area-slug}** - claimed_at: {ISO timestamp}, run_id: {short random id}, category: {lens}
 ```
 
-## Coverage row (Phase 9f)
+## Coverage row (Phase 9, Coverage)
 
 ```markdown
 ### {area-slug}
@@ -98,6 +98,7 @@ _No patterns yet. Will be populated as runs accumulate._
   probe: "<probe id from references/probes.md, or sample>"
   anchor: "<file_path>:<line_number>"
   premise: "<claim type> -> <the evidence read: file:line of the caller / parent / test>"
+  proof: "<command or test> - red now: <what it shows>; green after: <what it will show>"
   evidence: "<2-3 sentences, a verbatim snippet if it helps>"
   suggested_fix: "<1-2 sentence shape of the fix>"
   strong_pattern_ref: "<wikilink to Architect/strong-patterns#...>" | null
@@ -142,8 +143,7 @@ contexts: [{exact map name}, ...]
 lenses: [bug, sec]            # lenses pointed at a named artefact this run
 picked_by: pick.mjs | user    # and the pick line, verbatim, in the body
 files_sampled: {N}
-probes_run: [known-gaps, gate-matrix, consumer-claim]
-category_filter: any | quality | ...
+probes_run: [known-gaps 4/1, gate-matrix 6/2, consumer-claim 0/0]   # hits/kept
 total_items: <actual count, 0-10>
 auto_accepted: [1, 4, 5]      # the xs/s band - built without asking
 triaged: [2, 3]               # the m/l band - put to the user
@@ -152,6 +152,7 @@ declined: [2]                 # only ever a human's explicit "no"
 unasked: []                   # triage-band items nobody answered - resurface next run
 deferred: []
 killed: 3                     # candidates the premise gate rejected
+not_carried: 0                # survivors past the ceiling of 10
 commits: [<sha1>, <sha2>]
 widened: false
 ---
@@ -167,6 +168,7 @@ Pick: {the pick.mjs line or the user's choice, and why}
 **Probe:** {probe id | sample}
 **Anchor:** `{file:line}`
 **Premise:** {claim type} -> {the evidence read: caller, mounting parent, failing test}
+**Proof:** {command or test}: {before} -> {after}
 **Evidence:** {evidence}
 **Fix shape:** {what was actually done; the commit body has the detail}
 
@@ -186,17 +188,21 @@ Pick: {the pick.mjs line or the user's choice, and why}
 
 - {claim, one line} - killed by `{deciding file:line}`: {what that file showed}
 
+## Not carried
+
+- {title of a survivor past the ceiling, severity, anchor}
+
 ## Cross-references
 - Adjacent contexts with open lenses: {from pick.mjs, optional}
 - Related preferences: [[Patterns/explorer-preferences]]
 ```
 
-## Lessons entry (Phase 9b) - `Lessons/{YYYY-MM-DD}-explorer.md`, append
+## Lessons entry (Phase 9, Lessons) - `Lessons/{YYYY-MM-DD}-explorer.md`, append
 
 ```markdown
 ## Run: {timestamp} - {area} ({lens})
 
-Sampled: {N} files; probes: {list}
+Sampled: {N} files; probes: {id hits/kept, ...}
 Surfaced: {M} items ({P} from probes, {S} from sampling); killed: {K}
 Accepted: [list]
 Declined: [list] (with reasons)
@@ -208,7 +214,7 @@ Deferred: [list] (with blockers)
 - Tools to use more / less next time: {observation}
 ```
 
-## passes.md fingerprint (Phase 9d)
+## passes.md fingerprint (Phase 9, Declines)
 
 ```markdown
 ## {area}
@@ -216,7 +222,7 @@ Deferred: [list] (with blockers)
 - {file:line} - {1-line summary of the rejected suggestion} - pass {date}, run {id}, reason: {short reason}
 ```
 
-## Decline question (Phase 9a)
+## Decline question (Phase 9, Declines)
 
 ```
 For the declined items, why did you skip them?
@@ -229,7 +235,7 @@ Reply per-item ("2: too vague, 5: already planned") or one overall reason.
   Enter   - same as "skip"   <- default
 ```
 
-## Pattern promotion (Phase 9e)
+## Pattern promotion (Phase 9, Lessons)
 
 ```
 I've seen this 3+ times - promote to permanent rule?
@@ -249,7 +255,7 @@ Next?
 Explorer run complete.
 
   Area / lens:    {context(s)} / {lens}  (picked by {pick.mjs | user})
-  Probes run:     {list}
+  Probes run:     {id hits/kept, ...}
   Files sampled:  {N}
   Items surfaced: {M} (ceiling 10) - {P} from probes, {S} from sampling
   Killed:         {K} at the premise gate (deciding files in the sweep note)

@@ -684,3 +684,57 @@ test('runSeat + billing: the child sees the key on the key and no API credential
     assert.deepEqual(JSON.parse(b.stdout), { key: null, token: null, lane: null });
   } finally { fs.rmSync(logDir, { recursive: true, force: true }); }
 });
+
+test('entry facts: when the baseline landed, how much of the clock was used, and what no branch carries', async () => {
+  const { baselineFact, clockUsed, localCandidates } = await import('../scripts/lib/facts.mjs');
+  const { factLines } = await import('../scripts/lib/render.mjs');
+  const started = Date.parse('2026-10-30T20:00:00Z');
+  const t = { started, deadline: started + 8 * HOUR };
+  const at = (min, msg) => `${(started + min * 60000) / 1000} abc${min} ${msg}`;
+  const base = baselineFact([at(200, 'baseline: again'), at(40, 'baseline: runs'), at(10, 'wip')], { ...t, baselineFrac: 0.35 });
+  assert.deepEqual(base, { sha: 'abc40', minutes: 40, allowedMin: 168, onTime: true }, 'the first baseline commit counts');
+  assert.equal(baselineFact([at(200, 'baseline: x')], { ...t, baselineFrac: 0.35 }).onTime, false);
+  assert.equal(baselineFact([at(5, 'feat: the baseline: later')], { ...t, baselineFrac: 0.35 }), null);
+  assert.equal(clockUsed([{ wall_s: 3600 }, { wall_s: null }], t), 0.125);
+  assert.equal(clockUsed([], { started: null, deadline: null }), null);
+  const c = localCandidates('Run `source .env.local`, open http://127.0.0.1:3301/x, read data\\samples/a.json and node_modules/x/y.js, then `npm run dev`. See .hackathon/DEMO.md', ['DEMO.md', 'DONE', 'DONE.17.prev', 'instruments.local.json']);
+  assert.ok(c.includes('.hackathon/instruments.local.json') && c.includes('.env.local') && c.includes('data/samples/a.json'));
+  assert.ok(!c.some((p) => /node_modules|DEMO\.md|DONE/.test(p)), 'installed trees and the briefs are not findings');
+  assert.deepEqual(factLines({ baseline: null, clock_used: 0.15, stopped: 'done', local_only: ['.env.local'] }), [
+    'No commit starts with "baseline:"', 'Used 15% of the clock; stopped because done', 'Needs local files no branch carries: .env.local']);
+  assert.deepEqual(factLines(undefined), [], 'a pack collected before 1.3.0 still renders');
+});
+
+test('collect reports the facts end to end on a real repository', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hk-facts-'));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+  const g = (...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...a], { cwd: root, encoding: 'utf8', env }); assert.equal(r.status, 0, `git ${a.join(' ')}: ${r.stderr}`); return r.stdout.trim(); };
+  try {
+    g('init', '-q', '-b', 'main');
+    fs.writeFileSync(path.join(root, '.gitignore'), '.hackathon/\n*.local.json\n');
+    g('add', '-A'); g('commit', '-q', '-m', 'base');
+    const base = g('rev-parse', 'HEAD');
+    g('checkout', '-q', '-b', 'hackathon/x/e1');
+    fs.writeFileSync(path.join(root, 'app.js'), '1\n');
+    g('add', '-A'); g('commit', '-q', '-m', 'baseline: runs');
+    const dir = path.join(root, '.hackathon', 'arena', 'x');
+    fs.mkdirSync(path.join(dir, 'entries', 'e1'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'kit.local.json'), '{}');
+    fs.writeFileSync(path.join(root, '.hackathon', 'DEMO.md'), 'Run `node app.js` with kit.local.json.\n');
+    const iso = (ms) => new Date(ms).toISOString();
+    fs.writeFileSync(path.join(dir, 'hackathon.json'), JSON.stringify({
+      id: 'x', title: 'X', repo: root, base, mode: 'long', hours: 5, baseline_frac: 0.35, gates: [], ideation: {},
+      entries: { e1: { idea: 'A1', title: 'One', spec: 'claude:m@high', worktree: root, branch: 'hackathon/x/e1', port: 3301, status: 'done', stop_reason: 'the builder declared the entry done', started: iso(Date.now() - 60000), deadline: iso(Date.now() + 5 * HOUR), sessions: [{ n: 1, kind: 'full', outcome: 'completed', wall_s: 1800, started: iso(Date.now()) }] } },
+    }));
+    const script = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'hackathon.mjs');
+    const r = spawnSync(process.execPath, [script, 'collect', '--id', 'x', '--skip-gates'], { cwd: root, encoding: 'utf8', env });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /landed \d+ min in \(105 allowed\)/);
+    assert.match(r.stdout, /Used 10% of the clock/);
+    assert.match(r.stdout, /no branch carries: kit\.local\.json/);
+    assert.doesNotMatch(r.stdout, /carries:.*app\.js/, 'a tracked file travels with the branch');
+    assert.match(fs.readFileSync(path.join(dir, 'judging.html'), 'utf8'), /no branch carries/);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});

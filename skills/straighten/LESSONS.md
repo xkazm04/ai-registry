@@ -22,3 +22,11 @@ Append-only reflection lane. One entry per run that taught something. Format:
 
 ## 1.3.1 - 2026-10-14 - ai-registry
 - Both merge-conform-runs.mjs proposals above were applied in the registry the same day: a same-day reaffirmation of a stale row is re-stamped and counted `reaffirmed`, and technique lists merge by slug with older entries kept as `carriedFrom`. references/wave.md now describes the fixed behaviour.
+
+## 1.3.2 - 2026-12-28 - ai-registry
+
+- Text review for 1.4.0. No field run; the scripts were checked against the text by reading.
+- The classifier can print `missing`, and the class table did not have it. It now does: build the map, unless HEAD holds one, in which case somebody deleted it and it is treated as `dirty`.
+- A pathspec commit cannot name a file git has never seen, so a new map needs `git add` for that one path first.
+- The nine wave steps were in the body and in `references/wave.md`. The body keeps the limits and the stops; the steps live in one place.
+- The anti-patterns section repeated rules stated in the phases. Each rule is now stated once, where it applies.

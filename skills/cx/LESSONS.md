@@ -271,3 +271,47 @@ stops across five personas, walked from the public landing inward.
 - **A shared checkout's uncommitted edits are not the diff.** Sibling sessions' work in progress was pulled into the change set because the procedure said "plus uncommitted edits". The ref's change and the working tree's are different questions; list the second apart and read it only on request.
 - **The only evidence for a stop's Path was a data-writer script**, not a screen. A writer is not a stop; it belongs in the Path line of the screen that reads it, with a check that its output is actually in the store that screen reads.
 - **Two design files and no precedence rule.** A generated root `DESIGN.md` mirrored the authority `docs/DESIGN.md`; the method said "whichever exist" and left the citation target to chance. Judge and cite against the authority, with repo-relative paths.
+
+## 1.6.1 - 2026-12-28 - ai-registry
+
+Text review of the skill against its 14 open lessons and one run comment. No field run; applied in 1.7.0.
+
+- **With no overlay the skill never opened the product.** The `## Run` default was "not runnable here", so a
+  method sold on the running product read code by default. The default is now the start command the repo
+  declares, then a four-rung ladder (walked, seeded, deep link, from code) whose last rung limits what the
+  read may claim and what may be called verified.
+- **A stop was one resting screenshot.** Feedback, waits, recovery and input count cannot be seen in one.
+  Phase 3 now performs the primary action and keeps the walk as numbered steps; Phase 6 repeats the same steps
+  before an item counts as landed. Before, "after" was a second picture of a page nobody used again.
+- **The read started from the checklist.** Three lessons (1.1.0 S5, 1.5.0, 1.1.0 first complete run) say the
+  serious defects came from two things that were each right and did not agree. Phase 4 now asks that first and
+  runs the heuristics list as the net. The triage table shows what was observed, not only the proposal.
+- The false-defect check (the walk's own driving) moved from auto mode into every read.
+- Auto mode: a standing no-capture order no longer collides with the stop condition, a director re-running the
+  gates no longer counts as the independent verifier, and the verifier checks wiring and attacks withholding
+  rules. In a headless run executors are dispatched in the foreground.
+- The open redesign proposal is applied as `final_output` with fallbacks: a second `complete` run elsewhere
+  met its condition. Only a run with no ending from any source is refused a map.
+- "User" named both the product's user and the operator. The operator is now "the owner" throughout.
+- Removed: a bash snippet that read an array no shell had set and so always chose the fallback vault.
+
+## 1.7.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `cx`, `uat` with its findings fixed, and the plain sentence "improve the user experience
+of this page". Two judges who did not know the makers. The plain run was first for both (13 and 10 points, $5.01). This skill: 10 and 14 points, no new defect, $7.79; third for one judge, second for the other.
+
+- **Nine correct small repairs, and the screen stayed as hard to read as before.** Every item on the board was an unnamed mark; only the plain run put names beside them and turned a filter into a list to walk, and both judges ranked that above any number of small fixes. Changed: Phase 4 asks for the largest gap first.
+- **Doing the hand-over twice in a row found the best pure bug of the group**: the second subject went out with the first one's sentence. A single walk would have passed it. Changed: Phase 6 asks for it.
+- There was no way to ask for one named place, and no word on what to do when the sample data has nothing wrong. Changed: Modes and Phase 6.
+
+## 1.8.0 - 2026-12-28 - pof
+
+Two judges who did not know the makers, one page, same commit, against the plain sentence "improve the user experience of this page".
+A page no earlier run had worked on. This skill: 13 and 9 points, one small new defect, $6.41, ranked first by both (75% and 70% sure). Plain: 12 and 9 points,
+two small new defects, $4.76. One version earlier, on another page, the plain run had won.
+
+- **What decided it was "do every hand-over twice"**: the second message to an agent carried the first subject's numbers under the second subject's record. The plain run did not find it. The rule stood in the build phase, after the read. Changed: it stands before Phase 4, with "word for word" and "by each way to start it".
+- **The run started the product at call 20 of 93 and looked at it 11 times.** The version before had begun with the code.
+- **Both runs missed the page's own question**, what is out of balance in one test: everything was readable and nothing stood out. Changed: Phase 4 asks for that question by name.
+- "A new capability is deferred" pulled against "the largest gap first" for a comparison of data the page already held. Changed: the last section says what is not a new capability.
+- The mode for one named place pointed at `diff`, whose opening line and ranking need a ref. Changed: the mode's own row.

@@ -5,7 +5,7 @@
 // evidence never reached the proof. This script turns that by-hand step into a reading the store can check:
 // the new test, green at the item's commit, re-run with the guarded production line reverted or drifted, must
 // fail ON AN ASSERTION (a crash or an import error proves nothing about the line). Its output's `proof_fields`
-// go into the item's proof as they are (SKILL.md 5. Execute step 7, store.mjs proof method test).
+// go into the item's proof as they are (references/execute.md 5, store.mjs proof method test).
 //
 //   node control.mjs classify --repo <dir> --base <sha> --sha <sha> [--tests <regex>]
 //        the item's diff base..sha split into test files and production files; method `test` when the diff adds or

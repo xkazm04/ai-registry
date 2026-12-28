@@ -1,232 +1,265 @@
 # Explorer probe catalog
 
-A probe is one command (or one short loop) that points at a JOIN between two layers - a
-file and its gate, a guard and its sibling path, a doc and its consumer - rather than at
-one file. In a mature codebase the internals are the best-defended surface: every file is
-internally consistent and has usually been read by an earlier pass. The defect lives in
-what one layer claims about another. Probes find those claims mechanically, so Phase 4
-runs them **before** sampling files and reads whole files only where a probe pointed.
+A probe is one command, or one short loop, aimed at a **join**: what one layer claims about
+another. Each entry says what to **run**, what a **hit** looks like, and when to **throw it
+out**. A hit is a candidate, never an item: Phase 5 still has to close its premise.
 
-Measured yield of the probe (cross-layer) lens, from `LESSONS.md`:
+Placeholders: `<area>` is the context's file paths (list them, or one directory), `<family>` an
+enumerable set of siblings (route handlers, commands, jobs, adapters), `<guard>` a name the repo
+law or the best-guarded sibling uses to enforce a rule.
 
-| Run | Yield | LESSONS.md |
-|---|---|---|
-| 2.1.0, 2026-09-04 | 5 of 5 items; single-file reading 0 of 14 files | L283-291 |
-| 2.0.0, 2026-09-01 (first run, autonomous) | 3 of 9 items | L237 |
-| 2.0.0, 2026-09-01 (fan-out run) | 3 of the 4 high items | L252 |
-| 1.3.0, 2026-08-29 (two sweeps) | the top finding of both runs | L125 |
+Three rules for every command:
 
-Every item records the probe that surfaced it (`probe: <id>`, or `probe: sample` for a
-finding from file sampling). That field is what lets a later revision of this catalog say
-which probes earn their place; a probe that yields nothing across five runs is a candidate
-for removal, and a recurring `sample` shape is a candidate for a new probe.
+- **Prove an empty result.** Run the same command over a wider path until it finds one place you
+  know matches. If it cannot, the pattern or the path is wrong and the result is `not run`, not
+  `clean`.
+- **Put `:(glob)` in front of every `**` path.** A plain git pathspec `"<dir>/**/*.test.*"` skips
+  files that sit directly in `<dir>` and reports nothing. `":(glob)<dir>/**/*.test.*"` finds them.
+  Inside `:(glob)` a bracketed directory such as `[id]` is a character class and matches nothing:
+  write `?id?`, or pass the plain directory and filter the output.
+- **Adapt the pattern to the language.** The commands below are mostly written for TypeScript. In a
+  Rust or Python area use the variant given, or write one.
 
-Placeholders: `<area>` is the context's path globs, `<family>` an enumerable set of
-siblings (route handlers, IPC commands, jobs, adapters), `<guard>` a name the repo law or
-the area's own code uses to enforce a rule. Use `git grep` (it respects the index and is
-fast) or the Grep tool. Carry a known positive: before trusting an empty result, confirm
-the same command finds one place you know matches.
+Record per probe: hits, kept, thrown out. `probe: <id>` on an item (or `probe: sample` when plain
+reading found it) is what later decides whether a probe stays: nothing kept across five runs is a
+candidate for removal, and a repeated `sample` shape is a candidate for a new probe.
 
 ## Run order
 
-1. **Always** (cheap, highest measured yield): `known-gaps`, `gate-matrix`,
-   `consumer-claim` (and its `stated-rule` variant when it returns nothing),
-   `comment-cites-gate`, `unapplied-idiom`.
-2. **By lens** (the lens `pick.mjs` chose, or the user's category):
-   `sec` - `unread-flag`, `gate-matrix` along the trust boundary;
-   `bug` - `test-title-vs-assertion`, `derived-flag`, `hand-maintained-list`;
-   `ui` / `a11y` / `i18n` - `literal-attribute`, `unvalidated-config-key`, `unapplied-idiom`;
-   `dx` / `quality` - `hand-maintained-list`, `own-gates-vs-ci`.
-3. **When the area is registry-governed** (`.ai/registry-map.json` names a subject for
-   it): `technique-first` before any of the above.
-4. **When the area is large** (> 40 files): `scout-ruled-out` to fan the reading out.
+1. **Always**: `known-gaps`, `gate-matrix`, `consumer-claim`, `comment-cites-gate`,
+   `unapplied-idiom`. When `consumer-claim` is empty, `stated-rule` too.
+2. **By lens** (the picked one):
 
-Budget about ten probe commands. A probe pass that finds nothing in the joins is a
-signal to widen the probe set or the area, not to fall back to reading files end to end.
+   | Lens | Probes |
+   | --- | --- |
+   | sec | `unread-flag`, `gate-matrix` again along the trust boundary |
+   | bug | `test-title-vs-assertion`, `derived-flag`, `hand-maintained-list` |
+   | perf | `io-in-loop` |
+   | ui, a11y, i18n | `literal-attribute`, `unvalidated-config-key` |
+   | dx, quality | `hand-maintained-list`, `own-gates-vs-ci` |
+
+3. **Before all of these, when `.ai/registry-map.json` names a subject for the area**:
+   `technique-first`.
+4. **More than 40 files**: `scout-ruled-out`.
+
+About ten commands in all. Joins that come back clean mean: add a probe or widen the area within
+the user's scope. They do not mean: start reading files end to end.
 
 ## The probes
 
-### known-gaps - a doc section that already diagnosed the defect
+### known-gaps - a doc that already diagnosed the defect
 
-An honest "Known gaps" / "Limitations" section in the repo's own feature docs is a
-pre-verified backlog: someone already paid to verify it and named the remaining edit.
+- **Run**, over the docs the area maps to:
 
-```sh
-git grep -n -i -E "^#+ .*(known gap|limitation|not yet|todo)" -- "*.md"
-```
+  ```sh
+  git grep -n -i -E "^#+ .*(known gap|limitation|not yet|todo)" -- "*.md"
+  ```
 
-Restrict to the docs the area maps to. When an item closes a gap, delete the gap line in
-the same commit. Measured: LESSONS.md L173-178 (the run's highest-severity item).
+- **Hit**: a listed gap that names the remaining edit. Someone already paid to verify it, so it
+  usually outranks what grep finds.
+- **Throw out**: the code no longer has the gap (then the stale line in the doc is the item), or
+  the doc says it was accepted on purpose.
+- An item that closes a gap deletes its line in the same commit.
 
-### gate-matrix - one guard missing from one member of a family
+### gate-matrix - a guard missing from one member of a family
 
-The mechanical form of the cross-layer lens: print which guard names each member of an
-enumerable family contains. The asymmetry becomes a shape on the screen instead of
-something held across N reads. Works the same for a pair (read/write, POST/DELETE,
-barrel/deep import, arming screen/receipt).
+- **Run**: take the guard names from the repo law and from the best-guarded sibling.
 
-```sh
-for f in $(git ls-files "<family glob>"); do
-  printf '%-60s' "$f"
-  for g in <guard-1> <guard-2> <guard-3>; do
-    if grep -q "$g" "$f"; then printf ' %s' "$g"; else printf ' -'; fi
+  ```sh
+  git ls-files ":(glob)<family glob>" | while IFS= read -r f; do
+    printf '%-60s' "$f"
+    for g in <guard-1> <guard-2> <guard-3>; do
+      if grep -q "$g" "$f"; then printf ' %s' "$g"; else printf ' -'; fi
+    done
+    echo
   done
-  echo
-done
-```
+  ```
 
-Take the guard names from the repo law and from the best-guarded member. A row with a
-`-` where its siblings carry the guard is a candidate; the premise check (Phase 5) reads
-the caller chain to rule out a guard applied one layer up. Measured: LESSONS.md L210
-(two ungated by-id routes, found by both arms of a two-model run, L209 and L311); L252
-(a rule on 3 of 4 siblings).
+- **Hit**: a row with `-` where its siblings carry the guard. The same shape works for any pair:
+  read and write, POST and DELETE, the confirm screen and the receipt.
+- **Throw out**: the guard is applied one layer up (middleware, wrapper, layout), under another
+  name, or the member is public on purpose and a comment or test says so. Read the caller chain; do
+  not infer it from the file name.
 
-### consumer-claim - a doc comment that obliges code it cannot see
+### consumer-claim - a comment that obliges code it cannot see
 
-A modal verb about a CONSUMER ("a caller must", "a consumer that shows this must also
-show X", "the term is named for what it measures") is unenforced by construction.
+- **Run**:
 
-```sh
-git grep -n -i -E "(caller|consumer|client|user)s? (must|should|is expected to|has to)|must also" -- <area>
-```
+  ```sh
+  git grep -n -i -E "(caller|consumer|client|user)s? (must|should|is expected to|has to)|must also" -- <area>
+  ```
 
-Open every consumer the sentence names, including consumers outside the area's file list
-(another crate, another package). Measured: LESSONS.md L125 (top finding of two sweeps),
-L252 (a doc claim about a consumer in another crate).
+- **Hit**: a sentence that puts a duty on another file. Open every consumer it names, including
+  ones in another package, and find one that does not comply.
+- **Throw out**: every consumer complies, the consumer is gone (then the comment is the item, at
+  `low`), or "user" means the person at the screen.
 
-**Variant `stated-rule` - when `consumer-claim` comes back empty.** A hardened area often
-states its rules about itself rather than about a consumer ("never import X here",
-"always pass through Y", "this module must stay pure"). Grep the rule-stating comments,
-then check that the SIBLING files the rule governs comply:
+**Variant `stated-rule`.** A hardened area states rules about itself ("never import X here",
+"always go through Y"):
 
 ```sh
-git grep -n -i -E "(//|#|\*) .*\b(never|must|always|do not|only)\b" -- <area>
+git grep -n -i -E "(//|#|\*) .*\b(never|must|always|do not|only)\b" -- <area> ":(exclude)*.test.*"
 ```
 
-For each rule, list the files it covers (same directory, same family, the files named in
-the comment) and grep them for the forbidden or required shape. Record items under
-`probe: stated-rule`. Measured: the 2.6.0 field run (LESSONS.md, 2.6.0 entry) -
-`consumer-claim` 0 hits in a hardened area, this variant fed 3 items.
+Keep only the lines that name something you can grep: an import, a function, a literal, a file.
+Then grep the siblings the rule governs for the forbidden or missing shape. Most lines are
+description ("this never reads as empty") and drop at once. Record as `probe: stated-rule`.
 
-### comment-cites-gate - "this is covered by <check>" is a hypothesis
+### comment-cites-gate - "this is covered by <check>"
 
-A comment that says a file is under a gate (lint rule, check script, contract test) is a
-claim about the gate. Open the gate and confirm what it actually checks.
+- **Run**:
 
-```sh
-git grep -n -i -E "(under|checked by|enforced by|guarded by|covered by|keeps .* honest).{0,40}(check|lint|test|gate|guard)" -- <area>
-```
+  ```sh
+  git grep -n -i -E "((checked|enforced|guarded|covered|pinned|caught|policed) by|keeps .* honest).{0,60}(check|lint|test|gate|guard|hook)" -- <area>
+  ```
 
-Measured: LESSONS.md L97-104 (the run's highest-severity finding: a gate that compared a
-literal against one theme's token and never scanned for the raw values it was credited
-with catching).
+  Do not add a bare `under`: "the module under test" then fills the result.
+- **Hit**: open the gate. It does not exist, does not run, does not read this file, or checks
+  something narrower than the comment says.
+- **Throw out**: the gate's source shows it checks exactly the claimed property for this file.
 
 ### unapplied-idiom - the repo's own good idiom, and where it was not applied
 
-In a healthy area the finding is usually "here is where the established idiom wasn't
-used". Find the module that solved a problem well, then list the places that solved it
-again by hand or skipped it.
+- **Run**, in one shell call. `<trigger>` is the situation that needs the idiom, `<idiom>` the
+  marker of code that has it:
 
-```bash
-git grep -l -E "<trigger shape>" -- <area> > /tmp/explorer-<run-id>-trigger.txt
-git grep -l -E "<idiom marker>" -- <area> > /tmp/explorer-<run-id>-idiom.txt
-comm -23 <(sort /tmp/explorer-<run-id>-trigger.txt) <(sort /tmp/explorer-<run-id>-idiom.txt)
-git log -S"<capability name>" --oneline -- <area>
-```
+  ```bash
+  comm -23 <(git grep -l -E "<trigger>" -- <area> | sort) <(git grep -l -E "<idiom>" -- <area> | sort)
+  ```
 
-The last line dates a documented-but-unused capability: "added by <sha>, never wired" is
-the strongest evidence a dead capability can carry. Measured: LESSONS.md L35-38 (2 of 4
-items: a printable delimiter composing keys over outside values, the correct idiom one
-file away); L77-86 (one shape, four times: an idiom applied in twelve places and missed
-in three, a parameter with a passing test and no caller).
+- **Hit**: a file in the difference that solved the problem again by hand, or skipped it. Also a
+  documented capability with a passing test and no caller; date it with
+  `git log -S"<capability>" --oneline -- <area>` ("added in <sha>, never wired").
+- **Throw out**: the file reaches the idiom through a helper it imports, or the situation is
+  different there. One outlier in twelve is a finding; six of twelve is an undecided convention,
+  so take that to `/architect`.
 
 ### test-title-vs-assertion - a green test that documents the bug
 
-```sh
-git grep -n -E "(it|test)\(['\"\`][^'\"\`]*(not|never|reject|without|only|refuse|deny)" -- "<area>/**/*.test.*" "<area>/**/*.spec.*"
-```
+- **Run**:
 
-For each hit, read the assertion under the title. A title stating the correct behaviour
-over an assertion pinning the opposite (often with a comment explaining it away) is a
-defect with a signpost on it. Measured: LESSONS.md L30-34 (the run's highest-severity
-finding).
+  ```sh
+  git grep -n -E "(it|test)\(['\"\`][^'\"\`]*(not|never|reject|without|only|refuse|deny)" -- ":(glob)<area>/**/*.test.*" ":(glob)<area>/**/*.spec.*"
+  # Rust, Python: git grep -n -E "(fn|def) [a-z0-9_]*(not|never|reject|without|only|refuse)[a-z0-9_]*\(" -- <area>
+  ```
 
-### unread-flag - a boolean with a setter and no reader
+- **Hit**: the title states the right behavior and the assertion pins the opposite, often under a
+  comment that explains it away. Read the assertion, not only the title.
+- **Throw out**: the assertion matches the title. Most do, so read title and assertion together
+  and move on quickly.
 
-For every boolean a write API, form or config accepts, count its readers on the path it
-names. A flag with a setter, a column, a listing and a docs row and zero readers where it
-matters is the highest-severity shape a `sec` pass finds.
+### unread-flag - a setting with a writer and no reader
 
-```sh
-git grep -n -w "<flag>" -- . ":(exclude)*.test.*" ":(exclude)*.md"
-```
+- **Run**, once per boolean that a write API, form or config accepts:
 
-Widen a `sec` run along the trust boundary (the module that owns the policy the area must
-honour), not along the taxonomy's group adjacency. Measured: LESSONS.md L238-242.
+  ```sh
+  git grep -n -w "<flag>" -- . ":(exclude)*.test.*" ":(exclude)*.md"
+  ```
 
-### derived-flag - a response field that is a constant
+- **Hit**: a setter, a column and a listing, and no branch on it in the path it promises to change.
+  For a `sec` run this is the most severe shape there is.
+- **Throw out**: it is read after a rename or a destructure (grep the mapped name and the SQL
+  column), by another service, or it is display-only and says so.
+- Widen a `sec` run along the trust boundary (the module that owns the policy), not to the
+  neighbouring group in the map.
 
-A boolean computed downstream of a gate from the same collection the gate already
-branched on is constant unless the gate's definition says otherwise. Read the
-definition (often in another module or crate), not the comment at the site. Measured:
-LESSONS.md L221-226.
+### derived-flag - a response field that can only have one value
 
-### unvalidated-config-key - a key the UI reads and the validator never names
+- **Run**: list the booleans the area returns, then find where each is assigned.
 
-For each key a UI helper reads out of a loosely typed config (`Record<string, unknown>`,
-a JSON blob, a settings map), grep the same key in the validating layer. Zero hits there
-is a bug.
+  ```sh
+  git grep -n -E "\b[A-Za-z_]+\??: *(bool|boolean)\b" -- <area> ":(exclude)*.test.*"
+  ```
 
-```sh
-git grep -h -o -E "config\??\.[A-Za-z_]+" -- <ui paths> | sort -u
-git grep -c -w "<key>" -- <validator paths>
-```
+- **Hit**: the value is computed after a gate that already branched on the same data, so it is a
+  constant.
+- **Throw out**: the gate's definition, which may live in another module, lets both values
+  through. Read the definition, not the comment at the site.
 
-Measured: LESSONS.md L247 (the run's top item).
+### unvalidated-config-key - a key the UI reads and no validator names
 
-### literal-attribute - attribute strings outside every JSX-text lint
+- **Run**, with the name the area gives its loosely typed settings object in place of `config`:
 
-```sh
-git grep -n -E "(aria-label|placeholder|title|alt)=\"[A-Za-z]" -- "<area>/**/*.tsx" "<area>/**/*.jsx"
-```
+  ```sh
+  git grep -h -o -E "config\??\.[A-Za-z_]+" -- <ui paths> | sort -u
+  git grep -c -w "<key>" -- <validator paths>
+  ```
 
-In a localized, lint-clean area these sit outside the text lint. Measured: LESSONS.md
-L247 (this probe and `unvalidated-config-key` together produced 5 of 10 items).
+- **Hit**: a key with zero mentions in the validating layer.
+- **Throw out**: the object is typed end to end and the compiler rejects an unknown key, or the
+  validator is generated from the type.
 
-### hand-maintained-list - a contract test's list is the codebase's claim about itself
+### literal-attribute - user-visible text outside the text lint
 
-A list typed by hand inside a contract test (route names, locales, allowed imports) says
-what the author believed the family was. Diff it against the family on disk; what it
-omits is where the rule is still broken. Measured: LESSONS.md L211.
+- **Run**:
 
-### technique-first - read the registry technique before the code
+  ```sh
+  git grep -n -E "(aria-label|placeholder|title|alt)=\"[A-Za-z]" -- ":(glob)<area>/**/*.tsx" ":(glob)<area>/**/*.jsx"
+  ```
 
-For a registry-governed context, read the technique (`.ai/registry-map.json` -> the
-subject -> the techniques whose `use_when` matches) and turn each invariant into a
-question against the code ("what can the fold not undo?"). A technique is a list of
-places the author already knows code goes wrong. Measured: LESSONS.md L261-265 (a cap
-bypass the code's own comment called safe, in a file two prior passes had read).
+- **Hit**: a hardcoded sentence in a localized repo.
+- **Throw out**: the repo is not localized, the value is a brand name or a sample value, or `title`
+  is a prop of a component that never shows it.
 
-### scout-ruled-out - fan-out scouts report what they ruled out
+### hand-maintained-list - a list that says what the author believed
 
-For a large area, one read-only scout per two or three large files. The scout prompt
-REQUIRES, per candidate, a line naming what it checked to rule out the guard elsewhere
-(the caller, the wrapper, the middleware). That line turns the lead's premise check into
-a targeted re-read instead of a re-scan. Measured: LESSONS.md L251 (21 candidates in
-about 3 minutes, 10 itemized, 0 killed by the premise gate).
+- **Run**: find the typed lists, then diff each against the family on disk.
+
+  ```sh
+  git grep -n -E "(const|let|static) [A-Z][A-Z0-9_]*(ROUTES|LIST|ALLOW|EXPECTED|KNOWN|EXEMPT|LOCALES|NAMES|FILES|KEYS)[A-Z0-9_]*" -- <area and its tests>
+  ```
+
+- **Hit**: a member on disk that the list omits. The rule is usually broken exactly there.
+- **Throw out**: the omission is explained beside the list, or another test derives the list.
+
+### io-in-loop - one call per row
+
+- **Run**:
+
+  ```sh
+  git grep -n -A4 -E "(for \(|for .* in |\.forEach\(|\.map\(async)" -- <area> ":(exclude)*.test.*" | grep -E "await |\.await|\.prepare\(|query\(|fetch\("
+  ```
+
+- **Hit**: a query, request or subprocess per element, on a path whose collection grows with use.
+- **Throw out**: the collection is bounded and small, the calls must be ordered (retries, cursor
+  paging), or it is a one-off script. **Count before you claim**: a perf item needs the number of
+  calls or a timing on a realistic input (Phase 5), taken before the edit.
+
+### technique-first - the registry technique before the code
+
+- **Run**: `.ai/registry-map.json` -> the area's subject -> the techniques whose `use_when` matches.
+  Turn each rule into a question about this code ("what can this fold not undo?").
+- **Hit**: a rule the code breaks, whatever its comment says.
+- **Throw out**: the technique's own stated conditions do not hold here.
+
+### scout-ruled-out - fan the reading out
+
+- **Run**: one read-only scout per two or three large files. The prompt requires, for each
+  candidate, a line naming what it checked to rule out the guard elsewhere (caller, wrapper,
+  middleware).
+- **Hit**: a candidate with that line. The lead then re-reads one place instead of scanning again.
+- **Throw out**: any candidate without it. Send it back or drop it.
 
 ### own-gates-vs-ci - the repo's checkers that nothing runs
 
-List every check script the repo owns and diff against what CI and the hooks invoke; run
-the unwired ones. One sighting only (LESSONS.md L298-306, recorded as a proposal, not
-yet confirmed in a second repo) - run it when the area is tooling, and record the yield.
+- **Run**: list every check script and diff against what CI and the hooks invoke, then run the
+  unwired ones.
+
+  ```sh
+  node -p "Object.keys(require('./package.json').scripts||{}).filter(s=>/check|lint|test|gate|verify|audit/.test(s)).join('\n')" | tr -d '\r' | while IFS= read -r s; do
+    n=$(git grep -F -e "$s" -- .github .husky package.json "*.yml" | grep -v -c -F "\"$s\":")
+    [ "$n" = 0 ] && echo "unwired: $s"
+  done
+  ```
+
+- **Hit**: an unwired check that is red today, or one a doc or comment relies on.
+- **Throw out**: it is wired by another route (an agent hook, a test that spawns it, a scheduled
+  job), or it is a manual or paid tool by design. An unwired green check is `low` at most.
 
 ## Not in the catalog
 
-- **Prior-finding annotation density** (files carrying finding-numbered comments from
-  earlier passes yielded nothing; unannotated files carried the yield). Two sightings,
-  one repo (LESSONS.md L49, L127); it needs a marker convention the method cannot
-  assume, so it belongs in that repo's overlay.
+- **Files carrying finding-numbered comments from earlier passes** yielded nothing in two sweeps of
+  one repo. It depends on a marker convention, so it belongs in that repo's overlay.
 
 ## Lens vocabulary
 

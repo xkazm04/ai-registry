@@ -1,6 +1,6 @@
-# Release - shipping accepted items (lens-scan 1.5.0; `--landed` 1.15.0)
+# Release - shipping accepted items
 
-`/lens-scan release --id rel-<version> [--finish | --landed]`. The step after Execute and a
+Read before anything else in `/lens-scan release --id rel-<version> [--finish | --landed]`. The step after Execute and a
 person's triage: the items a person **accepted** are cherry-picked from their packs onto
 `release/<version>`, gated, re-measured and opened as one pull request into the default
 branch. `--finish`, run once that PR is merged, tags it and ships the GitHub release.
@@ -8,10 +8,9 @@ branch. `--finish`, run once that PR is merged, tags it and ships the GitHub rel
 nothing is left to cherry-pick, so it verifies they landed, gates base HEAD and tags it
 ([Landed](#landed-lens-scan-release---id-rel-x---landed)).
 
-Every store command below is `node ${CLAUDE_SKILL_DIR}/scripts/store.mjs <command>`, exactly
+`<skill>` is the skill's directory. Every store command below is `node <skill>/scripts/store.mjs <command>`, exactly
 as `store.mjs --help` lists it. The agent never writes SQL and never moves an item a person
 owns except the one move this procedure names (a cherry-pick conflict -> `rework`).
-
 
 **Registry-target items never ship in a product release.** Their pack lives in the ai-registry
 checkout, so the product's release branch cannot cherry-pick them. `release-add` leaves them
@@ -31,8 +30,8 @@ and they land through the registry's own flow.
 - **Any failure stops the procedure.** `release-update --release rel-x --status failed
   --error "<what, one line>"`, then end with `lens-scan release failed: <what>`. The person
   decides; a failed release is retried from step 1 (`--status building --from failed`).
-- Headless rules hold as for every mode (SKILL.md, Headless): never end the turn while work
-  runs, never stop to ask.
+- With nobody watching, SKILL.md's rules hold here too: never end the turn while work runs,
+  never stop to ask.
 
 ## Before anything: the refusals
 
@@ -69,7 +68,7 @@ and they land through the registry's own flow.
    `git cherry-pick --abort`, and send the item back:
    `triage --ids <p> --decision rework --by skill:lens-scan --note "conflict on release/<v>: <files>"`.
    Then continue with the next item. It leaves the release, and its rebuild is a later
-   execute's (SKILL.md, Rework).
+   execute's ([execute.md](execute.md#1-which-items)).
    `triage` lets the release run (`--by skill:lens-scan`) take a conflicted item out of a
    `building` release; a person's triage still leaves only a draft one. So does a
    person's undo (`triage --decision reopen`, back to the item's `triaged_from`): it is
@@ -84,7 +83,7 @@ and they land through the registry's own flow.
    "release rel-x at <head sha>"` (with `BP_JOB_ID` the note becomes `bp-job:<id> · release
    rel-x at <sha>`), each metric by the method it was measured with (static scripts with the
    release worktree as root, probes per [metrics.md](metrics.md#probes), the harness per
-   SKILL.md), plain rows with `--commit-sha <head sha>` and no `--proposal`, then `run-end`.
+   [harness.md](harness.md)), plain rows with `--commit-sha <head sha>` and no `--proposal`, then `run-end`.
    These are the numbers of what ships; the per-item before/after stays as Execute recorded it.
 4. **Release notes**, markdown, written to `.ai/lens-scan/work/release/<version>.md`:
    - per shipped item: the title, the lens, the feature, `before -> after unit` (from

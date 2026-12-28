@@ -1,4 +1,15 @@
-# Audit lenses, the journey lens, and the CP0 questions
+# Boot steps, audit lenses, the journey lens, and the CP0 questions
+
+Read this before `/ship-loop boot` or `/ship-loop audit`. When journeys are declared, the journey lens section is also used at every gate.
+
+## Boot steps
+
+1. Archive everything in `.claude/ship-loop/` except `config.md` to `.claude/ship-loop/archive-<slug>/`.
+2. Profile the stack. If `config.md` is absent, draft it: gate commands from the repo's scripts and manifests, the default dimensions, and the conventions CLAUDE.md or AGENTS.md already state. Run the gate once and record the result as the baseline, failures included. A failure that was there at boot is never blamed on a milestone.
+3. If journeys are declared, run the journey lens on each one first: ledger rows and tagged items.
+4. Fan out the audit lenses, one read-only subagent per lens. Re-open the `file:line` of every gap that will land in the top 10 yourself before you write it down; a lens overstates more often than it invents. Drop what does not hold and say how many you dropped.
+5. Merge gaps that name the same cause into one item, rank by impact, and seed `backlog.md` and `state.md`.
+6. CP0: present the ledger (if any), the scorecard and the backlog, then ask the four questions below.
 
 ## The default lenses (read-only subagents, one per lens, fanned out in parallel)
 
@@ -28,7 +39,7 @@ Run per journey at boot and re-judged at every checkpoint:
 
 A milestone that touches a journey re-judges its light at the gate. A milestone that neither moves nor protects a light should say so in the journal.
 
-## CP0 — the four questions (AskUserQuestion, one at a time, single-keystroke answerable)
+## CP0 - the four questions (one at a time, single-keystroke answerable)
 
 Adapt the options to the product; these are the shapes that worked:
 
@@ -37,8 +48,4 @@ Adapt the options to the product; these are the shapes that worked:
 3. **Milestone 1 cluster** — which theme or journey first (e.g. build/refactor green first · tests & e2e · the product's trust surface · product decisions · journey J1's next slice).
 4. **UAT depth** — deterministic e2e only (each gate) / e2e + a live spot check / full character-driven UAT run (if a `/uat` overlay is adopted).
 
-Then confirm the drafted `config.md` (gates order, dimension names, conventions). If AFK: provisional defaults in `decisions.md`, marked re-askable; proceed only with reversible non-decision work.
-
-## CPn — after each milestone gate
-
-Present milestone results (items closed with SHAs, gate line, ledger/scorecard delta), re-ask any deferred question, confirm auto-decisions taken while AFK, then recommend the next milestone.
+Then confirm the drafted `config.md` (gates order, dimension names, conventions). If the user does not answer: provisional defaults in `decisions.md`, marked for re-asking; proceed only with reversible work that decides nothing.

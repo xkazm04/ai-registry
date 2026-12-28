@@ -40,6 +40,8 @@ export const OVERLAY_TREATMENTS = ['CursorSpotlight', 'ClickRipple'] as const;
 /** Components that anchor to a logged take rect through props.selector. */
 export const RECT_COMPONENTS = ['Callout', 'ZoomToRect'] as const;
 /** Components that only make sense over footage. */
+/** KineticClaim draws this many words and no more; check fails a longer text instead of letting the plate cut it. */
+export const KINETIC_MAX_WORDS = 6;
 export const FOOTAGE_COMPONENTS = ['Callout', 'ZoomToRect', 'DeviceFrame', 'CursorSpotlight', 'ClickRipple'] as const;
 
 export type Role = 'plate' | 'hero' | 'picture' | 'overlay' | 'transition';

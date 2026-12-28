@@ -21,8 +21,8 @@ In practice:
 - **Motion that carries the story.** Arrival, choosing, opening and returning are each a beat.
   Particles and light are smooth and soft, not aggressive. Any intro is skippable and hands over
   control within about four seconds, and `prefers-reduced-motion` gets a calm version.
-- **A composition that holds at every size.** Fixed proportions that scale consistently from
-  1280x800 to 2560x1440, with no stretching on large screens and no clipping or overlap with the
+- **A composition that holds at every size.** Fixed proportions that scale consistently across
+  the sizes the brief names (1280x800 to 2560x1440 when it names none), with no stretching on large screens and no clipping or overlap with the
   corner controls on small ones.
 - **The item under attention takes the dominant space.** A hovered item's name belongs in the
   centre stage, not in a caption under it.

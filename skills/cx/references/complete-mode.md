@@ -43,24 +43,27 @@ Phase 7).
 Build it in this order, and do the measuring before the drawing:
 
 1. **Name the final output first** - the artefact the user leaves with, in their words ("a cut they
-   would show someone", "a filed return", "a booked trip"). Everything else is judged by whether it
-   carries the work toward that. If the product cannot yet produce it, THE ENDING is stop one of the
-   backlog, not a footnote.
-2. **Grade every existing stop** from recheckable evidence, and put the grade in the line. The
-   gradient is usually the story: a front half at `built` and a back half at `fixture` is a product
+   would show someone", "a filed return", "a booked trip"). Take it from the overlay's `final_output`,
+   else the journey's success signal, else a line of the product brief you can quote. With none of the
+   three, do not map: ask the owner, and under `--auto` stop with that question, because every build
+   decision after it rests on the answer. Write the answer into the overlay when one exists, and into
+   `state.md`. Everything else is judged by whether it carries the work toward that. If the product
+   cannot yet produce it, THE ENDING is stop one of the backlog, not a footnote.
+2. **Grade every existing stop** from recheckable evidence, and end its journey line with
+   `· <grade>: <evidence>`. The gradient is usually the story: a front half at `built` and a back half at `fixture` is a product
    that was demoed, not finished.
 3. **Insert the seams** between consecutive stops and grade each one too. For every seam, follow
    the data: does B read what A wrote? Name the payload and the reader. A seam nobody reads is
    `absent` however good both screens look.
-4. **Absent stops get a line like any other**, with `✗` for their grade and a one-line statement of
+4. **Absent stops get a line like any other**, graded `absent`, with a one-line statement of
    what the user gets instead today (an empty screen, a fixture, a dead end, nothing at all).
 
 Present the map with the grades visible and say plainly how much of the path is real. Then take the
-user's answer as usual. **Ask where to start after grading, not before**: the user picks, and
+owner's answer as usual. **Ask where to start after grading, not before**: the owner picks, and
 starting at the break rather than at the front is often the right call, because polish upstream of a
 severed seam is spent twice.
 
-Seam lines are written `[ ] S<n> · J<k>.<i> · seam <a>→<b> · <the payload that should cross>`.
+Seam lines are written `[ ] S<n> · J<k>.<i> · seam <a>→<b> · <the payload that should cross> · <grade>`.
 
 ## Phase 3 - arriving where there is nothing to photograph
 
@@ -98,7 +101,7 @@ feature: the stop builds the path to the final output and stops there.
 In the default modes a stop that needs a new capability records it as `deferred - new feature` and
 moves on, because the job is the experience of what exists. `complete` mode inverts exactly this one
 rule and nothing else: the product is unfinished, the absent stops ARE the work, and deferring them
-would defer the whole point. Everything else holds - the heuristics, the user's expectation
+would defer the whole point. Everything else holds - the heuristics, the owner's expectation
 outranking the read, the gates, one commit per stop. A `complete` run that starts inventing
 capability nobody asked for has stopped being this skill; the map is the contract, and a capability
 that is not on the path to the product's stated final output is still `deferred - new feature`.

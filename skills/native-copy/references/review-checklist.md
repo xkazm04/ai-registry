@@ -102,7 +102,9 @@ product may not keep, an unsourced test percentage, a renamed product.
 
 A reviewer who notices one records it outside the finding list, as one line in a
 **fact-check notice** (`key · "span" · what contradicts it or what source is missing`), and
-does not repair it. The notice is not vetoed, not sampled 2-of-3, and not counted in
+does not repair it. Name keys, not topics: search the claim across the other locales, blocks no
+screen renders, structured data and help pages, and give every place its own line. A note such as
+"the plan names are wrong" gets applied to the visible cards only. The notice is not vetoed, not sampled 2-of-3, and not counted in
 `given`, `kept`, repairs, escalations or any agreement figure: mixed in, it inflates every
 number with items only the product owner can settle. It goes to the owner after the language
 report.
@@ -125,7 +127,9 @@ V-SKELETON, V-NOOP-FIX, V-SYNONYM-SWAP, V-RULE-GUARD), and prints the kept findi
 its unique `anchor`, plus every suppressed one with its veto id and reason. It writes nothing.
 V-RULE-GUARD replays the checker's executable guards (see [rules.md](rules.md)) against model
 findings that cite the same rule: a false positive recorded once is vetoed on every later run.
-Report `given`, `kept` and `counts` beside the review's coverage line. When a human rejects a
+Report `given`, `kept` and `counts` beside the review's coverage line. Read the suppressed list
+first: the veto is code and has been wrong, and a finding two reviewers agree on that it dropped is
+a veto defect until shown otherwise. When a human rejects a
 finding the veto kept, and the rejection has a recognizable shape, the shape is a new veto or
 guard - that is how the layer grows (copy-quality-gates/anchored-model-review).
 

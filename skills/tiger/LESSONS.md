@@ -203,3 +203,22 @@ operator's sign-off first.
 - A cross-area item (inbox's code state on cards shared the scan area's delivery module and must respect its new keep-role) was moved into the other lane and built in sequence there; the dependent lane pulled the two commits by sha. Worked cleanly; worth a sentence in Phase 7's "one lane per hot file".
 - A single builder session ran out before the L-effort leaps (scan lane: L1 not started, L2 blocked on a C2 half-built). A second builder on the same branch, adding commits only, finished them. Proposal: brief builders to stop and report before starting an L item late, rather than start it.
 - A sample re-captured from a dogfood store carried mock-world tickets into a public, judge-facing bundle. The operator chose to strip non-repo evidence and the capture tool gained a repo-only flag; card prose still named the mock tickets afterwards - a strip must cover the text that cites the evidence, not only the evidence rows.
+
+## 3.6.0 - 2026-12-28 - ai-registry
+**Text and script review for 3.7.0, not a field run.** The new steps were tested offline with fake seats; no council has used them yet.
+- **"Blind cross-seat agreement" could not be done as written.** `pool.md` names no seat, so counting the seats behind a cluster meant opening `pool.json`, which the judge must not read yet. And ids ran seat by seat in alphabetical order, so P01-P05 named its seat to anyone who knew the roster. 3.7.0 mixes the order before giving ids and adds `tiger.mjs agree`, which prints counts only. Round-2 fusions are listed apart: their authors had read the pool.
+- **"Run round 1 again" did nothing.** Completed seats were skipped without `--force`, and old round-2 ratings would have been read against new pool ids. The text now names the flag and the script sets the stale round aside.
+- **Failure was reported too late or too kindly.** `convene` exited 0 with zero answers and `pool.md` counted a dead seat as a voice. `convene` now names each seat without an answer and exits 1 when there is none; the roster opens `scope.md`, before the person chooses.
+- **The seats' checkout path holds only date and slug,** so a second repository's same-day run of an area with the same name would have been read as this one. The script now refuses a checkout at another commit.
+- **Folded in from two or more runs:** builder worktrees cut from the wrong base, colliding migration numbers, dossier facts nobody had re-read, a smaller model swapped in for a missing seat, several areas hunted at once.
+- **Open question for the owner:** in five runs since 2026-11-03 the judge's own family led 5 of 6, 5 of 5, 10 of 10, 21 of 23 and 21 of 25 scope items. The other lab mostly adds agreement, not leads. `agree` now shows this before approval; whether it is seat quality or judge bias needs one run judged by the other lab.
+
+## 3.7.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `tiger`, `friend`, `perfect` and the plain sentence "make this page better: build the
+most valuable improvement". Two judges who did not know the makers. This skill, with two seats of one vendor: 10 and 10 points, ranked first by both, about $29 (session $12.29, seats $16.71).
+
+- **All four main items came from the seats' proposals, not from the caller**, and the strongest one was the one both seats reached alone. The premise check removed one false proposal and trimmed two.
+- It costs four times the plain run. Worth it for the area a product lives on, not for an ordinary page.
+- Two small defects in its largest item: focus taken from a text box, and a late reply that moved on after the user had.
+- Not a test of the cross-vendor claim: the project's rules allowed one vendor's tools only.

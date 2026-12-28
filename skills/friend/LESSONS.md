@@ -51,3 +51,32 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - Two contracts the method never pointed at broke mid-run: a browser tour asserts closed camp places stay disabled, and an evidence test compares the player view field by field across golden mornings (an id added inside it failed the gate). Both live outside the area's paths, so the adjacent-test rule missed them. 1.8.0 adds Phase 1b step 7, an optional `## Contracts` overlay section, a Phase 2 shaping rule and a Phase 3 trip.
 - One independent review of the combined diff after the set found 7 real issues the per-cycle self-reviews had not (a hanging read never counted as a failure, a status chip left up when an arena started, a flag that outlived its screen). Most came from how the cycles combined, so 1.8.0 adds a whole-set review before the integration gate.
 - Removing the dependency links at exit left the worktree unable to run the app for the operator's checklist; the exit summary now says so.
+
+## 1.8.0 - 2026-12-28 - ai-registry
+
+Text review with no field run of the new version.
+
+- **Each direction now carries `Done when`: one observable check that fails today**, confirmed in the
+  code before it reaches the menu and reported with its result. The 1.6.1 run met four open backlog
+  rows that had already landed, and nothing in the method asked for a baseline.
+- **The menu is ranked, best first.** Enter takes option 2, and nothing said option 2 was the best one.
+  A `Left out:` line shows what was dropped, and why.
+- **`git restore .` could wipe work that was not this session's** in a continued worktree, and it left
+  new files behind. Stabilizing now works by path, and a continued worktree is checked for uncommitted
+  work first.
+- Up to three opening prompts became one.
+- The body lost about 60 percent of its own text. Multi-pick, verified mode, and worktree dependencies
+  with teardown moved to `references/`, each with its trigger; the rejection and merge rules, stated
+  twice, now live only in `references/evidence.md`. The quick reference and non-goals sections were
+  repetition and are gone; what was unique in them moved to the step where it applies.
+- Open question for the operator: the frontmatter pins `model: sonnet`, while the only model comparison on
+  record (1.1.0) preferred a stronger one. Left as it is.
+
+## 1.9.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `tiger`, `friend`, `perfect` and the plain sentence "make this page better: build the
+most valuable improvement". Two judges who did not know the makers. This skill: 9 and 10 points, no new defect, $6.97; ranked second by one judge, third by the other, level with the plain run.
+
+- **The best value per changed line of the four**, by both judges: five small, separate, correct changes. It noticed unreadable tooltips that nobody else saw.
+- **"A title skipped twice stops" threw away two of the best ideas** (casting silently cancels approvals; the paid form sits above the waiting takes). Nobody had refused them: one direction is built per cycle, so in an unattended loop everything else counts as skipped. Changed: the rule holds only for a person's skip.
+- A check on page load called the page clean while its tooltips were unreadable; they show only after a pointer or a click.

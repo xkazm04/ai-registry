@@ -6,13 +6,17 @@ flow is sized to his attention, not to the builders' speed.
 
 ## 1. Resume
 
-- Overlay, `Kit.md`, `coverage.json`, `gates.md` (read every verbatim verdict: they are the taste).
+- Overlay, `Kit.md`, `coverage.json`, `gates.md` (read every verbatim verdict: they are the taste). Take the
+  open and closed batches from `coverage.mjs status`, not from `Kit.md`'s prose; correct the prose.
 - `git fetch` (allowed under a never-pull / never-push rule: it only updates remote-tracking refs and touches
   neither the branch nor the working tree); the base's distance from its remote; `git log <base>..origin/<base> -- <candidate paths>` - a
   module redesigned on another machine is a constraint before the batch, not a merge surprise after.
 - Foreign WIP in the working tree; gates' state on arrival (a red gate on arrival is inherited, attribute it).
+  When many gates fail at once, now or mid-batch, check that the dependency folder is intact before reading
+  the failures as the batch's: a worktree cleanup that follows a linked `node_modules` empties the original.
 - Re-run divergence + reachability + join; `coverage.mjs init --inventory` folds new modules in and lists modules the
-  inventory no longer has (deleted or moved): mark each `dead` with a note, so the ledger never offers a ghost.
+  inventory no longer has (deleted or moved): mark a `pending` one `dead` and a `sent-back` one `skipped`, each
+  with a note, so the ledger never offers a ghost.
 - If the session limit or a usage limit killed builders last time, resume them from their brief files; each
   builder checks `git log` and its own uncommitted files first.
 
@@ -35,20 +39,25 @@ flow is sized to his attention, not to the builders' speed.
 ## 3. Look (before any source edit)
 
 Register every view of every module in the shooter, record or synthesize a tape (read the shooter's
-unknown-command report before trusting a shot), and take BEFORE shots of all views at the standard sizes plus
-the tall view, dark and light. Write the visible-defect list per module. This is the headline of each builder's
-decision list.
+unknown-command report before trusting a shot, and check a synthesized reply against the type the page reads:
+a wrong shape renders an honest-looking empty state), and take BEFORE shots of all views at the standard sizes plus
+the tall view, dark and light. Stop the shooter you started: one left holding its port stalls every later shot
+without an error. Write the visible-defect list per module (overflow, wrapping, dead space, crammed cells,
+redundant labels, rhythm breaks, unstyled light theme, hand-rolled look-alikes of kit parts). It is the headline
+of each builder's decision list.
 
 ## 4. Build
 
 Brief each builder from `builder-brief.md` (a scratch file per builder, amended in place when you learn more).
-Rules the brief must carry: the doctrine seed, the project doctrine, the kit's API table, the owner's verbatim
+Rules the brief must carry: the builder rules of `doctrine-seed.md`, the project doctrine, the kit's API table, the owner's verbatim
 quotes from `gates.md`, the visible-defect list, the region -> kit-part map requirement, "propose kit gaps, never
 hand-roll a kit part locally, never edit the kit in a feature batch", file ownership, the commit ritual, the gates,
 "never drive the running app". Parallel builders share nothing live: own ports, own tapes, no shared app data.
 
 ## 5. Review (Director)
 
+- **Reshoot every view after the last builder lands.** A builder's own AFTER shots show its siblings half done,
+  so they prove its module and not the surface.
 - Open the pairs yourself; check each visible defect's before -> after and each doctrine rule.
 - Attribute every ratchet move per file against the batch base; a rise in a builder's file is fixed, not
   re-baselined; drops are ratcheted by the Director on a clean tree after tracing.

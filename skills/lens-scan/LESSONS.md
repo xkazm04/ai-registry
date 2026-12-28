@@ -119,3 +119,23 @@ Append-only reflection lane. `## <version used> - <YYYY-MM-DD> - <project>` then
 - The vendored runtime (copy-do-not-change) inflated dupSites, unsafeSinks and secretHits with items no allowed change can fix; 1.17.0 adds the overlay key `vendored` and footprint --exclude.
 - Still open (proposals, not built): a store command to strike a false positive the judgement pass rejected (metrics.md:53 allows it, nothing records it); `coverage` takes no lens, so per-lens standardsPct is hand-split; two run-log lines in one second collide on id.
 - 1.17.0 second pass on plumbline (2026-11-17): 41 filed, 41 tiered (was 42, 0); vendored exclusion took desk-agent-network from loc 7089 / unsafeSinks 27 / secretHits 2 / dupSites 6 to 329 / 0 / 0 / 0; map coverage 95/122 -> 122/122. Fixed in place: SKILL.md still said tiers only for takeovers (contradicted the new rule). Still open: no script lists unmapped files (the agent built the list by hand); `latest` keeps an earlier run's inflated value when an excluded feature gets no new row; run-start --lenses all lists performance as runnable with no probes; the registry map is not rebuilt when the context map changes.
+
+## 1.17.0 - 2026-12-28 - ai-registry
+- Text review, no field run: evidence is the 25 blocks above, the run comments and the scripts. No run has used 1.18.0 yet.
+- The body was 95,000 characters for seven modes while a run uses one or two. It is now the router, the shared rules and measure/propose; execute, driving with the trust ladder, harness and directed are references read when that mode starts.
+- `footprint.mjs --features` was silently ignored (the flag was `--feature`, and the body named neither), so four scoped runs wrote static rows for every feature. Both spellings work now, and a scoped run defaults to its own feature list.
+- An overlay whose `standard_lenses` folder is gone made phase 1 throw before anything was measured; both live products are in that state. The embedded manifests are kept with a warning.
+- A dozen measure runs split the reading across agents with no rule for it: shared files overwritten, two facet writes racing, one site counted in two features, wrong line numbers. Measure now has a short section on it.
+- `standardsPct` moved with the set of standards a run happened to judge, and the last set could only be read with raw SQL. `coverage-list` reads it, and a re-measure judges the same set.
+- A facet marked `applicable: false` was counted `unmeasurable`, so `cover --retry` queued it for ever. `gaps` counts it as `not_applicable`.
+- Still open: no script lists unmapped files; `coverage` has no lens column; `latest` keeps an excluded feature's old value; the built-in lens manifests live only in the retired blueprint repo, so a new product has none to embed.
+
+## 1.18.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill, all lenses, propose and execute: 11 and 10 points, $9.24, two new defects.
+
+- **The dearest run of the six was level with the cheapest plain one.** It found the deepest fault (a turn counted as finished while its helpers still wrote) and missed the everyday one the judges valued most. It never started the product. Changed: §2 uses the feature before reading it.
+- **An item that withheld a token broke a tool in a data folder that reads it.** Another run made the same mistake in the same hour, so it is the method, not the reader. Changed: §3 asks for every reader of what an item removes.
+- Its two best finds came from the current documentation of a third-party tool, which the skill never mentioned. Changed: one sentence in §3.

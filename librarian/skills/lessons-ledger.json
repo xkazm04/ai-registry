@@ -2,6 +2,89 @@
   "schema": "lessons-ledger/1",
   "about": "What became of each lesson in skills/*/LESSONS.md. A lesson absent from this file is open. Keys are the exact `## ` heading text (with ` [n]` for the n-th repeat of a heading) and `<id>#<### sub-heading>` for a sub-block. promoted = {version, anchor (string or list; each must still occur in the skill's SKILL.md or references/)}, declined = {reason, date}, superseded = {by: a later lesson id or a version}; every state may carry a note. Checked by `node scripts/lessons-ledger.mjs --check`; see docs/skills-lane.md, 'The lessons ledger'.",
   "skills": {
+    "adopt-bp": {
+      "0.1.0 - 2026-10-12 - pof (bench: codex gpt-6.1-sol, claude sonnet-5.5, grok 4.7, all @high)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "only verification measures truth",
+          "a clean lens is all zeros",
+          "the validator does not see a map the canvas draws wrong"
+        ]
+      },
+      "1.0.0 - 2026-10-12 - pof (aligned with /lens-scan)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "writes nothing to the store itself",
+          "Never write `standardsPct` yourself"
+        ]
+      },
+      "1.1.0 - 2026-10-12 - pof (judgement-only rerun)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "It never deletes the store directory",
+          "Never chain it behind `promote` in one command"
+        ]
+      },
+      "1.2.1 - 2026-10-14 - athena-portable (bp validation run)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": "over 10% of tracked source files no context lists"
+      },
+      "1.2.2 - 2026-10-18 - personas-web (design lens, full app)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "is read as v2 through lens-scan",
+          "left alone when git already ignores it"
+        ]
+      },
+      "1.4.0 - 2026-11-02 - bp (onboarding in the app, the build-up screen)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": "`tree` reads only `product-tree.json`"
+      },
+      "1.3.0 - 2026-10-25 - afterlife (operator asked for every BP lens)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "become UNNAMED contexts per folder",
+          "(by tier, never by `risk`"
+        ]
+      },
+      "1.5.0 - 2026-11-02 - bp (the first onboarding through the app, dowser)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": "THEN start on the next domain"
+      },
+      "1.6.0 - 2026-11-17 - plumbline": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "so build a missing map first",
+          "write `not-applicable` rather than force a verdict"
+        ]
+      },
+      "1.6.1 - 2026-11-17 - plumbline (the owner: \"if we gathered 8 ideas across all lenses from full codebase, the scans effectively fail\")": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": "File every verified finding; the store decides the band"
+      }
+    },
+    "agent-guidance-bootstrap": {
+      "0.5.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "0.9.1",
+        "anchor": ".ai/registry-installation.local.json"
+      },
+      "0.6.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "0.9.1",
+        "anchor": "the incumbent keeps the crown"
+      }
+    },
     "architect": {
       "1.2.0 - 2026-08-28 - kp#Redesign proposal (NOT applied — no version bump)": {
         "state": "promoted",
@@ -12,6 +95,551 @@
           "was rewritten whole by an editor's line-ending conversion"
         ],
         "note": "All three bullets are in the method: internal precedent as a Phase 3c synthesis pattern (1.4.0; the proposal itself allowed a form other than a sixth angle), the worktree feasibility test (1.3.0, now references/execute.md 7a), the line-ending check on the staged diff (first present in 1.10.0, references/execute.md 7d). Version is the one by which all three were in."
+      },
+      "1.0.0 - 2026-08-24 - ai-registry": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "**The run works with no overlay**",
+          "a missing vault is never a reason to stop"
+        ]
+      },
+      "1.1.0 - 2026-08-28 - ascent": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "do not ask the user to reduce it",
+          "**in ascending order of risk**",
+          "vault empty: no cross-check, no aging",
+          "apparent drift can be a deliberate layering"
+        ]
+      },
+      "1.2.0 - 2026-08-28 - kp": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "the same pattern implemented TWICE at different levels of rigour",
+          "**A site you leave out needs evidence too**",
+          "**A proven negative is a finding.**",
+          "Be even-handed: this may turn out to be a strength"
+        ]
+      },
+      "1.2.0 — 2026-08-28 — personas-web": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "before any sub-agent is briefed",
+          "never read an exit code through a pipe",
+          "derive the count again, do not adjust it",
+          "**unfinished generalization**",
+          "contribute it UP to the knowledge registry"
+        ]
+      },
+      "1.3.0 - 2026-08-28 - kp (resume)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "read its governing subject (Phase 1b step 0) before you design around it",
+          "measure what already violates it",
+          "Re-test EVERY gate class you will rely on",
+          "count it in coverage.md as both a drain and a fill"
+        ]
+      },
+      "1.5.0 - 2026-08-29 - systedo-case": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "A record names the test that pins it",
+          "**Check every claim about when or why**",
+          "Let what you read shape the check",
+          "**and each command's exit status**",
+          "Then check line endings"
+        ]
+      },
+      "1.5.0 - 2026-09-01 - kp (error-handling; evaluation run, operator delegated)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "do not retry and do not drop the angle",
+          "**A number in a brief carries its command, or is left out.**",
+          "A match inside a comment or a string is not an instance",
+          "**shrink-only ratchet pinned to the dry-run count**",
+          "a slow linter may run on the touched paths only",
+          "Commit in the repo's own convention."
+        ]
+      },
+      "1.5.0 - 2026-08-30 - personas": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "For \"performance\", ask which axis",
+          "A long mechanical step can go to parallel builders",
+          "every premise that turned out wrong",
+          "If the link turned into a real folder during the run"
+        ]
+      },
+      "1.5.0 - 2026-09-01 - kp (error-handling scan, evaluation run)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "is a hint to check against that answer",
+          "**Swap it for enforcement coverage when the repo has gates**",
+          "one that needs wide reading does",
+          "read its hits, not only its count",
+          "Write to the MAIN checkout, never to `$PWD`.",
+          "Commit in the repo's own convention."
+        ]
+      },
+      "1.5.0 - 2026-09-01 - kp (Fable vs Opus bake-off, scan / error-handling)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "**Swap it for enforcement coverage when the repo has gates**",
+          "is a hint to check against that answer",
+          "**never `--no-verify`**",
+          "do not retry and do not drop the angle"
+        ]
+      },
+      "1.10.0 - 2026-10-14 - kp": {
+        "state": "promoted",
+        "version": "1.10.0",
+        "anchor": [
+          "is probed with each theme rule shadowed in turn",
+          "**unprobed (<why>)**",
+          "reconstruct it, say so, and record it"
+        ],
+        "note": "The Conflict line is in Phase 4 and references/backlog-entries.md."
+      }
+    },
+    "ci-bootstrap": {
+      "0.2.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "0.4.1",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      }
+    },
+    "ci-gate-check": {
+      "1.4.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.7.2",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      },
+      "1.5.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "The repo's own gate outranks any default.",
+          "any job CI marks **required** is a stage",
+          "Environment step first.",
+          "is the environment step, not the last stage",
+          "Setup breakage is not code health",
+          "name every stage that was not run",
+          "The last line is a **required literal**",
+          "**A gate run is a read.**"
+        ]
+      }
+    },
+    "ci-triage": {
+      "0.2.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "0.4.2",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      }
+    },
+    "cloud-dispatch": {
+      "1.0.0 - 2026-10-07 - ai-registry": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "work on a new branch `claude/cloud-<id>`",
+          "about $16-17 of usage per Opus upstream-delta run",
+          "commit content, then regenerate, then commit the generated files",
+          "THEN regenerate and commit",
+          "lifted by script from the fenced block",
+          "must equal the sha you pushed"
+        ],
+        "note": "The remark that a worker is a fair place to send a diagnosis is an observation, not a rule."
+      }
+    },
+    "conform": {
+      "1.0.0 - 2026-08-23 - ascent (the first run)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "refusing a pair or splitting a shared",
+          "`source: \"conform\"` makes it survive a rebuild",
+          "Decide by what the golden path says it is about"
+        ],
+        "note": "The two matcher fixes in this block are in the generator, not in the skill text."
+      },
+      "1.5.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "**Commit the map: it is the deliverable.**",
+          "**Never rebuild a map that exists**",
+          "`conformant` needs all three",
+          "it. A basename is not an anchor."
+        ]
+      },
+      "1.7.0 - 2026-09-20 - nine repos, one subject (the table wave)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "Without it, git commits the whole",
+          "First read the golden path's \"when NOT to use",
+          "files that are in no context",
+          "try the other spellings the golden path accepts",
+          "If the repo keeps another conformance record"
+        ],
+        "note": "The scorer observations describe the matcher, not this method."
+      },
+      "1.7.0 - 2026-09-20 - gravitone (unscoped run, first verdicts in the repo)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "refuse that pair, and add the subject to the context that owns the thing",
+          "from the part this context can reach"
+        ]
+      },
+      "1.7.0 - 2026-09-20 - the unscoped wave (four never-judged repos)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "Name the precondition, not the absence",
+          "A brief's premise about the code is a hypothesis too",
+          "Name every scratch file after your worker id"
+        ],
+        "note": "'The consult ledger is not a proxy for state' is settled by the triage script, which reads only states."
+      },
+      "1.7.1 - 2026-09-20 - goat (the anchor check)": {
+        "state": "promoted",
+        "version": "1.7.2",
+        "anchor": "**Print every anchor's line back and read it**",
+        "note": "The rule is older; this wording is from 1.9.0."
+      },
+      "1.7.2 - 2026-09-20 - gravity (a merge promotes the flattering verdict)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "A merge keeps one of two verdicts silently",
+          "the map row's `paths` is a sample of twelve"
+        ]
+      },
+      "1.7.3 - 2026-09-20 - kp (twelve orphans, and what an orphan's digest means)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "**Never copy an orphan's `digest`.**",
+          "**Find where the code went by the files the orphan's own `evidence` cites.**",
+          "moving an unchecked verdict stamps a claim",
+          "Run the same search on a term you know is there"
+        ]
+      },
+      "1.8.0 - 2026-09-23 - personas (50 stale verdicts across six subjects, two runs)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "only an application or the digest format changed",
+          "An old verdict is a lead, not a starting answer",
+          "If triage noted that a bundle's index is uncommitted"
+        ]
+      },
+      "1.7.3 - 2026-09-23 - ai-registry (bumped to 1.8.1 across the same change)": {
+        "state": "superseded",
+        "by": "1.9.0",
+        "note": "The run-result file is written only when a dispatcher asks. `verdicts` stays empty and map states stay out of `outcome`, as this block says (references/parallel-workers.md)."
+      },
+      "1.8.2 - 2026-09-23 - personas (a --stale wave: 164 verdicts, nine workers, one writer)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "Judges write run files; one session merges them",
+          "one line **per subject judged**",
+          "The fix is the context map, not a `not-applicable`"
+        ],
+        "note": "The consult line is per subject, not per pair, because the collector keeps the latest one-subject line."
+      },
+      "1.8.2 - 2026-10-01 - ai-registry (method repair, dispatched by Curator)": {
+        "state": "promoted",
+        "version": "1.8.3",
+        "anchor": "There is no whole-repo form"
+      },
+      "1.9.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.10.0",
+        "anchor": "lists everything that relied on it, reads that also write included"
+      }
+    },
+    "consult": {
+      "v-unversioned - 2026-09-08 - pof": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": "query once more without the domain filter"
+      },
+      "v-unversioned - 2026-09-08 - pof#Redesign proposal": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": "that the manifest under-declares"
+      },
+      "1.3.0 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "search every bundle",
+          "If the checkout is read-only, give the same line"
+        ]
+      },
+      "1.4.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "in a file you opened **in this run**",
+          "Do not create a register, and never renumber",
+          "A non-zero count needs that many deviations written out",
+          "Include a subject you read and rejected"
+        ],
+        "note": "The row is now per subject, not per bundle."
+      }
+    },
+    "contest": {
+      "1.10.1 - 2026-10-14 - gravitone-gcloud (foundry-next-design: design reports, UI prototypes, fusion, port plan)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "say back its concept name",
+          "which also takes this contest's old evidence out of `Patterns.md`",
+          "`verdict --id <round> --close` ends one round of it",
+          "one baseline plus named parts of others",
+          "the numbers miss an unreadable badge"
+        ]
+      },
+      "1.8.0 - 2026-10-05 - ai-registry (token-tax-blog, the first technical-writing contest, 8 seats x 1 article, owner-only review)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "re-run with `--keep-names`",
+          "a source URL always stays",
+          "require the seat's research log (`SOURCES.md`) as part of the entry",
+          "When the review corrects the brief itself"
+        ]
+      },
+      "1.7.0 - 2026-09-29 - dollar (cinema-portfolio, the first landing contest)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "stage it**: screenshots of its states at 1600x900 plus its source",
+          "Present successors by component",
+          "open each item through its accessible button",
+          "`--review owner` tells the seats a person decides"
+        ]
+      },
+      "1.4.0 - 2026-09-23 - personas (Cadastre promotion, contract capture)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "NOT FOUND means a wrong selector",
+          "`--drive press:<key>` or `--drive wait:<ms>` on both sides"
+        ]
+      },
+      "1.0.0 - 2026-09-17 - tracklight (knowledge-skill-tree, the hardening contest)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "never under `judging/`: `wrap` finds them by that prefix",
+          "once produced a false `broken`",
+          "same-family seats converge",
+          "judges have scored their own family one to three points higher"
+        ]
+      },
+      "1.0.0 - 2026-09-18 - tracklight (knowledge-skill-tree, the owner's review)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "the smallest text a user must read",
+          "one seat per variant, the seat that built it",
+          "the ledger gains sightings, no wins",
+          "would open this tomorrow"
+        ]
+      },
+      "1.1.0 - 2026-09-20 - personas (council-galaxy-descent)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "A judge that ended in under a second did not judge",
+          "do not fill the chair with a same-family judge"
+        ]
+      },
+      "1.1.1 - 2026-09-22 - pumper, tracklight (backend design contests)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "Probe a seat you have not used on this machine with a one-line file write first"
+      },
+      "1.1.1 - 2026-09-22 - personas (manifest-editor, the Manifest tab redesign)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "drive every named borrowing yourself",
+          "a seat that did not write the baseline has found save and key-handling bugs its author missed twice",
+          "Do not relay a seat's own claim",
+          "tell the judges in the brief what `[redacted]` stands for",
+          "| `completed`, 0 variants | an infrastructure failure |"
+        ]
+      },
+      "1.3.0 - 2026-09-22 - personas (manifest-editor, the promotion)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "Drive every named interaction in a browser",
+          "migrate that surface onto them",
+          "Layout position is not a computed style",
+          "prefer a **container query** for layout decisions"
+        ]
+      },
+      "1.3.0 - 2026-09-22 - pumper, tracklight (the owner's review of the design reports)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "Lead with the positive impact",
+          "`--combine A/2,B/3 --design <doc>`",
+          "The owner may skip the reveal, the panel or both"
+        ]
+      },
+      "1.4.0 - 2026-09-22 - personas": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "shorten the string before you touch the CSS",
+          "a verdict does not need a panel"
+        ]
+      },
+      "1.3.0 - 2026-09-22 - personas (goal-desk-scale, then a /prototype round on the winner's map layer)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "build its number now",
+          "Parse every staged file before `init`",
+          "One line per variant: its structural bet",
+          "`seen` never wins",
+          "clipped and hidden text"
+        ]
+      },
+      "1.7.0 - 2026-09-29 - statreel (brand-screens, 3 seats x 3 variants, no panel)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "`--offline` replaces the CDN line",
+          "to every page, level, dataset and failure state the brief names",
+          "Do not relay a seat's own claim"
+        ]
+      },
+      "1.8.0 - 2026-10-01 - ai-registry (business design round, 3 seats x 3 variants, no panel)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "check every load-bearing claim of each report",
+          "the same share per report, and count separately what a seat recalled",
+          "never as \"the design holds\"",
+          "Give the operator an edge or a chosen domain",
+          "do not name seats beside findings in chat before the owner has opened it",
+          "`--close \"<their reason>\"`"
+        ]
+      },
+      "1.10.0 - 2026-10-06 - personas (contest ledger desync)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "only its keys `winner`, `combined` and `closed` mean settled",
+          "run `status --id <slug>` and record the verdict if nobody has",
+          "Anything but `completed` is not a score"
+        ]
+      },
+      "1.12.0 - 2026-10-23 - refactoring (Grinex Portal, releases-player + releases-player-r2, owner review)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "A creative brief does not pre-shape the answers",
+          "Check the field's divergence before the owner sees it",
+          "That belongs to a round after a verdict"
+        ]
+      },
+      "1.13.1 - 2026-10-27 - devsecops (Afterlife, Life After Code hackathon; four contests, project retired)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "is subject matter and is kept, except where a seat signs with it",
+          "`--offline` replaces the CDN line",
+          "count-up figures are wrong before that",
+          "Tell the owner the price before you spend it",
+          "Seats open on the first row of a list",
+          "When the owner calls the winner a layer on the product"
+        ]
+      },
+      "1.15.0 - 2026-11-10 - gravitone (ya-sketch-risk: `--ideas`, 20 comedy sketch ideas per seat, owner review)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "Narrow the audience and the register before you add procedure",
+          "Never ask a seat to explain why an idea works",
+          "`# <a name for this board>`"
+        ]
+      },
+      "1.15.0 - 2026-11-17 - plumbline (Plumbline Desk, landing preset, sonnet-5.5@max + opus-5.5@xhigh)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "A working tool is not a landing page",
+          "on a work surface the most practical one",
+          "the variant a team could most easily extend"
+        ]
+      }
+    },
+    "council": {
+      "0.5.0 - 2026-10-09 - personas": {
+        "state": "promoted",
+        "version": "0.5.0",
+        "anchor": "`report.html` carries no decision control"
+      },
+      "0.3.1 - 2026-10-07 - ai-registry": {
+        "state": "promoted",
+        "version": "0.4.0",
+        "anchor": [
+          "a complete lite pass reads **coverage 0.70**",
+          "A consumer that counts rounds per subject must count them per mode too.",
+          "Rounds are counted per mode"
+        ]
+      },
+      "0.2.0 - 2026-09-22 - kp": {
+        "state": "promoted",
+        "version": "0.3.0",
+        "anchor": [
+          "Gate results are two numbers",
+          "The ownership table - one defect class, one owner",
+          "Imperative grammar is not an injection.",
+          "do not assume a key name",
+          "`aggregate` refuses an empty summary"
+        ]
+      },
+      "0.1.0 - 2026-09-21 - ai-registry": {
+        "state": "promoted",
+        "version": "0.2.0",
+        "anchor": [
+          "member may propose a branch and may never promote one",
+          "The proof ladder is **recorded and not enforced**",
+          "a flat 0.5 for `tracked`"
+        ]
       }
     },
     "cx": {
@@ -23,6 +651,207 @@
           "what makes that arrival real: the upstream step that wrote this state"
         ],
         "note": "The overview's Path line and the challenge-the-path rule in every mode, with a fixture-only path as the read's first H finding, first present in 1.6.0."
+      },
+      "1.0.0 - 2026-09-07 - firetv": {
+        "state": "promoted",
+        "version": "1.0.0",
+        "anchor": [
+          "A stop is one screen in one scenario.",
+          "One stop, one exchange",
+          "Zero proposals is a finding.",
+          "A proposal\n  without a heuristic is an opinion; keep it out."
+        ]
+      },
+      "1.0.0 - 2026-09-08 - firetv (second run)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "every surface the stop names",
+          "does chosen differ from focused in kind and not in degree"
+        ]
+      },
+      "1.0.0 - 2026-09-08 - gravitone-gcloud": {
+        "state": "promoted",
+        "version": "1.1.0",
+        "anchor": [
+          "A SEAM is a stop too.",
+          "Every stop carries a state grade",
+          "Ask where to start after grading, not before"
+        ]
+      },
+      "1.0.0 - 2026-09-08 - gravitone-gcloud#Redesign proposal": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "Take it from the overlay's `final_output`",
+          "do not map: ask the owner"
+        ],
+        "note": "The key is optional with fallbacks; a map is refused only when no source names an ending. The condition (a second complete run elsewhere) was met by the 2026-10-22 run."
+      },
+      "1.1.0 - 2026-09-08 - gravitone-gcloud (first `complete` run)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "A grade set from the map is a hypothesis",
+          "Expect a stop to yield a new blocking stop upstream of itself",
+          "assert the arrival",
+          "check each factual claim in the report",
+          "any craft notes the repo keeps for this step of the product",
+          "whether it was reachable at all in this build"
+        ]
+      },
+      "1.1.0 - 2026-09-08 - gravitone-gcloud (ordered walk, S1-S3)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "provenance on every claim",
+          "**dead control**",
+          "establish whose change made it red before acting",
+          "raised as a question to the owner"
+        ]
+      },
+      "1.1.0 - 2026-09-08 - gravitone-gcloud (S4, claim provenance applied)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "report any claim found false",
+          "an unnamed strength is the",
+          "**irreversible step**"
+        ]
+      },
+      "1.0.0 - 2026-09-08 - firetv (third run)": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": "Challenge the path before reading the screen",
+        "note": "The block holds only its Redesign proposal, which is already promoted."
+      },
+      "1.1.0 - 2026-09-08 - gravitone-gcloud (S5, the largest seam yet)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "which two things are each right alone and contradict each other",
+          "the evidence must answer *does this",
+          "challenge the brief's framing too",
+          "no paid or outward live"
+        ]
+      },
+      "1.5.0 - 2026-09-25 - firetv (first `--auto` run)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "The director re-grades after the build too",
+          "The walk's own driving makes false defects",
+          "One product state, one driver at a time.",
+          "is closed `[x]`: the",
+          "Read the stop against its neighbours"
+        ]
+      },
+      "1.5.1 - 2026-09-25 - firetv (first `/cx triage`, owner: \"accept all and execute\")": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "An item that is a question names the option you would take",
+          "a merge conflict you resolve by hand is gated and verified again",
+          "an attack, for any rule about what must never reach the screen",
+          "measure, do not guess"
+        ]
+      },
+      "1.6.0 - 2026-10-14 - politicas": {
+        "state": "promoted",
+        "version": "1.6.1",
+        "anchor": [
+          "**import statements only**",
+          "Uncommitted edits are listed separately",
+          "A data writer is not a stop.",
+          "judge and cite against the authority"
+        ]
+      },
+      "1.7.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "The largest gap is row 1, before any fault.",
+          "Do every action and hand-over that a user repeats twice in a row",
+          "that one place, read as at most 3 stops"
+        ]
+      },
+      "1.8.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "Do every action and hand-over that a user repeats twice in a row",
+          "Say the question the user opens this screen with",
+          "There is no ref: open with",
+          "not a new capability: it is the read"
+        ]
+      }
+    },
+    "daybreak": {
+      "1.0.0 - 2026-11-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "`modelUnknown: true` in a result",
+          "`usage.input_tokens + usage.output_tokens`",
+          "Every number in a report comes from a file the run wrote.",
+          "Run yourself every check the builder says it could not run"
+        ]
+      },
+      "1.1.0 - 2026-11-09 - paypal": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "Anything that is none of these kinds is left out.",
+          "so treat a single verdict as a sample",
+          "Scope comes from `git ls-files`, never from registry-map paths"
+        ]
+      },
+      "1.5.0 - 2026-11-10 - golden set": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "it never makes an accusation",
+          "refuses fewer than three runs",
+          "a plain copy of the same commit that no cleanup will remove",
+          "An answer belongs to the claim that was audited, not to the part"
+        ],
+        "note": "The steady wrong accusations it names are an open measurement, not a rule."
+      }
+    },
+    "demo-film": {
+      "0.1.0 - 2026-10-18 - ai-registry": {
+        "state": "promoted",
+        "version": "0.4.0",
+        "anchor": [
+          "a pick from the account library, which is then saved there",
+          "because the file is the truth",
+          "after the narration is final: a moved edge makes the bed stale"
+        ]
+      },
+      "0.1.8 - 2026-12-08 - distill": {
+        "state": "promoted",
+        "version": "0.4.0",
+        "anchor": "a time read off the clip lands late by that lead"
+      }
+    },
+    "dojo": {
+      "1.0.0 - 2026-09-01 - gravitone (model bake-off)": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "This repo's demand outranks scan points",
+          "Check who holds the engine before launching",
+          "A cycle with no complete pair never parks"
+        ]
+      },
+      "1.2.1 - 2026-09-04 - ai-registry": {
+        "state": "superseded",
+        "by": "1.6.0"
+      },
+      "1.3.0 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": "Identify the installation before editing anything."
       }
     },
     "explorer": {
@@ -40,6 +869,1317 @@
           "diff against what CI and the hooks invoke"
         ],
         "note": "Catalogued as the own-gates-vs-ci probe in references/probes.md, which itself says one sighting only and asks the run to record the yield."
+      },
+      "1.0.0 - 2026-08-24 - ai-registry": {
+        "state": "promoted",
+        "version": "1.1.0",
+        "anchor": [
+          "A missing vault never aborts",
+          "Never paste one repo's overlay into this file"
+        ]
+      },
+      "1.2.0 - 2026-08-29 - kp": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "It joins the context map, `coverage.md`, scan-sweep's history",
+          "the **mounting parent or the caller**",
+          "a green test that documents the bug",
+          "the repo's own good idiom, and where it was not applied",
+          "Do the `## Knowledge sync` read here"
+        ]
+      },
+      "1.2.0 - 2026-08-29 - systedo-case": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "the **mounting parent or the caller**",
+          "A gate is red: classify before acting",
+          "\"added in <sha>, never wired\""
+        ]
+      },
+      "1.2.0 - 2026-08-29 - kp (run 2)": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "The unit of coverage is the pair (context, lens)",
+          "open the gate. It does not exist, does not run",
+          "the feature docs the area maps to"
+        ]
+      },
+      "1.3.0 - 2026-08-29 - ascent (second sweep, same session)": {
+        "state": "promoted",
+        "version": "2.7.0",
+        "anchor": [
+          "a comment that obliges code it cannot see",
+          "Before changing a contract, read its callers",
+          "Files carrying finding-numbered comments from earlier passes",
+          "or with nothing ever killed or declined, mean the bar is off"
+        ],
+        "note": "The annotation heuristic is recorded as repo-specific, as the lesson itself asks."
+      },
+      "1.4.0 -> 2.0.0 - 2026-08-29 - kp (design change)": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "because the repo's gates can settle them",
+          "What the gates cannot settle is `m` at minimum, however small the diff",
+          "how often a run stops short of 10",
+          "what was built on the user's behalf"
+        ]
+      },
+      "2.0.0 - 2026-08-29 - kp (run 3, first run under the new gate)": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "a doc that already diagnosed the defect",
+          "Close it **before you touch the file**",
+          "which lenses already ran",
+          "prefer a literal substring to a regex"
+        ]
+      },
+      "2.0.0 - 2026-09-01 - kp (eval run, Job & JD Management)": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "Commit in the repo's own convention",
+          "**a failing test**, in the repo",
+          "Read a source guard's pattern before restructuring a call it pins",
+          "it reproduces on a clean export of the base sha",
+          "Write vault notes with the file tool, never a shell heredoc"
+        ]
+      },
+      "2.0.0 - 2026-09-01 - kp (Fable vs Opus bake-off, Job & JD Management)": {
+        "state": "promoted",
+        "version": "2.7.0",
+        "anchor": [
+          "a guard missing from one member of a family",
+          "a list that says what the author believed",
+          "The comparison baseline is a sha, never a branch",
+          "A test that scans source text reads your comments too"
+        ]
+      },
+      "2.0.0 - 2026-09-01 - LightTrack (first run in this vault, autonomous)": {
+        "state": "promoted",
+        "version": "2.7.0",
+        "anchor": [
+          "On a first run, with no ledger yet, most cross-references comes first",
+          "a response field that can only have one value",
+          "`decided: unasked`"
+        ],
+        "note": "The first-run ranking lives in scripts/pick.mjs since 2.6.0; the unattended rule was sharpened in 2.4.0 from deferred to unasked."
+      },
+      "2.0.0 - 2026-09-01 - politicas (first run in this vault, autonomous)": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "one `curl` of the page title shows the server is this repo's app",
+          "a throwaway one in its test lane",
+          "including any doc-sync trailer",
+          "a setting with a writer and no reader",
+          "Widen a `sec` run along the trust boundary"
+        ]
+      },
+      "2.0.0 - 2026-09-01 - personas": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "user-visible text outside the text lint",
+          "a key the UI reads and no validator names",
+          "`git reset HEAD -- <own paths>`"
+        ]
+      },
+      "2.0.0 - 2026-09-01 - politicas (second pass, --triage-all)": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "is still ONE question",
+          "A file you did not add was staged by someone else",
+          "the registry technique before the code"
+        ]
+      },
+      "2.1.1 - 2026-09-04 - ai-registry": {
+        "state": "superseded",
+        "by": "2.1.1",
+        "note": "Records a move already made in that version; no rule outstanding."
+      },
+      "2.1.2 - 2026-09-09 - ai-registry": {
+        "state": "superseded",
+        "by": "2.1.2",
+        "note": "The shared reflection clause carries the installation-aware rule."
+      },
+      "2.2.0 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "zero is a valid result",
+          "Widen only within the user's accepted scope"
+        ]
+      },
+      "2.3.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "Nobody answered is not \"none\"",
+          "The tracked ledger lines ride with the work",
+          "a `.patch` file is an unbuilt item",
+          "\"Pre-existing\" must quote this line"
+        ],
+        "note": "2.7.0 corrects one detail: some repositories track consults.jsonl, so it is committed there."
+      },
+      "2.6.0 - 2026-10-14 - ascent": {
+        "state": "promoted",
+        "version": "2.6.2",
+        "anchor": [
+          "quote its `pick:` line verbatim",
+          "A hardened area states rules about itself",
+          "Run the overlay's `## Gates` set; with none, lint + typecheck + the area's tests",
+          "an incidental item does not mark its lens as run",
+          "use `git commit -F <file>`",
+          "Append the consults line now, before any commit"
+        ]
+      },
+      "2.7.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "2.8.0",
+        "anchor": [
+          "Use the area before you read it.",
+          "every reader of it, repo-wide",
+          "A behaviour you watched in the running product",
+          "the item includes what refuses it"
+        ]
+      }
+    },
+    "flake-register": {
+      "0.2.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "0.4.2",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      }
+    },
+    "friend": {
+      "1.1.0 - 2026-09-01 - kp (Fable vs Opus bake-off, Hiring Pipeline)": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "lives in **`.claude/friend/config.md` in the consuming repo**",
+          "here and not at the end: a standard read after the menu shapes nothing on it",
+          "Never sort by mtime",
+          "headless records unpicked directions as soft skips",
+          "Read the commit-msg hook first"
+        ]
+      },
+      "1.2.1 - 2026-09-04 - ai-registry": {
+        "state": "superseded",
+        "by": "1.2.1",
+        "note": "Records a move already made in that version; no rule outstanding."
+      },
+      "1.2.1 - 2026-09-04 - ai-registry (overlay-ization)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "The loop runs with no overlay",
+          "Never paste one repo's overlay into this file"
+        ]
+      },
+      "1.3.1 - 2026-09-09 - ai-registry": {
+        "state": "superseded",
+        "by": "1.3.1",
+        "note": "The shared reflection clause carries the installation-aware rule."
+      },
+      "1.6.0 - 2026-10-14 - personas": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "Always name the base branch",
+          "Ranking first lets rejected pairs crowd out every live one",
+          "exists only in the **main checkout**",
+          "A changed string catalogue always runs codegen"
+        ]
+      },
+      "1.6.1 - 2026-10-14 - firetv": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "run as **consecutive cycles in the same worktree**",
+          "can take this session's work on top",
+          "There is often a second one, kept by a tools or app package",
+          "One that already passes has landed"
+        ]
+      },
+      "1.7.0 - 2026-10-15 - mage-arena-tv": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "linked `node_modules` makes every gate test the **main checkout's** code and pass",
+          "The tests that pin the area from outside it",
+          "Review the set as one diff",
+          "the app will not run there until the links are back"
+        ]
+      },
+      "1.9.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.10.0",
+        "anchor": "a title left behind was not refused"
+      }
+    },
+    "hackathon": {
+      "1.0.0 - 2026-10-28 - gravitone-gcloud (audio-steer-1028: music anyone can make on purpose, 5 h long mode, host = the skill's author)": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "An example in the owner's own words stays",
+          "When the picks outnumber the build seats",
+          "Exit 3 means short: stop and ask the owner",
+          "Check each seat's allowance and tell the owner",
+          "`interrupted` and `seat-limit` sessions do not count",
+          "`--baseline-frac` below 0.35 is a fair choice",
+          "A short read-only probe that settles whether",
+          "server and kill it by port",
+          "Name the mechanism behind each headline claim",
+          "Give every entry one disposition"
+        ]
+      },
+      "1.1.0 - 2026-10-29 - gravitone-gcloud (audio-steer-1028 follow-up)": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "never by sourcing a script the seat wrote for something else",
+          "which local files the DEMO needs that no branch carries"
+        ]
+      },
+      "1.2.0 - 2026-10-30 - paypal": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "When it is already past midnight, ask for the clock here too",
+          "only when less than $1 of the cap is left"
+        ]
+      },
+      "1.1.0 - 2026-10-30 - bp (bp-sync-1029: one Blueprint product across bp and Personas, 8.6 h long mode overnight)": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "Before you call the project finished",
+          "Copy, never link, a directory that a build writes to",
+          "Give an exclusive tool one lock",
+          "give it to a subagent as its brief when you delegate"
+        ]
+      }
+    },
+    "i18n-translate": {
+      "1.1.0 - 2026-08-24 - ai-registry (design session)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "rules true of the language are cited by registry ID",
+          "Propose it to the registry subject unless it is house-specific."
+        ]
+      },
+      "1.0 - 2026-08-12 - kp": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "Agents on disjoint batches cannot see each other, so one concept picks up two words.",
+          "**candidates, not violations**",
+          "Count occurrences over the whole catalog first; if the catalog wins, fix the row",
+          "inputs regenerated from the CURRENT catalog",
+          "The merge script is a gate.",
+          "return **sparse patches** (changed keys only)",
+          "**round-trips byte-exactly** through your writer",
+          "Read the gate's exit code, not its tail.",
+          "Look for a catalog duplicated outside the catalog",
+          "no string-level audit can see it",
+          "defects in the SOURCE found while translating"
+        ],
+        "note": "The Redesign proposal sub-block stays open."
+      },
+      "1.4.0 - 2026-09-14 - ai-registry (wave 3 of the localization market harvest)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "A delegated unit carries a declared field set, not ad-hoc prose",
+          "regional fallback, then base language",
+          "four, never one \"do-not-translate\" flag",
+          "Identity tokens, not positions.",
+          "Per-item failure memory.",
+          "Group near-identical sources first",
+          "a key failing in **two or more locales**",
+          "queue by relative staleness",
+          "**Writes nothing**; proposed rows go in the report.",
+          "Track the approved-unchanged rate",
+          "Register can ride as a formal or informal locale variant",
+          "pseudo-localization-readiness"
+        ]
+      }
+    },
+    "illustrate": {
+      "1.0.0 - 2026-09-24 - personas-web": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "Verify every product noun against the source app and override the brief",
+          "its width and height in pixels at desktop and phone",
+          "belong to a sibling still writing"
+        ]
+      },
+      "1.0.1 - 2026-09-25 - personas-web": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "every hook on the section that other code depends on",
+          "hide every word. The structure still reads",
+          "Remove the link itself first, never with a recursive flag"
+        ]
+      },
+      "1.1.0 - 2026-09-25 - personas-web": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": "for page chrome that covers the section, such as a cookie banner"
+      },
+      "1.1.1 - 2026-09-25 - personas-web": {
+        "state": "superseded",
+        "by": "1.1.1 - 2026-09-25 - personas-web (revamp round)"
+      },
+      "1.1.1 - 2026-09-25 - personas-web (revamp round)": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "rejected rounds are what the thresholds are calibrated against",
+          "overrides the balance for every builder at once",
+          "enters only when it scored 3 on specificity"
+        ]
+      }
+    },
+    "kit": {
+      "pre-0.1.0 - 2026-09-25 - personas (the forging campaign, run as a spark before this skill existed)": {
+        "state": "promoted",
+        "version": "0.4.0",
+        "anchor": [
+          "Do not restyle modules before a kit exists",
+          "primary tint and glow are identity, not decoration",
+          "what the surface visibly does, not its token count",
+          "A surface only exists if it renders.",
+          "Decide on the product, not the prototype.",
+          "The layer move trap.",
+          "Missing variables are the worst defects.",
+          "Rerun a seat that errored on a",
+          "check that the dependency folder is intact"
+        ]
+      },
+      "0.1.0 - 2026-09-25 - personas (first run: /kit grow, then batch 1)": {
+        "state": "promoted",
+        "version": "0.2.0",
+        "anchor": [
+          "`open-batch --kind kit`",
+          "Register a **kit specimen** view",
+          "Cards are for a level where the count is small.",
+          "A kit batch is gated by the",
+          "Imported is not shipped:",
+          "protect theme identity, not every decoration"
+        ],
+        "note": "The first bullet (scripts silent through a link) is guarded by the skill's own test_ismain.mjs."
+      },
+      "0.3.0 - 2026-10-14 - kp": {
+        "state": "promoted",
+        "version": "0.4.0",
+        "anchor": [
+          "its build is the\nnext sitting",
+          "`systemPrefix`: a LIST",
+          "`sharedPer100` is meaningless - fix it",
+          "set `entryGlob: \"next-app\"`",
+          "on Next rewrites `next-env.d.ts`"
+        ]
+      }
+    },
+    "kpi-sim": {
+      "1.1.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.4.0",
+        "anchor": ".ai/registry-installation.local.json"
+      },
+      "1.5.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": "No KPI to measure is the end of this method"
+      }
+    },
+    "lens-scan": {
+      "1.0.0 - 2026-10-12 - pof (aligned with /adopt-bp)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "Merge, never overwrite.",
+          "test lines / non-test js/ts source lines"
+        ]
+      },
+      "1.2.0 - 2026-10-13 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "is recorded with `run-start --features a,b,c`",
+          "never pass a note that imitates it"
+        ]
+      },
+      "1.2.2 - 2026-10-13 - pof (dispatched from bp)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "Unlink before removing a worktree"
+      },
+      "1.3.0 - 2026-10-14 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "The run ends `failed` when it measured nothing else",
+          "one stroked path"
+        ]
+      },
+      "1.4.0 - 2026-10-14 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "It decides from the store what needs a run",
+          "the budget goes to the scope first"
+        ]
+      },
+      "1.4.1 - 2026-10-14 - bp (the first real drive runs)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "older than the context map the structure was built over"
+      },
+      "1.4.2 - 2026-10-14 - bp (the first real headless execute)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "its half-built items are cut-off items, which the next execute reconciles"
+      },
+      "1.4.3 - 2026-10-14 - bp (the paypal headless execute's result)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "The delta has the metric's grain"
+      },
+      "1.4.4 - 2026-10-14 - bp (the athena-portable headless execute)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "Never end your turn while work runs",
+          "`note` activity `re-propose: <why>`"
+        ]
+      },
+      "1.5.0 - 2026-10-15 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "A pack never merges into main"
+      },
+      "1.5.3 - 2026-10-15 - bp (athena design pack k-des-2)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "when the url already answers before its command starts"
+      },
+      "1.5.2 - 2026-10-15 - bp (athena design pack k-des-1)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "a person triages design by looking"
+      },
+      "1.5.4 - 2026-10-15 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "`reopen` undoes a person's call"
+      },
+      "1.6.0 - 2026-10-15 - bp (release-ledger, the Kettle sample train)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "so a reworked item's pack closes when its rebuild ships"
+      },
+      "1.6.1 - 2026-10-16 - personas (spark one-control)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "`--features a,b` measures exactly those"
+      },
+      "1.9.0 - 2026-10-18 - personas-web (design execute, 18 items, headless)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "a page whose designed state is an error status",
+          "a different dev server rendered the shots"
+        ]
+      },
+      "1.11.0 - 2026-10-30 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "The method is the instrument that produced the number",
+          "A stacked after mixes earlier",
+          "A secondary reading",
+          "A run's project lessons go into the store"
+        ]
+      },
+      "1.12.0 - 2026-10-31 - bp + dowser (shared-contract change, fixed in 1.13.0)": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "one way from the lens's declared category"
+      },
+      "1.13.0 - 2026-10-31 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "An item whose diff adds or extends tests proves itself with `method: test`",
+          "Every move to `failed` carries its failure"
+        ]
+      },
+      "1.15.0 - 2026-11-03 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": "Every reading names its commit"
+      },
+      "1.16.0 - 2026-11-08 - bp": {
+        "state": "promoted",
+        "version": "1.17.0",
+        "anchor": [
+          "Write no facet here",
+          "The store keeps the `focus:` segment"
+        ]
+      },
+      "1.18.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.19.0",
+        "anchor": [
+          "Use the feature before you read it.",
+          "lists every reader of it in the body",
+          "read its current documentation"
+        ]
+      }
+    },
+    "leonardo": {
+      "1.0.0 - 2026-08-24 - ai-registry": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "An asset generated against the wrong identity looks finished",
+          "say which file you took them from"
+        ]
+      },
+      "1.5.0 - 2026-09-22 - personas": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "substitute when the new image has to match existing ones",
+          "means the API pool is empty, not the subscription"
+        ]
+      },
+      "1.3.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": "Identify the installation before editing anything."
+      }
+    },
+    "maintain": {
+      "1.0.0 - 2026-09-10 - ascent": {
+        "state": "promoted",
+        "version": "1.2.0",
+        "anchor": [
+          "**the same way on the same input**",
+          "finishing one batch does not cover a context",
+          "Git-ignoring a file does not hide it from the project's linter"
+        ]
+      },
+      "1.2.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "comes before any clean-up",
+          "git --literal-pathspecs log",
+          "add what refuses it"
+        ]
+      }
+    },
+    "motionize": {
+      "1.1.0 - 2026-09-04 - ai-registry": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "Interior white must be recolored to `var(--background)`, never deleted",
+          "The order is the paint order; `delay` drives timing only"
+        ]
+      },
+      "1.3.1 - 2026-09-22 - personas (council unpaired glyph)": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "Keep every accent clear of same-tone line-work",
+          "map near-identical fills to the palette's exact values"
+        ]
+      },
+      "1.2.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": "Identify the installation before editing anything."
+      }
+    },
+    "mvp": {
+      "1.1.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.3.1",
+        "anchor": ".ai/registry-installation.local.json"
+      },
+      "1.4.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "compare every privacy promise in its README",
+          "walk the first day of a stranger from the README"
+        ]
+      }
+    },
+    "native-copy": {
+      "1.0.0 - 2026-09-14 - ai-registry": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "A wordlist rule is not done until it has met a catalog it did not come from.",
+          "A first run with zero findings needs a second instrument",
+          "(`<path></path>`, filled at the call site) becomes a sample"
+        ]
+      },
+      "1.1.0 - 2026-09-14 - ai-registry": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "Write non-printing characters as `\\u` escapes.",
+          "A vocabulary form is a ruling for the whole catalog",
+          "Compare on real catalogs, finding by finding.",
+          "Zero hits on every catalog proves nothing about recall."
+        ]
+      },
+      "1.2.0 - 2026-09-14 - personas-web": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "Read the suppressed list before the kept one",
+          "is retained, not swapped",
+          "is named by `file` and `line` with an empty `key`"
+        ]
+      },
+      "1.2.1 - 2026-09-14 - personas-web": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "Name keys, not topics: search the claim across the other locales",
+          "counted in no finding, agreement, repair or escalation total"
+        ]
+      },
+      "1.5.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "find what the owner already chose, before you count or edit",
+          "it outranks the counts"
+        ]
+      }
+    },
+    "npm-updates": {
+      "1.1.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.3.1",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      },
+      "1.4.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "It lists direct packages only.",
+          "can also be LOWER than what is installed",
+          "What stays behind, and why",
+          "Take everything in range, in each lock file.",
+          "are used there and imported nowhere"
+        ]
+      }
+    },
+    "onboarding": {
+      "0.2.0 - 2026-08-25 - kp": {
+        "state": "promoted",
+        "version": "0.6.2",
+        "anchor": "No machine paths in what you write"
+      },
+      "0.4.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "0.6.2",
+        "anchor": ".ai/registry-installation.local.json"
+      }
+    },
+    "perfect": {
+      "2.0 - 2026-08-09 - personas-web": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "**do not switch**: commit onto the current branch",
+          "held by any other live session are reserved",
+          "Your stated rule, broken at these lines",
+          "IF AN INSTRUCTION HERE CONFLICTS WITH AN ACCEPTANCE CRITERION",
+          "holds under the product's **default** configuration"
+        ]
+      },
+      "2.0 - 2026-08-10 - personas-web (/athena page, later waves)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Inspect before you re-dispatch.",
+          "Sweep its temp files, never a live sibling's.",
+          "For every error outside your write set, the FILE it named."
+        ]
+      },
+      "2.0 - 2026-08-10 - systedo-case (Adamant)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "never with another project's lists",
+          "bash keeps the `@` as your subject",
+          "Non-interactive history repair",
+          "the harness scratchpad only, named with your lot id"
+        ]
+      },
+      "1.0 - 2026-08-17 - pof": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Resolve the real path of `${CLAUDE_SKILL_DIR}`",
+          "Everything about one repo lives in",
+          "An approval is scoped to the facts it was given"
+        ],
+        "note": "The method/overlay split it proposes landed in 2.3.0. The filename-case check lives in check-skills.mjs, which fails a lowercase skill.md."
+      },
+      "2.0 - 2026-08-17 - pof (same session, after applying v2.0)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "bash keeps the `@` as your subject",
+          "Regenerate generated files at merge conflicts",
+          "blocked is a timestamp, not a state"
+        ]
+      },
+      "2.1 - 2026-08-18 - pof (autonomous sweep, 3 waves / 27 directions shipped)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "A predicted effect is written as something to measure",
+          "if your wave creates an overstatement, your wave corrects it",
+          "Re-measure a builder's headline number before repeating it.",
+          "line numbers rot within hours",
+          "is proven by following the consumer",
+          "Never double quotes around backticks",
+          "Never the repo root, never a test tree"
+        ]
+      },
+      "2.1 - 2026-08-18 - pof (autonomous sweep, 3 waves / 27 directions shipped)#Redesign proposal": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Open each direction's single load-bearing evidence line in the source yourself."
+        ],
+        "note": "Applied at dispatch (Phase B preflight), one read per accepted direction, since 2.3.0."
+      },
+      "2.2 - 2026-08-18 - pof (the bare-commit sweep - foreign session, not a builder)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "**Commits, in one step**",
+          "keeps your new files out of the shared index"
+        ],
+        "note": "The second half is a rule for one repo's own CLAUDE.md, not for this method."
+      },
+      "2.2 - 2026-08-22 - ai-registry": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "The loop runs with no overlay at all",
+          "`.claude/perfect/config.md` in the consuming repo"
+        ],
+        "note": "A record of the 2.3.0 generalization; the proposals it lists as applied are present."
+      },
+      "2.4.0 - 2026-09-01 - kp (Fable vs Opus bake-off, round 24, delegate-gated)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Age the vault against git before trusting it.",
+          "\"conforms to its standard\"",
+          "keep its exit code and failures",
+          "leftover scaffolding",
+          "If the harness refuses a dispatch"
+        ]
+      },
+      "2.4.0 - 2026-09-01 - personas": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "The SHARED index is now stale",
+          "resumes a builder that has finished or stalled",
+          "`deviation` pairs in `.ai/registry-map.json`",
+          "Open each direction's single load-bearing evidence line"
+        ]
+      },
+      "2.4.0 - 2026-09-01 - kp (model bake-off)": {
+        "state": "superseded",
+        "by": "2.12.0",
+        "note": "It fixed the Director to one model by name. The method now asks for the strongest available model and names no version."
+      },
+      "2.5.1 - 2026-09-04 - ai-registry": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Never paste one repo's overlay into this file."
+        ],
+        "note": "A record of moving a dated, project-named section out of the body."
+      },
+      "2.5.0 - 2026-09-04 - ai-registry (first run of the loop on the registry that publishes it)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "`git log` since the slate was gated",
+          "A change that rewrites a whole family of files is the Director's",
+          "Diagnose a red it blames on another lot yourself",
+          "never a hand copy"
+        ]
+      },
+      "2.5.0 - 2026-09-04 - pof": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Waves ship without writing the vault",
+          "session ledgers and anything generated",
+          "Run a compound gate in stages with capped workers."
+        ]
+      },
+      "2.5.2 - 2026-09-05 - ascent": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Do not dispatch on a red you cannot attribute",
+          "the map is a queue of hypotheses",
+          "make docs Director-only for the wave"
+        ]
+      },
+      "2.5.0 - 2026-09-05 - personas-web": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "only when its parent folder exists on this machine",
+          "is itself worth a registry lead",
+          "Where a criterion says \"reuse X\"",
+          "The Director is listening",
+          "The order of siblings' entries is not guaranteed",
+          "already at its ceiling",
+          "so do not re-gate",
+          "then COMMIT, then run the full gate",
+          "is your work item, before landing"
+        ]
+      },
+      "2.5.2 - 2026-09-06 - tracklight": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "`scripts/link-registry.mjs`, never a hand copy",
+          "is tested with a write, not believed",
+          "Prove the test can fail:",
+          "check the source before accepting or overruling",
+          "it can only see its own write set",
+          "or `git switch` fails: land by ref"
+        ]
+      },
+      "2.5.2 - 2026-09-07 - tracklight (wave 3)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "confirm with `git diff` that the file really changed",
+          "the check often changes the design as well as the line number",
+          "for weakening, its name included",
+          "check that every renderer and schema that should carry it does"
+        ]
+      },
+      "2.6.0 - 2026-09-11 - a private fleet repo": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "not against its unsaved edit inside a file you name",
+          "Re-read `git status` right before dispatch.",
+          "one load of the real entry point",
+          "a wall or an arc it describes may have ended",
+          "A predicted effect is written as something to measure"
+        ]
+      },
+      "2.7.0 - 2026-09-29 - ai-registry (scout model pin, from an intake run)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "so set `model` per scout",
+          "the inherited model when the brief needs mount points or consumers traced"
+        ]
+      },
+      "2.7.1 - 2026-10-12 - bp (unattended nightly, 7 waves, 52 directions over 11 contexts)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "Scout every queued context up front",
+          "A hot file (an engine core, a store, a router) is a lot",
+          "re-shoot each fix at the exact viewport",
+          "owns its importers",
+          "A premise measured false is `dropped`"
+        ]
+      },
+      "2.9.0 - 2026-11-06 - gtai (init on the dev & test toolchain, 3 waves, 12/12 shipped)": {
+        "state": "promoted",
+        "version": "2.12.0",
+        "anchor": [
+          "aims the loop at something other than the product",
+          "a recursive delete on a path computed from arguments",
+          "goes through the wave's gate lock",
+          "merge the base **into** the wave branch",
+          "if the pre-commit hook fails only on files outside your write set",
+          "You commit a shared registry only once the lots are quiet"
+        ]
+      },
+      "2.12.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "2.13.0",
+        "anchor": [
+          "Rank by the person's main loop.",
+          "It pays at the amount of data the product holds today"
+        ]
+      }
+    },
+    "research": {
+      "1.0 - 2026-08-12 - personas": {
+        "state": "promoted",
+        "version": "1.13.0",
+        "anchor": [
+          "Before adding a cap, budget, limit or guard, search for one already applied there and read it",
+          "If a wide search went to the background, read its output even after a narrower rerun",
+          "the rule the repository deliberately breaks is a catch with a reason",
+          "The same holds for risk words"
+        ]
+      },
+      "1.0 - 2026-08-12 - personas#Redesign proposal": {
+        "state": "promoted",
+        "version": "1.13.0",
+        "anchor": "reprint its row and ask again; do not carry the old answer over"
+      },
+      "1.4 - 2026-08-21 - personas#Redesign proposal — the isolated-index ritual must be ONE tool call, not a documented sequence": {
+        "state": "promoted",
+        "version": "1.13.0",
+        "anchor": "a private index does not survive between two shell calls"
+      },
+      "1.5.0 - 2026-08-24 - ai-registry": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "**The run works with no overlay**: every key has a default",
+          "If the overlay names `active_runs_ledger`",
+          "find how many reach one execution"
+        ]
+      },
+      "1.8.0 - 2026-08-30 - personas": {
+        "state": "promoted",
+        "version": "1.13.0",
+        "anchor": [
+          "3-4 searches, distilled into named principles",
+          "or enum value describing behaviour nobody implemented"
+        ]
+      },
+      "1.8.0 - 2026-09-01 - pof (Fable vs Opus bake-off, CoplayDev/unity-mcp)": {
+        "state": "promoted",
+        "version": "1.13.0",
+        "anchor": [
+          "read those before its architecture pages",
+          "confirm it reads the paths you changed",
+          "Take the exit code from the command itself, not through a pipe",
+          "never with `git checkout -- <file>`",
+          "A deliberate opposite is a catch with a reason"
+        ]
+      },
+      "1.10.0 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.12.1",
+        "anchor": "Only when the overlay declares a `## Release log` and a finding was accepted"
+      }
+    },
+    "scan-sweep": {
+      "1.0 - 2026-08-20 - kp (CandiDate / KP studio)#Redesign proposal (not applied)": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "One concern across every context",
+          "Method: partial by design (pattern pass"
+        ]
+      },
+      "2.0 - 2026-08-27 - gravity (gravitone studio)#Redesign proposal (not applied)": {
+        "state": "superseded",
+        "by": "4.0.0"
+      },
+      "2.2.0 - 2026-08-27 - personas (parallel wave, 8 contexts, 8 Opus workers, coordinator-committed)#Redesign proposal": {
+        "state": "promoted",
+        "version": "4.4.0",
+        "anchor": [
+          "A wave is at most 4 contexts that share no write path",
+          "The director owns every shared file"
+        ]
+      },
+      "2.7.1 - 2026-08-29 - ascent (round 4)#Redesign proposal: §7's parallel rule teaches the wrong mechanic": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "A bare commit after `git add` takes whatever a sibling",
+          "a green seeded run means the case cannot tell the",
+          "declared, weakly mapped",
+          "report it as a bad join in the map"
+        ]
+      },
+      "2.7.1 - 2026-08-29 - ascent (round 5)#Redesign proposal: the loop has no way to notice its context is being DELETED": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "the context is being retired, so pick another",
+          "`moot` counts fixes whose file was retired afterwards",
+          "who supplies its arguments in production",
+          "the join is lexical, and a homonym"
+        ]
+      },
+      "2.8.0 - 2026-08-29 - systedo-case#Redesign proposal": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "`corroboration` is the number of",
+          "One read-only subagent per context group"
+        ]
+      },
+      "2.7.0 - 2026-08-29 - gravitone-gcloud (8-context loop to full 23/23 coverage)#Redesign proposal (not applied)": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "Check the seed landed (assert the file"
+        ]
+      },
+      "4.0.0 - 2026-09-06 - pumper (archive-engine, --develop)#Redesign proposal": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "query for the technique that governs that SHAPE",
+          "zero after checking is a good result",
+          "Which distinct runtime states produce this one observable value?"
+        ]
+      },
+      "4.0.0 - 2026-09-06 - ascent (Org Import/Scan/Watchlist, --develop)#Redesign proposal — the skill should say where NOT to run the gate": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "Where not to run the gate",
+          "`git rev-parse --is-bare-repository` prints `false`",
+          "is run against the commit being pushed"
+        ]
+      },
+      "2.3.0 - 2026-08-28 - personas (operator review of two waves, 16 contexts)": {
+        "state": "promoted",
+        "version": "2.3.0",
+        "anchor": [
+          "is the only lens whose findings are the deviations themselves",
+          "these `## ` sections, in this order, no others"
+        ],
+        "note": "The generator gap it names is Personas-side and still true for references/lenses.md."
+      },
+      "2.4.0 - 2026-08-28 - personas (net-delta routing)": {
+        "state": "superseded",
+        "by": "2.5.0"
+      },
+      "2.5.0 - 2026-08-28 - personas (measured evaluation replaces net delta)": {
+        "state": "superseded",
+        "by": "3.0.0"
+      },
+      "2.7.0 - 2026-08-29 - gravitone-gcloud (8-context loop to full 23/23 coverage)": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "**A rule or value that nothing honours.**",
+          "keep one case that goes through it"
+        ]
+      },
+      "2.8.0 - 2026-08-29 - systedo-case": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "Agreement between scouts that cannot see each other is the best signal",
+          "is labelled ad-hoc here and in the header, and earns no coverage"
+        ]
+      },
+      "2.8.0 - 2026-08-29 - ascent": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "It writes its deck to the run directory before it",
+          "and a **`Decision` column**"
+        ]
+      },
+      "2.8.0 - 2026-09-01 - politicas": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "then lift a card above the cards that land after it",
+          "so the picker is not misled"
+        ]
+      },
+      "2.8.0 - 2026-09-01 - pumper": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "Unattended: leave it empty and say so",
+          "The table is the next pass's never-re-propose list"
+        ]
+      },
+      "3.0.1 - 2026-09-07 - personas": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "**A warm daemon lies.**",
+          "No lens and no tier has a cap",
+          "gate <gate 1> && gate <gate 2> && git commit -F"
+        ]
+      },
+      "3.1.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "3.2.0",
+        "anchor": [
+          "Coverage is earned by pointing a lens at a named artefact",
+          "Under about 10 files or 200 lines",
+          "measure the headroom",
+          "Caches, toolchains and scratch worktrees go to the OS temp directory"
+        ]
+      },
+      "3.3.0 - 2026-09-18 - kp (CandiDate)": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "The register (overlay `openBacklogs`)"
+        ]
+      },
+      "3.3.0 - 2026-09-18 - personas": {
+        "state": "promoted",
+        "version": "4.14.0",
+        "anchor": [
+          "before any code is read, under every invocation",
+          "Findings left anywhere but Approvals or the outbox get a register row"
+        ]
+      },
+      "4.3.0 - 2026-10-04 - statreel (first adoption, --stabilize loop over all 23 contexts)": {
+        "state": "promoted",
+        "version": "4.4.0",
+        "anchor": [
+          "The director owns every shared file",
+          "or 25 cards, put the choice in the next header",
+          "must refuse that from inside the test tree",
+          "`paths` are a 12-path sample"
+        ]
+      },
+      "4.7.1 - 2026-10-28 - personas": {
+        "state": "promoted",
+        "version": "4.8.0",
+        "anchor": [
+          "the cards were queued durably and the row outcome is `queued`",
+          "re-judge only the contexts it flags"
+        ]
+      },
+      "4.9.0 - 2026-10-30 - personas (fixed in 4.10.0) (headless director, one wave of 4 contexts, 35 fixes: 26 Lane A, 9 Lane B; app down)": {
+        "state": "promoted",
+        "version": "4.10.0",
+        "anchor": [
+          "Never end your turn with a round-agent running",
+          "Nothing is built before `rank.mjs` has run",
+          "`disposition: \"reverted\"` with its `proof`"
+        ]
+      },
+      "4.10.0 - 2026-10-31 - personas (cycle 2, fixed in 4.11.0) (headless director, one wave; 66 cards filed, 29 machine-decided)": {
+        "state": "promoted",
+        "version": "4.11.0",
+        "anchor": [
+          "on every Lane C card, whatever its gate says",
+          "You may move technical to product, never back",
+          "coverage.mjs --rebuild-from-git",
+          "`widened: true` means it answered for the project"
+        ]
+      },
+      "4.11.0 - 2026-10-31 - personas (cycle 2 drain `--ab-only`, run sweep-20261031-c2r2; the drain ran under 4.10.0 rules, fixed in the next version) (58 accepted cards through Lane B: 56 better, 1 fp, 1 demoted; 11 Sonnet workers, 3 waves)": {
+        "state": "promoted",
+        "version": "4.12.0",
+        "anchor": [
+          "Old behaviour, same signature",
+          "A grep count is re-run on",
+          "`superseded` is not counted",
+          "A file that comes out dirty is a missed regen",
+          "Change exactly the approved entries"
+        ]
+      },
+      "4.12.0 - 2026-10-31 - personas (cycle 3 wave 1, run sweep-20261031-c3w1; fixed in the next version) (8 never-swept contexts, 155 findings, 59 built: 48 Lane A + 11 Lane B, 96 handed to Approvals)": {
+        "state": "promoted",
+        "version": "4.13.0",
+        "anchor": [
+          "**`near_duplicate` is not filed.**",
+          "then posts the outcome",
+          "A gate that waits is not a gate that cannot run",
+          "`subject_key` a sibling already holds is dropped",
+          "`remainder` carries its own",
+          "not one node per lens"
+        ]
+      },
+      "4.14.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "4.15.0",
+        "anchor": [
+          "Use the product, then read the context.",
+          "ranked again before it is built",
+          "`low`, `medium` or `high`, never a number",
+          "ships with what refuses the next one"
+        ]
+      },
+      "4.15.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "4.16.0",
+        "anchor": [
+          "Attended: ask for the largest one before you build anything",
+          "times how often they meet it",
+          "Claim what you can observe",
+          "What the main result depends on"
+        ]
+      },
+      "4.16.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "4.17.0",
+        "anchor": [
+          "What a write destroys"
+        ]
+      }
+    },
+    "ship-loop": {
+      "1.0 - 2026-08-17 - ascent": {
+        "state": "promoted",
+        "version": "2.4.1",
+        "anchor": "optimizes hygiene while the product's actual jobs stay red"
+      },
+      "2.2.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "2.4.1",
+        "anchor": ".ai/registry-installation.local.json"
+      },
+      "2.5.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "2.6.0",
+        "anchor": [
+          "Before a first release, reachability means someone new",
+          "first notes what the empty state offers there",
+          "so look in the main checkout"
+        ]
       }
     },
     "spark": {
@@ -141,6 +2281,207 @@
           "Set `model` per scout"
         ],
         "note": "The per-scout model pin with the measured 0.4x and the untested tracing brief, first present in 1.7.1."
+      },
+      "1.2.0 - 2026-09-01 - ascent (weekly-digest, evaluation run, operator absent)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "If scouts cannot be launched",
+          "commit the wire types AND compilable stubs with final signatures first",
+          "the DOC SURFACE it owns",
+          "the repo's law or `## Question taste` answers it. Cite which.",
+          "Picks made without the operator are not taste."
+        ]
+      },
+      "1.3.1 - 2026-09-04 - ai-registry": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "Never paste one repo's overlay into this file."
+        ],
+        "note": "A record of moving a dated, project-named section out of the body."
+      },
+      "1.3.2 - 2026-09-17 - personas (athena-onboarding)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "The contract is frozen at fan-out.",
+          "A stub fires the callbacks it promises.",
+          "Name the gates that a new page, route, hook, store key"
+        ]
+      },
+      "1.4.0 - 2026-09-09 - clon-fable (extraction spark, delegate mode)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "Scout the repos the idea is extracted from",
+          "illustrative, not arithmetic",
+          "Own port, own scratch names, own browser context",
+          "Picks made without the operator are not taste."
+        ]
+      },
+      "1.5.0 - 2026-09-22 - pumper (repair-plane foundations, Rust workspace)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "starts from a store that already holds data",
+          "for any new write the code that *runs* it",
+          "is smoke-tested on the built artifact before ship",
+          "a neighbour that did not",
+          "your own contract commit included",
+          "State what was not run and what was not observed.",
+          "Write a new overlay only when the operator asks",
+          "by PID or port, and check that they are gone"
+        ]
+      },
+      "1.7.1 - 2026-10-09 - bp": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "SAMPLE data shapes code.",
+          "commit the wire types AND compilable stubs with final signatures first"
+        ]
+      },
+      "1.7.2 - 2026-10-18 - paypal": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "Read the governing registry subject BEFORE the waves, not after.",
+          "the zero point of every time or offset field",
+          "git rebase --onto <base> origin/<base>",
+          "install every dependency yourself",
+          "offer to build all of them behind a switch"
+        ]
+      },
+      "1.7.2 - 2026-10-29 - gravitone-gcloud (audio-agent-studio: a follow-up composed from a hackathon fusion, two stages, nine builders)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "List the claims the idea rests on, and test them.",
+          "A CALLER only exists if the route guard admits it.",
+          "Run the repo-wide gates at the FIRST commit",
+          "name every shared registry or config file as Director-owned"
+        ]
+      },
+      "1.7.2 - 2026-10-30 - ai-registry (backlog-scan-family: one contract, five builders, four repos)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "every change goes to every running builder as a message",
+          "list **every** reader, writer, importer",
+          "quote the operator's own words for any policy",
+          "a consumer's door ships before the producer changes what it sends",
+          "One that the repo's current rules contradict is reported, not run."
+        ]
+      },
+      "1.7.2 - 2026-11-03 - ai-registry (cross-repo: paypal, athena-meta)": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "Read each repo's rules file and its freeze or deadline record",
+          "pinned or generated copy",
+          "exhaustive switch or label map",
+          "commit the wire types AND compilable stubs with final signatures first"
+        ]
+      },
+      "1.8.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": "Shape a bold option before you drop it."
+      }
+    },
+    "straighten": {
+      "1.0.0 - 2026-09-06 - ai-registry": {
+        "state": "promoted",
+        "version": "1.4.0",
+        "anchor": [
+          "contexts x max(revisionsBehind, 1)",
+          "an unknown row ranks **after** every known row"
+        ]
+      },
+      "1.0.0 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "1.3.2",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      },
+      "1.3.0 - 2026-10-14 - pumper": {
+        "state": "promoted",
+        "version": "1.4.0",
+        "anchor": [
+          "**Rebuild before the commit:**",
+          "from the maps' **rows**",
+          "A wave interrupted before the merge resumes from disk",
+          "never re-spawn a worker whose file is complete",
+          "at least half the subject's techniques"
+        ],
+        "note": "Its two proposals for merge-conform-runs.mjs were applied the same day; see 1.3.1."
+      },
+      "1.3.1 - 2026-10-14 - ai-registry": {
+        "state": "promoted",
+        "version": "1.3.1",
+        "anchor": [
+          "is re-stamped against the current subject",
+          "only as `carriedFrom: <its older date>`"
+        ]
+      }
+    },
+    "takeover-app": {
+      "1.0.0 - 2026-10-18 - personas-web (cold-clone dry run)": {
+        "state": "promoted",
+        "version": "1.1.1",
+        "anchor": "Before the batch gate, gate the combination"
+      }
+    },
+    "test-before-commit": {
+      "2.0.0 - 2026-05-04 - checkout-service": {
+        "state": "promoted",
+        "version": "2.6.0",
+        "anchor": [
+          "it must fail for the reason you expect",
+          "write it from the report before reading the buggy code"
+        ]
+      },
+      "2.0.0 - 2026-06-19 - internal-tooling-cli": {
+        "state": "promoted",
+        "version": "2.6.0",
+        "anchor": [
+          "it is the most common fault in generated tests",
+          "narrow to the module; do not drop the step"
+        ]
+      },
+      "2.1.0 - 2026-07-30 - reporting-api": {
+        "state": "promoted",
+        "version": "2.6.0",
+        "anchor": [
+          "Fill this in and report it",
+          "test and change are in the same commit",
+          "A deferred test is a test that never gets written."
+        ],
+        "note": "The Redesign proposal sub-block stays open: 2.6.0 answers it only in part."
+      },
+      "2.2.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "2.5.2",
+        "anchor": [
+          "For a pinned release,",
+          "registry-installation.local.json"
+        ],
+        "note": "Rule lives in the stamped skill-reflection clause; both phrases exist in the current and the next clause text."
+      },
+      "2.3.0 - 2026-09-17 - skillbench": {
+        "state": "promoted",
+        "version": "2.6.0",
+        "anchor": [
+          "the repo's format and lint gates pass",
+          "Line 6 is disclosure, not permission.",
+          "a pre-existing failure is proved, not asserted",
+          "run the *same* command, and quote both results"
+        ],
+        "note": "First absorbed in 2.4.0; 2.6.0 drops the stash variant of the proof because worktrees share one stash."
       }
     },
     "tiger": {
@@ -148,6 +2489,265 @@
         "state": "superseded",
         "by": "3.0.0",
         "note": "The proposal moves a refuter inside the 2.x `run` mode's Phase L1/L2; 3.0.0 replaced that method (2.5.0 - 2026-10-14 - ai-registry (redesign -> 3.0.0)), and references/llm-lens.md says the 2.x call-site certification was retired in 3.0.0."
+      },
+      "1.0 - 2026-08-17 - ascent": {
+        "state": "superseded",
+        "by": "3.0.0",
+        "note": "The golden-use-case frame belongs to the 2.x call-site method that 3.0.0 replaced."
+      },
+      "2.0 - 2026-08-22 - ai-registry": {
+        "state": "superseded",
+        "by": "3.0.0",
+        "note": "Describes the 2.1 generalization of the retired call-site method."
+      },
+      "2.2.1 - 2026-09-05 - kp (KandiDate)": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "Check that the axis exists.",
+          "an unset temperature means a comparison measures each vendor's default sampling",
+          "A cache keyed on an input the prompt does not contain"
+        ],
+        "note": "In references/llm-lens.md. The bullet on splitting 2.x discovery agents by package went with the 2.x method."
+      },
+      "2.2.1 - 2026-09-05 - kp (KandiDate) - `run --use-case automation`": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "A guard is only as strong as its weakest field.",
+          "Make no model calls yourself, even when a provider is available.",
+          "\"This is not a cost problem\""
+        ],
+        "note": "In references/llm-lens.md. The refuter-order bullet is the separately recorded redesign proposal, superseded by 3.0.0."
+      },
+      "2.3.0 - 2026-09-17 - skillbench": {
+        "state": "superseded",
+        "by": "3.0.0",
+        "note": "Defects of the 2.x init/scan modes and note templates, retired in 3.0.0. The one rule that survives, vault privacy, is still in SKILL.md."
+      },
+      "2.5.0 - 2026-10-14 - ai-registry (redesign -> 3.0.0)": {
+        "state": "promoted",
+        "version": "3.0.0",
+        "anchor": [
+          "suspect the dossier, not the seats",
+          "never `git add -f`, and say so in the report",
+          "Probe before every council."
+        ]
+      },
+      "3.0.0 - 2026-10-14 - scratch smoke repo (tool chain, not a value run)": {
+        "state": "superseded",
+        "by": "3.0.1 - 2026-10-15 - mage-arena-tv",
+        "note": "Its one open request, seat time and cost on a real area, was measured there."
+      },
+      "3.0.1 - 2026-10-15 - firetv": {
+        "state": "promoted",
+        "version": "3.3.0",
+        "anchor": [
+          "If an approved item depends on one the person left out",
+          "One lane per hot file.",
+          "run the stack's parser on each resolved file",
+          "items-led column beside the per-id counts"
+        ]
+      },
+      "3.0.1 - 2026-10-15 - mage-arena-tv": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "Measured state is re-run, not quoted.",
+          "Run the full gate on the run branch after every merge, even a clean one.",
+          "golden replay or a census",
+          "Stop every process whose command line or working directory is inside the builder's worktree."
+        ]
+      },
+      "3.0.1 - 2026-10-15 - athena-portable": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "Present it, do not presume it.",
+          "Do not edit agent instruction or law files",
+          "is its own `fix(...)` commit",
+          "nothing committed carries one"
+        ]
+      },
+      "3.4.0 - 2026-11-03 - bp (blueprint canvas: 2 seats, 12 proposals, 6/6 items landed)": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "the input its own mechanism consumes",
+          "Some production builds refuse a linked framework package",
+          "Skip, never swap."
+        ]
+      },
+      "3.4.0 - 2026-11-08 - overlord (Character Brain: 3 seats, 19 proposals, 7/7 approved items landed)": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "never run the package manager's install through such links",
+          "is changed in its own `test(...)` commit",
+          "Skip, never swap.",
+          "A premise check that uncovers a live defect is a result of its own"
+        ]
+      },
+      "3.6.0 - 2026-11-25 - distill": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "git merge-base --is-ancestor <item-branch> <run-branch>",
+          "`git diff <run-branch>...<item-branch>`",
+          "writes the logic and tests in new modules first",
+          "leads come from 1 of 2 labs"
+        ]
+      },
+      "3.6.0 - 2026-11-25 - plumbline (four areas at once: 4 hunts x 3 seats x 2 rounds, 76 proposals, 23/23 approved items landed)": {
+        "state": "promoted",
+        "version": "3.7.0",
+        "anchor": [
+          "Compare the scopes before the approval gate",
+          "Moving a helper out of a shared file counts as touching it"
+        ]
+      }
+    },
+    "uat": {
+      "1.0 - 2026-08-10 - CandiDate": {
+        "state": "promoted",
+        "version": "1.1.0",
+        "anchor": "never a different denominator"
+      },
+      "1.1 - 2026-08-10 - CandiDate": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "It does not mean the others were read",
+          "**Every `l2_priority`'s environment: build it first.**",
+          "**Run the control arm.**",
+          "Do the same for your own scares before filing them"
+        ]
+      },
+      "1.2 - 2026-08-10 - CandiDate (drain - folded into the v1.2 package)": {
+        "state": "promoted",
+        "version": "1.2.0",
+        "anchor": [
+          "**Carry earlier findings forward.**",
+          "keep the old values as `impact_l1` and `severity_l1`",
+          "is harsher than the row, rank by the voice",
+          "raised by an earlier drain and still unbuilt"
+        ]
+      },
+      "1.2 - 2026-08-10 - ascent (first run of v1.2 on a second project)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "If an overlay exists, this is `update`",
+          "convenience seeds invalidate this Character",
+          "HYPOTHESIS - verify independently, and contradict me",
+          "returns all three in its last message, and you write them"
+        ]
+      },
+      "1.2 - 2026-08-10 - CandiDate (recertify; recorded in kp under a library-version conflict, folded here by the orchestrator as the v1.4 package)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "**Assert the server runs the commits under test.**",
+          "**Write back into the original run**",
+          "stored inputs replayed word for word"
+        ]
+      },
+      "1.4 - 2026-08-10 - CandiDate (closing the recertify's NEW findings - recorded, not applied)": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "## New findings for the next drain",
+          "until checked against the failing sessions' stored artifacts"
+        ]
+      },
+      "1.4 - 2026-08-10 - ascent (first DRAIN of this project - recorded, not applied; local copy is v1.2, library is v1.4, so the version conflict is noted rather than resolved by an edit)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "write the section in the same change",
+          "Look for the narrower claim both accept",
+          "a change in how the team works: a standing rule with a trigger"
+        ]
+      },
+      "1.4 - 2026-08-10 - workspace (v1.5 fold - orchestrated cycle 3, CandiDate + ascent)": {
+        "state": "promoted",
+        "version": "1.5.0",
+        "anchor": [
+          "write the section in the same change",
+          "## New findings for the next drain",
+          "**A root cause is a hypothesis**",
+          "are a finding, never an average",
+          "a standing rule with a trigger"
+        ]
+      },
+      "1.5 - 2026-08-17 - CandiDate (analytics-consolidation run; applied as v1.6)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "**Zero hits is a finding**",
+          "Report declarations against imports",
+          "**Suspect lone rows and round numbers.**",
+          "a short live pass on its blockers is still worth the time"
+        ]
+      },
+      "1.6 - 2026-08-18 - CandiDate (retention pass; applied as v1.7)": {
+        "state": "promoted",
+        "version": "1.7.0",
+        "anchor": [
+          "Text is the record; pixels are working evidence",
+          "free text in `resolution` is `unstamped`",
+          "That turns \"was this raised before?\" into a lookup"
+        ]
+      },
+      "1.8.0 - 2026-08-31 - ascent": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "Read the actual deliverable, not the code that renders it",
+          "so an earlier arm is never overwritten",
+          "The mechanism landed and the symptom did not change"
+        ]
+      },
+      "v1.8.0 - 2026-08-31 - ascent (follow-up drain)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": "overlay or driver defect in this same change"
+      },
+      "v1.8.1 - 2026-09-05 - gravitone-gcloud (compose-from-scratch, 10 Characters, L1→fix→L2 in one session)": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "they grade both the commit and the working tree",
+          "open the lists and count",
+          "The first pass describes the screen; L1's picture of it came from code",
+          "parallel walkers otherwise invent their own scales"
+        ]
+      },
+      "1.9.1 - 2026-09-18 - CandiDate": {
+        "state": "promoted",
+        "version": "1.12.0",
+        "anchor": [
+          "Most do so only a few turns in",
+          "since an unnamed default cannot be shown to differ",
+          "except the facts the agent is allowed to say aloud",
+          "judge the clause after \"but\" on its own",
+          "is a hypothesis until a re-run shows the fix helps"
+        ]
+      }
+    },
+    "value-ledger": {
+      "0.1.1 - 2026-09-09 - ai-registry": {
+        "state": "promoted",
+        "version": "0.3.1",
+        "anchor": ".ai/registry-installation.local.json"
+      },
+      "0.4.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "0.5.0",
+        "anchor": [
+          "The script tests each item's place",
+          "Build the first item when its place holds."
+        ]
       }
     }
   }

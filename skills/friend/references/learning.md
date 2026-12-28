@@ -1,18 +1,17 @@
 # Friend learning artifacts
 
-Loaded on demand from `SKILL.md`: at the first vault write (lazy bootstrap) and when a
-user asks how the loop learns. Paths are relative to `$VAULT/<vault_subdir>/` (written
+Read at the first vault write (lazy bootstrap), and when a user asks how the loop learns. Paths are relative to `$VAULT/<vault_subdir>/` (written
 `Friend/` for the default subdir) unless they start with `$VAULT/`.
 
 ## What learns, from what
 
 | Artifact | Written | Read | What it does |
 | --- | --- | --- | --- |
-| `Friend/coverage.md` | Phase 6f, every session that ran a cycle | Phase 0 auto-pick, Phase 1a | Last visit, acceptance density, and **kept/shipped** per area. Kept/shipped is derived from git (Phase 0b), so it is written even when nobody answers a question. |
-| `Friend/passes.md` | Phase 6e, on hard reject (6b answered, interactive only) | Phase 1a rejection set | Title-level fingerprint per area of directions a person refused on principle. Delegated and headless runs never write it - which is why merge learning exists. |
-| `$VAULT/Patterns/friend-preferences.md` | Phase 6g, after 3+ observations, a person confirms | Phase 1a, hard constraint in Phase 2 | Distilled rules ("prefer X over Y in this codebase"). One promotion per session at most. |
-| `$VAULT/Lessons/{date}-friend.md` | Phase 6d, every session | last 3 at Phase 1a | Per-session self-reflection; the source signal for promotion. |
-| `Friend/sessions/{date}-{slug}.md` | Phase 6c | Phase 0b (branch + commit range) | The canonical session record; merge learning reads its `Branch:` and `Commits:` lines after a branch is deleted. |
+| `Friend/coverage.md` | Phase 6, every session that ran a cycle | "pick for me", Phase 1a | Last visit, acceptance density, and **kept/shipped** per area. Kept/shipped is derived from git (Phase 0, step 2), so it is written even when nobody answers a question. |
+| `Friend/passes.md` | Phase 6, on a hard reject (interactive only) | Phase 1a rejection set | Title-level fingerprint per area of directions a person refused on principle. Delegated and headless runs never write it - which is why merge learning exists. |
+| `$VAULT/Patterns/friend-preferences.md` | Phase 6, after 3+ observations, a person confirms | Phase 1a, hard constraint in Phase 2 | Distilled rules ("prefer X over Y in this codebase"). One promotion per session at most. |
+| `$VAULT/Lessons/{date}-friend.md` | Phase 6, every session | last 3 at Phase 1a | Per-session self-reflection; the source signal for promotion. |
+| `Friend/sessions/{date}-{slug}.md` | Phase 6 | Phase 0, step 2 (branch + commit range) | The canonical session record; merge learning reads its `Branch:` and `Commits:` lines after a branch is deleted. |
 
 Evidence the loop reads but never writes: the registry map's deviation pairs, the
 directions ledger, `/explorer`'s passes, `/scan-sweep`'s backlog digest and sweep history,
@@ -31,7 +30,7 @@ Create `Friend/` and `Friend/sessions/` as needed, and each file with its header
 ```markdown
 # Friend Coverage
 
-Heatmap of areas visited by `/friend`. Used by Phase 0 auto-pick to favor stale, high-yield areas.
+Heatmap of areas visited by `/friend`. Used by "pick for me" to favor stale, high-yield areas.
 Kept/shipped is derived from git: a friend branch merged into the base branch is shipped,
 one unmerged for 14+ days or deleted unmerged is a soft reject.
 
@@ -67,7 +66,7 @@ and they bootstrap it. Until it exists, embed the lesson block in the session no
   already say what shipped.
 - **Sessions 2-3:** Lesson notes influence proposal *shape*; kept/shipped starts to
   separate shapes that merge from shapes that rot on a branch.
-- **Sessions 3-4:** typically the first pattern promotion (Phase 6g).
+- **Sessions 3-4:** typically the first pattern promotion.
 - **Session 5+:** promoted preferences filter shapes a person has refused; coverage routes
   auto-pick to fresher areas.
 

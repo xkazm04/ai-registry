@@ -3,235 +3,218 @@ name: spark
 contexts: tracked
 memory: vault
 category: workflow
-description: Turn a vague product idea (a "sparkle") into a complete, grounded design through waves of select/multi-select questions - then orchestrate the build. Targets exactly which contexts/files the idea touches, scouts them before asking anything, converges the design across four perspectives (functional, UX, UI, performance/architecture), and executes via builder subagents in a worktree under Director review. Runs live in a memory vault (a linked Obsidian folder, or <repo>/.spark/ with the same schema); every run ends with a self-improvement retro that sharpens the skill itself. Per-repo specifics - vault path, gates, context map, host rituals, repo law - come from the overlay at .claude/spark/config.md, and the loop runs on defaults without it. Invoke with `/spark <idea...>` or `/spark resume <slug> | status | reflect`.
+description: Turn one vague product idea (a "sparkle") into a grounded, buildable design, then orchestrate the build. Use when the operator has an idea rather than a spec. Finds the contexts and files the idea touches, tests the claims it rests on, scouts the code before asking anything, and sizes the dialog to the idea - a small idea gets a numbered list of decisions to veto, a large one gets waves of select/multi-select questions across function, UX, UI and architecture. Builds through subagents in a worktree under Director review, and has a stated path for runs where nobody can answer. State lives in a memory vault (a linked Obsidian folder, or <repo>/.spark/); repo specifics come from .claude/spark/config.md, and the loop runs on defaults without it. For a standing improvement loop use /perfect. Invoke with `/spark <idea...>` or `/spark resume <slug> | status | reflect`.
 argument-hint: "<idea...> | resume <slug> | status | reflect"
-version: 1.7.2
+version: 1.9.0
 model: sonnet
 ---
 
-# Spark — sparkle in, fire out
+# Spark - sparkle in, fire out
 
-> The operator's strength is *having* the idea; the model's strength is everything between the idea and the shipped commit: locating it in a large codebase, knowing what already exists, asking the few questions that actually matter, designing across perspectives the operator wouldn't pause on, and building without drift. `/spark` is that bridge. **One invocation = one idea, end to end: target → scout → design waves → brief → build → retro.** Multiple sparks run as parallel CLI sessions, isolated by worktrees and coordinated by whatever live-session ledger the repo keeps.
+One invocation is one idea, end to end: target, scout, settle the design, brief, build, retro. The operator has the idea. The method finds where it lives, tests what it assumes, asks only what the code cannot answer, and builds without drift.
+
+Not every invocation has that shape. **Read `${CLAUDE_SKILL_DIR}/references/other-shapes.md` in Phase 1** when it is a brainstorm or a list of ideas, a campaign of repeated rounds, a plan or a prototype with no build, work across several repos, or a new or empty repo.
 
 ## Roles
 
-- **Director (the main session).** Owns targeting, question design, the design brief, builder briefs, diff review, merge decisions, gates, vault writes, and the retro. Never delegates judgment.
-- **Scouts (Explore subagents, read-only).** One per target context: current-state brief with `file:line` evidence. A surface only "exists" if it renders — trace mount points. **Not cheap by default:** since Claude Code 2.1.198 an Explore scout that names no model inherits the session's (capped at opus), so a Fable/Opus Director's fan-out runs on Opus. Set `model` per scout: `haiku` for an enumerate-the-sites brief (measured about 0.4x the Opus-inherited cost at equal anchor accuracy), the inherited model for a brief that asks for mount-point or consumer tracing (the small tier did not volunteer tracing; untested when asked).
-- **Builders (strong subagents, one per work package).** Tight brief + acceptance criteria + file scope; work in the spark's worktree; return structured reports; return questions instead of guessing.
+- **Director (the main session).** Owns targeting, questions, the brief, diff review, merge decisions, gates, vault writes and the retro. Never delegates judgment.
+- **Scouts (Explore subagents, read-only).** One per target context. **Not cheap by default:** an Explore scout that names no model inherits the session's (capped at opus). Set `model` per scout: `haiku` for a brief that only enumerates sites (about 0.4x the cost at equal accuracy when measured), the inherited model when mount points or consumers must be traced.
+- **Builders (strong subagents, one per work package).** Tight brief, acceptance criteria, file scope. They return questions instead of guessing.
+
+The frontmatter `model` is the only Director setting here, and it holds for the turn in which `/spark` was typed; after that the session's own model directs.
 
 ## Project overlay
 
-This file is the **method** and is repo-agnostic. Everything a repo *is* — its vault, gates, context map, host rituals, conventions, taste — lives in an overlay the Director reads in Phase 0. **Resolution order, first hit wins per key:**
+This file is the method. Everything about one repo lives in an overlay the Director reads in Phase 0. First hit wins per key:
 
-1. **`.claude/spark/config.md` in the consuming repo** (tracked, so it travels with the clone and survives the vault, which is not version-controlled). This is the home.
-2. **`$VAULT/<vault_subdir>/config.md`** — where earlier versions scaffolded the config. If it exists and the repo overlay does not, say so and offer to move it; if the repo overlay exists and *points at* the vault file for a section, read that section from the vault. Never silently maintain two copies of the same section.
-3. **Defaults** — every key below has one. **The loop runs with no overlay at all**; when it does, say in the opening sentence that defaults are in force and what was detected.
+1. **`.claude/spark/config.md` in the consuming repo**, a tracked file.
+2. `$VAULT/<vault_subdir>/config.md`, where older versions kept it. If only this one exists, say so and offer to move it. If the repo overlay points at it for a section, read that section there. Never keep two copies of one section.
+3. **Defaults. The loop runs with no overlay at all**; the opening sentence then says that defaults are in force and what was detected. Write a new overlay only when the operator asks for one or accepts your offer, from what you detected in this repo.
 
-Overlay shape: YAML frontmatter for scalars, markdown `##` sections for lists and prose.
+Frontmatter keys, with defaults: `product` [directory name], `stack` [detected], `vault` [`<repo>/.spark`] (candidate roots, first existing wins), `vault_subdir` [`Spark`; `""` = the root], `context_map` [`context-map.json`], `base_branch` [origin/HEAD], `active_runs_ledger` [none], `locale_count` [1] (multiplies the size of string work).
 
-```yaml
----
-product: "<product name>"           # brief header  [the repo directory name]
-stack: "<one-line stack>"           # brief header  [detected from the manifest, else "unknown"]
-vault: ["<abs vault root>", ...]    # candidate roots, first existing wins  [<repo>/.spark]
-vault_subdir: Spark                 # namespace inside the vault; "" = the root  [Spark]
-context_map: context-map.json       # the targeting source  [context-map.json; absent -> see Phase 1]
-base_branch: master                 # worktrees fork from / land on it  [detected from origin/HEAD]
-active_runs_ledger: ""              # path of a live-sessions ledger if the repo keeps one  [none]
-locale_count: 1                     # sizing multiplier for string-heavy work  [1]
----
-```
-
-| Section | What it carries | Default when absent |
+| Section | Carries | Default when absent |
 |---|---|---|
-| `## Gates` | `always:`, `when <condition>:`, `builder:` — the exact commands, verbatim | **only** what `.ai/manifest.yaml` `capabilities` declares (typecheck / lint / test); else the manifest's script names; else `say which gate you could not find and run none` |
-| `## Rituals` | host-specific commands to run at named phases (see below) | none — the loop runs without them |
-| `## Repo law` | the convention digest pasted verbatim into every builder brief; out-of-scope walls; where the authoritative rules file is | "read the repo's CLAUDE.md / AGENTS.md first; reuse before building" |
-| `## Wave defaults` | wave size, perspective checklist overrides | one AskUserQuestion call of up to 4 questions; the Phase-3 checklist |
-| `## Question taste` | learned — what this operator wants **asked** vs **decided for them** | empty; built by the retro |
-| `## Skill improvement log` | append-only, one dated line per retro finding | created on first wrap |
+| `## Gates` | `always:`, `when <condition>:`, `builder:` - exact commands | **only** what `.ai/manifest.yaml` `capabilities` declares, else the manifest's script names; a gate you cannot find is named, and not run |
+| `## Rituals` | commands the *host* repo demands at a named phase | none |
+| `## Repo law` | the convention digest for every builder brief, out-of-scope walls, the authoritative rules file | "read CLAUDE.md / AGENTS.md first; reuse before building" |
+| `## Wave defaults`, `## Question taste` | wave size and checklist overrides; what this operator wants asked and what decided for them | up to 4 questions per wave; empty |
+| `## Skill improvement log` | dated lessons not yet promoted | created by the retro |
 
-**`## Rituals`** is the portability seam: anything the *host* repo demands that the method itself does not need. Each entry names a phase and a command, and the Director runs it at that phase and nowhere else. Typical entries: registering/deregistering in a live-sessions ledger (Phase 0 / Phase 6), capturing an operator correction to a decision ledger (Phase 3, same turn as the correction), running a translation pipeline before commit (Phase 5). **If the overlay declares no ritual for a phase, that phase has no ritual** — never invent one, and never import another repo's.
+**`## Rituals`** is the portability seam: registering in a live-sessions ledger, capturing an operator correction in the same turn, a translation pipeline before commit. The Director runs each at its named phase and nowhere else. No ritual declared for a phase means that phase has none; never import another repo's. One that the repo's current rules contradict is reported, not run. Never paste one repo's overlay into this file.
 
 ## The vault
 
-Resolve `VAULT` = first existing `vault` candidate, else `<repo>/.spark/` — **the same schema either way**, still an Obsidian-openable folder. Then use `$VAULT/<vault_subdir>/`:
+`VAULT` = the first existing `vault` candidate, else `<repo>/.spark/`, with the same schema. Under `$VAULT/<vault_subdir>/`: `Spark.md` (home: the idea ledger table, shipped count, last session), `ideas/<slug>.md` (one per spark, start to end), `sessions/<YYYY-MM-DD[-n]>.md` (immutable, each ending in `next:`).
 
-```
-Spark/
-  Spark.md                 # HOME: idea ledger table (slug - status - contexts - one-liner - last session),
-                           #   fire count (shipped), link to last session
-  config.md                # OPTIONAL - the legacy overlay home; see Project overlay resolution order
-  ideas/<slug>.md          # one per spark, cradle-to-grave (see schema)
-  sessions/<YYYY-MM-DD[-n]>.md  # immutable run records, end with `next:` pointer
-```
+`ideas/<slug>.md` frontmatter: `slug`, `type: spark/idea`, `status` (sparked | scouted | designing | designed | building | shipped | parked | dropped), `contexts`, `groups`, `sparked`, `designed`, `shipped`, `commit`, `waves_used`, `questions_asked`. Sections, in order: `## Spark` (the operator's words, near-verbatim), `## Targeting` (chosen and excluded contexts with reasons; claims tested), `## Scout digest`, `## Design decisions` (one line each: the question, the choice, who made it, the options rejected), `## Design brief`, `## Build record` (packages, verdicts, gate results, SHAs), `## Retro`.
 
-**Idea note** (`ideas/<slug>.md`) — the atom of the loop:
+**Vault safety:** nothing recovers an agent's overwrite. Never write over a note you did not create this session; on a name collision take the next free suffix. Re-read `Spark.md` immediately before every write. After any parallel phase, list the folder and backfill missing notes from the agents' returned text. Write `## Design decisions` after every answer, so a killed session loses nothing.
 
-```markdown
----
-slug: <kebab, stable>        type: spark/idea
-status: sparked | scouted | designing | designed | building | shipped | parked | dropped
-contexts: [<context names>]          groups: [<groups>]
-sparked: <date>   designed: <date|->   shipped: <date|->   commit: <sha|->
-waves_used: <n>   questions_asked: <n>
----
-## Spark          (the operator's words, near-verbatim - never paraphrase away intent)
-## Targeting      (contexts chosen + why; contexts considered and excluded + why)
-## Scout digest   (what exists today, file:line; what the idea collides with or can reuse)
-## Design decisions   (one line per answered question: Q -> chosen option -> implication.
-##                     Include options REJECTED - they are memory for the next wave and next spark.)
-## Design brief   (the buildable contract - see Phase 4 schema)
-## Build record   (work packages, builder reports digest, review verdicts, gate results, SHAs)
-## Retro          (what the process got wrong/right on THIS idea - feeds the improvement log)
-```
+## Phase 0 - Recall and register
 
-**Vault safety (non-negotiable):** the vault is not version-controlled and Obsidian file-recovery never sees agent writes. Never open-for-write a note you didn't create this session; session-note names collide — probe and suffix `-2`, `-3`. Re-read `Spark.md` immediately before every write; never patch from a stale Phase-0 copy. After any parallel phase, list the target dir and backfill missing notes from returned agent content.
+1. Read the overlay, resolve `VAULT`, read `Spark.md` (missing: scaffold the vault folders).
+   **Promote recurring lessons before anything else.** A line in the improvement log that appears twice, or whose trap this repo has hit again, moves now into `## Gates` (a check, and when) or `## Repo law` (a constraint), and leaves the log. Builder briefs carry only those two sections, so a lesson left in the log never reaches the builder who repeats it.
+2. Parse the invocation. New text: a new slug. `status`: render the ledger and stop. `reflect`: Phase 6 only. `resume <slug>`: the note's `status` goes stale, so compare `## Build record` with `git log <base>` first and correct it, then enter the phase it names. A spark that has already shipped gets a list of what is still owed, not a rebuild.
+3. Run the overlay's Phase 0 rituals. Always run `git status`: foreign WIP is never swept into your commits. Check memory for vetoes.
+4. **Fetch before you look at anything.** `git fetch`, then `git rev-list --left-right --count <base>...origin/<base>`, and report both numbers. Behind: say which of the two you design against, and prefer the remote. Ahead: a worktree cut from the remote lacks local work the idea may stand on. Both: name the landing base now. Then run the gates on the untouched base (in the background when slow) and record every red with its output; found later, it is blamed on your builders. If the spark ends in heavy builds, model jobs or a long live run, read free disk and memory too.
+5. Record the spark in `ideas/<slug>.md` (`status: sparked`).
 
-## The loop
+## Phase 1 - Target
 
-### Phase 0 — Recall & register
-1. Read the overlay (§ Project overlay), resolve `VAULT`, read `Spark.md` (missing → scaffold the vault tree, and scaffold `.claude/spark/config.md` from what you **detected in THIS repo** — gates from its manifest/scripts, context map, ledger — never from another project's set).
-   **Promote recurring lessons before anything else.** Read the overlay's `## Skill improvement log`. A lesson that appears in two entries, or whose trap this repo has hit again, moves now into `## Gates` (a check to run, and when) or `## Repo law` (a constraint to obey). Those are the only overlay sections a builder brief carries: a lesson that lives only in the log never reaches the builder who repeats it.
-2. Parse invocation: new idea text → new slug; `resume <slug>` → jump to the phase its `status` names; `status` → render the ledger table and stop; `reflect` → Phase 6 only.
-3. Host rituals: run the overlay's Phase-0 `## Rituals` entries (typically a live-sessions ledger check + register — one bash invocation, since such a ledger is unsafe to edit-then-commit across concurrent sessions). Always run `git status` regardless: repos host parallel sessions, and foreign WIP is never swept into your commits. Scan the harness's auto-memory for veto signals.
-4. **Fetch before you look at anything.** `git fetch` and report, in one line, how far the base is from its remote (`git rev-list --count <base>..origin/<base>`) and whether the checkout's gates are green *before* this spark touched them. Both are inherited state that will otherwise be discovered as your defect: a repo developed on two machines can be hundreds of commits behind, and a red gate on arrival is attributed to the builders who found it. If the base is behind, say which of the two you are designing against — the local base or the remote's — and prefer the remote's.
-5. Record the spark verbatim in `ideas/<slug>.md` (`status: sparked`).
+1. Read the `context_map`. None: target from the top-level source directories and say in `## Targeting` that the partition is provisional. Two sources that disagree about the partition: say which you chose, and do not size from the other.
+2. Name **1-3 primary contexts** (where code lands) and up to 3 **touched contexts** (stores, commands and APIs, shared components, strings, and for any new write the code that *runs* it: the job loop, the worker, the route guard). Record near-misses you excluded and why.
+3. Two plausible homes with different architectures are the first question of Phase 3. Never guess silently; never ask more than one targeting question.
+4. **List the claims the idea rests on, and test them.** "It is slow", "the model decides this", "nobody uses that" are premises, whether they come from the operator, a prototype or a plan. Give each a number or a `file:line` before the first question. A refuted premise opens your first message to the operator: it moves the design more than any answer will.
 
-### Phase 1 — Target (evidence, not vibes)
-1. Read the overlay's `context_map`. **If the repo has no context map**, target from the repo's **top-level source directories** plus the scout's own findings, and say plainly in `## Targeting` that the partition is provisional — a wrong target is then a scout finding, not a silent miss.
-   **Sizing rule when a map exists:** if two sources disagree about the partition (a committed export vs. the tool that owns it), say which you chose and why, and treat counts from the other as unusable for sizing.
-2. Map the idea to **1-3 primary contexts** (where code changes land) and up to 3 **touched contexts** (integration points: stores, command/API surfaces, shared components, strings). Name them and the reasoning in `## Targeting` — including near-miss contexts you excluded, so a wrong targeting is diagnosable at retro.
-3. If targeting is genuinely ambiguous (two plausible homes with different architectures), that is **wave-1 question #1** — never guess silently, never ask more than one targeting question.
+## Phase 2 - Scout before asking
 
-### Phase 2 — Scout before asking
-Launch one Explore scout per primary context (parallel, "very thorough"): what exists, what the idea overlaps/duplicates, reusable primitives (check the repo's shared-component catalog when the overlay's `## Repo law` names one), data model touchpoints, perf-relevant volumes, `file:line` evidence. Digest into `## Scout digest` (`status: scouted`). **When the target is a new or empty repo** (an extraction, a greenfield package), scout the repos the idea is extracted from or must integrate with, under the same evidence rules, and say so in `## Targeting`. **If scouts cannot be launched** (pool exhausted, tool unavailable), the Director scouts directly under the same evidence rules and says so in `## Scout digest` — never skip scouting, never retry a refused launch.
+Launch one scout per primary context, in parallel. Each prompt names the context, the idea and the claims, and tells the scout to read `${CLAUDE_SKILL_DIR}/references/scout-brief.md` first and answer every item that applies. **If scouts cannot be launched**, scout directly under the same brief and say so; never skip scouting, never retry a refused launch.
 
-**Scout the remote's version of the target paths, not just the checkout's.** When Phase 0 found the base behind its remote, run `git log HEAD..origin/<base> -- <the target contexts' paths>` before the scouts report. A non-empty result means the thing you are about to design against has already been redesigned elsewhere: read those commits and treat what they changed as a wave-1 constraint. One command here replaces re-cutting a built, gate-green design after the sync.
+**While they run, the Director does three things** (this window is where runs lose the first one):
+- **Read the governing registry subject BEFORE the waves, not after.** Resolve the contexts through `.ai/registry-map.json`, read the golden path and the matching techniques, and log the consult. A standard read now is a constraint or a named deviation; read later it is a review comment.
+- **Scout the remote's version of the target paths, not just the checkout's.** `git log HEAD..origin/<base> -- <paths>`. A hit means the thing you are designing against was already redesigned.
+- Finish testing the claims from Phase 1.
 
-**Read the governing registry subject BEFORE the waves, not after.** Resolve the target contexts' subjects through `.ai/registry-map.json` and read the golden path plus the techniques whose `use_when` matches the idea. A standard read here becomes a wave-1 constraint or a named deviation; read afterwards it is only a review comment. (The weekly-digest spark found that a documented whole-fleet period delta inverts at a 7-day window only because the time-windows subject was open before Q1.)
+Then open the source behind every scout finding the design will stand on, and write `## Scout digest` (`status: scouted`).
 
-**Grounding rule: no question reaches the operator that the code could have answered.** "Should this be a new tab or extend X?" is only a valid question if the scout confirmed X exists, renders, and could host it.
+**Grounding rule: no question reaches the operator that the code could have answered.**
 
-**Liveness rule (every half is required):**
-1. A surface only "exists" if it RENDERS — trace every surface to an actual mount point.
-2. A FIELD only "exists" if some query the consumer actually calls POPULATES it. For every field the design depends on, the scout names the query that fills it and confirms the consumer calls that query, not a leaner projection of it.
-3. For any DERIVED store the design moves or rebuilds, name the function that regenerates it — or state that none exists.
-4. A TIMESTAMP only means what its name says if the row it sits on is APPENDED, not REWRITTEN. For any field the design reads as an event time, the scout states whether the table is append-only or re-created per snapshot, and names the writer. A `createdAt` on a snapshot-rewritten table answers "when did we last look", never "when did this start".
-5. A MODULE only exists for a surface if that surface's RUNTIME can import it. For anything a screen might consume, the scout states the client/server boundary: a filesystem- or database-backed module is not available to a client component, however close it sits in the tree.
-6. A POLICY only exists if something COMPUTES it. For every rule a doc or the brief declares (a privacy projection, a retention date, an eligibility condition), name the column, field or function that carries it. A policy with nowhere to live cannot fail a test, because it cannot exist.
+## Phase 3 - Settle the design
 
-Also required of every scout that maps shared render helpers or models: enumerate OTHER CONSUMERS of them, and **show the grep or command that produced the list** rather than asserting it — extension-site checklists are otherwise silently incomplete.
+**Write the decision list before asking anything.** Walk the checklist: functional scope; data model and persistence; command and API surface; UX flow with its async, empty and error states; UI surfaces and shared components; strings; performance; failure modes; doc surfaces; what is out of scope; and an entry point for every verb in the spark text. Mark each item:
 
-> Paid for in blood: a sibling loop shipped against a component with zero mount points, and a spark built a correct parser against a field the consumer's query returns blank by design. Same failure, one level apart.
+- **settled** - the code, the standard, the repo's law or `## Question taste` answers it. Cite which.
+- **mine** - several answers work and changing it later is cheap. Pick one, with a one-line reason and the alternative you dropped.
+- **open** - the answer changes what gets built, and only the operator has it: scope, taste, money, risk, an outside account or deadline, anything hard to undo.
 
-### Phase 3 — Design waves (the heart)
-Converge the design through **waves of AskUserQuestion** (each call = up to 4 questions; single-select for architecture forks, multiSelect for scope composition). **There is no wave cap** — a large feature legitimately takes a long dialog. The loop terminates on *clarity*, not on count: after every wave, re-run the completeness checklist below; iterate while any item is genuinely open, stop the moment none are. The discipline is per-question, not per-run: every question must be one whose answer changes the design — an unnecessary question is a flaw at any wave number, and ten necessary waves are not.
+**Size the dialog by the open items, not by habit:**
 
-**Wave composition — questions are ordered by decision leverage, not by perspective:**
-- **Wave 1 — shape:** the questions whose answers change everything downstream. Scope boundary (multiSelect: which of these 4-6 scouted capabilities is v1?), the one architecture fork, the primary user moment, targeting disambiguation if needed. **Order metaphor/shape questions before presentation questions** — a presentation answer given before the metaphor settled has to be re-asked.
-- **Middle waves — perspectives sweep:** work through the perspectives *still genuinely open* after the shape settled: **functional** (edge behaviors, empty/error states), **UX** (entry point, flow, what the user sees while waiting), **UI** (which shared primitives, where it lives visually), **performance/architecture** (data volume, caching, sync vs background, engine impact). Deep ideas may need several waves inside one perspective — follow-up questions that only became possible after the previous answer are the sign the dialog is working, not drifting.
-- **Final wave — residue:** whatever the checklist pass still marks open. If a wave's answers OPEN more items than they close for two consecutive waves, the spark is compound — propose splitting it into two ideas rather than continuing.
+- **None, one or two open: no wave.** Write the brief on your recommended answers, show the numbered decision list, and ask the open items in the same AskUserQuestion call as the go-gate. The operator vetoes by number; an answer that differs revises the brief before any build.
+- **Three or more open: waves.** Show the `mine` list with the first wave, so it can be vetoed early.
+- **The spark text already decides everything:** ask nothing and go to Phase 4.
 
-**Question craft rules:**
-1. Every option is a real, scouted, buildable choice — description names the trade-off in one line. Put your recommendation first, marked "(Recommended)". **Write the condition into the option text**: when an option's risk is conditional, name the condition, so an override arrives with its mitigation already agreed.
-2. **Decide, don't ask, when convention already answers:** the repo's own conventions (strings, tokens, shared components, error handling, loading UX — the overlay's `## Repo law`) are never questions. Consult `## Question taste` — it accumulates what this operator wants asked vs. decided for them. Operator "Other" answers and corrections are the strongest taste signal; when the overlay declares a Phase-3 correction-capture ritual, run it in the same turn as the correction.
-3. **An answer may be a DOCTRINE rather than an option pick.** When the reply reframes the question, treat it as a course correction: re-scope, and re-scout if it created a new code question.
-4. After each wave, write `## Design decisions` immediately (chosen AND rejected options) — a killed session must lose nothing.
-5. **A mid-wave stop means the options were too narrow, not that the question was wrong.** When the operator interrupts a wave to clarify, widen the option set with what the interruption revealed before re-asking; the reframed answer is usually the best one the dialog produces.
-6. **Two answers that contradict each other get a synthesis, not a re-ask.** When picks from different questions cannot both hold, propose the design that keeps both intents as one option and ask once.
-7. **Completeness gate before leaving Phase 3** — the perspective checklist, answered either by operator choice, convention, or explicit Director decision (marked as such): functional scope, data model and persistence, command/API surface, UX flow plus all async/empty/error states, UI surfaces and shared-component reuse, strings/i18n plan, performance posture, failure modes, doc surfaces affected, out-of-scope list.
+An item the operator would be surprised to learn you decided is open. Do not relabel it to avoid a question.
 
-### Phase 4 — The brief & the go-gate
-Write `## Design brief` in the idea note:
+**Waves.** Each AskUserQuestion call holds up to 4 questions: single-select for forks, multiSelect for scope. There is no cap. The loop ends on clarity: after every wave, re-mark the list, continue while anything is open, stop the moment nothing is.
+- **First wave: shape.** Scope, the sharpest architecture fork, the primary user moment, targeting if needed. Shape before presentation; a presentation answer given early gets asked again.
+- **Middle waves: whatever is still open** in function, UX, UI, performance and architecture.
+- If two waves in a row open more than they close, the spark is compound. Propose splitting it.
+
+**Question craft**
+1. Every option is real, scouted and buildable, and its description names the trade-off. Recommendation first, marked "(Recommended)". **Write the condition into the option text**, so an override arrives with its mitigation agreed. An override does not cancel the risk you named: carry it into the brief as a guard.
+2. **Shape a bold option before you drop it.** "Too much in one press" is a reason to design the safe form: it names every item it will touch, leaves unticked what is normally the person's own call, and can be undone. Drop it only when that form fails too.
+3. **Offer the full version.** One option is the largest version the scouts showed to be buildable, with its cost. When every option is a safe cut, the real answer comes back through "Other". When options differ only in taste, offer to build all of them behind a switch.
+4. **Decide, do not ask, what convention answers.** Strings, tokens, shared components, error handling and loading states are never questions.
+5. **An answer may be a DOCTRINE rather than an option pick.** Treat it as a course correction: re-scope, and re-scout if it raises a new code question. An empty multi-select is not an answer; confirm it once.
+6. **A mid-wave stop means the options were too narrow, not that the question was wrong.** Widen them with what the interruption revealed, then re-ask.
+7. **Two answers that contradict each other get a synthesis, not a re-ask.** Propose the design that keeps both intents, once.
+
+## Phase 4 - The brief and the go-gate
+
+Write `## Design brief`:
 
 ```markdown
 ### Summary        (three sentences a PM would sign)
-### Work packages  (1-4, each ONE builder session: files touched, what changes,
-                    acceptance criteria 3-6 checkable bullets, and the DOC SURFACE it owns -
-                    where two packages document one feature, exactly one owns the file and
-                    the others emit sections to scratch for the Director to merge)
-### Data & API     (schema/migrations, new commands/endpoints, generated types to regen)
-### UX/UI spec     (per-surface: states, components from the catalog, tokens, loading pattern)
-### Strings        (sections touched; the overlay's translation ritual, if any, runs before commit)
-### Non-goals      (explicitly rejected options from the waves)
+### Work packages  (1-4, each ONE builder session: files touched, what changes, 3-6 checkable
+                    acceptance bullets, and the DOC SURFACE it owns - where two packages document one feature,
+                    exactly one owns the file and the others emit sections to scratch for the Director to merge)
+### Data & API     (schema, migrations, commands, endpoints, generated types)
+### UX/UI spec     (per surface: states, components, tokens, loading pattern)
+### Strings        (sections touched)
+### Non-goals      (options rejected in Phase 3)
 ### Risks
 ```
 
-**Contract completeness:** when packages build in parallel against this brief, it must name every **wire-level identifier** — type names, field names, command/parameter names, enum string values, key formats — not just types and shapes. A renamed argument that the contract did not carry is the defect this rule exists for. Three more gaps recur between parallel packages, so the contract closes each explicitly:
-- **Every new field or input names its producer AND its first consumer**, and that consumer sits inside some package's file scope. An input with a producer and no owned call site ships dead.
-- **The absent-value convention is stated once** in `### Data & API` (omit the key, `null`, or `0`, and why), so two packages coding the same missing value do not drift.
-- **A number a sibling package computes is derived from the contract or labelled "illustrative, not arithmetic".** A fixture figure that contradicts the formula is resolved three different ways by three builders.
+**Contract completeness.** Parallel packages meet only through this text, so it names every wire-level identifier: types, fields, commands, parameters, enum values, key formats, and the zero point of every time or offset field. Also:
+- **Every decision has an owner.** Each line of `## Design decisions` and each verb in the spark maps to a package and an acceptance bullet. Decisions with no package ship as nothing.
+- **Every new field or input names its producer AND its first consumer**, inside some package's file scope.
+- **The absent-value convention is stated once** (omit, `null` or `0`, and why).
+- **Every symbol is checked.** A helper the brief says exists was seen at `file:line`, or is marked "builder verifies". Every new name was grepped for a collision.
+- **Each rule, count and formula has one home.** Read the finished brief once looking only for contradictions; builders resolve each one differently. A number a sibling computes is derived from the contract or labelled "illustrative, not arithmetic".
+- An expected result is written as something to measure. Acceptance for a migration, a backfill or an enrolment starts from a store that already holds data.
 
-**Compute the landing overlap before the gate, not at merge.** Intersect the brief's file list with the landing checkout's `git status --short` (and, for a fan-out that re-stamps or regenerates shared files, say so plainly: a clause re-stamp, a codegen pass and a regenerated index each touch files no work package names). A non-empty intersection means the merge is already blocked by someone else's uncommitted work, so the gate question names the landing path with the build — land later, open a PR, or have the operator commit first. "Build now" must not silently mean "build now, block at merge".
+**Compute the landing overlap before the gate, not at merge.** Intersect the file list, plus what a re-stamp or codegen will touch, with the landing checkout's `git status --short`, and re-read how far the base is from its remote. A hit means the merge is already blocked, so the gate question names the landing path: land later, open a PR, or have the operator commit first. Across repos, a consumer's door ships before the producer changes what it sends.
 
-Gate with one AskUserQuestion: **Build now / Adjust (say what) / Park it** (`status: designed`). "Adjust" loops one targeted wave, not a restart. "Park" is a first-class success — a designed-but-parked idea is a shippable asset in the vault.
+**Name what only a person can supply, now**: a key, a login, a device, a verdict on variants, merge rights, a consumer repo's freeze date. Say which state this run can reach without it. When the idea is larger than one run, say which stage this run ships.
 
-### Phase 5 — Fire (execution)
-1. `git worktree add .claude/worktrees/spark-<slug> -b worktree-spark-<slug>` from `base_branch` — all multi-file work isolates. **Unless the overlay's `## Repo law` says the repo's gates cannot run in a worktree** (a dev-server lock, native dependencies, generated types bound to the main checkout): then build in the main checkout on `base_branch`, with builders on disjoint file scopes. Either way the repo's own parallel-safety law applies in full: stage per file, verify the staged set against your intent before every commit, never stash, never `git add -A`.
-2. One builder per work package, sequential when packages share files, else parallel. **When a consumer package depends on a producer package's exports, the Director commits the wire types AND compilable stubs with the final signatures before the fan-out**, so the packages share no file and both typecheck alone (it has turned sequential packages into parallel ones in three projects; the runs are in `LESSONS.md`). Brief = the work package + the overlay's `## Repo law` digest + the `## Gates > builder` commands + "state the constraint and the evidence, and counter-propose rather than guess". **Assign a cross-cutting property (encryption, auth, audit) to the FIRST package that creates data subject to it**, never to a later one — otherwise the branch has a real intermediate state that violates it.
-   - **Write each brief to a scratch file and hand the builder its path.** A file can be amended after the Director reads more code, lets parallel builders be briefed in one turn, and survives a rate limit that kills a builder mid-flight: the resumed builder re-reads its own brief and files and loses nothing.
-   - **Never dispatch a package whose design depends on a question still open,** even when the package looks independent. Order the wave before the work it determines.
-   - **Parallel builders share nothing live.** Each UI builder gets its own port and kills it on exit, or verifies headless; a builder that writes app data uses a throwaway store or a scratch identity and reports what it wrote. Two builders on one browser or one dev server cross-contaminate, and one builder's fabricated test data is read into the next run.
-3. Director reviews every diff against acceptance criteria (not vibes), runs the overlay's `## Gates`, fixes-or-bounces, commits atomically per package. **Run the repo-wide gates at the FIRST package commit, not at the end:** tree-wide ratchets and budgets (an import-graph budget, a literal-count ratchet, a route registry) bind every new module, and they are often red on arrival, so compare each against the spark's base commit rather than against zero. Found at the end, one spark's growth is indistinguishable from the tree's.
-   **A fix the Director orders from its own diagnosis carries its own falsification.** When the defect was read off an artifact (a transcript, a log, a screenshot), the brief names the case that provoked it and one neighbour that never triggered it; the builder measures both before and after; a fix that worsens the measured outcome is withdrawn and documented, not tuned. A diagnosis read off one artifact is a hypothesis, and the builder's measurement outranks it. Builder refusals backed by evidence are signal, not disobedience. Any Phase-5 ritual the overlay declares (a translation pipeline, a codegen regen) runs before the commit it belongs to, not at the end.
-4. Doc-sync: update the doc surfaces the overlay maps for the touched areas, in the same session. If the repo has an automated doc-sync check, ask the scout in Phase 2 whether the target paths are covered by it at all — a check that never fires reads exactly like a check with nothing to say.
-5. Merge to `base_branch` only when all gates are green; then remove the worktree + branch. Do not assume the main checkout is on `base_branch` or clean: rebase the spark branch onto the base inside the spark worktree, then `git checkout <base> && git merge --ff-only` there if the base is free. `status: shipped`, record SHA.
-   **An integration seam is smoke-tested on the built artifact before ship** (a client calling its server, a process calling a process): packages green in isolation, with fixtures on both sides, never cross the seam, so only the real build shows a missing CORS layer or a hardcoded port. **Visual and browser verification of UI polish stays an optional follow-up note, never a blocking phase** — record the surface and the selectors to drive in the idea note and in `Spark.md`, and ship.
+Gate with one AskUserQuestion: **Build now / Adjust (say what) / Park it** (`status: designed`). "Adjust" loops one targeted wave. "Park it" is a first-class success. When the operator's own words already ordered the build, quote them in the note, show the summary and the decision list, and start.
 
-### Phase 6 — Retro (the self-improving mechanism)
-Before running the overlay's Phase-6 rituals, the Director audits **the process, not the product**, and writes `## Retro` + appends dated one-liners to the overlay's `## Skill improvement log`:
-- **Targeting accuracy:** did the build touch contexts targeting missed, or skip ones it named?
-- **Question efficiency:** which questions changed nothing downstream (should have been convention)? What did the operator answer via "Other" that the options should have contained? Mirror any correction's lesson into `## Question taste`.
-- **Scout misses:** anything the builders discovered that the scout should have surfaced?
-- **Execution friction:** gate failures, builder bounces, rework — and the upstream design decision that would have prevented each.
-- **Skill edits:** if >=2 sessions' logs point at the same flaw, propose a concrete edit to THIS file — gated with the operator, never silent. A repo-specific lesson goes to the overlay, never to this file. **A repo-specific lesson seen for the second time is promoted in this retro** into `## Gates` or `## Repo law` (see Phase 0), not appended to the log a second time.
+## Phase 5 - Fire
 
-Wrap: session note with `next:` pointer, update `Spark.md` ledger, run the overlay's Phase-6 rituals (typically deregistering from the live-sessions ledger with the SHA).
+1. **Worktree**: `git worktree add .claude/worktrees/spark-<slug> -b worktree-spark-<slug>` from the base. Unless `## Repo law` says the gates cannot run there (a dev-server lock, native dependencies, generated types): then build in the main checkout on disjoint file scopes. Either way: stage per file, check the staged set before every commit, never stash, never `git add -A`.
+2. **Dispatch.** Read `${CLAUDE_SKILL_DIR}/references/builder-brief.md` before the first brief. **Write each brief to a scratch file and hand the builder its path.** It can be amended, and it survives a session limit. Builders often die at their last step: resume the same agent by `SendMessage`, do not relaunch.
+   - Packages that share files run in sequence. When one package needs another's exports, **commit the wire types AND compilable stubs with final signatures first**, so both build in parallel (it has turned sequential packages into parallel ones in three projects). A stub fires the callbacks it promises.
+   - **The contract is frozen at fan-out.** Only the Director changes it, and every change goes to every running builder as a message.
+   - **Never dispatch a package whose design depends on a question still open. Order the wave before the work it determines.**
+   - A cross-cutting property (encryption, auth, audit) belongs to the FIRST package that creates data subject to it.
+3. **Review every diff** against the acceptance criteria; fix or bounce; commit atomically per package.
+   - **Run the repo-wide gates at the FIRST commit, your own contract commit included.** Ratchets, budgets, registries and inventories bind every new module. Compare against the base commit, not zero.
+   - Read each gate's own exit code, never through a pipe. After you edit shared code yourself, re-run everything. Write files with the file tool: heredocs and inline strings drop backslashes and run backticks.
+   - **A fix the Director orders from its own diagnosis carries its own falsification.** The brief names the case that provoked it and a neighbour that did not; the builder measures both before and after. A fix that worsens the result is withdrawn. The measurement outranks your diagnosis.
+   - Builder refusals backed by evidence are signal. Rituals declared for this phase run before the commit they belong to.
+4. **Prove it live, as soon as the first path works end to end.** Left to the end, it is the step that gets cut.
+   - **An integration seam is smoke-tested on the built artifact before ship** (a client calling its server, a process calling a process), on the default path and with real data where it exists. Fixtures on both sides never cross the seam.
+   - **Look at it.** When the deliverable is something people see, or the spark changes routes, layout or navigation, open the primary surface at its real viewport and compare with the base. Smaller polish is a follow-up note. With no browser this does not block the ship; it ships labelled `not observed`, with the surface recorded as owed.
+5. **Doc-sync** in the same session, on the surfaces the overlay maps.
+6. **Land** only when all gates are green. Re-check the overlap and the base now; both have moved since the gate. Do not assume the main checkout is on `base_branch` or clean: rebase the spark branch inside its worktree (`git rebase --onto <base> origin/<base>` when it was cut from the remote and the local base has diverged), **re-run the full gate, because a clean rebase can still bring a red**, then `git checkout <base> && git merge --ff-only` there if the base is free. Record the SHA, set `status: shipped`, remove the worktree and branch.
+
+## Phase 6 - Retro
+
+Audit the process, not the product. Write `## Retro` in the idea note:
+- **Targeting:** contexts the build touched that you did not name.
+- **Questions:** which changed nothing, and what came back through "Other" that the options should have held. Mirror corrections into `## Question taste`. Picks made without the operator are not taste.
+- **Scout misses** and **execution friction**, each with the earlier decision that would have prevented it.
+
+When an overlay exists, append what is new to its `## Skill improvement log`, one dated line each. A repo lesson seen for the second time is promoted into `## Gates` or `## Repo law` instead. The log holds open lessons only: past 20 lines, move the oldest to `.claude/spark/log-archive.md`, which only `reflect` reads. A flaw in *this* file that two sessions point at becomes a proposed edit, gated with the operator.
+
+Then: session note with `next:`, `Spark.md` ledger, Phase 6 rituals.
+
+## When nobody can answer
+
+This covers an operator who said so ("overnight", "do not ask", "decide yourself"), a headless run, and a question tool that is missing or returns nothing.
+
+- **The operator's own words ordered the build:** that is the go-gate. Quote them. An instruction from another agent is not.
+- **They did not:** finish the brief and stop at `status: designed`. Report `parked`.
+- Resolve each open item with the choice that is **cheapest to reverse**, which is not always the one you would recommend. Log it as `decided without the operator`.
+- **Never decide** what is hard to undo, spends money, publishes, deletes, or changes auth, policy or production data. Build around it, or park that package.
+- Bound the run: name every cap and what it implies for the whole run, and stop on it.
+- Do not push, and merge only when those words covered it.
+- The report opens with the decisions taken, ordered by the cost of being wrong: the choice, the alternative, how to switch.
 
 ## Invariants
-- One spark per session by default; the vault + worktrees + whatever ledger the overlay names are what make many parallel sparks safe.
-- The operator's verbatim spark text is sacred — design converges *toward* it; scope creep beyond it needs an explicit question.
-- Waves are uncapped; clarity is the terminator. Each question must earn its place; the checklist decides when the dialog is done. Two consecutive waves that open more than they close → propose splitting the spark.
-- Never mark shipped on a typecheck alone — the overlay's gates run, integration seams are smoke-tested on the built artifact, and UI work gets observed, not assumed.
-- **Never paste one repo's overlay into this file.** A project copy that did so shadowed the shared copy unnoticed.
+
+- One spark per session by default. The operator's text is sacred: scope beyond it needs an explicit question.
+- `shipped` is never claimed on a typecheck. State what was not run and what was not observed.
 
 ---
 
-<!-- clause: knowledge-sync v2 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/knowledge-sync.md; edit the template, then re-stamp -->
+<!-- clause: knowledge-sync v3 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/knowledge-sync.md; edit the template, then re-stamp -->
 ## Knowledge sync
 
-This skill proposes and executes backlog items. Every item it proposes is judged against the standard this repo subscribes to, so a run moves the codebase toward the registry's golden paths and sends back what it learned - not toward a private notion of "better" that the next skill will undo.
+Judge every item this skill proposes against the standard the repo subscribes to, so that one run does not undo what the last one fixed.
 
-**Subscription** - read once at the start of the run; degrade honestly, never invent a standard:
-- `.ai/manifest.yaml` -> `registry.local` (default `../ai-registry`; `$AI_REGISTRY_DIR` wins) and `knowledge.domains` (the bundles this repo consumes - `software-engineering` for code, plus whatever else it declares). No registry declared -> skip this section and say `registry: none` in the run header.
-- `.ai/registry-map.json` - the join between this repo's contexts and the bundle's subjects, with a per-pair state (`unknown` / `conformant` / `deviation` / `not-applicable`) that `/conform` fills in over time. Missing while `context-map.json` exists -> build it once, `node <registry>/scripts/build-registry-map.mjs --project <slug>`, and commit it: the map is the repo's subscription to the paths, and it is how a path improved for another project reaches this one. Missing both -> resolve through `<registry>/knowledge/<domain>/index.json` and say `registry: declared, unmapped`.
-- The always-on rules `.claude/rules/ai-registry-*.md` carry the subject map. They orient; they do not replace the read below.
+**Find the standard.** Read `.ai/manifest.yaml` once: `registry.local` (default `../ai-registry`; `$AI_REGISTRY_DIR` wins) and `knowledge.domains`. No registry declared: skip this section and write `registry: none` in the run header. Otherwise use both doors for each context in scope, because the map does not cover new code:
+- `.ai/registry-map.json` pairs each context with its subjects and a state (`unknown`, `conformant`, `deviation`, `not-applicable`) that `/conform` fills in. If it is missing while `context-map.json` exists, build it once with `node <registry>/scripts/build-registry-map.mjs --project <slug>`, always with `--project`, and commit it.
+- `node <registry>/scripts/registry-query.mjs "<the decision in plain words>"`, or the `registry_query` tool, finds what governs code that sits in no context and any subject the map did not pair. Never open `knowledge/<domain>/index.json`; it is far too large.
 
-**Read before you propose.** For each context in scope, take its subjects from the map and read the golden path (`subjects[<slug>].file`, verbatim from the index - never a path built from a slug; bundles are nested) plus the techniques whose `use_when` matches what you are about to decide. Then every backlog item you emit names the technique it serves or violates - `standard: <subject>/<technique>` - or `standard: none` when nothing governs it. A pair the map already marks `deviation` is a pre-approved item with its fix described; a pair marked `conformant` is a regression guard on anything you change there. A deviation is a finding: never lower the standard to fit the code, and never present a technique's number as a rule - the technique carries the rule, the application carries the measurement.
+**Read before you propose.** Open the golden path (`registry-query.mjs --subject <slug>`, then `--read <path>`) and the techniques whose `use_when` matches what you are about to decide. Every item then names the technique it serves or violates, `standard: <subject>/<technique>`, or `standard: none` when nothing governs it. A pair marked `deviation` is a pre-approved item with its fix described. A pair marked `conformant` is a regression guard on anything you change there. Never lower the standard to fit the code, and never present a technique's number as a rule: the technique carries the rule, its application carries the measurement.
 
-**Log the read** - one line per context, append-only, to `.ai/consults.jsonl` in the task's MAIN checkout (never a disposable worktree), written before the run's first commit - pre-commit consult checks read it: `{"ts":"<ISO>","bundle":"<domain>","subjects":["<slug>"],"techniques":["<slug>"],"deviations":<n>}`, where `deviations` counts the items this run raised that a technique explicitly names. Bare slugs, never paths. The registry's `signals-collect.mjs` folds these into `signals/` as counts only; it is the only way the corpus learns which paths are load-bearing and which are decoration.
+**Log the read.** `--subject` and `--read` log themselves when run from the task's checkout. If you read a document another way, or this run found code that breaks a technique, append one line per SUBJECT to `.ai/consults.jsonl` in the task's MAIN checkout (never a disposable worktree) before the run's first commit: `{"ts":"<ISO>","bundle":"<domain>","subjects":["<slug>"],"techniques":["<slug>"],"deviations":null}`. `deviations` is how many places the repo falls short of that subject now, and the newest line replaces the count before it. So write a number only for a subject the map does not pair with this repo; for the rest leave `null`, because `/conform` owns the count. A line naming two subjects is not counted. Bare slugs, never paths.
 
-**Send back what a LANDED fix taught.** When a change you made and verified generalizes past this repo - a rule that would transplant to an unrelated team, a case where a technique's rule broke against real code, or a place this repo does it BETTER than the golden path - append one line to `.ai/registry-leads.jsonl`: `{"ts":"<ISO>","bundle":"<domain>","nearest":"<subject-slug or null>","kind":"technique|application|subject","claim":"<when X, do Y, because Z - one sentence>","because":"<what this run measured or broke and fixed>","confidence":"low|medium|high","from":"spark@<version>"}`. Earned only: it came from code you changed, not from a fix you proposed. A lead ORIGINATES a finding and never authorizes one - nothing here edits a bundle; the registry's `leads-collect.mjs` -> `librarian/inbox.md` -> `/intake` decides what survives. Say in the report that you filed one, and say plainly when you filed none. Verdicts on a pair's state belong to `/conform`: close by naming the contexts you touched so it can re-judge them.
+**Send back what a LANDED fix taught.** When a change you made and verified would help an unrelated team, or broke a technique's rule against real code, or does it better than the golden path, append one line to `.ai/registry-leads.jsonl`: `{"ts":"<ISO>","bundle":"<domain>","nearest":"<subject-slug or null>","kind":"technique|application|subject","claim":"<when X, do Y, because Z - one sentence>","because":"<what this run measured or broke and fixed>","confidence":"low|medium|high","from":"spark@<version>"}`. Only from code you changed, never from a fix you only proposed. A lead starts a review in the registry and changes nothing by itself. Say in the report whether you filed one, and name the contexts you touched so `/conform` can judge them again.
 <!-- /clause: knowledge-sync -->
 
-<!-- clause: skill-reflection v6 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
+<!-- clause: skill-reflection v7 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
 ## Skill Reflection
 
-After the work, record only useful observations supported by this run. No lesson is
-a valid result. Reflection inherits the task's authorization; it grants no additional
-permission to edit another repository, send data, commit, or publish.
+Do this after the work. A run that went as the method describes has no lesson, and that is a
+valid result. Nothing here grants permission to edit another repository, send data, commit
+or publish.
 
-**Run log.** Unlike a lesson, this is written on every run that started work - failed and
-aborted runs included; skip read-only info modes and runs cancelled before any work. Append
-ONE line to `.ai/skill-runs.local.jsonl` at the root of the task's MAIN checkout: local,
-gitignored run output inside the task's own repository, never a write into the registry.
-A run that worked in a linked worktree logs in the main checkout that worktree belongs to
-(`git rev-parse --git-common-dir`, minus `/.git`) - a disposable worktree takes the line
-with it when it is removed. `log-run.mjs` resolves this on its own.
-The registry pulls it later (`/librarian skills` on the same machine). When a registry
-checkout is reachable (`registry.local` in `.ai/manifest.yaml`), prefer its writer, which
-stamps project, device and version for you:
+**Run log.** Every run that started work writes ONE line, failed and aborted runs included.
+Read-only info modes and runs cancelled before any work write none. When a registry checkout
+is reachable (`registry.local` in `.ai/manifest.yaml`):
 
 ```sh
 node <registry>/scripts/log-run.mjs --skill spark --outcome <o> --difficulty <1-5> \
@@ -239,57 +222,41 @@ node <registry>/scripts/log-run.mjs --skill spark --outcome <o> --difficulty <1-
   [--tokens-est <n>] --result "<one sentence>" --comment "<self-reflection>"
 ```
 
-Otherwise write the line yourself: `{"ts":"<ISO, UTC Z>","skill":"spark","outcome":…,
-"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
+It appends to the gitignored `.ai/skill-runs.local.jsonl` in the task's MAIN checkout, also when
+run from a linked worktree, and never writes into the registry. Without the script, append the
+line there yourself (`git rev-parse --git-common-dir`, minus `/.git`, is the main checkout):
+`{"ts":"<ISO, UTC Z>","skill":"spark","outcome":…,"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
 
-- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to
-  do) / `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
-- `difficulty` rates the task as this run met it: 1 trivial - mechanical; 2 routine - the
-  method as written; 3 demanding - real judgment calls or one detour; 4 hard - dead ends,
-  rework or an operator course-correction; 5 at the edge - partial or failed on the merits.
-- `model`/`effort` as your harness states them (`null` effort when you cannot see it).
-  `tokensEst` is the drop in the harness's remaining-token counter since this skill was
-  invoked, or `null` (with `log-run.mjs`, omit `--tokens-est`); exact figures are measured
-  later from transcripts - never guess one.
-- `result` is one line (max 240 chars). `comment` (max 2000) is the self-reflection a
-  reviewer reads: what worked, what the method made harder, where its instructions were
-  wrong, missing or ignored. No filesystem paths or email addresses.
-- Never read run logs during a run. They are evidence ABOUT this skill for its reviewer;
-  an executor that reads its own diagnosis contaminates the next measurement.
+- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to do) /
+  `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
+- `difficulty`: 1 mechanical; 2 the method as written; 3 real judgment calls or one detour;
+  4 dead ends, rework or an operator course-correction; 5 partial or failed on the merits.
+- `effort` and `tokens-est` (the drop in the harness's remaining-token counter since the skill
+  was invoked) only when your harness shows them. Never guess one.
+- `result` is at most 240 characters. `comment`, at most 2000, tells a reviewer what worked,
+  what the method made harder, and which instructions were wrong, missing or ignored. No
+  filesystem paths or email addresses in either.
+- Never read run logs during a run. They are evidence about this skill for its reviewer, and
+  reading them contaminates the next measurement.
 
-**Project learning.** Only when this run produced an observation that would change how a
-future run behaves. A run that went as the method describes writes nothing: an entry that
-restates the procedure, records "no issues", or repeats the task is a defect, not a
-deliverable. When there is such an observation and local edits are within scope, put one
-dated line in the overlay this skill's `## Project overlay` section names, under
-`## Skill improvement log`. **Write only into an overlay that already exists.** If the
-project has none, put the observation in the response instead - creating a new tracked
-file for a reflection is scope the task did not ask for, and a reader who never asked for
-the skill has to review it. If the overlay is a structured config (YAML, TOML, JSON),
-record the note as comments so the file keeps parsing, or use the response.
-Use a supplied memory contract only when its destination and writes are authorized.
-Keep project details out of the shared method.
+**Project learning.** Only an observation that would change a future run: one dated line under
+`## Skill improvement log` in the overlay that `## Project overlay` names, as a comment if that
+file is YAML, TOML or JSON. Write only into an overlay that already exists, and only when local
+edits are in scope; otherwise put it in the response. Write to a memory store only when that
+is authorized.
 
-**Method learning.** Identify the installation before editing anything. A local
-`.ai/registry-installation.local.json` receipt can identify development versus release,
-the registry revision, and selected skill versions. Verify any link's actual target;
-do not assume a skill directory is a writable registry link.
+**Method learning.** Identify the installation before editing anything. Read
+`.ai/registry-installation.local.json`. Verify any link's actual target. For a pinned release, a
+marketplace cache, a copy or an unknown installation, report a proposal and do not edit or
+relink it. For a development link, edit the registry only when that checkout is within the task's
+scope, run its gates, and commit only when authorized; otherwise report a proposal.
+- A lesson goes into `LESSONS.md` as `## <version used> - <YYYY-MM-DD> - <project>` with short
+  bullets. Label a proposal as a proposal. Passing structural checks is not field evidence.
+- Every applied change bumps the version: patch for wording, minor for a changed step, major
+  for a redesign. A lesson alone needs no bump. Stamped clauses are edited in the registry's
+  `docs/skill-clauses/` and re-stamped, never in one skill.
+- Keep project details out of the shared method.
 
-- For a pinned release, marketplace cache, ordinary copy, or unknown installation,
-  keep a proposal in the project overlay or response. Do not edit the installed method
-  or silently relink it. Adoption and rollback are explicit installation operations.
-- For a development link, edit the registry only when that checkout is already within
-  the accepted task scope. Otherwise report a proposal. Authorized changes belong in
-  the source checkout, followed by its gates; commit only when the task authorizes it.
-- Record an actual lesson in `LESSONS.md` against the version **used**:
-  `## <version-used> - <YYYY-MM-DD> - <project-name>` and concise bullets. A proposal
-  must be labeled as such; structural checks are not evidence of field effectiveness.
-- Applied skill changes require a version bump: patch for wording, minor for a step
-  refinement, major for method redesign. A lesson alone needs no bump. Shared stamped
-  clauses are edited in the registry's `docs/skill-clauses/` and regenerated with
-  `scripts/apply-skill-clauses.mjs`, never patched in individual installed skills.
-
-**Domain learning.** Follow `## Knowledge sync` when present, within the same scope
-and privacy boundaries. A method lesson and a domain knowledge lead are different
-artifacts; do not fabricate either to fill a reflection quota.
+**Domain learning** follows `## Knowledge sync` when present. Never invent a lesson or a lead to
+fill a quota.
 <!-- /clause: skill-reflection -->

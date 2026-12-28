@@ -1,13 +1,13 @@
-# Friend exit templates (Phase 6b-6h)
+# Friend exit templates (Phase 6)
 
-Loaded on demand from `SKILL.md` § Phase 6. Paths are relative to `$VAULT/<vault_subdir>/`
+Read before the first vault write. Paths are relative to `$VAULT/<vault_subdir>/`
 (written `Friend/`) unless they start with `$VAULT/`. Create files lazily with the headers
 in `learning.md`.
 
-## 6b - Rejection reasons (optional enrichment, interactive only)
+## Rejection reasons (step 2, only when a person is there)
 
 Skipped in headless runs (`--pick`) and whenever nobody is answering; merge learning
-(Phase 0b) is the signal that does not depend on it. When a person is present, ask once:
+(Phase 0, step 2) is the signal that does not depend on it. When a person is present, ask once:
 
 ```
 For the directions you didn't pick this session, was it:
@@ -27,7 +27,7 @@ Shortcuts:
 - **Hard reject** (`hard <ids>`, or a reason that reads as principled refusal: "wrong
   direction", "we already tried this", "doesn't fit the product") - lands in `passes.md`.
 
-## 6c - Session note
+## Session note (step 3)
 
 `Friend/sessions/{YYYY-MM-DD}-{slug}.md`:
 
@@ -50,6 +50,7 @@ Commits: {first-sha}..{last-sha}
 
 ### Cycle 1 - OK {title} ({sha}) - standard: {subject/technique | none}
 - What: {one line}
+- Done when: {the check} -> {before} / {after | not observed}
 - Files: {N}, +{a}/-{b}
 - Picked by: {person | auto - one-line reason}
 - Other proposed (soft-skipped): {titles}
@@ -64,7 +65,7 @@ Commits: {first-sha}..{last-sha}
   (omit the section if nothing graduated)
 ```
 
-## 6d - Lessons (shared folder)
+## Lessons (step 3, shared folder)
 
 If `$VAULT/Lessons/` exists, append to `$VAULT/Lessons/{YYYY-MM-DD}-friend.md`; otherwise
 embed the block at the bottom of the session note:
@@ -83,7 +84,7 @@ Soft-skipped: [titles]
 - Evidence I should have read earlier: {observation}
 ```
 
-## 6e - passes.md
+## passes.md (step 2, hard rejects only)
 
 For each hard reject, append under the area's section (create it if missing):
 
@@ -93,9 +94,9 @@ For each hard reject, append under the area's section (create it if missing):
 - {short-title} - {one-line What} - pass {date}, session {slug}, reason: {short reason}
 ```
 
-## 6f - coverage.md
+## coverage.md (step 3)
 
-Update or insert the area's row. `Kept/shipped` comes from Phase 0b and is written on
+Update or insert the area's row. `Kept/shipped` comes from Phase 0, step 2, and is written on
 every session, headless included:
 
 ```markdown
@@ -109,7 +110,7 @@ every session, headless included:
 - Notes: {anything noteworthy across sessions}
 ```
 
-## 6g - Pattern promotion
+## Pattern promotion (step 4)
 
 Read the last 20 `$VAULT/Lessons/*-friend.md`. An observation seen in **3+ sessions** with
 close-synonym phrasing is a promotion candidate. Interactive:
@@ -129,7 +130,7 @@ Next? (Enter = 1)
 
 Headless: never promote unattended; name the candidate in the exit summary instead.
 
-## 6h - Exit summary
+## Exit summary (step 5)
 
 Never auto-merge, never delete the worktree or branch. Print:
 
@@ -149,9 +150,9 @@ To inspect first:
   git diff {base_branch}...worktree-{slug}
 To discard:
   git worktree remove {worktree_dir}/{slug} && git branch -D worktree-{slug}
-{when 0d linked dependencies:}
+{when dependencies were linked:}
 The worktree's dependency links were removed. To run the app there, re-link them
-(Phase 0d) - or merge first and run it from the main checkout.
+(references/worktree.md) - or merge first and run it from the main checkout.
 
 Files updated:
   + {VAULT}/{vault_subdir}/sessions/{date}-{slug}.md

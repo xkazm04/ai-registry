@@ -115,6 +115,17 @@ test('CLI: the clamp happens before the ladder lookup, and the summary counts it
   assert.equal(JSON.parse(stdout).clamped, 1);
 });
 
+test('CLI: a lens key that is not in lenses.md is named, and a known one is not', () => {
+  const dir = scratch();
+  const file = join(dir, 'f.jsonl');
+  writeFileSync(file, [f('error-handler', 'real', 5), f('error-handling', 'mistyped', 6)].map((x) => JSON.stringify(x)).join('\n'));
+  const run = (...extra) => execFileSync(process.execPath, [SCRIPT, '--file', file, '--cap', '4', ...extra], { encoding: 'utf8' });
+  assert.deepEqual(JSON.parse(run('--json')).unknown_lenses, ['error-handling']);
+  assert.match(run(), /unknown lens .*: error-handling$/m);
+  writeFileSync(file, JSON.stringify(f('error-handler', 'real', 5)));
+  assert.doesNotMatch(run(), /unknown lens/);
+});
+
 test('ladder: Lane C items are never auto-decided - gate none + lane C, and gate contract (personas cycle 2 shapes)', () => {
   const dir = scratch();
   const file = join(dir, 'f.jsonl');

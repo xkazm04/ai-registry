@@ -57,3 +57,13 @@ Append-only reflection lane. `## <version used> - <YYYY-MM-DD> - <project>` then
 
 ## 1.6.1 - 2026-11-17 - plumbline (the owner: "if we gathered 8 ideas across all lenses from full codebase, the scans effectively fail")
 - The judgement brief capped proposals at "at most 2 per feature and about one per feature across the batch" and judge never banded them, so every verified finding past the first per feature was dropped, not reserved: a 9-feature adoption returned 8 proposals. lens-scan and Dowser already file everything and let the store band it. 1.7.0 files every verified finding and calls the store's allocate (ranked top, the rest reserve), so the review queue stays short and nothing verified is lost.
+
+## 1.7.0 - 2026-12-28 - ai-registry
+- Text review, no field run: evidence is the blocks above, the run comments, the scripts, and the test suite run against an export of the retired bp repo.
+- `judge` never passed impact, confidence, effort or category to the store, so every adoption proposal was unscored and `allocate` ranked by tier and age alone. judgement.md asks for them now and `judge` checks and passes them.
+- Judged readings carried no commit although lens-scan has required one since 1.15.0. Batches are stamped with the commit they were cut at, and the readings use it.
+- The gap warning asked for development and design on deprecated features, which are judged for security only, and said "missing" without naming the key. It names the key and the features now.
+- `measure` marks design inapplicable when it finds no web component file, and a later design judgement stayed hidden behind that mark. A reading clears it.
+- An empty `api_surface` list failed bp's validator only at the last step; seed and lens-scan's structure step both turn it into the string v3 wants.
+- Still open: UI detection knows web component files only (the judge is told to judge native screens anyway).
+- bp was retired on 2026-11-18, so this skill has no live blueprint to adopt into. It stops without a bp checkout and points to lens-scan.

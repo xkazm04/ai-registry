@@ -121,8 +121,9 @@ result; a slug you invented is dropped, so cite the real one or cite nothing.
 
 ## The verdict file
 
-Write exactly one file, `verdict-<your dimension>.json`, in the run directory. Nothing
-else. Shape:
+Write exactly one file, `verdict-<your dimension>.json`, in the run directory, and nothing else
+except what your own brief orders (robustness: `hard-failures.json`; rivalry: the market brief).
+Shape:
 
 ```json
 {

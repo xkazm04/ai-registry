@@ -32,3 +32,11 @@ and five measured runs on one repo all choosing the same wrong direction. Applie
 - **Three of five runs committed nothing.** ~16 verdicts fault the uncommitted guidance file,
   one faults the opposite. The file is the deliverable: one `docs(agents):` commit when the tree
   is otherwise clean.
+
+## 0.9.1 - 2026-12-28 - ai-registry
+
+- Text review for 0.10.0. The load probe was tried by hand: it answered from the file in a real checkout. In a new empty folder it answered unknown with two valid topologies, so a run of unknown answers is not yet proof of a wrong topology.
+- The template asked for a line per directory, which an agent can list for itself. The registry's own line-earning technique records that generated overviews add cost and no measured success. An admission test now decides every line.
+- Nothing checked that the file reaches a session. A fresh session is now asked a question only the file answers, with no tools.
+- The instruction to run every command had no exception for one that deploys, publishes or migrates. It has one now.
+- memory changed from project to none: the skill keeps no per-repo state beyond the guidance file itself.
