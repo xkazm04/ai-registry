@@ -1,6 +1,6 @@
 # App context coverage (host-app-managed repos)
 
-Loaded on demand from `SKILL.md`. This skill declares `contexts: tracked` - a host app that
+Read when the overlay sets `context_outbox`. This skill declares `contexts: tracked` - a host app that
 manages the repo can measure per-context memory coverage for it. **Skip this silently when
 the overlay sets no `context_outbox`.** When it does, before finishing append JSON lines to
 that file (append, never rewrite) - one node per context you meaningfully worked on:
