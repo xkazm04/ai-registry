@@ -36,3 +36,12 @@ Text review against this file, the scripts and five wired consumers. No field ru
 - **The hook snippet only printed the skip line.** It had no branch that ran the checker. It is now one complete block, the shape the wired consumers had to write themselves.
 - **The documented `--changed` base order was short.** The checker also tries `COPY_CHECK_BASE`, `origin/master` and `master`. `--baseline ignore` was missing from the table.
 - The fact-check notice now asks for every key that carries a claim, not a topic (1.2.1 lesson).
+
+## 1.5.0 - 2026-12-28 - pof
+
+Blind comparison on one marketing site, same commit: this skill against the plain sentence "fix the English copy on this site".
+Two judges who did not know the makers: 5 and 4 points for this skill ($10.48), 9 and 8 for the plain run ($5.76).
+
+- **The project had no contract, and the run declared UK English from the look of the text. The owner had chosen US English for every project months before.** It turned correct American words British and wrote "the site is written in British English" into a shared memory file, which would have steered every later run. The plain run looked for a decision and found it. Changed: "No contract" under Modes, and step 3 of `init`.
+- Three readers and a two-of-three rule gave careful edits (54 lines), but the largest fault, 77 words in the wrong variant, was never on the table because the contract said they were right. A panel cannot see past its contract.
+- The judges wanted six of its edits on top of the plain version: slips in grammar and sense that only slow reading finds.

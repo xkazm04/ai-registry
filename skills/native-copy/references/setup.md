@@ -12,7 +12,8 @@ the checker where every write passes. The contract schema is in [contract.md](co
    UK spellings, em and en dashes, curly vs straight quotes, ellipsis forms and the Title Case
    share of heading-class strings. Count, never sample: a catalog that looks US from three
    files can be genuinely mixed.
-3. Put the counts in front of the user and let them declare. Where authorities disagree
+3. Look for a choice the owner already made (SKILL.md, "No contract"); it outranks the counts. Then put
+   both in front of the user and let them declare. Where authorities disagree
    (variant, dash system, case, quotes, serial comma, contractions) there is no better choice,
    only a held one - pick by audience and write the reason down.
 4. Write `docs/i18n/copy-contract.json` (`--init --write`, then edit the declared values; fix

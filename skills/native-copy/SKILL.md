@@ -4,7 +4,7 @@ description: "Write, check or fix a product's ENGLISH copy: i18n source strings,
 category: workflow
 memory: project
 listing: on
-version: 1.5.0
+version: 1.6.0
 tags: english, copy, microcopy, lint, gate, review
 argument-hint: "<init|check|review|write|wire> [--changed | scope | page]"
 ---
@@ -70,6 +70,14 @@ looks wrong.
 ## Modes
 
 With no mode: `check --changed` if a contract exists, else `init`.
+
+**No contract: find what the owner already chose, before you count or edit.** Look, in this order, at the
+repo's instructions and style notes; the contracts of the owner's other projects
+(`docs/i18n/copy-contract.json` in sibling checkouts, or in the projects a registry lists); any recorded
+owner decision you can read, such as memory notes. The first one that names a variant or a dash rule is
+the standard here too. A count of the existing text says what was written, never what was chosen. When all
+are silent and nobody can answer, fix only what is wrong in both US and UK English, leave the words that
+differ, report the variant as the open decision, and write no variant into a shared note or guide.
 
 ### `init` and `wire` - one-time setup
 
