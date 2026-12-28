@@ -4,7 +4,7 @@ description: "Review available npm package updates and find where a new release 
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash(npm outdated*), Bash(npm view*), Bash(npm info*), WebSearch, WebFetch
 argument-hint: "[category?]"
-version: 1.4.0
+version: 1.5.0
 category: workflow
 memory: none
 ---
@@ -26,13 +26,22 @@ matching command when the lockfile belongs to pnpm or yarn.
   exit 0 means up to date.
 - An entry with no `current` is not installed, so the report would describe a tree nobody runs. Ask
   for an install first.
-- `wanted` is what the declared range allows; `latest` may be a major beyond it. Report both.
+- `wanted` is what the declared range allows; `latest` may be a major beyond it. Report both. `latest`
+  can also be LOWER than what is installed, when the newest release asks for a newer Node than yours:
+  `npm view <package> version engines` settles it, and "update Node" is then a finding.
+- **It lists direct packages only.** The packages below them age in the lock file unseen: list them with
+  `npm update --dry-run`, in every folder that has its own lock file. A linter or bundler months behind
+  is often there.
+- **Read every entry under `overrides` (`resolutions` in yarn, `pnpm.overrides`).** Say why it was added,
+  whether the packages now ask for a safe version themselves, and whether it forces a version on a
+  package that cannot use it. An override that has done its work is an update in its own right.
 
 ## 2. Choose what to research
 
 Rank packages by how much of this app touches them: grep the import sites and count files. The
 biggest version jump is the obvious pick and often the wrong one. A package imported nowhere is a
-finding of its own (a candidate for removal), not something to research.
+finding of its own (a candidate for removal), not something to research; first check the scripts and
+config files, because tools (bundler, linter, test runner) are used there and imported nowhere.
 
 Research major and minor updates from the top of that ranking. List patches without analysis, except
 security fixes.
@@ -57,13 +66,24 @@ introduced it. If the notes cannot be found, say so; do not fill in from memory.
    the effort (low, medium, high).
 3. Breaking changes, with their call sites.
 4. New, not used here: one line each, so the reader sees what was set aside.
-5. Suggested order: patches, then minors with an opportunity, then majors, one major at a time.
+5. **What stays behind, and why**: every direct package not proposed, and the indirect ones as one line
+   with their number. An update left out in silence reads as "nothing there".
+6. Suggested order: patches and indirect packages, then minors, then majors, one major at a time.
 
 ## 6. Ask what to pursue
 
 Ask which opportunities to take up. Offer an implementation plan, the patch updates, or more research
-on one package. Change nothing before the answer. When updates are applied, run the project's gate
-before and after, so that a failure which was already there is not blamed on the update.
+on one package. Change nothing before the answer.
+
+**When updates are applied**, and "update the packages" already is that answer:
+
+- Take everything in range, in each lock file. No opportunity in the code is a reason not to research
+  a package, never a reason to leave it old.
+- Skip a release younger than three days (`npm update --before=<date>`), except for a security fix.
+- Keep a version the project pins on purpose, and name where the reason is written.
+- Run the project's gate before and after, so that a failure which was already there is not blamed on
+  the update. Add a production build when the bundler or a runtime package moved.
+- The commit says what moved, what was held back with the reason, and which checks ran.
 
 ---
 
