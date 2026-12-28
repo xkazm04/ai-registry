@@ -1794,3 +1794,13 @@ context, once, this skill has not been shown to be worth its extra cost.
 - It found what the plain run did not: an agent's reason printed under the owner's different answer, and a write that answered "proven" while the page said blocked, closed with a test that compares the two in nine situations.
 - The full card form was heavy for a round of 12 findings that nobody would triage. Open.
 - The suggested ledger commit message names the method, which a repo may forbid. Open.
+
+## 4.17.0 - 2026-12-28 - ai-registry (maintain 1.3.0 joined, npm-updates 1.5.0 retired)
+
+The owner's decision after the comparisons: `maintain` made clean, safe changes of little value to a user, and `npm-updates` lost to "update the packages".
+
+- `maintain`'s procedure is `--maintain` now, in `references/maintain.md` and `references/maintain-disciplines.md`, with the upstream MIT
+  notice. Its overlay `.claude/maintain/config.md` and its state folder `.ai/maintain/` keep their names, so earlier runs continue.
+- What `npm-updates` had learned stands under "Updating packages" in the disciplines. A person who wants updates asks in one sentence.
+- Their lessons up to then: `git show 40c2b83ae:skills/maintain/LESSONS.md`, and the same for `npm-updates`. The ledger guards the rules they paid for, in this entry.
+- Not tried in the field in this form.

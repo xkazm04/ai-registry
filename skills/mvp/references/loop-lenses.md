@@ -1,6 +1,6 @@
 # Boot steps, audit lenses, the journey lens, and the CP0 questions
 
-Read this before `/ship-loop boot` or `/ship-loop audit`. When journeys are declared, the journey lens section is also used at every gate.
+Read this before `/mvp loop boot` or `/mvp loop audit`. When journeys are declared, the journey lens section is also used at every gate.
 
 ## Boot steps
 

@@ -24,3 +24,13 @@ makers. Plain: first for both, 4 and 4 points, $6.82 (it closed reads that anyon
 - **It missed what the plain run found**: the README promises that everything stays on the computer, and the app answered every read from the network. No item compared that promise with the running app. Changed: a probe under `security`.
 - It reported the missing licence and the missing CI as the owner's decisions, which both judges named as the largest gaps left.
 - Four assessors were too many for "do the most important thing". Changed: Phase A step 3 has a short form.
+
+## 1.5.0 - 2026-12-28 - ai-registry (ship-loop 2.6.0 joined)
+
+The owner's decision after the comparison of 1.4.0, where this skill came second and `ship-loop` last on the same question.
+
+- `ship-loop`'s whole procedure is `/mvp loop` now, in `references/loop.md` and three files beside it. Nothing was dropped. Its
+  state folder and overlay keep the name `.claude/ship-loop/`, because several repos have a loop under way there.
+- One thing is new: a recent verdict feeds a fresh loop, its blockers first.
+- Its own lessons up to then: `git show 40c2b83ae:skills/ship-loop/LESSONS.md`. The ledger guards the rules they paid for, in this entry.
+- Not tried in the field in this form.

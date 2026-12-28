@@ -1,11 +1,11 @@
 ---
 name: scan-sweep
-description: "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every finding climbs an evidence ladder (gate > probe > experiment > simulation): a measured better is built where trust allows, not-better is rejected with its figures, unmeasured work goes to an A/B wave of workers with a seeded red control, and only a direction, an XL, an irreversible change, a loosened policy or an operator-only act waits for a human. --develop new capability; --optimize deep hardening; --challenge two critic-graded hard builds per context; --moonshot L/XL ideas over the whole map; --ideas-only no code; --coverage pick list; --backlogs / --ab-only / --handoff list, drain or file what earlier passes left open. For one sitting on one area use explorer; for measured, human-approved packs use lens-scan."
-argument-hint: "[--stabilize|--develop|--optimize|--challenge|--moonshot] [--cohort N] [--riders N] [--group <name>] [--until-covered] [--go] [--one <context>] [--depth N] [--ideas-only] [--lenses k1,k2] [--coverage] [--backlogs] [--ab] [--ab-only] [--workers N] [--handoff]"
+description: "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every finding climbs an evidence ladder (gate > probe > experiment > simulation): a measured better is built where trust allows, not-better is rejected with its figures, unmeasured work goes to an A/B wave of workers with a seeded red control, and only a direction, an XL, an irreversible change, a loosened policy or an operator-only act waits for a human. --develop new capability; --optimize deep hardening; --challenge two critic-graded hard builds per context; --moonshot L/XL ideas over the whole map; --maintain timed upkeep that keeps behavior and proves each batch lowered a cost; --ideas-only no code; --coverage pick list; --backlogs / --ab-only / --handoff list, drain or file what earlier passes left open. For one sitting on one area use explorer; for measured, human-approved packs use lens-scan."
+argument-hint: "[--stabilize|--develop|--optimize|--challenge|--moonshot|--maintain] [--cohort N] [--riders N] [--group <name>] [--until-covered] [--go] [--one <context>] [--depth N] [--ideas-only] [--lenses k1,k2] [--coverage] [--backlogs] [--ab] [--ab-only] [--workers N] [--handoff]"
 category: workflow
 contexts: tracked
 memory: project
-version: 4.17.0
+version: 4.18.0
 tags: sweep, quality, stabilization, backlog, coverage, registry, atomic-commits
 ---
 # Context Sweep
@@ -26,6 +26,7 @@ Files are under `${CLAUDE_SKILL_DIR}/references/`. Read one when its row applies
 | `--develop` | the loop, tuned to new capability | `develop.md` |
 | `--optimize` | the loop, tuned to deep hardening | `optimize.md` |
 | `--challenge [--cohort N] [--riders N] [--group g] [--until-covered] [--go]` | the proving ground, on its own procedure | `challenge.md`, all of it |
+| `--maintain [run\|status\|queue <request>\|reflect] [<context>] [--minutes N] [--max-batches N] [--dry-run]` | timed upkeep that changes no behavior: batches that each prove a lower cost, resumed from `.ai/maintain/` | `maintain.md`, all of it |
 | `--moonshot [--group <name>]`, or one concern asked for across the whole repository | a pass over the map instead of a context | `whole-map.md` |
 | `--lenses k1,k2` | the loop with exactly those lenses | nothing more |
 | `--ideas-only` | §0 to §6 and §8 to §10; no code changes, snapshot `mode: "ideas"` | `emit.md` at the end |

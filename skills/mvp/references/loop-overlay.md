@@ -1,6 +1,6 @@
-# ship-loop overlay template — `.claude/ship-loop/config.md`
+# Overlay template of `/mvp loop` — `.claude/ship-loop/config.md`
 
-Copy this file to `.claude/ship-loop/config.md` in the consuming repo and fill what applies. Every section is optional; the loop runs on the defaults in SKILL.md when a section (or the whole file) is absent. Keep it short — it is read at the start of every run, and it is the only file in `.claude/ship-loop/` a human maintains by hand.
+Copy this file to `.claude/ship-loop/config.md` in the consuming repo and fill what applies. Every section is optional; the loop runs on the defaults in `loop.md` when a section (or the whole file) is absent. Keep it short — it is read at the start of every run, and it is the only file in `.claude/ship-loop/` a human maintains by hand.
 
 Boot drafts this file when it is missing (gate commands from the repo's scripts, default dimensions, conventions already stated in CLAUDE.md/AGENTS.md) and asks the user to confirm it at CP0. After that the loop proposes edits at checkpoints and never rewrites it silently.
 
@@ -66,7 +66,7 @@ when the repo has a uat/ overlay.
 
 ## Notes on the keys
 
-- **Gates order is load-bearing.** The SKILL body carries the reasons (shared generated files, CPU contention against e2e bridge windows, typecheck after a build that rewrites generated types). Encode the order here; the loop does not reorder.
+- **Gates order is load-bearing.** `loop.md` carries the reasons (shared generated files, CPU contention against e2e bridge windows, typecheck after a build that rewrites generated types). Encode the order here; the loop does not reorder.
 - **Re-pointing a dimension** is how a product without billing or auth keeps nine honest rows. "Not applicable, 🟢" is the failure mode the overlay exists to prevent.
 - **Journeys are owned by the product, not the loop.** Tags are free (UC1/UC2/UC3, J1/J2, names); the loop only requires that each backlog item carries exactly one of them or `hyg`.
 - **Conventions are repo law, not suggestions.** The gate may include a check for any convention that can be checked mechanically.

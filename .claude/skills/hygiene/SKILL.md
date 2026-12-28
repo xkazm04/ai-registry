@@ -3,7 +3,7 @@ name: hygiene
 description: "Start-of-day fleet sweep before any development: scan every project registered on this machine for open pull requests, merged or abandoned branches and worktrees, a red default branch, and open GitHub security alerts (code scanning, secret scanning, Dependabot), plus invalid Claude Code project settings via `claude doctor`, and the disk debris agent runs leave on the machine (landed scratch clones, build output, stale compiler caches, session and test-fixture temp). Cleans up what is mechanical itself, then dispatches one Sonnet worker per project to ship, repair, merge, delete or fix the rest onto main/master, and hands back only what needs a human. Use at the start of a day, when branches, PRs and alerts have piled up across the fleet, or when the disk is filling."
 category: ai-native
 memory: project
-version: 1.5.1
+version: 1.5.2
 tags: fleet, hygiene, pull-requests, branches, worktrees, security-alerts, ship, dispatch, sonnet-workers, start-of-day
 ---
 
@@ -20,7 +20,7 @@ a failing gate that is not yours.
 fixer: an instrument classifies everything, the director applies the mechanical class
 itself, and one Sonnet worker per project does the rest in isolated worktrees.
 
-What it is not: `/maintain` reduces code debt inside one repo, `/librarian` maintains
+What it is not: `/scan-sweep --maintain` reduces code debt inside one repo, `/librarian` maintains
 this registry's knowledge, `/ci-triage` diagnoses one red build (workers borrow its
 method). Hygiene owns the delivery surface - PRs, branches, worktrees, the default
 branch's CI, GitHub's alert queues - and the **debris** dev processes leave in a checkout:

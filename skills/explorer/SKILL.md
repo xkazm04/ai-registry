@@ -1,11 +1,11 @@
 ---
 name: explorer
-description: "Short quality pass over ONE area of a codebase, 20-40 minutes: finds defects that live between files (a guard missing on one of several sibling routes, a test title its assertion contradicts, a comment crediting a gate that does not check it, a flag nobody reads), builds the small fixes at once and asks only about the larger ones. scripts/pick.mjs picks the (context, lens) pair neither explorer nor scan-sweep has run; one-command probes run before any file is read; every item's premise is proven in the code before its edit, and lands as its own gated commit. Use for a daily sweep, or to check one area for bugs. Not for new product surface in an area (friend), a time-budgeted run of behavior-preserving refactors (maintain), every context and lens (scan-sweep), or a multi-area product loop (perfect)."
+description: "Short quality pass over ONE area of a codebase, 20-40 minutes: finds defects that live between files (a guard missing on one of several sibling routes, a test title its assertion contradicts, a comment crediting a gate that does not check it, a flag nobody reads), builds the small fixes at once and asks only about the larger ones. scripts/pick.mjs picks the (context, lens) pair neither explorer nor scan-sweep has run; one-command probes run before any file is read; every item's premise is proven in the code before its edit, and lands as its own gated commit. Use for a daily sweep, or to check one area for bugs. Not for new product surface in an area (friend), a time-budgeted run of behavior-preserving refactors (scan-sweep --maintain), every context and lens (scan-sweep), or a multi-area product loop (perfect)."
 argument-hint: "[area] [--triage-all]"
 category: workflow
 memory: vault
 contexts: tracked
-version: 2.8.0
+version: 2.8.1
 ---
 # Explorer
 
@@ -15,7 +15,7 @@ and its sibling route, a comment and the gate it cites, a doc and its consumer).
 before files are read, small fixes are built without asking, and only the larger ones go to the user.
 
 **Pick it when** the goal is defects, in one area, today. `/friend` adds product value a user can
-see to one area. `/maintain` pays down code cost in behavior-preserving batches on a time budget.
+see to one area. `/scan-sweep --maintain` pays down code cost in behavior-preserving batches on a time budget.
 `/scan-sweep` walks every context through every lens and proves larger changes; explorer **reads**
 its ledger and never writes it. `/perfect` is the multi-area product loop, `/architect` structural
 change.

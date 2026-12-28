@@ -2,9 +2,9 @@
 name: mvp
 category: workflow
 memory: project
-description: "Launch-readiness verdict and work loop for taking one dev project (typically Next.js) from advanced work in progress to its first release. Use when the question is whether a stranger can find it, use it, and what happens next. Asks what kind of launch this is, assesses 21 checklist items across 7 phases (Define, Rails, Automate, Harden, Polish, Market, Launch gate), opens with a go / no-go answer and the ranked blockers, then walks each phase with batched select decisions and builds accepted work with subagents. Delegates infra to passport-onboard, artifacts to project-populate and security to security-review. State lives in a public-safe mvp-passport.json at the target repo root. For many sessions of work toward a ship bar use ship-loop. Invoke with /mvp [project-root]."
-argument-hint: "[project-root]"
-version: 1.5.0
+description: "Launch-readiness verdict and work loop for taking one dev project (typically Next.js) from advanced work in progress to its first release. Use when the question is whether a stranger can find it, use it, and what happens next. Asks what kind of launch this is, assesses 21 checklist items across 7 phases (Define, Rails, Automate, Harden, Polish, Market, Launch gate), opens with a go / no-go answer and the ranked blockers, then walks each phase with batched select decisions and builds accepted work with subagents. Delegates infra to passport-onboard, artifacts to project-populate and security to security-review. State lives in a public-safe mvp-passport.json at the target repo root. `/mvp loop` carries the work over many sessions toward a stated ship bar: a 9-dimension scorecard, a numbered backlog and user-gated milestones, resumed from files (this was the ship-loop skill). Invoke with /mvp [project-root], or /mvp loop [boot|gate|audit|recall]."
+argument-hint: "[project-root] | loop [boot|gate|audit|recall]"
+version: 2.0.0
 ---
 
 # /mvp - first-release readiness
@@ -22,6 +22,16 @@ auth infra, observability), `project-populate` owns the Personas artifacts (cont
 features, KPIs), `security-review` owns the security pass. If a delegate is not installed, say
 so in the scorecard, do the item yourself against its done criterion, and write `"tool":
 "none"` for it.
+
+## Two ways to run
+
+| Invocation | What runs | Read first |
+|---|---|---|
+| `/mvp [project-root]` | the launch verdict and one walk through the phases, this file | `references/checklist.md` |
+| `/mvp loop` | resume the milestone loop from `.claude/ship-loop/`; `boot` starts a fresh one, `gate`, `audit` and `recall` run one part | `${CLAUDE_SKILL_DIR}/references/loop.md`, all of it, and nothing below except the builder rules and the hard rules |
+
+**Which one:** the verdict answers "can we launch, and what stops us?" in one session. The loop is for a product that needs many
+sessions and must continue where the last one stopped. When `.claude/ship-loop/state.md` exists, say so in the verdict's first lines.
 
 ## Target
 
