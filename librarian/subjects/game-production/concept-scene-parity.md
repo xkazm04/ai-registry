@@ -1,8 +1,8 @@
 ---
 subject: concept-scene-parity
 domain: game-production
-last_touched: 2026-10-26
-touched_by: intake
+last_touched: 2026-12-28
+touched_by: shift
 dry_streak: 0
 ---
 
@@ -47,3 +47,12 @@ amendment to `owner-anchor-for-a-model-panel` (quarantine the critic; tune it on
 seat). Applications: process (mage-arena-vr, simulation) and python (blender-unity-game-studio @ d36f7c6,
 source tree, both techniques). Open: three render-bound untriaged rows from the same batch (rubric weighting,
 matte colour, capture repaint as lighting target) owe a local render example.
+
+## 2026-12-28 - shift-1228-image-to-walkable-environment
+
+[[../../sources/2026-12-28-picture-to-walkable-place]] added technique `recover-the-camera-then-place-by-rays` and one
+source-tree application (process). It fills the stage before the first capture: the subject scored from the concept's
+camera and never said how to find it. Accepted at 3/0/2 under the +3 bar; the convergence point rests on Criminisi's
+1999 thesis alone, and the fSpy documentation was not counted. Unapplied: no managed project places objects from a
+picture today. Open: an object mask that flags while a written line decides (+2, banked), and neutral objects as the
+light meter (+1, in the note).

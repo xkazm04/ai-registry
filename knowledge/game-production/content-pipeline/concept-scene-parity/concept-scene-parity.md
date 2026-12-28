@@ -16,6 +16,7 @@ techniques:
   - frame-the-judged-shot-from-a-play-trace
   - toolkit-fit-slice-before-the-look-is-chosen
   - refine-or-pivot-with-every-round-kept
+  - recover-the-camera-then-place-by-rays
 ---
 
 # Concept scene parity
@@ -94,6 +95,12 @@ has, or the reverse. The pose command records what the view actually rendered, r
 from the camera, never what was requested, because a request that silently failed to apply
 produces a sequence of approved captures taken at a different framing from the one everyone
 believes in. See [score-only-what-the-device-shows](./techniques/score-only-what-the-device-shows.md).
+
+That camera has to come from somewhere, and the picture does not state it. Recover it before the first
+capture, from the vanishing directions and from sizes known outside the picture. Then use it to place and size
+the objects by projection instead of by eye. One trap belongs to every room seen square-on: the picture does not
+contain its own depth, so a wrong lens gives a perfect overlay from the front and a stretched room from
+the side. See [recover-the-camera-then-place-by-rays](./techniques/recover-the-camera-then-place-by-rays.md).
 
 ## Light is part of the asset
 

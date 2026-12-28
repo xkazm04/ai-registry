@@ -4,8 +4,8 @@
   "bundle": "game-production",
   "source": "knowledge/game-production/ (frontmatter only)",
   "subjects": 95,
-  "techniques": 647,
-  "applications": 402,
+  "techniques": 648,
+  "applications": 403,
   "laws": 16,
   "categories": [
    "systems-canon",
@@ -20,7 +20,7 @@
    "narrative-and-dialogue"
   ],
   "layout": "nested",
-  "use_when_coverage": "647/647",
+  "use_when_coverage": "648/648",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -1632,9 +1632,9 @@
    "subcategory": null,
    "status": "forged",
    "file": "knowledge/game-production/content-pipeline/concept-scene-parity/concept-scene-parity.md",
-   "digest": "sha256-b2:1c413f29dcdb1f7a",
-   "revision": 7,
-   "changedAt": "2026-11-30",
+   "digest": "sha256-b2:8b9540f176a57437",
+   "revision": 8,
+   "changedAt": "2026-12-28",
    "techniques": [
     {
      "slug": "blind-panel-with-a-control-frame",
@@ -1766,6 +1766,22 @@
      ]
     },
     {
+     "slug": "recover-the-camera-then-place-by-rays",
+     "status": "forged",
+     "laws": [
+      "a-number-carries-its-unit-and-basis",
+      "one-authority-per-quantity",
+      "unmeasured-is-not-a-pass"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a scene has to be built from one picture and nobody knows the camera it was seen from",
+      "object sizes and positions in a blockout are being judged by eye",
+      "a blockout matches the concept from the front and looks stretched or squashed from the side",
+      "someone wants to move an object because a side-by-side looks off"
+     ]
+    },
+    {
      "slug": "refine-or-pivot-with-every-round-kept",
      "status": "forged",
      "laws": [
@@ -1844,6 +1860,12 @@
      "technique": "owner-anchor-for-a-model-panel",
      "file": "knowledge/game-production/content-pipeline/concept-scene-parity/applications/process--owner-anchor-for-a-model-panel.md",
      "verified_on": "2026-10-29"
+    },
+    {
+     "stack": "process",
+     "technique": "recover-the-camera-then-place-by-rays",
+     "file": "knowledge/game-production/content-pipeline/concept-scene-parity/applications/process--recover-the-camera-then-place-by-rays.md",
+     "verified_on": "2026-12-28"
     },
     {
      "stack": "process",
@@ -13282,6 +13304,7 @@
     "concept-scene-parity/element-scorecard-from-the-concept-camera",
     "concept-scene-parity/frame-the-judged-shot-from-a-play-trace",
     "concept-scene-parity/isolate-the-light-before-the-surface",
+    "concept-scene-parity/recover-the-camera-then-place-by-rays",
     "concept-scene-parity/toolkit-fit-slice-before-the-look-is-chosen",
     "condition-tagged-line-tables/bark-armed-by-the-beat-that-lists-it",
     "condition-tagged-line-tables/most-specific-match-wins",
@@ -13561,6 +13584,7 @@
     "concept-scene-parity/grade-only-the-excess",
     "concept-scene-parity/isolate-the-light-before-the-surface",
     "concept-scene-parity/judge-in-the-destination-light",
+    "concept-scene-parity/recover-the-camera-then-place-by-rays",
     "condition-tagged-line-tables/bark-armed-by-the-beat-that-lists-it",
     "condition-tagged-line-tables/react-to-what-the-player-caused",
     "condition-tagged-line-tables/signals-stand-in-for-lines",
@@ -13764,6 +13788,7 @@
     "concept-scene-parity/element-scorecard-from-the-concept-camera",
     "concept-scene-parity/grade-only-the-excess",
     "concept-scene-parity/owner-anchor-for-a-model-panel",
+    "concept-scene-parity/recover-the-camera-then-place-by-rays",
     "concept-scene-parity/score-only-what-the-device-shows",
     "condition-tagged-line-tables/repeat-avoidance-by-recency-and-cooldown",
     "content-acceptance-tiering/never-fail-silently-reason-strings",
