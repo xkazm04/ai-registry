@@ -30,6 +30,13 @@ test('overlap only counts moments included at the balance', () => {
   assert.equal(collisions({ script: s, take, balance: 'led' }).length, 1);
 });
 
+test('a claim longer than its plate draws fails and names the lost words; six words pass', () => {
+  const claim = (text) => film([{ id: 'b', chapter: 'c', line: 'x', settleMs: 4000, capture: cap, moments: [{ id: 'k', tier: 1, kind: 'plate', component: 'KineticClaim', props: { text } }] }]);
+  const e = collisions({ script: claim('one two three four five six seven eight'), take, balance: 'led' });
+  assert.ok(e.some((x) => x.startsWith('text cut by its plate') && x.includes('8 words') && x.includes('"seven eight"')), e.join('\n'));
+  assert.deepEqual(collisions({ script: claim('one two three four five six'), take, balance: 'led' }), []);
+});
+
 test('a moment outliving its beat fails', () => {
   const s = film([{ id: 'b', chapter: 'c', line: 'x', settleMs: 2000, capture: cap, moments: [plate('long', 1000, 5000)] }]);
   assert.ok(collisions({ script: s, take, balance: 'led' }).some((e) => e.startsWith('moment outlives its beat') && e.includes('long')));

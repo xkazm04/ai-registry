@@ -8,6 +8,8 @@
 // integrated / -1 dBTP -> ffprobe gate (duration within 1 frame of the timeline, video + audio) ->
 // blackdetect gate (fails on > 0.5 s of FULL black; darker spans are reported, not failed).
 // Media: the film dir is served on a loopback HTTP port for the render (props.baseDir).
+// Every render also rewrites compare.html beside the film: all cuts in that folder, with their reports.
+// A gate failure (exit 3) keeps the film and its report.
 // --stills renders PNG stills at the given seconds to <film-dir>/out/stills-<balance>/ instead of a video.
 // Exit: 0 ok, 1 check failed, 2 render error, 3 gate failed.
 import { execFile } from 'node:child_process';
@@ -20,6 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { KIT_REMOTION, runCheck } from './check.mjs';
+import { writeCompare } from './lib/compare.mjs';
 import { isMain } from './lib/entry.mjs';
 import { localEntry, localImports } from './lib/imports.mjs';
 
@@ -325,6 +328,7 @@ async function main() {
       gates: g.failures.length ? g.failures : 'pass',
     };
     writeFileSync(`${outFile}.json`, `${JSON.stringify(report, null, 2)}\n`);
+    log(`compare: ${writeCompare(path.dirname(outFile))}`);
     console.log(JSON.stringify(report, null, 2));
     if (g.failures.length) {
       console.error(`[render] gate failed: ${g.failures.join('; ')}`);

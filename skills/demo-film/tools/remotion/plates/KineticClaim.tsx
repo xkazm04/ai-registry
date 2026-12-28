@@ -5,12 +5,13 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import type { MomentProps } from '../context.tsx';
 import { GRID, life, prog, useStyle } from '../style.ts';
+import { KINETIC_MAX_WORDS } from '../timeline.ts';
 import { Mask, Rule, capsStyle, str } from './primitives.tsx';
 
 export function KineticClaim({ props, ctx }: MomentProps) {
   const f = useCurrentFrame();
   const s = useStyle();
-  const words = (str(props.text) ?? '').split(/\s+/).filter(Boolean).slice(0, 6);
+  const words = (str(props.text) ?? '').split(/\s+/).filter(Boolean).slice(0, KINETIC_MAX_WORDS);
   const emph =
     typeof props.emphasis === 'number'
       ? props.emphasis

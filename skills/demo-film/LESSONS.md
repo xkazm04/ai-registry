@@ -60,3 +60,18 @@ Append-only reflection lane. One entry per run that taught something. Format:
 - **Friction, true peak.** The second film failed the gate twice by less than 0.2 dB. An `alimiter` pass at four times the sample rate, with the picture copied, fixed it outside the kit. The third passed without it. Proposal: offer that pass in `render`.
 - **Method, one film gives the pictures for the README.** `--stills` on a copy of `film.json` without the caption moments gave 14 clean frames in under a minute, for the repository's README and the submission's gallery.
 - **Method, a new film must not lean on the old one's folder.** The third film imported its camera and a build config from the first. Both were found missing only by running the recorder after the old folders were removed. Copy shared parts into the new film's folder when it starts.
+
+## 0.3.0 - 2026-12-28 - ai-registry
+
+- Text review with offline tests; no narration, music or film was made. 0.4.0 is unproven on a film.
+- **`KineticClaim` dropped every word after the sixth without a message.** `check` now fails and
+  names the lost words.
+- **No render ended in something to compare.** `render` rewrites `out/compare.html` with every cut,
+  its measurements and any failed gate. The example `--out` also wrote to the current directory.
+- **The order of work was missing.** Two films were rejected as presentations, and one paid for lines
+  the product does not do. The body now starts with the presentation, a dry walk and a voice
+  audition, and points at the techniques those runs produced.
+- **Joining several recordings into the one take video was undocumented**, and three consumers
+  worked it out alone. It is in `references/capture.md` with the target-key and `record` rules.
+- Still open: a voice per beat, auditions as a command, a hero that declares its backing clip, and a
+  limiter pass inside `render`.
