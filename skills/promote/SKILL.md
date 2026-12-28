@@ -1,233 +1,157 @@
 ---
 name: promote
-description: Promote a specific, already-existing pattern in this repo into the Personas workspace knowledge library - the grounded CLI equivalent of the "New practice" button in Dev Tools -> Workspaces -> Knowledge Library. Unlike /practice-harvest (a broad <=15-item sweep the agent chooses), /promote is targeted at ONE pattern the operator names, reads the real code, and writes the evidence. Emits the same `practice-harvest/runs/<id>/result.json` the app ingests through its one governed door - never touches the database. Invoke with `/promote <what to promote> [--file <path[:line]>] [--kind <kind>] [--topic <area/cluster>]`.
+description: "Take ONE pattern that is already proven in this repository and put it where other projects can use it: the shared registry's knowledge lane, through its leads ledger. Use when the operator points at a piece of code or a habit and says it should be reusable, recorded, or shared with the other repos. Counts where the pattern holds and where it does not, looks for the case that breaks it, checks what the registry already says, and either files one evidence-backed lead or declines with the reason. It proposes; the registry's own review adopts. To look up what the registry says without filing anything use /consult; to bring this repo up to existing standards use /conform. Invoke with /promote <what to promote> [--file <path[:line]>] [--land]."
 category: ai-native
 memory: none
-version: 1.3.1
-argument-hint: "<what to promote> [--file <path[:line]>] [--kind <kind>] [--topic <area/cluster>]"
+version: 2.0.0
+argument-hint: "<what to promote> [--file <path[:line]>]... [--land]"
 ---
 
-# Promote — self-insert a pattern into the knowledge library
+# Promote - one proven pattern, out of this repo and into the shared standard
 
-## What this is for
+The operator has seen something in this codebase done well and wants other projects to have it. Your
+job is to find out whether it deserves to travel, and to file it so that whoever rules on it can do so
+without redoing your work. Most local patterns should not travel. **A refusal with its reason is a
+full result.**
 
-The operator has just seen a piece of this codebase done *well* and wants it
-recorded as a reusable practice, so future sessions (and sibling repos in the
-workspace) inherit it instead of re-deriving it.
+One run promotes one pattern, unless the operator names several. With no argument, propose the best
+pattern this session finished and wait for a yes.
 
-There are two existing ways to get a practice into the library, and this skill is
-the missing third:
+## 1. Find the registry
 
-| Path | Shape | Grounding |
-|---|---|---|
-| **"New practice" button** (`KnowledgeLibrary.tsx`) | Human types a form | Whatever the human remembers |
-| **`/practice-harvest`** | Agent sweeps a whole repo, proposes ≤15 | Broad, agent picks the subjects |
-| **`/promote`** (this skill) | Operator names ONE pattern, agent writes it up | Deep — reads the actual code and quotes it |
+`<registry>` is the first that exists of `$AI_REGISTRY_DIR`, `registry.local` in `.ai/manifest.yaml`,
+and `../ai-registry`. With none, steps 2 and 4 still run; say in the report that prior art was not
+checked and that nothing will collect the lead until this repo is connected.
 
-The value `/promote` adds over the button is **evidence**: you read the named
-code, extract the real class strings / signatures / control flow, and write a
-`detail_md` a future session can act on without opening the file. A practice
-without evidence is an opinion.
+## 2. Prove it here, then try to break it
 
-## Hard rule — you never write the database
+Read every `--file` the operator named, or find the canonical site yourself and confirm it with them
+before going on. Then collect, with the command behind each count:
 
-Per the workspace's D8 doctrine ("agents write files across a validated boundary,
-never application state"), this skill writes **only** files under
-`practice-harvest/runs/<id>/` in the target repo. The Personas app ingests them
-through `dev_tools_workspace_knowledge_ingest`, which caps size, confines the
-path to `practice-harvest/runs/`, normalizes the topic against the closed
-taxonomy, dedups, and stamps an `ingested.json` marker. Do not attempt to reach
-the SQLite file directly, and do not add a Tauri command — the door already exists.
+- **The failure it prevents.** The commit, bug or test where doing it the other way went wrong. A
+  pattern whose failure nobody can name is a style preference.
+- **Where it holds and where it does not.** How many places follow it, and how many places in this same
+  repo face the same problem and solve it differently. The second number is the one that gets left out.
+- **The case that breaks it.** Look for one situation in this repo where following the rule would be
+  wrong. What you find becomes the claim's "unless"; when you find none, say where you looked.
 
-## Invocation
+Three questions decide whether it goes on. If any answer is no, stop and tell the operator which one:
 
-```
-/promote <what to promote>  [--file <path>[:<line>]] ...   # one or more evidence sites
-                            [--kind pattern|pitfall|decision|howto|fact]
-                            [--topic <area/cluster>]
-                            [--project-root <path>]        # default: cwd
-```
+1. Can you name the problem it solves?
+2. Would a session that has read it do something different?
+3. Could an unrelated project adopt it? If it only makes sense here, it is a code comment or a line in
+   the repo's agent instructions.
 
-`/promote` with no argument: ask the operator what to promote. If the session has
-just finished work that surfaced a clearly good pattern, propose that as the
-default and let them confirm or redirect.
+A rule a machine can check in this repo belongs in its linter or a test. Say so instead of filing it.
 
-## Procedure
+**Confidence** is `high` when the failure was measured or reproduced and the pattern holds in two or
+more independent places, `medium` with one of the two, `low` with neither.
 
-### 1. Resolve the target repo and its workspace
+## 3. Ask what the registry already says
 
-Default `--project-root` to the current repo. **Self-insert is the normal case** —
-you are promoting a pattern from the repo you are standing in.
+Query twice, once with the decision and once with the failure, in plain words. The two find different
+documents:
 
-Look for `<root>/practice-harvest/snapshot.json`. If present it carries the
-workspace name, sibling projects, the closed `taxonomy` block, and — critically —
-`existing_practice_titles` and `rejected_dedup_keys`.
-
-**If the snapshot is absent** (nobody has run a harvest from this repo yet), you
-are not blocked. In the Personas repo itself the taxonomy's source of truth is
-readable directly: `src-tauri/db/src/repos/workspace_taxonomy.rs`
-(`TAXONOMY` + `AREA_HINTS`). Read it. In any other repo, proceed without the
-dedup lists and say so in the report.
-
-### 2. Read the actual code
-
-Open every `--file` the operator named, plus enough surrounding context to
-understand *why* the pattern is good rather than just what it looks like. If they
-named a pattern but no file, find its canonical site yourself and confirm it back
-to them before writing.
-
-Then answer three questions explicitly, because they determine whether the item
-is worth writing at all:
-
-1. **What problem does this solve?** If you can't name the problem, it's a style
-   preference, not a practice.
-2. **What would a session do differently having read it?** If nothing, don't write it.
-3. **Could a sibling project plausibly adopt it?** If it only makes sense inside
-   this one file, it belongs in a code comment, not the library.
-
-**Say no when the answer is no.** Proposing nothing is a valid outcome and a much
-better one than padding a shared library with a preference. Tell the operator
-which of the three questions failed.
-
-### 3. Check for duplicates
-
-Compare against `existing_practice_titles`. If the library already holds this
-practice, **do not write a near-duplicate** — instead report the existing title
-and offer to (a) leave it, or (b) write an item that genuinely extends it, with
-the delta stated in the statement. Also check `rejected_dedup_keys`: if the
-workspace already rejected this, surface that fact and ask before re-proposing.
-
-### 4. Classify
-
-- **`kind`** — `pattern` (a shape to repeat) · `pitfall` (a trap to avoid) ·
-  `decision` (a choice made, with its rationale) · `howto` (a procedure) ·
-  `fact` (a durable truth about the system).
-- **`topic`** — EXACTLY two segments, `area/cluster`, from the closed taxonomy.
-  Areas are **precedence-ordered**: walk the list top to bottom and take the
-  first that *genuinely governs* — if the practice would be meaningless without
-  that concern, it governs. `architecture` sits near the end deliberately; it
-  means the codebase's own skeleton, so reach for it only when no subsystem area
-  applies. You may name a new *cluster* under a listed area; **never invent an
-  area** (unrecognized areas are quarantined on an `unsorted/` shelf).
-  `topic` answers **where** the practice lives — not what shape it is. That is `ftype`.
-- **`abstraction`** — `macro` | `meso` | `micro`. Prefer meso/macro. If it's
-  micro, ask whether it belongs in the linter or `CLAUDE.md` instead of here.
-- **`ftype`** — `architecture` | `module-boundary` | `data-flow` | `extensibility` |
-  `api-design` | `state-mgmt` | `error-strategy` | `concurrency-reliability` |
-  `perf-strategy` | `micro-technique`.
-- **`durability`** — `durable` | `situational` | `mechanical`. **`mechanical`
-  means it belongs in the linter, not the library** — if you land there, stop and
-  tell the operator rather than writing it.
-
-The library's own history is the argument for taking this seriously: free-form
-topics once produced **154 distinct topics for 177 items**, and a third of the
-corpus fell into `architecture` because `topic` and `ftype` both encoded shape.
-
-### 5. Write the run
-
-Write `<root>/practice-harvest/runs/<YYYY-MM-DD-HHmm>/result.json`:
-
-```json
-{
-  "items": [
-    {
-      "kind": "pattern",
-      "title": "Short imperative claim",
-      "statement": "The distilled practice a session should act on.",
-      "detail_md": "## Evidence\n\nReal code from THIS repo, quoted, with file:line...",
-      "topic": "frontend/components",
-      "abstraction": "meso",
-      "ftype": "api-design",
-      "durability": "durable",
-      "evidence_count": 3,
-      "applicability": { "layers": ["ui"], "languages": ["TypeScript"], "frameworks": ["React"] },
-      "dedup_key": "promote:<stable-slug>",
-      "confidence": 0.8
-    }
-  ]
-}
+```sh
+node <registry>/scripts/registry-query.mjs "<the decision this pattern settles>" --top 5
+node <registry>/scripts/registry-query.mjs "<the failure it prevents>" --top 5
+node <registry>/scripts/registry-query.mjs --read <path of the closest hit>
 ```
 
-Field discipline:
-- **`title`** — an imperative claim, not a noun phrase. "Wrap section surfaces in
-  the gradient container" beats "Gradient containers".
-- **`statement`** — what a session should *do*. One or two sentences. This is the
-  line that shows in the library list; make it standalone.
-- **`detail_md`** — the evidence. Quote the actual code with `file:line`
-  references, include the exact class strings / signatures, and state the *why*.
-  This is the field that makes `/promote` worth more than the button — do not
-  skip it.
-- **`dedup_key`** — prefix `promote:` plus a stable slug of the title.
-- **`confidence`** — be honest. A pattern used in one place with an unproven
-  rationale is not 0.9.
+Then search `<registry>/librarian/inbox.md` and the nearest subject's note under
+`<registry>/librarian/subjects/<bundle>/` for the same claim, waiting or already declined. A declined
+claim goes to the operator before it is filed again, and needs new evidence.
 
-Also write a short `report.md` in the same directory: what was promoted, from
-which sites, and anything you declined to promote with the reason.
+| What you found | What to file |
+|---|---|
+| The same rule | Nothing. Report its path. Exception: this repo runs it on a stack that has no application, or measured something the document lacks -> `application`. |
+| A rule this code contradicts, for a good reason | The most valuable result: a `technique` lead that names the existing technique and the case that breaks it. |
+| A rule this one extends | A `technique` lead that states only the difference. |
+| Nothing | A `technique` lead under the nearest subject. `subject` only when no subject owns the decision and the pattern holds several rules. |
 
-**Accumulating across a session:** if an un-ingested run directory from this
-session already exists (a `runs/<id>/` with `result.json` and **no**
-`ingested.json`), APPEND your item to its `items[]` rather than creating a
-second run. The ingest door takes one run at a time; several `/promote` calls in
-one working session should arrive together.
+The ledger carries these three kinds only, and silently turns any other value into `technique`. A habit
+with starter files (`practices/`), a procedure an agent runs (`skills/`) and a kind of work done well
+(`recipes/`) are not leads: describe the proposal in the response, naming the lane and its spec from
+`<registry>/registry.yaml`.
 
-### 6. Tell the operator how to land it
+## 4. File the lead
 
-Files on disk are not yet in the library. Close the loop explicitly:
+Append one line to `.ai/registry-leads.jsonl` in the main checkout, in the shape given under **Send back
+what a LANDED fix taught** below. Here the pattern's use in this code stands in for "code you changed".
 
-> Written to `practice-harvest/runs/<id>/result.json`.
-> To ingest: **Dev Tools → Workspaces → \<workspace\> → Knowledge → Extract menu →
-> Import** on this project. It lands as `observed`, for your review — adopt or
-> reject it there.
+- `claim`: one sentence, *when X, do Y, because Z*, with the "unless" from step 2 when there is one.
+- `because`: the failure and the counts (follows / differs), dated.
+- `from`: `promote@<this version>`.
+- The inbox is public. No absolute or home path, no email address, no secret, no private name. File and
+  line references stay in your report.
 
-Never claim the practice is "in the library". It is proposed, pending one gated
-import and one human verdict.
+Then prove it will arrive:
+
+```sh
+node <registry>/scripts/leads-collect.mjs --dry-run | grep -F "<first words of the claim>"
+```
+
+No match means it will be dropped. The usual reasons: the line is not valid JSON, the bundle is not a
+slug, the claim is under 12 characters, a path or an address got it withheld, the same claim is already
+in the inbox, or this repo is not in the registry's `projects.json`. Fix the line, or report the reason.
+Exit 2 means this machine has no fleet file to read: say that delivery was not checked.
+Never run the collector without `--dry-run`: writing the inbox is the registry maintainer's step.
+
+## 5. `--land`: write it into the registry yourself
+
+Only when the operator put the registry checkout in scope for this run. Read `<registry>/CONTRIBUTING.md`
+and the lane's `spec` first, work on a branch or worktree of the registry (other sessions edit that
+checkout), and edit source documents only:
+
+- A technique names no product, path or stack. This repo's version of it goes in
+  `applications/<stack>--<technique>.md`, with `verified_on` set to the day you resolved its citations.
+- Find the subject's folder with `registry-query.mjs --subject <slug>`; never build the path from a slug.
+- `node scripts/gate.mjs --lane knowledge --write` regenerates the indexes, then
+  `node scripts/gate.mjs --lane knowledge` must pass.
+
+Stop at the pull request. Merging is the registry owner's decision to adopt.
+
+## Report
+
+- **Verdict**: filed, already covered (with the path), or declined (with the question that failed).
+- The claim, its confidence, and the evidence as a `file:line` table with both counts.
+- What the registry said, and what happens next: the maintainer collects the ledger, and review decides
+  whether it becomes a technique, an application or nothing. **Never say it is in the registry.**
 
 ## Hard rules
 
-- Write **only** under `practice-harvest/runs/<id>/`. Touch nothing else in the repo.
-- Never `git add`, `git commit`, or `git stash` — the run directory is the deliverable.
-- Ground every claim in code you actually read in this repo. No generic advice.
-- One `/promote` invocation = one practice, unless the operator explicitly names several.
-- Items land `observed`. You are proposing, not adopting — say so.
-- If it fails the three questions in step 2, or classifies as `mechanical`,
-  **decline and explain**. A library that can't refuse becomes a junk drawer.
+- Without `--land` this run writes the lead line and the logs named below, and nothing else.
+- Never commit, stage or stash in this repo. The ledger line goes out with its next commit.
+- Every claim comes from code you read in this repo, never from general advice.
 
 ---
 
-<!-- clause: knowledge-sync v2 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/knowledge-sync.md; edit the template, then re-stamp -->
+<!-- clause: knowledge-sync v3 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/knowledge-sync.md; edit the template, then re-stamp -->
 ## Knowledge sync
 
-This skill proposes and executes backlog items. Every item it proposes is judged against the standard this repo subscribes to, so a run moves the codebase toward the registry's golden paths and sends back what it learned - not toward a private notion of "better" that the next skill will undo.
+Judge every item this skill proposes against the standard the repo subscribes to, so that one run does not undo what the last one fixed.
 
-**Subscription** - read once at the start of the run; degrade honestly, never invent a standard:
-- `.ai/manifest.yaml` -> `registry.local` (default `../ai-registry`; `$AI_REGISTRY_DIR` wins) and `knowledge.domains` (the bundles this repo consumes - `software-engineering` for code, plus whatever else it declares). No registry declared -> skip this section and say `registry: none` in the run header.
-- `.ai/registry-map.json` - the join between this repo's contexts and the bundle's subjects, with a per-pair state (`unknown` / `conformant` / `deviation` / `not-applicable`) that `/conform` fills in over time. Missing while `context-map.json` exists -> build it once, `node <registry>/scripts/build-registry-map.mjs --project <slug>`, and commit it: the map is the repo's subscription to the paths, and it is how a path improved for another project reaches this one. Missing both -> resolve through `<registry>/knowledge/<domain>/index.json` and say `registry: declared, unmapped`.
-- The always-on rules `.claude/rules/ai-registry-*.md` carry the subject map. They orient; they do not replace the read below.
+**Find the standard.** Read `.ai/manifest.yaml` once: `registry.local` (default `../ai-registry`; `$AI_REGISTRY_DIR` wins) and `knowledge.domains`. No registry declared: skip this section and write `registry: none` in the run header. Otherwise use both doors for each context in scope, because the map does not cover new code:
+- `.ai/registry-map.json` pairs each context with its subjects and a state (`unknown`, `conformant`, `deviation`, `not-applicable`) that `/conform` fills in. If it is missing while `context-map.json` exists, build it once with `node <registry>/scripts/build-registry-map.mjs --project <slug>`, always with `--project`, and commit it.
+- `node <registry>/scripts/registry-query.mjs "<the decision in plain words>"`, or the `registry_query` tool, finds what governs code that sits in no context and any subject the map did not pair. Never open `knowledge/<domain>/index.json`; it is far too large.
 
-**Read before you propose.** For each context in scope, take its subjects from the map and read the golden path (`subjects[<slug>].file`, verbatim from the index - never a path built from a slug; bundles are nested) plus the techniques whose `use_when` matches what you are about to decide. Then every backlog item you emit names the technique it serves or violates - `standard: <subject>/<technique>` - or `standard: none` when nothing governs it. A pair the map already marks `deviation` is a pre-approved item with its fix described; a pair marked `conformant` is a regression guard on anything you change there. A deviation is a finding: never lower the standard to fit the code, and never present a technique's number as a rule - the technique carries the rule, the application carries the measurement.
+**Read before you propose.** Open the golden path (`registry-query.mjs --subject <slug>`, then `--read <path>`) and the techniques whose `use_when` matches what you are about to decide. Every item then names the technique it serves or violates, `standard: <subject>/<technique>`, or `standard: none` when nothing governs it. A pair marked `deviation` is a pre-approved item with its fix described. A pair marked `conformant` is a regression guard on anything you change there. Never lower the standard to fit the code, and never present a technique's number as a rule: the technique carries the rule, its application carries the measurement.
 
-**Log the read** - one line per context, append-only, to `.ai/consults.jsonl` in the task's MAIN checkout (never a disposable worktree), written before the run's first commit - pre-commit consult checks read it: `{"ts":"<ISO>","bundle":"<domain>","subjects":["<slug>"],"techniques":["<slug>"],"deviations":<n>}`, where `deviations` counts the items this run raised that a technique explicitly names. Bare slugs, never paths. The registry's `signals-collect.mjs` folds these into `signals/` as counts only; it is the only way the corpus learns which paths are load-bearing and which are decoration.
+**Log the read.** `--subject` and `--read` log themselves when run from the task's checkout. If you read a document another way, or this run found code that breaks a technique, append one line per SUBJECT to `.ai/consults.jsonl` in the task's MAIN checkout (never a disposable worktree) before the run's first commit: `{"ts":"<ISO>","bundle":"<domain>","subjects":["<slug>"],"techniques":["<slug>"],"deviations":null}`. `deviations` is how many places the repo falls short of that subject now, and the newest line replaces the count before it. So write a number only for a subject the map does not pair with this repo; for the rest leave `null`, because `/conform` owns the count. A line naming two subjects is not counted. Bare slugs, never paths.
 
-**Send back what a LANDED fix taught.** When a change you made and verified generalizes past this repo - a rule that would transplant to an unrelated team, a case where a technique's rule broke against real code, or a place this repo does it BETTER than the golden path - append one line to `.ai/registry-leads.jsonl`: `{"ts":"<ISO>","bundle":"<domain>","nearest":"<subject-slug or null>","kind":"technique|application|subject","claim":"<when X, do Y, because Z - one sentence>","because":"<what this run measured or broke and fixed>","confidence":"low|medium|high","from":"promote@<version>"}`. Earned only: it came from code you changed, not from a fix you proposed. A lead ORIGINATES a finding and never authorizes one - nothing here edits a bundle; the registry's `leads-collect.mjs` -> `librarian/inbox.md` -> `/intake` decides what survives. Say in the report that you filed one, and say plainly when you filed none. Verdicts on a pair's state belong to `/conform`: close by naming the contexts you touched so it can re-judge them.
+**Send back what a LANDED fix taught.** When a change you made and verified would help an unrelated team, or broke a technique's rule against real code, or does it better than the golden path, append one line to `.ai/registry-leads.jsonl`: `{"ts":"<ISO>","bundle":"<domain>","nearest":"<subject-slug or null>","kind":"technique|application|subject","claim":"<when X, do Y, because Z - one sentence>","because":"<what this run measured or broke and fixed>","confidence":"low|medium|high","from":"promote@<version>"}`. Only from code you changed, never from a fix you only proposed. A lead starts a review in the registry and changes nothing by itself. Say in the report whether you filed one, and name the contexts you touched so `/conform` can judge them again.
 <!-- /clause: knowledge-sync -->
 
-<!-- clause: skill-reflection v6 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
+<!-- clause: skill-reflection v7 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
 ## Skill Reflection
 
-After the work, record only useful observations supported by this run. No lesson is
-a valid result. Reflection inherits the task's authorization; it grants no additional
-permission to edit another repository, send data, commit, or publish.
+Do this after the work. A run that went as the method describes has no lesson, and that is a
+valid result. Nothing here grants permission to edit another repository, send data, commit
+or publish.
 
-**Run log.** Unlike a lesson, this is written on every run that started work - failed and
-aborted runs included; skip read-only info modes and runs cancelled before any work. Append
-ONE line to `.ai/skill-runs.local.jsonl` at the root of the task's MAIN checkout: local,
-gitignored run output inside the task's own repository, never a write into the registry.
-A run that worked in a linked worktree logs in the main checkout that worktree belongs to
-(`git rev-parse --git-common-dir`, minus `/.git`) - a disposable worktree takes the line
-with it when it is removed. `log-run.mjs` resolves this on its own.
-The registry pulls it later (`/librarian skills` on the same machine). When a registry
-checkout is reachable (`registry.local` in `.ai/manifest.yaml`), prefer its writer, which
-stamps project, device and version for you:
+**Run log.** Every run that started work writes ONE line, failed and aborted runs included.
+Read-only info modes and runs cancelled before any work write none. When a registry checkout
+is reachable (`registry.local` in `.ai/manifest.yaml`):
 
 ```sh
 node <registry>/scripts/log-run.mjs --skill promote --outcome <o> --difficulty <1-5> \
@@ -235,57 +159,41 @@ node <registry>/scripts/log-run.mjs --skill promote --outcome <o> --difficulty <
   [--tokens-est <n>] --result "<one sentence>" --comment "<self-reflection>"
 ```
 
-Otherwise write the line yourself: `{"ts":"<ISO, UTC Z>","skill":"promote","outcome":…,
-"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
+It appends to the gitignored `.ai/skill-runs.local.jsonl` in the task's MAIN checkout, also when
+run from a linked worktree, and never writes into the registry. Without the script, append the
+line there yourself (`git rev-parse --git-common-dir`, minus `/.git`, is the main checkout):
+`{"ts":"<ISO, UTC Z>","skill":"promote","outcome":…,"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
 
-- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to
-  do) / `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
-- `difficulty` rates the task as this run met it: 1 trivial - mechanical; 2 routine - the
-  method as written; 3 demanding - real judgment calls or one detour; 4 hard - dead ends,
-  rework or an operator course-correction; 5 at the edge - partial or failed on the merits.
-- `model`/`effort` as your harness states them (`null` effort when you cannot see it).
-  `tokensEst` is the drop in the harness's remaining-token counter since this skill was
-  invoked, or `null` (with `log-run.mjs`, omit `--tokens-est`); exact figures are measured
-  later from transcripts - never guess one.
-- `result` is one line (max 240 chars). `comment` (max 2000) is the self-reflection a
-  reviewer reads: what worked, what the method made harder, where its instructions were
-  wrong, missing or ignored. No filesystem paths or email addresses.
-- Never read run logs during a run. They are evidence ABOUT this skill for its reviewer;
-  an executor that reads its own diagnosis contaminates the next measurement.
+- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to do) /
+  `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
+- `difficulty`: 1 mechanical; 2 the method as written; 3 real judgment calls or one detour;
+  4 dead ends, rework or an operator course-correction; 5 partial or failed on the merits.
+- `effort` and `tokens-est` (the drop in the harness's remaining-token counter since the skill
+  was invoked) only when your harness shows them. Never guess one.
+- `result` is at most 240 characters. `comment`, at most 2000, tells a reviewer what worked,
+  what the method made harder, and which instructions were wrong, missing or ignored. No
+  filesystem paths or email addresses in either.
+- Never read run logs during a run. They are evidence about this skill for its reviewer, and
+  reading them contaminates the next measurement.
 
-**Project learning.** Only when this run produced an observation that would change how a
-future run behaves. A run that went as the method describes writes nothing: an entry that
-restates the procedure, records "no issues", or repeats the task is a defect, not a
-deliverable. When there is such an observation and local edits are within scope, put one
-dated line in the overlay this skill's `## Project overlay` section names, under
-`## Skill improvement log`. **Write only into an overlay that already exists.** If the
-project has none, put the observation in the response instead - creating a new tracked
-file for a reflection is scope the task did not ask for, and a reader who never asked for
-the skill has to review it. If the overlay is a structured config (YAML, TOML, JSON),
-record the note as comments so the file keeps parsing, or use the response.
-Use a supplied memory contract only when its destination and writes are authorized.
-Keep project details out of the shared method.
+**Project learning.** Only an observation that would change a future run: one dated line under
+`## Skill improvement log` in the overlay that `## Project overlay` names, as a comment if that
+file is YAML, TOML or JSON. Write only into an overlay that already exists, and only when local
+edits are in scope; otherwise put it in the response. Write to a memory store only when that
+is authorized.
 
-**Method learning.** Identify the installation before editing anything. A local
-`.ai/registry-installation.local.json` receipt can identify development versus release,
-the registry revision, and selected skill versions. Verify any link's actual target;
-do not assume a skill directory is a writable registry link.
+**Method learning.** Identify the installation before editing anything. Read
+`.ai/registry-installation.local.json`. Verify any link's actual target. For a pinned release, a
+marketplace cache, a copy or an unknown installation, report a proposal and do not edit or
+relink it. For a development link, edit the registry only when that checkout is within the task's
+scope, run its gates, and commit only when authorized; otherwise report a proposal.
+- A lesson goes into `LESSONS.md` as `## <version used> - <YYYY-MM-DD> - <project>` with short
+  bullets. Label a proposal as a proposal. Passing structural checks is not field evidence.
+- Every applied change bumps the version: patch for wording, minor for a changed step, major
+  for a redesign. A lesson alone needs no bump. Stamped clauses are edited in the registry's
+  `docs/skill-clauses/` and re-stamped, never in one skill.
+- Keep project details out of the shared method.
 
-- For a pinned release, marketplace cache, ordinary copy, or unknown installation,
-  keep a proposal in the project overlay or response. Do not edit the installed method
-  or silently relink it. Adoption and rollback are explicit installation operations.
-- For a development link, edit the registry only when that checkout is already within
-  the accepted task scope. Otherwise report a proposal. Authorized changes belong in
-  the source checkout, followed by its gates; commit only when the task authorizes it.
-- Record an actual lesson in `LESSONS.md` against the version **used**:
-  `## <version-used> - <YYYY-MM-DD> - <project-name>` and concise bullets. A proposal
-  must be labeled as such; structural checks are not evidence of field effectiveness.
-- Applied skill changes require a version bump: patch for wording, minor for a step
-  refinement, major for method redesign. A lesson alone needs no bump. Shared stamped
-  clauses are edited in the registry's `docs/skill-clauses/` and regenerated with
-  `scripts/apply-skill-clauses.mjs`, never patched in individual installed skills.
-
-**Domain learning.** Follow `## Knowledge sync` when present, within the same scope
-and privacy boundaries. A method lesson and a domain knowledge lead are different
-artifacts; do not fabricate either to fill a reflection quota.
+**Domain learning** follows `## Knowledge sync` when present. Never invent a lesson or a lead to
+fill a quota.
 <!-- /clause: skill-reflection -->
