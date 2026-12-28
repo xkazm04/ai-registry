@@ -5,7 +5,7 @@ argument-hint: "[next|diff [<ref>]|map|complete|screen <id>|status|replan|triage
 category: workflow
 memory: vault
 contexts: tracked
-version: 1.7.0
+version: 1.8.0
 tags: cx, ux, journey, screens, review, dispatch, continuity, completion, autonomous, diff, obsidian
 ---
 # CX
@@ -65,6 +65,7 @@ two things about the same screen in a row. The owner's expectation is meant to b
 | `map` | build the journey map, or rebuild it after screens changed; the owner confirms before it is written |
 | `complete` | for an unfinished product: map the path to its final output, grade every stop, walk the seams, and design and build an absent stop instead of deferring it. **Read `${CLAUDE_SKILL_DIR}/references/complete-mode.md` before its map** |
 | `screen <id>` | jump to one stop out of order |
+| *a page, route or area by name* | that one place, read as at most 3 stops: how the user arrives, the place itself, where it hands over. No map, overlay or vault needed; notes go where `diff` puts them |
 | `status` | print the journey with each stop's state and the last three decisions; change nothing |
 | `replan` | keep decisions, re-derive the stop order from the current screens |
 | `triage` | walk the queue (`Cx/triage.md`) that `--auto` filled, one menu per item. **Read `${CLAUDE_SKILL_DIR}/references/auto-mode.md` first** |
@@ -219,6 +220,11 @@ line each:
   makes permanent and what the screen said about it. Read the stop against its neighbours: the serious
   defects are usually between two screens, and neither one shows them.
 
+**The largest gap is row 1, before any fault.** Can the user read what this screen exists to show, at the
+size of their own data, without hovering, opening or scrolling for each item? Can they work through what
+it reports, one after the other, without finding their place again? A read whose rows are all small
+repairs has either a good stop or a missed Need: say which.
+
 Then run the heuristics list, in this scenario, as a net for what those missed.
 
 For each proposal record `heuristic`, `evidence` (what the walk showed: a step, a count, a measured
@@ -274,7 +280,12 @@ an expectation that names something no proposal covers becomes a new item, grade
 
 ## Phase 6: Dispatch, then walk it again
 
-For every accepted item, write an **execution brief** into the stop note, then dispatch executor
+**Nothing to see in the sample data?** Prepare the state the screen exists for (a broken item, an empty one, a large one) in throwaway
+data before reading it. **Do any repeated action or hand-over twice in a row**, with a different subject the second time: what the
+first one leaves behind shows only then.
+
+An edit of a few lines in files other items also touch is built in this session. For every other
+accepted item, write an **execution brief** into the stop note, then dispatch executor
 subagents (model from the overlay's `executor`): one per independent item, in parallel, bundled when
 items touch the same files. In a headless run dispatch in the foreground: background subagents die
 when the session's turn ends, and their work goes with them. Each brief carries:

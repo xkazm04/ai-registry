@@ -294,3 +294,12 @@ Text review of the skill against its 14 open lessons and one run comment. No fie
   met its condition. Only a run with no ending from any source is refused a map.
 - "User" named both the product's user and the operator. The operator is now "the owner" throughout.
 - Removed: a bash snippet that read an array no shell had set and so always chose the fallback vault.
+
+## 1.7.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `cx`, `uat` with its findings fixed, and the plain sentence "improve the user experience
+of this page". Two judges who did not know the makers. The plain run was first for both (13 and 10 points, $5.01). This skill: 10 and 14 points, no new defect, $7.79; third for one judge, second for the other.
+
+- **Nine correct small repairs, and the screen stayed as hard to read as before.** Every item on the board was an unnamed mark; only the plain run put names beside them and turned a filter into a list to walk, and both judges ranked that above any number of small fixes. Changed: Phase 4 asks for the largest gap first.
+- **Doing the hand-over twice in a row found the best pure bug of the group**: the second subject went out with the first one's sentence. A single walk would have passed it. Changed: Phase 6 asks for it.
+- There was no way to ask for one named place, and no word on what to do when the sample data has nothing wrong. Changed: Modes and Phase 6.
