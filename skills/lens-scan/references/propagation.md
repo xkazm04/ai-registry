@@ -1,6 +1,7 @@
 # Baseline upgrade and propagation
 
-Read from `SKILL.md` phase 6. The point: when one feature shows a better way to do
+Read before filing a `baseline-upgrade` item (section 1) and before `/lens-scan propagate`
+(section 2). The point: when one feature shows a better way to do
 something, the company's standard should move, and every similar site should then be
 measured against the new standard - not re-discovered one scan at a time.
 
@@ -30,12 +31,12 @@ so another run reproduces the same hit list. Over-broad (`useState`) or
 name-dependent (`ProductTable`) patterns are not signatures.
 
 The upgrade is a human decision like any other: it waits in the review UI. Once it is
-approved, phase 5 lands the edit to `.ai/house/standards/<subject>.md` (and only that
+approved, an execute builds the edit to `.ai/house/standards/<subject>.md` (and only that
 edit) and records `done` with the commit sha.
 
 ## 2. The propagation run
 
-`run-start --phase propagate`, scoped to one landed upgrade. A propagation run for an
+`run-start --phase propagate`, scoped to one landed upgrade (`--proposals <upgrade id>`). A propagation run for an
 upgrade that is not `done` is refused by the method (the house rule it would judge
 against does not exist yet).
 
@@ -67,7 +68,7 @@ site, ever. A re-run after new code arrived adds children only for new sites.
 
 ## 3. Executing children
 
-Children are ordinary approved items in phase 5: re-measure before, build, re-measure
+Children are ordinary approved items in an [execute](execute.md): re-measure before, build, re-measure
 after, gates, `after_value` and `result_sha`. A child whose site turns out not to match
 the signature is recorded `failed` with the reason, and the signature is corrected in
 the next upgrade rather than silently widened during execution.
@@ -77,5 +78,5 @@ the next upgrade rather than silently widened during execution.
 When every child of an upgrade is `done`, `failed` or `declined`, the report states
 the upgrade's reach: sites found, landed, failed, declined, and the summed metric delta
 across landed children. When the rule held across unrelated features, consider a
-registry lead (scan-sweep §6, write side): a house rule that transplants is knowledge
+registry lead (SKILL.md, Knowledge sync): a house rule that transplants is knowledge
 the registry does not have yet.

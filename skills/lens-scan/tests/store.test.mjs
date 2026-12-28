@@ -11,7 +11,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import {
-  openStore, runStart, runEnd, activity, measure, propose, proposals, proposalUpdate, shot, coverage, latest, parseArgs,
+  openStore, runStart, runEnd, activity, measure, propose, proposals, proposalUpdate, shot, coverage, coverageList, latest, parseArgs,
   decide, triage, packCreate, packs, releaseCreate, releaseAdd, releaseUpdate, reworkAttempt, SUBCOMMANDS, PROPOSAL_STATUS, headSha,
 } from '../scripts/store.mjs';
 import { legacyDdl } from './legacy-ddl.mjs';
@@ -64,6 +64,10 @@ test('round trip: init, run, measure, propose, update, latest - and no nulls in 
   assert.equal(c2.state, 'conformant', 'coverage upserts per (feature, standard)');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM coverage').get().n, 1);
   assert.equal('evidence' in c2, false);
+  // (1.18) the standards already judged are readable without SQL, so a re-measure judges the same set
+  assert.deepEqual(coverageList(db, { feature: 'a' }).map((r) => [r.standard, r.state]), [['ui/state-coverage', 'conformant']]);
+  assert.deepEqual(coverageList(db, { state: 'deviation' }), []);
+  assert.throws(() => coverageList(db, { state: 'nope' }), /state/);
 
   const ended = runEnd(db, { run, status: 'done' });
   assert.equal(ended.status, 'done');

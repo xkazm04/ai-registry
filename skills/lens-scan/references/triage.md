@@ -1,13 +1,12 @@
 # Triage: tier and risk class
 
-Read from `SKILL.md` phase 3 (Propose) whenever the product carries tiers - a takeover,
-where an inherited codebase and its imported backlog have to be ordered by how bad each
-problem is before anything is built. Any agent that ranks an item (the propose phase, an
-importer, a triage pass through `store.mjs rank`) uses this rubric, so two agents put the
-same item in the same tier.
+Read before filing any proposal (phase 3) and before ranking one: every item of every product
+is tiered. Any agent that ranks an item (the propose phase, an importer, a triage pass through
+`store.mjs rank`) uses this rubric, so two agents put the same item in the same tier.
+`<skill>` is the skill's directory.
 
-Two fields, both on `proposals` (store v4; v5's `impact`, `confidence` and `score` sit
-beside them - [Impact and tier](#impact-and-tier)):
+Two fields, both on `proposals`, beside the contract's `impact`, `confidence` and `score`
+([Impact and tier](#impact-and-tier)):
 
 - `tier` - how soon the problem must be gone: `0` stop-ship, `1` before production,
   `2` soon after, `3` backlog. NULL means untriaged; an untriaged item sorts after tier 3.
@@ -103,8 +102,8 @@ numbers say; the body's Expected impact still says it in words.
 
 ## Impact and tier
 
-Store v5 adds the scan-finding/1 fields ([SKILL.md ## Finding contract](../SKILL.md#finding-contract)).
-They answer different questions, and neither is derived from the other:
+The scan-finding/1 fields ([SKILL.md ## Finding contract](../SKILL.md#finding-contract)) and the
+triage fields answer different questions, and neither is derived from the other:
 
 | Field | Question | Scale | Who orders by it |
 |---|---|---|---|
@@ -139,8 +138,8 @@ They answer different questions, and neither is derived from the other:
 ## Writing it
 
 ```
-node ${CLAUDE_SKILL_DIR}/scripts/store.mjs propose ... --tier 0 --risk-class authz
-node ${CLAUDE_SKILL_DIR}/scripts/store.mjs rank --id <p> --tier 1 --risk-class reliability --by agent:<name> [--note "<why>"]
+node <skill>/scripts/store.mjs propose ... --tier 0 --risk-class authz
+node <skill>/scripts/store.mjs rank --id <p> --tier 1 --risk-class reliability --by agent:<name> [--note "<why>"]
 ```
 
 `rank` works at any status and records `ranked_by` and `ranked_at`; its `--note` lands in

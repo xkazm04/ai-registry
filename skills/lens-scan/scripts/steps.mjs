@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // lens-scan steps - runs one `script` step of a steps lens (scan.method 'steps', references/lens-manifest-scan.md)
 // inside a running measure run, and records what it printed. `skill` and `judgement` steps are the agent's own
-// work (SKILL.md "Lenses with a scan block"); this script refuses them.
+// work (references/lens-manifest-scan.md); this script refuses them.
 //
 //   node steps.mjs run --lens <id> --step <i> --run-id <run> [--scope a,b] [--root <product root>]
 //                      [--structure <app-structure.json>] [--db <scan.db>]

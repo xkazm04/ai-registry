@@ -4,8 +4,8 @@
 // a v1, v2, v3 or v4 file in place (one transaction per step, on any open, read-only ones included) and refuses a file
 // it does not know. Every subcommand prints JSON on stdout; errors go to stderr with exit 2 (bad input) or 1 (refused by
 // a store rule) - a refusal that names an existing row also prints {"refused", "existing"} on stdout. NULL columns
-// are never printed. The read subcommands (proposals, latest, gaps, packs, releases, release, release-items, compare,
-// precedent, run-report, mvp, lessons) never create the store: with no file they answer as an empty one would; so does trust.
+// are never printed. The read subcommands (proposals, latest, gaps, coverage-list, packs, releases, release, release-items,
+// compare, precedent, run-report, mvp, lessons) never create the store: with no file they answer as an empty one would; so does trust.
 //
 //   node store.mjs [--db <path>] <subcommand> [flags]        (--db default .ai/lens-scan/scan.db)
 //   init
@@ -62,13 +62,16 @@
 //   shot --run <id> --feature f --path <rel to store dir> [--size s] [--theme t] [--module m] [--report-file p]
 //        [--proposal p --phase before|after]
 //   coverage --run <id> --feature f --standard s --state conformant|deviation|not-applicable|unknown [--evidence e]
+//   coverage-list [--feature f] [--state s]   the standards already judged, one row per (feature, standard) with its state,
+//             evidence, run and date: what a re-measure judges again so standardsPct stays one series. Reads only.
 //   latest [--feature f] [--lens l]           latest measurement per (feature, lens, metric), with the commit_sha it measured
 //   gaps --lens l [--structure <app-structure.json>]
 //             what a caller still has to do for one lens: per feature, the lens's metrics with no reading
 //             (`unmeasured`: no done measure run of this lens covered the feature yet; `unmeasurable`: one
 //             did and wrote nothing - a "?" a re-run will not fill), readings older than the context map
 //             the structure was built over (`provenance.context_map_generated_at`)
-//             (`stale`), and the lens's backlog by status. Reads only.
+//             (`stale`), and the lens's backlog by status. A feature whose facet for this lens says `applicable: false`
+//             has nothing to measure: counted in totals.not_applicable, never as a gap. Reads only.
 //   decide --ids a,b --decision approve|decline --by <kind:name> [--note t]
 //             a caller's decision on `proposed` items, recorded as decided_by <kind:name> (`operator:jane`,
 //             `agent:personas`): the door a headless caller uses where no review UI runs. The skill itself
@@ -225,7 +228,7 @@ export const CONTROLS = ['red', 'absent'];
 // Only a proof says `test`: the readings under it stay the count they were (judgement or static; the measurements
 // table's method CHECK is the v5 contract, unchanged). bp's cycle-3 qa-4 pack: 5 test commits, every proof judgement.
 export const PROOF_METHODS = [...METHODS, 'test'];
-/** Where an item's build stopped (SKILL.md 5. Execute steps 0, before, 3, 6): the stage of its `failure`. */
+/** Where an item's build stopped (references/execute.md: recheck, before, build, gate, after): the stage of its `failure`. */
 export const FAILURE_STAGES = ['recheck', 'before', 'build', 'gate', 'after'];
 /** Who a machine decision is recorded as. Only `decide --machine` and `triage --machine` write it. */
 export const MACHINE = 'machine:lens-scan';
@@ -969,6 +972,15 @@ export function coverage(db, { run, feature, standard: std, state, evidence } = 
     judged_at = excluded.judged_at, run_id = excluded.run_id`).run(need('feature', feature), s, state, evidence ?? null, at, id);
   touchRun(db, id, at);
   return clean(db.prepare('SELECT * FROM coverage WHERE feature = ? AND standard = ?').get(feature, s));
+}
+
+/** Every standard judged so far (one row per feature and standard, the latest verdict), so a re-measure judges the same set. */
+export function coverageList(db, { feature, state } = {}) {
+  if (state !== undefined) oneOf('state', state, COVERAGE);
+  const where = [], args = [];
+  if (feature !== undefined) { where.push('feature = ?'); args.push(need('feature', feature)); }
+  if (state !== undefined) { where.push('state = ?'); args.push(state); }
+  return db.prepare(`SELECT feature, standard, state, evidence, judged_at, run_id FROM coverage${where.length ? ` WHERE ${where.join(' AND ')}` : ''} ORDER BY feature, standard`).all(...args).map(clean);
 }
 
 /**
@@ -1780,7 +1792,8 @@ export function structureLens(path, lens) {
   if (l.enabled === false) bad(`lens ${lens} is disabled in ${path}`);
   const metrics = (l.manifest?.fields ?? []).filter((f) => f?.metric && typeof f.key === 'string').map((f) => f.key);
   if (!metrics.length) bad(`lens ${lens} declares no metric fields`);
-  return { metrics, features: (s.features ?? []).map((f) => f?.slug).filter((x) => typeof x === 'string'), // not generated_at: lens-scan rewrites the structure after every measure; the map date moves only when the
+  const slugs = (s.features ?? []).map((f) => f?.slug).filter((x) => typeof x === 'string');
+  return { metrics, features: slugs, notApplicable: new Set(slugs.filter((f) => s.facets?.[f]?.[lens]?.applicable === false)), // not generated_at: lens-scan rewrites the structure after every measure; the map date moves only when the
   // file lists a reading was taken over change
   mapAt: s.provenance?.context_map_generated_at };
 }
@@ -1807,8 +1820,11 @@ export function gaps(db, { lens, structure } = {}) {
     for (const x of f) attempted.add(x);
   }
   const features = [];
-  const totals = { features: st.features.length, cells: st.features.length * st.metrics.length, measured: 0, unmeasured: 0, unmeasurable: 0, stale: 0 };
+  // "the lens does not apply here" is an answer, not a gap: counted as a hole it was re-queued by every cover --retry
+  const na = st.notApplicable.size;
+  const totals = { features: st.features.length, cells: (st.features.length - na) * st.metrics.length, measured: 0, unmeasured: 0, unmeasurable: 0, stale: 0, ...(na ? { not_applicable: na } : {}) };
   for (const f of st.features) {
+    if (st.notApplicable.has(f)) continue;
     const m = have.get(f) ?? new Map();
     const tried = all || attempted.has(f);
     const row = { feature: f, unmeasured: [], unmeasurable: [], stale: [] };
@@ -1847,11 +1863,11 @@ const HELP = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\nimpor
 
 /** The subcommands main() answers: checked before the store is opened, which creates the file and its directory. */
 export const SUBCOMMANDS = ['init', 'run-start', 'run-end', 'activity', 'measure', 'propose', 'proposals', 'proposal-update', 'rank', 'update-external',
-  'shot', 'coverage', 'latest', 'gaps', 'decide', 'triage', 'rework-attempt', 'pack-create', 'pack-update', 'packs', 'release-create', 'release-add',
+  'shot', 'coverage', 'coverage-list', 'latest', 'gaps', 'decide', 'triage', 'rework-attempt', 'pack-create', 'pack-update', 'packs', 'release-create', 'release-add',
   'release-update', 'releases', 'release', 'release-items', 'compare', 'precedent', 'allocate', 'run-report', 'mvp', 'trust', 'veto', 'proof', 'lessons'];
 
 /** The subcommands that only read: main opens the store read-only for them and never creates it. */
-export const READS = ['proposals', 'latest', 'gaps', 'packs', 'releases', 'release', 'release-items', 'compare', 'precedent', 'run-report', 'mvp', 'lessons'];
+export const READS = ['proposals', 'latest', 'gaps', 'coverage-list', 'packs', 'releases', 'release', 'release-items', 'compare', 'precedent', 'run-report', 'mvp', 'lessons'];
 /** (v5) trust appends the transitions it finds, so it opens for writing - but, like a read, never creates a store. */
 const NEVER_CREATE = ['trust'];
 // the flags that are switches (a bare --x is true); every other flag needs a value
@@ -1917,6 +1933,7 @@ export function main(argv) {
       case 'update-external': return updateExternal(db, { id: a.id, title: a.title, bodyFile: a.bodyFile, externalUrl: a.externalUrl });
       case 'shot': return shot(db, a);
       case 'coverage': return coverage(db, a);
+      case 'coverage-list': return coverageList(db, { feature: a.feature, state: a.state });
       case 'latest': return latest(db, a);
       case 'gaps': return gaps(db, { lens: a.lens, structure: typeof a.structure === 'string' ? a.structure : join(dirname(typeof a.db === 'string' ? a.db : DEFAULT_DB), 'app-structure.json') });
       case 'decide': return decide(db, a);

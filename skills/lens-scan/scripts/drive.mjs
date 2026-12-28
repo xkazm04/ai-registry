@@ -26,14 +26,14 @@
 //            item a dead run left `executing` (`cut_off`): the run reconciles it from what landed.
 //            --approve-proposed --by <kind:name> first approves the lens's `proposed` items as that decider
 //            (store.mjs decide): the caller's flag is the decision, exactly as the blueprint's Execute backlog
-//            button is. Without it nothing is approved here. Each run builds a pack (SKILL.md 5. Execute): one branch
+//            button is. Without it nothing is approved here. Each run builds a pack (references/execute.md): one branch
 //            pack/<short>-<n> cut from the release base, one commit per item, never merged into main. --base <ref> passes
 //            a specific release base into the prompt. With --ids, a named `rework` item is in the plan too: the run
 //            rebuilds it as a new attempt (store.mjs rework-attempt).
 //            A machine-approved item (decided_by machine:lens-scan, an L1 decision) is built only in a technical slice
 //            the store puts at L2, and never when it is band reserve or sized above --max-size (bp's first --auto built
 //            a reserve L); elsewhere it is skipped and waits for a person. --auto (the autonomy ladder,
-//            SKILL.md Autonomy) first records the predicted verdict of each `proposed` item whose slice is >= L1
+//            references/driving.md) first records the predicted verdict of each `proposed` item whose slice is >= L1
 //            (store.mjs decide --machine, which skips reserve and oversize items; `machine_decided`, `machine_skipped`),
 //            and after the runs offers every built item to store.mjs triage --machine, which accepts only a better
 //            proof with a red control, green gates and an after of its own (`machine_triaged`; the rest
@@ -46,9 +46,8 @@
 //            `/lens-scan measure --lens all --scope ...` in chunks of the smallest conform budget among them (each
 //            feature read once, judged through every lens) and one `/lens-scan propose --lens all`; execute takes
 //            every lens's items. `lenses`, `before.lenses` per lens and `skipped_lenses` (with why) are in the summary.
-//   propagate one `claude -p` per landed baseline upgrade of the lens (SKILL.md 6. Propagate,
-//            references/propagation.md): `/lens-scan propagate --lens <id> --proposals <upgrade>`, which emits one
-//            `propagation` child per similar site for a person to approve. Without --ids / --standard, every `done`
+//   propagate one `claude -p` per landed baseline upgrade of the lens (references/propagation.md):
+//            `/lens-scan propagate --lens <id> --proposals <upgrade>`, which emits one `propagation` child per similar site for a person to approve. Without --ids / --standard, every `done`
 //            baseline-upgrade of the lens; a named one that is not `done` is refused (its house rule is not landed).
 //   release  one `claude -p` with `/lens-scan release --id rel-x [--finish]` (references/release.md): without --finish
 //            the release goes draft|failed -> building -> pr-open; with --finish, once its PR is merged, pr-open|merged
@@ -282,7 +281,7 @@ export async function drive(argv, env = process.env) {
       } else summary.approved = dry ? open : [];
       items = read((db) => proposals(db, { ids: items.map((p) => p.id).join(',') || 'none' }));
     }
-    // --auto (SKILL.md Autonomy): the store, not this script, decides what the machine may do. L1: each predicted
+    // --auto (references/driving.md, the trust ladder): the store, not this script, decides what the machine may do. L1: each predicted
     // `proposed` item's verdict is recorded where its slice allows it (decide --machine). L2: a machine-approved item
     // is built only in an L2 technical slice; a person's approval is built as always. After the runs, triage --machine
     // accepts only a better proof with a red control. Nothing here releases: a release stays a person's.

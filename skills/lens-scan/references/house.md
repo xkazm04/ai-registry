@@ -1,6 +1,6 @@
 # The house layer - company rules beside registry knowledge
 
-Read from `SKILL.md` phase 0. The house layer lives **in the product repo**, at
+Read when the repo has a house layer (phase 0) or when writing one. The house layer lives **in the product repo**, at
 `<repo>/.ai/house/` (overlay key `house`), and is tracked there:
 
 ```
@@ -18,8 +18,8 @@ rules are the opposite - they are *about* one product, its users, its brand and 
 constraints. Put them in a bundle and the bundle stops transplanting; put them nowhere
 and every scan judges a regulated product by generic advice. So they live where the
 product lives, are reviewed with its code, and override registry techniques by slug.
-A house rule that turns out to be general is sent back as a registry lead (scan-sweep
-§6, write side), never copied into a bundle by this skill.
+A house rule that turns out to be general is sent back as a registry lead (SKILL.md,
+Knowledge sync), never copied into a bundle by this skill.
 
 ## profile.md
 
@@ -80,5 +80,5 @@ extends: [column-config]
 ## Changing the house layer
 
 The skill edits a house standard only through an approved `baseline-upgrade` proposal
-(phase 6, [propagation.md](propagation.md)). It never edits `profile.md`; that is the
+([propagation.md](propagation.md)). It never edits `profile.md`; that is the
 company's description of itself.

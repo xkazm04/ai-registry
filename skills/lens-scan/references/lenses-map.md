@@ -1,6 +1,6 @@
 # Lens map - four measured lenses over the scan-sweep lens prose
 
-Read from `SKILL.md` phase 2 (judgement). A lens-scan lens is a **measurement lens**:
+Read before the judgement pass of a built-in lens. A lens-scan lens is a **measurement lens**:
 it owns metric keys (see [metrics.md](metrics.md)). The judging prose - what to look
 for, what a defect is - is scan-sweep's, by reference:
 [scan-sweep lenses](../../scan-sweep/references/lenses.md). Read the sections named
@@ -13,9 +13,8 @@ below for the lens in scope, and only those.
 | `design` (the UI/UX lens) | `ux-reviewer`, `accessibility-checker`, `mobile-specialist`, `error-handler`, `visual-craft` | `undesignedStates`, `standardsPct`; context for `axeViolations`, `rawLiterals`, `minTextPx`, `consoleErrors` proposals |
 | `performance` | `code-optimizer` (render, bundle and query findings only) | none: every metric is probed or static ([metrics.md](metrics.md#performance)); context for `bundleKb`, `startupMs`, `interactionP95Ms`, `frameP95Ms`, `memoryMb` proposals |
 
-Every other scan-sweep lens is **out of scope for v1** (product, growth, docs,
-onboarding, the challenge lenses, registry-conformance as a lens - conformance is what
-`coverage` rows record here). A finding outside the map is not stored as a metric; if
+Every other scan-sweep lens is **out of scope** (product, growth, docs, onboarding, the
+challenge lenses, registry-conformance as a lens: `coverage` rows record conformance here). A finding outside the map is not stored as a metric; if
 it matters, name it in the report for another skill.
 
 ## Lens categories
@@ -47,21 +46,11 @@ violations, undesigned states, raw literals); a UX-direction finding is moved to
 by the judge. A finding with no category stays without one (L0); the store does not fill
 it from the lens.
 
-## Lenses with a scan block (1.2)
+## Lenses with a scan block
 
-Any other lens in the map - a project lens, a temporary `tmp.<kebab>` lens, a built-in
-the table above does not list - is measurable when its manifest declares
-`scan: { method: 'judgement', instructions }` (or, from 1.3, composed `steps`:
-[lens-manifest-scan.md](lens-manifest-scan.md)). It reads **no** scan-sweep lens: the
-author's `instructions` are the whole judging prose, and the fields with a `metric`
-block and a numeric type (`integer`, `number`, `percent`, `money`) are its metric keys.
-`structure.mjs lens --id <id>` prints both. The lenses in the table keep their
-methods even when their manifest carries a scan block.
-
-Such a lens also judges **impact**: a feature the instructions do not touch at all gets
-no reading and a facet `applicable: false` with a one-line reason
-(`structure.mjs facet`), so it reads `na` rather than a misleading `0`. A feature that
-has the thing and no problems with it is touched, and its counts are `0`.
+Any other lens in the map is measured by its manifest's scan block and reads **no** scan-sweep
+lens ([lens-manifest-scan.md](lens-manifest-scan.md)). The lenses in the first table keep their
+methods even when their manifest carries one.
 
 ## How a judgement becomes a number
 
@@ -75,6 +64,14 @@ has the thing and no problems with it is touched, and its counts are `0`.
    the counts it judged - that is a measurement - and nothing for counts it did not
    judge.
 
-Judgement numbers drift with the reader. Keep them comparable: same lens sections,
-same house lines, and a run note when the governing standard changed since the last
-measurement.
+Judgement numbers drift with the reader. Keep them comparable:
+
+- same lens sections, same counting rule, same house lines, and a run note when any changed;
+- start from the feature's previous readings and their evidence (`latest --feature <f>`): re-verify
+  each cited site at HEAD, then look for new ones. Say which moves are the code's and which are a
+  site the last reader missed;
+- **judge the standards the last run judged** (`store.mjs coverage-list --feature <f>`), then add
+  any new one on purpose and say so in the run's note. `standardsPct` moves with the set of
+  standards as much as with the code;
+- `coverage` keeps one row per feature and standard, with no lens column. Judge each standard under
+  one lens and open its evidence with that lens: `[security] src/api/x.ts:12`.

@@ -26,6 +26,8 @@
 // store's metric values are regenerated. Domains, capabilities, features (with stage), milestones, KPIs,
 // project lenses, extensions and every non-metric facet value (status, applicable, overrides) are kept.
 // --fresh ignores the existing file and maps 1:1 again.
+// A --lenses folder that does not exist (the overlay's `standard_lenses` outlived the checkout it named) keeps the
+// manifests the map already embeds and says so in `warning`; with none embedded it is bad input (exit 2).
 // Stage, priority and milestone are never guessed: the map does not carry them, so they are omitted.
 // Re-runnable: the same inputs give byte-identical output (generated_at is the newest input timestamp,
 // not the clock), and an unchanged file is not rewritten. Writes are atomic (temp file + rename): the
@@ -86,6 +88,14 @@ const uniq = (taken, base) => {
   taken.add(s);
   return s;
 };
+/** v3's `api_surface` is a string; a context map may carry a list, often an empty one, which bp's validator refuses only
+ * after every judgement was paid for. A list of strings is joined, anything else that is not a string is left out. */
+export function v3Context(c) {
+  if (!c || c.api_surface === undefined || typeof c.api_surface === 'string') return c;
+  const { api_surface: list, ...rest } = c;
+  const text = Array.isArray(list) ? list.filter((x) => typeof x === 'string' && x.trim()).join('; ') : '';
+  return text ? { ...rest, api_surface: text } : rest;
+}
 /** v3 never writes null (an unknown value is omitted), so copied v2 objects drop their null keys. */
 const dropNulls = (v) => Array.isArray(v) ? v.filter((x) => x !== null).map(dropNulls)
   : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null).map(([k, x]) => [k, dropNulls(x)])) : v;
@@ -147,7 +157,7 @@ export function readLenses(dir) {
 export function toAppStructure(source, { lenses = [], latest = [], projectSlug, projectName, generator, existing } = {}) {
   const { map } = flattenContextMap(source);
   const groups = dropNulls(map.groups ?? []);
-  const { contexts, renamed } = dedupeContexts(dropNulls(map.contexts ?? []));
+  const { contexts, renamed } = dedupeContexts(dropNulls(map.contexts ?? []).map(v3Context));
   const declared = Array.isArray(existing?.features) && existing.features.length > 0 && existing.provenance?.product_tree !== 'contexts';
   const groupByName = new Map(groups.map((g) => [g.name, g]));
   const groupById = new Map(groups.filter((g) => g.id).map((g) => [g.id, g]));
@@ -574,17 +584,21 @@ export async function main(argv) {
   const mapPath = typeof a.map === 'string' ? a.map : 'context-map.json';
   if (!existsSync(mapPath)) throw Object.assign(new Error(`no context map at ${mapPath} - pass --map <path>`), { code: 2 });
   const map = JSON.parse(readFileSync(mapPath, 'utf8'));
-  const { lenses, skipped } = readLenses(typeof a.lenses === 'string' ? a.lenses : undefined);
-  const dbPath = typeof a.db === 'string' ? a.db : DEFAULT_DB;
-  const db = openStore(dbPath, { readOnly: true });
-  const rows = db ? latest(db) : [];
-  db?.close();
-  const v = skillVersion();
   const out = typeof a.out === 'string' ? a.out : DEFAULT_OUT;
   let existing;
   if (!a.fresh && existsSync(out)) {
     try { existing = JSON.parse(readFileSync(out, 'utf8')); } catch { throw Object.assign(new Error(`${out} is not JSON - fix it or pass --fresh to map 1:1 again`), { code: 2 }); }
   }
+  const lensDir = typeof a.lenses === 'string' ? a.lenses : undefined;
+  const lensDirGone = lensDir !== undefined && !existsSync(lensDir);
+  const embedded = existing?.lenses?.length ?? 0;
+  if (lensDirGone && !embedded) throw inputError(`no lens manifest folder at ${lensDir}, and the map embeds none to keep - fix the overlay's standard_lenses, or omit --lenses to map without manifests`);
+  const { lenses, skipped } = readLenses(lensDirGone ? undefined : lensDir);
+  const dbPath = typeof a.db === 'string' ? a.db : DEFAULT_DB;
+  const db = openStore(dbPath, { readOnly: true });
+  const rows = db ? latest(db) : [];
+  db?.close();
+  const v = skillVersion();
   const { structure, report } = toAppStructure(map, { existing,
     lenses, latest: rows, projectSlug: typeof a.projectSlug === 'string' ? a.projectSlug : undefined,
     projectName: typeof a.projectName === 'string' ? a.projectName : undefined,
@@ -599,7 +613,8 @@ export async function main(argv) {
   return {
     out: basename(out), written: changed, ...report,
     store: db ? 'read' : 'none',
-    ...(a.lenses === undefined ? { warning: 'no --lenses: the structure embeds no lens manifests' } : {}),
+    ...(lensDirGone ? { warning: `no lens manifest folder at ${lensDir}: kept the ${embedded} the map already embeds; fix the overlay's standard_lenses` }
+      : a.lenses === undefined ? { warning: embedded ? `no --lenses: kept the ${embedded} lens manifests the map already embeds` : 'no --lenses: the structure embeds no lens manifests' } : {}),
     ...(skipped.length ? { skipped_lens_files: skipped } : {}),
   };
 }
