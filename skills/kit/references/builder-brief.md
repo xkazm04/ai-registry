@@ -3,7 +3,8 @@
 ```
 # <batch-id> / <module> - composed from the kit (builder <letter>)
 
-Read the common brief first (repo law, commit ritual, gates): <path to the project's common brief>.
+Read the common brief first (repo law, commit ritual, gates, and the doctrine seed's builder rules, copied
+in verbatim): <path to the project's common brief>.
 Then: the project doctrine <doctrine path> (its rules sections and the kit section are law), the UI rule
 file <path>, the kit <kit_path> (index + each part + its stylesheet), and the approved kit pages
 <paths of 1-3 pages already composed from the kit and approved at a gate>.

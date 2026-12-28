@@ -1,8 +1,8 @@
 # Setup track - from "many apps" to a promoted composition kit
 
 Run once per project, step by step; each step writes `setup/<step>.md` in memory and updates `Kit.md`'s
-phase, so a killed session resumes at the step it stopped in. The owner gates S2 and S6; everything else
-is Director work with builders.
+phase, so a killed session resumes at the step it stopped in. The owner gates S2 and S6 and reviews the
+contest field in S5; everything else is Director work with builders.
 
 ## S0 - Instruments (before any question)
 
@@ -10,10 +10,13 @@ is Director work with builders.
    (config via `--config <json>`: features root, grouping rule, metric regexes and weights). Calibrate it:
    run it on the surfaces the owner calls good; if a good surface ranks badly, the weights are wrong
    (a stylesheet that sets prose typography on purpose is not divergence - CSS weight defaults to 0).
-2. **Reachability** - `node ${CLAUDE_SKILL_DIR}/scripts/reachability.mjs --entry <entry> --alias @=src --json`.
+2. **Reachability** - `node ${CLAUDE_SKILL_DIR}/scripts/reachability.mjs --repo . --entry <entry> --alias "@=src" --json > <memory>/inventory/reach.json`
+   (in a POSIX shell: a PowerShell redirect writes a byte-order mark the join cannot parse).
    Modules with zero reachable files are dead: a routing or deletion question for the owner, never a target.
-3. **Join** - `node ${CLAUDE_SKILL_DIR}/scripts/join.mjs` -> the inventory the ledger is seeded from
-   (`scripts/coverage.mjs init`).
+3. **Join, then seed the ledger** -
+   `node ${CLAUDE_SKILL_DIR}/scripts/join.mjs --divergence <memory>/inventory/style-divergence.json --reach <memory>/inventory/reach.json --order visibility --visible <prefixes> --out <memory>/inventory/inventory.json`
+   (`--order debt` until S1 has asked for the visibility order), then
+   `node ${CLAUDE_SKILL_DIR}/scripts/coverage.mjs init --ledger <memory>/coverage.json --inventory <memory>/inventory/inventory.json`.
 4. **The integrated-page shooter.** Screenshots of the REAL page inside the REAL shell, on a recorded data
    tape, at 1280x800, 1920x1080 and one tall view (1440x3200), dark and light, with a pair mode that
    composes before | after with a changed-pixel count. OS-level window grabs of a desktop webview fail
@@ -74,9 +77,11 @@ commit each. After the layer move, pairs must be pixel-identical; after the last
 
 ## S5 - The kit contest
 
-Stage the app's compiled stylesheet (fetch it from the dev server) and the shooter's tapes as data, with a
-schema file carrying the honesty rules (which rows are synthetic, which text is filler). The brief: the eight
-compositions, a specimen plus four real surfaces recomposed only from the kit, dark and light, every owner
+Run it through the `contest` skill, three seats x three variants unless the overlay's `contest_seats` says
+otherwise. Stage the app's compiled stylesheet (fetch it from the dev server) and the shooter's tapes as data,
+with a schema file carrying the honesty rules (which rows are synthetic, which text is filler). The brief: the
+eight compositions (section, list row, stat tile, key-value, chip row, toolbar, setting row, data table), a
+specimen plus four real surfaces recomposed only from the kit, dark and light, every owner
 quote so far as law, tokens only, and a portable API sketch per composition (the winner is ported from it).
 Check the rendered participant brief for stale template lines before running. Rerun a seat that errored on a
 usage limit; never rerun a completed seat for a better draw. Visual pass on every variant; the owner reviews
@@ -94,3 +99,4 @@ render it for everyone, delete the loser and the switch, write the doctrine's ki
 for, when to use which, one-line APIs, "a local duplicate of a kit part is a finding"), and point the UI rule
 file at the kit. Register a **kit specimen** view in the shooter (every part in every state, dark and light):
 feature-batch builders read it to know what the kit offers, and each kit batch extends it. Pairs of the promoted page against the port must be pixel-identical except the removed switch.
+Record `kit_path` and `doctrine` in the overlay and set `Kit.md`'s phase to batching.

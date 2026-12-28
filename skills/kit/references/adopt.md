@@ -5,8 +5,10 @@ the skill, printed by hand from a contest the owner already decided, or left by 
 entered the setup track midway. The setup track's contest (S5) and port (S6) exist to CHOOSE a kit;
 re-running them over a kit the owner already chose spends his attention on a settled question.
 
-**Goal:** the first `/kit batch` opens in the same session as the adoption, ideally within 30 minutes.
-Everything below is sized to that; what does not fit is recorded as `owed`, never silently dropped.
+**Goal:** the first `/kit batch` OPENS in the same session as the adoption: modules selected, BEFORE shots
+taken, briefs written. On a repo with more than about fifty modules, or on a short budget, its build is the
+next sitting; say so in the opening line instead of starting builders you cannot review. What does not fit
+is recorded as `owed`, never silently dropped.
 
 **Adopt or init?** Adopt when the repo has a kit-shaped directory (three or more parts that compose
 surfaces one level above buttons: section, panel, list row, stat tile, key-value, toolbar...) AND at
@@ -119,7 +121,8 @@ memory or an overlay line saying it happened is a pointer, not evidence. Copy th
   read it from there. Moving it into the repo is a later commit, recorded as `owed`.
 - `Kit.md` phase -> `batching`; commit the overlay per the repo's commit ritual (on the current branch;
   never push a branch that has diverged from its remote).
-- Run `/kit batch next` now. Adopt never edits the kit: changing a part is `/kit grow`.
+- Run `/kit batch next` now, at least through its BEFORE shots. Adopt never edits the kit: changing a part
+  is `/kit grow`.
 
 ## Traps
 

@@ -27,6 +27,9 @@ change says "theme-derived kept" or "raw -> <role> because <meaning>". The owner
 - One question for the verdict (improvement / one more pass / degradation), one multi-select for the open calls
   (phrased so a tick means CHANGE what was built), and at most two more for genuine forks. Never ask what the
   doctrine or the owner's earlier words already answer.
+- **Render a visual option before you offer it**, in every theme it will live in. An option worded from token
+  names ("primary -> accent") can promise a colour the theme does not have, and the owner's round is spent
+  on something nobody can build.
 - Name the Director's own concern honestly in the question ("my concern: Activity may now be too dense") - the
   owner may approve anyway, and that is taste worth recording.
 - A verdict that is an answer outside the options is a doctrine: capture it verbatim, re-scope, re-scout if it
@@ -39,12 +42,8 @@ change says "theme-derived kept" or "raw -> <role> because <meaning>". The owner
 - **`key-decisions`** - the default for a new overlay. The Director decides each batch; the owner is
   asked only KEY decisions, as they arise, and sees the decided batches at a **summary gate**.
 
-Why it is the default: the owner of the forging campaign stopped the per-batch ritual himself
-(2026-10-03, verbatim): "Do not use human gating rounds for each change from /kit, I will need to put
-you notes with each module and do your per best decision, exchange only key decisions". Two other
-campaigns under `per-batch` stalled the same way from the other side: one ran eight batches with five
-gates left "pending owner", another stopped at its pilot "awaiting owner gate". A gate the owner does
-not attend is not a gate; it is a queue.
+Why it is the default: under `per-batch`, campaigns stalled with batch after batch "pending owner", and one
+owner stopped the ritual himself. A gate the owner does not attend is not a gate; it is a queue.
 
 ### What counts as a key decision
 
