@@ -10,3 +10,11 @@
 ## 0.4.1 - 2026-09-09 - ai-registry
 
 - Architecture review: the shared reflection clause assumed a writable registry link in every installation. Replaced that assumption with installation-aware scope and explicit adoption. This records an instruction audit, not a field effectiveness result.
+
+## 0.6.2 - 2026-12-28 - ai-registry
+
+- Text review for 0.7.0. No onboarding was run; the evidence is the text and three overlays in consumer repos.
+- Nothing checked that git ignores the env file before a secret was written to it. Step 3 now stops when the file is tracked or not ignored.
+- Nothing said what to do when the app does not boot, or whether to leave the server running. Step 4 now covers both.
+- Two of the three consumer repos have their own doctor or preflight script. Its verdict now wins over the skill's probes.
+- The overlay section table moved to references/overlay.md; it is needed only to draft an overlay or to find a missing default.
