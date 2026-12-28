@@ -53,3 +53,19 @@ fault unanchored claims about the repository. Applied in 1.5.0.
 - **`deviations: <n>` was a number with nothing behind it.** A count with no prose is the one
   signal the registry cannot verify. The response must now list each deviation as "standard says
   X; this repo does Y at `path:line`".
+
+## 1.7.0 - 2026-12-28 - ai-registry
+
+Text review. No field run of 1.8.0 yet, and only 3 runs of this skill are logged.
+
+- **The log step contradicted its reader.** The signals collector counts deviations only from a line
+  that names one subject, and takes the latest one as the project's count. One row per bundle was
+  discarded, and "write `0`" could erase the count `/conform` had measured. Now one line per subject,
+  with `null` when the map owns the count.
+- The query front door logs its own reads, so a hand-written line is needed only for other reads and
+  for deviations.
+- The out-of-domain case was seen in a second project, so the 2026-09-08 proposal is now step 2.
+- Bundle counts and domain lists were stale again in the body and the description. Both are gone: the
+  manifest and the query answer that.
+- **Open question for the owner:** the always-on access rule already says most of this. What is left
+  here is the anchored deviation, the register order, the out-of-domain query and the log rule.
