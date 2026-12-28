@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 
 /**
- * Text-to-image via Alibaba DashScope (Wan / Qwen-Image) — the third generator,
- * behind openai-image.mjs (gpt-image-2 on an OpenAI key) and leonardo-gpt-image.mjs
- * (gpt-image-2 on a Leonardo key). Runs on the same $QWEN_API_KEY the motionize
- * skill already uses for vision recognition, so it keeps working when the Leonardo
- * API token pool is drained (that pool renews monthly and *does* run out).
+ * Text-to-image via Alibaba DashScope (Qwen-Image 2.0), the third generator, behind
+ * openai-image.mjs and leonardo-gpt-image.mjs. It runs on $QWEN_API_KEY, so it keeps working when
+ * the Leonardo API token pool is empty.
  *
- * DashScope's async contract: POST a task, poll /tasks/<id> until SUCCEEDED, then
- * download the result URL.
+ * One synchronous call: POST multimodal-generation/generation, then download the result URL (valid
+ * for 24 hours). The older `qwen-image`, `-plus` and `-max` models and their async
+ * text2image/image-synthesis task flow were retired on 2026-10-10 (Model Studio decommissioning page,
+ * read 2026-12-28). `qwen-image-2.0` is the fast model, `qwen-image-2.0-pro` the detailed one. This
+ * path follows the published reference and has not been run live yet.
  *
  * `prompt_extend` is disabled by default: DashScope otherwise rewrites a terse
  * prompt into a florid one (adding shadows, depth, extra props), which is exactly
@@ -19,11 +20,11 @@
  *
  * Usage:
  *   node qwen-image.mjs generate --prompt "..." --output path.png \
- *     [--size 1024*1024] [--model qwen-image] [--negative "..."] [--seed 42] [--extend]
+ *     [--size 1024*1024] [--model qwen-image-2.0] [--negative "..."] [--seed 42] [--extend]
  *
  * Every provider call has a deadline (default 10 min; LEONARDO_FETCH_TIMEOUT_MS
  * overrides) - see fetch-deadline.mjs. A stalled call fails the run with a timeout
- * message; there is no retry, as before.
+ * message; there is no retry.
  */
 
 import { writeFileSync, mkdirSync } from "fs";
@@ -32,9 +33,7 @@ import { withDeadline } from "./fetch-deadline.mjs";
 
 const API_KEY = process.env.QWEN_API_KEY;
 const BASE = (process.env.QWEN_IMAGE_BASE_URL || "https://dashscope-intl.aliyuncs.com").replace(/\/+$/, "");
-const SUBMIT = `${BASE}/api/v1/services/aigc/text2image/image-synthesis`;
-const POLL_INTERVAL_MS = 3000;
-const MAX_POLLS = 60;
+const ENDPOINT = `${BASE}/api/v1/services/aigc/multimodal-generation/generation`;
 
 function parseArgs(argv) {
   const a = {};
@@ -46,64 +45,48 @@ function parseArgs(argv) {
   }
   return a;
 }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const die = (o) => { console.error(JSON.stringify(o, null, 2)); process.exit(1); };
 
 async function generate(args) {
   if (!args.prompt || !args.output) die({ error: "Usage: generate --prompt \"...\" --output path.png" });
 
-  const model = args.model || "qwen-image";
+  const model = args.model || "qwen-image-2.0";
   const body = {
     model,
-    input: { prompt: args.prompt, ...(args.negative ? { negative_prompt: args.negative } : {}) },
+    input: { messages: [{ role: "user", content: [{ text: args.prompt }] }] },
     parameters: {
       size: args.size || "1024*1024",
       n: 1,
       prompt_extend: Boolean(args.extend),
       watermark: false,
+      ...(args.negative ? { negative_prompt: args.negative } : {}),
       ...(args.seed ? { seed: Number(args.seed) } : {}),
     },
   };
 
-  const { res, submitted } = await withDeadline("DashScope submit", async (signal) => {
-    const res = await fetch(SUBMIT, {
+  process.stderr.write(`[${model}] generate ${body.parameters.size}\n`);
+  const { ok, status, json } = await withDeadline("DashScope generation", async (signal) => {
+    const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json", "X-DashScope-Async": "enable" },
+      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
       signal,
     });
-    return { res, submitted: await res.json().catch(() => ({})) };
+    return { ok: res.ok, status: res.status, json: await res.json().catch(() => ({})) };
   });
-  const taskId = submitted?.output?.task_id;
-  if (!res.ok || !taskId) die({ error: `DashScope submit HTTP ${res.status}`, body: submitted });
-  process.stderr.write(`[${model}] task ${taskId}\n`);
+  const url = json?.output?.choices?.[0]?.message?.content?.find((c) => c.image)?.image;
+  if (!ok || !url) die({ error: `DashScope HTTP ${status}, no image in the reply`, model, body: json });
 
-  for (let i = 1; i <= MAX_POLLS; i++) {
-    await sleep(POLL_INTERVAL_MS);
-    const j = await withDeadline("DashScope poll", async (signal) => {
-      const p = await fetch(`${BASE}/api/v1/tasks/${taskId}`, { headers: { Authorization: `Bearer ${API_KEY}` }, signal });
-      return p.json().catch(() => ({}));
-    });
-    const status = j?.output?.task_status;
-    process.stderr.write(`[${model}] poll ${i}/${MAX_POLLS} status=${status}\n`);
-    if (status === "SUCCEEDED") {
-      const url = j.output.results?.[0]?.url;
-      if (!url) die({ error: "SUCCEEDED but no image url", body: j });
-      const img = await withDeadline("DashScope image download", async (signal) => {
-        const r = await fetch(url, { signal });
-        return { ok: r.ok, status: r.status, buf: r.ok ? Buffer.from(await r.arrayBuffer()) : null };
-      });
-      if (!img.ok) die({ error: `download HTTP ${img.status}` });
-      const buf = img.buf;
-      const abs = resolve(args.output);
-      mkdirSync(dirname(abs), { recursive: true });
-      writeFileSync(abs, buf);
-      console.log(JSON.stringify({ success: true, model, taskId, output: abs, bytes: buf.length, url }, null, 2));
-      return;
-    }
-    if (status === "FAILED" || status === "UNKNOWN") die({ error: "task failed", body: j });
-  }
-  die({ error: "timed out waiting for task", taskId });
+  const img = await withDeadline("DashScope image download", async (signal) => {
+    const r = await fetch(url, { signal });
+    return { ok: r.ok, status: r.status, buf: r.ok ? Buffer.from(await r.arrayBuffer()) : null };
+  }).catch((e) => ({ ok: false, status: String(e?.message || e) }));
+  // the image is paid for: name the URL so it can be fetched again before it expires
+  if (!img.ok) die({ error: `download failed: ${img.status}`, url });
+  const abs = resolve(args.output);
+  mkdirSync(dirname(abs), { recursive: true });
+  writeFileSync(abs, img.buf);
+  console.log(JSON.stringify({ success: true, model, output: abs, bytes: img.buf.length, url }, null, 2));
 }
 
 const cmd = process.argv[2];

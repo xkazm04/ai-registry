@@ -6,20 +6,15 @@
  * Leonardo hosts OpenAI's image models under its own v2 API, so they run on a
  * LEONARDO_API_KEY (no OpenAI key needed).
  *
- * WHICH MODEL: the `model` tag is an enum of Leonardo's own slugs, not OpenAI's
- * ids and not the UUIDs `models` returns. Measured 2026-09-22 on a paid account:
- * `gpt-image-2` is accepted; `GPT Image 2.5 Sunburst` and `Flare` appear in
- * `productionApiAvailableModels` (with a richer quality enum: LOW..MAX) but every
- * slug tried for them - `gpt-image-2.5-sunburst`, `gpt-image-2-5-sunburst`,
- * `gpt-image-25-sunburst`, `sunburst`, the display name, the UUID - was refused
- * with `value of tag "model" must be in oneOf`, and v1 refuses the UUID outright
- * ("not supported in this API version"). So: 2.5 runs through openai-image.mjs on
- * an OpenAI key (or through Leonardo's web Studio); pass `--model <slug>` here the
- * day Leonardo publishes it. `node leonardo-gpt-image.mjs models` lists what this
- * key can see. Endpoint + body per Leonardo docs:
+ * WHICH MODEL: the `model` tag is Leonardo's own slug, not OpenAI's id and not the UUID `models`
+ * returns. Leonardo's API reference (read 2026-12-28) documents:
+ *   openai/gpt-image-2.5-sunburst (default here), openai/gpt-image-2.5-flare,
+ *   openai/gpt-image-2.6-sunburst, and the older bare `gpt-image-2`.
+ * The 2.5 and 2.6 slugs take quality LOW|MEDIUM|HIGH|XHIGH|MAX; gpt-image-2 stops at HIGH. They have not
+ * been run from this tool yet: before 2026-11 this API refused every 2.5 slug tried, all without the
+ * `openai/` prefix. A refused slug costs nothing and fails with the next step named.
  *   POST https://cloud.leonardo.ai/api/rest/v2/generations
- *   { model: "gpt-image-2", prompt, quality: LOW|MEDIUM|HIGH, width, height,
- *     quantity, prompt_enhance: ON|OFF, public }
+ *   { model, public, parameters: { prompt, quality, width, height, quantity, prompt_enhance: ON|OFF } }
  * width/height must be multiples of 16, max edge < 3840, aspect ≤ 3:1.
  *
  * The v2 response/poll shape isn't fully documented, so this submits, logs the
@@ -41,10 +36,9 @@ import { withDeadline, FetchTimeoutError } from "./fetch-deadline.mjs";
 
 const API_KEY = process.env.LEONARDO_API_KEY;
 const BASE = "https://cloud.leonardo.ai/api/rest";
-// `--model` wins over LEONARDO_IMAGE_MODEL, which wins over this default. The
-// default stays gpt-image-2 because it is the only slug this API accepts today
-// (see the header note); it is NOT a judgement that 2.5 is worse.
-const DEFAULT_MODEL = "gpt-image-2";
+// `--model` wins over LEONARDO_IMAGE_MODEL, which wins over this default: the same model
+// openai-image.mjs defaults to, under Leonardo's slug (see the header note).
+const DEFAULT_MODEL = "openai/gpt-image-2.5-sunburst";
 const POLL_INTERVAL_MS = 4000;
 const MAX_POLL = 75;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -145,10 +139,10 @@ async function generate(args) {
     fail({
       error: `Leonardo rejected the model slug "${MODEL}"`,
       hint:
-        "The v2 `model` tag is an enum of Leonardo's own slugs. `gpt-image-2` is known good; " +
-        "the GPT Image 2.5 models (Sunburst, Flare) appear in `models` but no slug for them was " +
-        "accepted as of 2026-09-22. Run `leonardo-gpt-image.mjs models --filter gpt` to see what " +
-        "this key has, use openai-image.mjs on an OPENAI_API_KEY for 2.5, or pass --model <slug>.",
+        "The v2 `model` tag is an enum of Leonardo's own slugs, documented one page per model at " +
+        "https://docs.leonardo.ai/llms.txt. Retry with --model gpt-image-2 (the slug this API has accepted " +
+        "since 2026-09), or use openai-image.mjs on an OPENAI_API_KEY. `models --filter gpt` shows what " +
+        "this key can see, by name.",
       model: MODEL,
     });
   }

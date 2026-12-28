@@ -6,8 +6,11 @@
  * Commands:
  *   generate      --prompt "..." --output path.png [--width 1024] [--height 768] [--style dynamic] [--contrast 3.5] [--no-cleanup]
  *   generate-best --prompt "..." --output path.png [--candidates 4] [--rate-prompt "..."] (same size/style flags; rated by Gemini)
+ *                 Every candidate is kept beside the output (path-cand-1.png ...) with path-compare.html: the
+ *                 rating orders them, it never deletes one.
  *   remove-bg     --id <imageId> --output path-nobg.png
  *   poll          --id <generationId>
+ *   delete        --id <generationId>   remove a generation kept with --no-cleanup from the cloud
  *
  * Lucid Origin has no transparent output: for a transparent background run remove-bg on the
  * generated image id (see SKILL.md, State Illustration).
@@ -19,6 +22,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { withDeadline, FetchTimeoutError } from './fetch-deadline.mjs';
+import { writeCompareSheet } from './compare-sheet.mjs';
 
 const API_KEY = process.env.LEONARDO_API_KEY;
 const BASE_URL = 'https://cloud.leonardo.ai/api/rest/v1';
@@ -134,13 +138,14 @@ async function geminiRate(imagePath, ratePrompt) {
   if (!GKEY) return { score: null, analysis: 'no GEMINI_API_KEY' };
   const buf = readFileSync(imagePath).toString('base64');
   // key in the x-goog-api-key header, never the URL (as gemini-recognize.mjs)
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent';
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent';
   const body = {
     contents: [{ role: 'user', parts: [
       { inlineData: { mimeType: 'image/png', data: buf } },
       { text: `${ratePrompt}\n\nRespond in this exact JSON format only (no markdown fences):\n{"score": <integer 1-10>, "defects": "<one-line summary of any defects or 'none'>"}` },
     ]}],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 256 },
+    // thinking tokens count against this cap, so a tight one returns no JSON at all
+    generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
   };
   // A rating is advisory: a status error already degrades to score:null, so a timeout does too.
   let data;
@@ -190,35 +195,37 @@ async function generateBest(prompt, outputPath, opts = {}) {
   const images = gen.generated_images || [];
   if (images.length === 0) fail({ error: 'No images', generationId });
 
-  // Download all candidates to temp, rate each, pick the best.
-  const { tmpdir } = await import('os');
-  const tmp = tmpdir();
+  // Keep every candidate beside the output. The rating is a model's opinion: it orders the page a
+  // person looks at, and a losing score must not be what destroys a paid image.
+  const absPath = resolve(outputPath);
+  mkdirSync(dirname(absPath), { recursive: true });
+  const base = absPath.replace(/\.\w+$/, '');
   const rated = [];
+  const failed = [];
   for (let i = 0; i < images.length; i++) {
     const img = images[i];
-    const imgRes = await download(img.url);
-    if (!imgRes.ok) continue;
-    const imgBuf = imgRes.buf;
-    const tmpPath = resolve(tmp, `leonardo-cand-${generationId}-${i}.png`);
-    writeFileSync(tmpPath, imgBuf);
-    const rating = await geminiRate(tmpPath, ratePrompt);
+    // a stalled download is a failed one: the candidates already on disk are still worth showing
+    const imgRes = await download(img.url).catch((e) => ({ ok: false, status: String(e?.message || e) }));
+    if (!imgRes.ok) { failed.push({ idx: i, url: img.url, status: imgRes.status }); continue; }
+    const file = `${base}-cand-${i + 1}.png`;
+    writeFileSync(file, imgRes.buf);
+    const rating = await geminiRate(file, ratePrompt);
     process.stderr.write(`[leonardo] candidate ${i + 1}/${images.length}: score=${rating.score ?? 'n/a'} ${rating.defects ? '— ' + String(rating.defects).slice(0, 80) : ''}\n`);
-    rated.push({ index: i, image: img, tmpPath, buf: imgBuf, rating });
+    rated.push({ index: i, image: img, file, buf: imgRes.buf, rating });
   }
 
   rated.sort((a, b) => (b.rating.score || 0) - (a.rating.score || 0));
   const winner = rated[0];
-  if (!winner) fail({ error: 'No usable candidates', generationId });
-
-  const absPath = resolve(outputPath);
-  mkdirSync(dirname(absPath), { recursive: true });
+  if (!winner) fail({ error: 'every candidate download failed; the generation was kept so it can be fetched again', generationId, failed });
   writeFileSync(absPath, winner.buf);
+  const unrated = rated.every((r) => r.rating.score === null);
+  const compare = writeCompareSheet(`${base}-compare.html`, {
+    title: `${prompt.slice(0, 80)}`,
+    images: rated.map((r) => ({ path: r.file, caption: `candidate ${r.index + 1}, score ${r.rating.score ?? 'n/a'}${r.rating.defects ? ': ' + r.rating.defects : ''}`, pick: r === winner && !unrated })),
+  });
 
-  // Cleanup tmp files
-  try { for (const r of rated) { const { unlinkSync } = await import('fs'); unlinkSync(r.tmpPath); } } catch {}
-
-  // Cloud cleanup unless --no-cleanup
-  if (!opts['no-cleanup']) {
+  // Cloud cleanup unless --no-cleanup, and only when every candidate is on disk.
+  if (!opts['no-cleanup'] && !failed.length) {
     try { await apiRequest('DELETE', `/generations/${generationId}`); process.stderr.write(`[leonardo] cloud cleaned\n`); } catch {}
   }
 
@@ -230,7 +237,10 @@ async function generateBest(prompt, outputPath, opts = {}) {
     winnerIndex: winner.index,
     winnerScore: winner.rating.score,
     winnerDefects: winner.rating.defects,
-    allScores: rated.map(r => ({ idx: r.index, score: r.rating.score, defects: r.rating.defects })),
+    unrated, // true: no rating came back, so the first candidate is a placeholder and not a pick
+    compare,
+    candidates: rated.map(r => ({ idx: r.index, file: r.file, score: r.rating.score, defects: r.rating.defects })),
+    failed,
     sizeBytes: winner.buf.length,
   }, null, 2));
 }
@@ -279,6 +289,10 @@ switch (command) {
   case 'poll':
     if (!args.id) { console.error('Usage: leonardo-image.mjs poll --id <generationId>'); process.exit(1); }
     run(pollGeneration(args.id).then((g) => console.log(JSON.stringify(g, null, 2)))); break;
+  case 'delete':
+    if (!args.id) { console.error('Usage: leonardo-image.mjs delete --id <generationId>'); process.exit(1); }
+    if (!API_KEY) fail({ error: 'LEONARDO_API_KEY not set in environment' });
+    run(apiRequest('DELETE', `/generations/${args.id}`).then(() => console.log(JSON.stringify({ success: true, deleted: args.id })))); break;
   default:
-    console.error(`Unknown command: ${command || '(none)'}\nCommands: generate, generate-best, remove-bg, poll`); process.exit(1);
+    console.error(`Unknown command: ${command || '(none)'}\nCommands: generate, generate-best, remove-bg, poll, delete`); process.exit(1);
 }

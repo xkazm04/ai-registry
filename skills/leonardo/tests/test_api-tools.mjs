@@ -12,7 +12,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -36,7 +36,7 @@ globalThis.fetch = async (url, opts = {}) => {
   const u = String(url);
   const method = (opts.method || 'GET').toUpperCase();
   const headers = Object.fromEntries(new Headers(opts.headers || {}).entries());
-  appendFileSync(process.env.STUB_LOG, JSON.stringify({ method, url: u, headers }) + '\\n');
+  appendFileSync(process.env.STUB_LOG, JSON.stringify({ method, url: u, headers, body: typeof opts.body === 'string' ? JSON.parse(opts.body) : undefined }) + '\\n');
   for (const [m, part, status, body] of routes) {
     if (m === method && u.includes(part)) return body === 'HANG' ? hang() : new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
   }
@@ -251,21 +251,101 @@ test('deadline: openai-image generate and edit end when the Images API never ans
   assertDeadline(edit, 'openai-image edit');
 });
 
-test('deadline: qwen-image ends when the task submit never answers', () => {
+const QWEN_OK = { output: { choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: [{ image: 'https://dashscope-result.example/x.png?Expires=1' }] } }] } };
+
+test('qwen-image: one synchronous call to a model that is still served, negative prompt among the parameters', () => {
   const dir = sandbox();
-  const r = run(dir, 'qwen-image.mjs', ['generate', '--prompt', 'p', '--output', path.join(dir, 'o.png')], [
-    ['POST', 'image-synthesis', 200, 'HANG'],
-  ], { QWEN_API_KEY: 'q_test', ...DEADLINE_ENV }, KILL_MS);
-  assertDeadline(r, 'qwen-image submit');
+  const out = path.join(dir, 'o.png');
+  const r = run(dir, 'qwen-image.mjs', ['generate', '--prompt', 'p', '--negative', 'shadow', '--output', out], [
+    ['POST', '/multimodal-generation/generation', 200, QWEN_OK],
+    ['GET', 'dashscope-result.example', 200, 'PNGDATA'],
+  ], { QWEN_API_KEY: 'q_test' });
+  assert.equal(r.code, 0, r.err);
+  assert.equal(readFileSync(out, 'utf8'), 'PNGDATA');
+  const { body } = r.requests[0];
+  assert.equal(body.model, 'qwen-image-2.0');
+  assert.deepEqual(body.input.messages[0].content, [{ text: 'p' }]);
+  assert.equal(body.parameters.negative_prompt, 'shadow');
+  assert.equal(body.parameters.prompt_extend, false);
 });
 
-test('deadline: qwen-image ends when a task poll never answers', () => {
+test('qwen-image: a refusal inside a 200 is a failure, and a failed download names the URL of the paid image', () => {
+  const dir = sandbox();
+  const args = ['generate', '--prompt', 'p', '--output', path.join(dir, 'o.png')];
+  const refused = run(dir, 'qwen-image.mjs', args, [['POST', '/generation', 200, { code: 'InvalidParameter', message: 'n must be 1' }]], { QWEN_API_KEY: 'q_test' });
+  assert.notEqual(refused.code, 0);
+  assert.match(refused.err, /InvalidParameter/);
+  const lost = run(dir, 'qwen-image.mjs', args, [['POST', '/generation', 200, QWEN_OK], ['GET', 'dashscope-result', 503, 'busy']], { QWEN_API_KEY: 'q_test' });
+  assert.notEqual(lost.code, 0);
+  assert.match(lost.err, /x\.png\?Expires=1/);
+});
+
+test('deadline: qwen-image ends when the generation call never answers', () => {
   const dir = sandbox();
   const r = run(dir, 'qwen-image.mjs', ['generate', '--prompt', 'p', '--output', path.join(dir, 'o.png')], [
-    ['POST', 'image-synthesis', 200, { output: { task_id: 't-1' } }],
-    ['GET', '/api/v1/tasks/t-1', 200, 'HANG'],
+    ['POST', '/multimodal-generation/generation', 200, 'HANG'],
   ], { QWEN_API_KEY: 'q_test', ...DEADLINE_ENV }, KILL_MS);
-  assertDeadline(r, 'qwen-image poll');
+  assertDeadline(r, 'qwen-image');
+});
+
+// ------------------------------------------------------------------ a score never deletes what it judged
+const BEST = [
+  ['POST', '/generations', 200, { sdGenerationJob: { generationId: 'gen-best-0002' } }],
+  ['GET', '/generations/gen-best-0002', 200, { generations_by_pk: { status: 'COMPLETE', generated_images: [{ id: 'a', url: 'https://cdn.leonardo.ai/u/a.png' }, { id: 'b', url: 'https://cdn.leonardo.ai/u/b.png' }] } }],
+  ['DELETE', '/generations/gen-best-0002', 200, {}],
+];
+
+test('generate-best keeps every candidate on disk and writes a page that shows them all', () => {
+  const dir = sandbox();
+  const r = run(dir, 'leonardo-image.mjs', ['generate-best', '--prompt', 'p', '--output', path.join(dir, 'best.png'), '--candidates', '2'], [
+    ...BEST, ['GET', 'cdn.leonardo.ai', 200, 'PNGDATA'], ['POST', ':generateContent', 200, GEMINI_OK],
+  ], { LEONARDO_API_KEY: 'k_test', GEMINI_API_KEY: 'g_test' });
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(readdirSync(dir).filter((f) => f.startsWith('best')).sort(), ['best-cand-1.png', 'best-cand-2.png', 'best-compare.html', 'best.png']);
+  const html = readFileSync(JSON.parse(r.out).compare, 'utf8');
+  assert.ok(html.includes('src="best-cand-1.png"') && html.includes('src="best-cand-2.png"'));
+  assert.equal(html.split('class="pick"').length - 1, 1);
+});
+
+test('generate-best with no rating says so instead of recommending the first candidate', () => {
+  const dir = sandbox();
+  const r = run(dir, 'leonardo-image.mjs', ['generate-best', '--prompt', 'p', '--output', path.join(dir, 'best.png'), '--candidates', '2'], [
+    ...BEST, ['GET', 'cdn.leonardo.ai', 200, 'PNGDATA'],
+  ], { LEONARDO_API_KEY: 'k_test' });
+  assert.equal(r.code, 0, r.err);
+  const res = JSON.parse(r.out);
+  assert.equal(res.unrated, true);
+  assert.equal(readFileSync(res.compare, 'utf8').includes('class="pick"'), false);
+});
+
+test('generate-best keeps the cloud generation when a candidate could not be downloaded', () => {
+  const dir = sandbox();
+  const r = run(dir, 'leonardo-image.mjs', ['generate-best', '--prompt', 'p', '--output', path.join(dir, 'best.png'), '--candidates', '2'], [
+    ...BEST, ['GET', 'u/a.png', 200, 'PNGDATA'], ['GET', 'u/b.png', 503, 'busy'], ['POST', ':generateContent', 200, GEMINI_OK],
+  ], { LEONARDO_API_KEY: 'k_test', GEMINI_API_KEY: 'g_test' });
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.requests.filter((q) => q.method === 'DELETE').length, 0);
+  assert.equal(JSON.parse(r.out).failed.length, 1);
+});
+
+test('gpt-image submits the documented slug by default, and --model wins', () => {
+  const dir = sandbox();
+  const routes = [['POST', '/v2/generations', 200, SUBMIT], ['GET', 'cdn.leonardo.ai', 200, 'PNGDATA'], ['DELETE', '/v1/generations/', 200, {}]];
+  const args = ['generate', '--prompt', 'p', '--output', path.join(dir, 'c.png')];
+  assert.equal(run(dir, 'leonardo-gpt-image.mjs', args, routes, { LEONARDO_API_KEY: 'k_test' }).requests[0].body.model, 'openai/gpt-image-2.5-sunburst');
+  assert.equal(run(dir, 'leonardo-gpt-image.mjs', [...args, '--model', 'gpt-image-2'], routes, { LEONARDO_API_KEY: 'k_test' }).requests[0].body.model, 'gpt-image-2');
+});
+
+test('compare-sheet refuses a missing image, and escapes captions', () => {
+  const dir = sandbox();
+  writeFileSync(path.join(dir, 'a b.png'), 'PNG');
+  const bad = run(dir, 'compare-sheet.mjs', ['--output', path.join(dir, 'c.html'), '--image', path.join(dir, 'nope.png')], []);
+  assert.equal(bad.code, 1);
+  assert.equal(existsSync(path.join(dir, 'c.html')), false);
+  const ok = run(dir, 'compare-sheet.mjs', ['--output', path.join(dir, 'c.html'), '--image', path.join(dir, 'a b.png'), '--caption', '<before>', '--pick', '1'], []);
+  assert.equal(ok.code, 0, ok.err);
+  const html = readFileSync(path.join(dir, 'c.html'), 'utf8');
+  assert.ok(html.includes('src="a%20b.png"') && html.includes('&lt;before&gt;') && html.includes('class="pick"'));
 });
 
 test('deadline: gemini-recognize ends when generateContent never answers', () => {

@@ -14,14 +14,16 @@
  *
  * Commands:
  *   generate --prompt "..." --output path.png
- *            [--size 1024x1024|1536x1024|1024x1536|auto] [--quality low|medium|high|auto]
+ *            [--size WxH|auto] [--quality low|medium|high|xhigh|max|auto]
+ *            (WxH: multiples of 16, 1:3 to 3:1, no edge over 3840, 655,360 to 8,294,400 pixels)
  *            [--n 1] [--background transparent|opaque|auto] [--model <id>]
  *   edit     --prompt "..." --image in.png [--image in2.png ...] --output path.png
  *            [--size ...] [--quality ...]
  *
- * Requires OPENAI_API_KEY. Model ids verified 2026-09-22 against OpenAI's model
- * pages: `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, and the older
- * `gpt-image-2`.
+ * Requires OPENAI_API_KEY. Model ids read 2026-12-28 on OpenAI's model and deprecation pages:
+ * `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, the newer `gpt-image-2.6-sunburst` and
+ * `gpt-image-2.6-flare` (same token rates, more tokens per image at low and medium quality), and
+ * `gpt-image-2`, which OpenAI shuts down on 2027-02-10.
  *
  * Every provider call has a deadline (default 10 min, sized for a slow high-quality
  * render; LEONARDO_FETCH_TIMEOUT_MS overrides) - see fetch-deadline.mjs.
@@ -33,10 +35,8 @@ import { withDeadline, FetchTimeoutError } from "./fetch-deadline.mjs";
 
 const API_KEY = process.env.OPENAI_API_KEY;
 const BASE_URL = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
-// Current OpenAI image model (verified 2026-09-22): gpt-image-2.5-sunburst, the
-// detail-holding half of the GPT Image 2.5 pair. `--model` wins over the env var,
-// which wins over this default; `gpt-image-2.5-flare` is the fast/cheap sibling
-// and `gpt-image-2` is still accepted for reproducing an older asset.
+// The detail-holding half of the GPT Image 2.5 pair, chosen by the operator on price and quality.
+// `--model` wins over the env var, which wins over this default.
 const DEFAULT_MODEL = "gpt-image-2.5-sunburst";
 
 /** `--model` wins over `OPENAI_IMAGE_MODEL`, which wins over the default. */

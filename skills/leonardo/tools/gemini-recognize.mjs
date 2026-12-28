@@ -13,7 +13,8 @@ import { withDeadline, FetchTimeoutError } from './fetch-deadline.mjs';
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const BASE_URL = process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta';
-const MODEL = 'gemini-3.5-flash';
+// 3.5 still answers but only as an alias of this one (Google's deprecations page, read 2026-12-28).
+const MODEL = process.env.GEMINI_VISION_MODEL || 'gemini-3.6-flash';
 
 function parseArgs(argv) {
   const args = {};
