@@ -32,8 +32,8 @@ test('adopts a tiny repo end to end', { skip: !BP && 'no bp checkout' }, () => {
   // a duplicate context name and a directory entry, as real maps carry
   write(root, 'context-map.json', JSON.stringify({ version: 2, project: { name: 'Tiny' }, groups: [{ name: 'App', domain: 'feature' }, { name: 'Api', domain: 'feature' }],
     contexts: [
-      { name: 'editor', group: 'App', category: 'ui', file_paths: ['src/editor/'], entry_points: ['src/app/page.tsx'] },
-      { name: 'editor', group: 'Api', category: 'api', file_paths: ['src/api/route.ts'] },
+      { name: 'editor', group: 'App', category: 'ui', file_paths: ['src/editor/'], entry_points: ['src/app/page.tsx'], api_surface: [] },
+      { name: 'editor', group: 'Api', category: 'api', file_paths: ['src/api/route.ts'], api_surface: ['GET /api'] },
       { name: 'shell', group: 'App', category: 'ui', file_paths: ['src/app/page.tsx'] },
     ] }));
   git('add', '-A'); git('commit', '-qm', 'init');
@@ -41,8 +41,13 @@ test('adopts a tiny repo end to end', { skip: !BP && 'no bp checkout' }, () => {
   let r = run(root, 'check');
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /duplicate names: editor/);
+  write(root, '.ai/lens-scan/work/product-tree.d/01-old.json', '{}');
   r = run(root, 'seed', '--slug', 'tiny', '--name', 'Tiny');
   assert.equal(r.status, 0, r.stderr);
+  assert.equal(fs.existsSync(path.join(root, '.ai/lens-scan/work/product-tree.d')), false, 'seed clears the last tree\'s per-domain files (1.8.0)');
+  // bp's validator wants api_surface as a string: an empty list used to fail it after every judgement was paid for
+  const seeded = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/app-structure.json'), 'utf8')).contexts;
+  assert.deepEqual(seeded.map((c) => c.api_surface), [undefined, 'GET /api', undefined]);
   const inv = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/work/inventory.json'), 'utf8'));
   assert.deepEqual(inv.contexts.map((c) => c.name), ['editor', 'editor-api', 'shell']);
   assert.equal(inv.contexts[0].files, 2, 'the directory entry expands to its tracked files');
@@ -88,7 +93,8 @@ test('adopts a tiny repo end to end', { skip: !BP && 'no bp checkout' }, () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stderr, /standardsPct ignored - it is derived/);
   assert.match(r.stdout, /1 proposals \(1 ranked, 0 reserve\)/, 'every filed proposal is banded by the store (1.7.0)');
-  assert.match(r.stderr, /judgement gaps: design missing on 1/, 'the editor has a UI and no design judgement');
+  assert.match(r.stderr, /judgement gaps: design missing on 1 \(no undesignedStates: editor\)/, 'the editor has a UI and no design judgement');
+  assert.match(r.stderr, /1 of 1 proposals name no impact: the store leaves them unscored/);
   let m = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/app-structure.json'), 'utf8'));
   assert.equal(m.facets.editor.development.values.standardsPct, 50, 'derived: 1 conformant / (1 + 1 deviation)');
   assert.equal(m.facets.editor.development.values.techDebt, 1, 'a non-metric field lands in the facet');
@@ -109,6 +115,12 @@ test('adopts a tiny repo end to end', { skip: !BP && 'no bp checkout' }, () => {
 
   r = run(root, 'validate');
   assert.equal(r.status, 0, r.stdout + r.stderr);
+  // measure found no web component file and marked design inapplicable; a judge's reading takes that back (1.8.0)
+  write(root, '.ai/lens-scan/work/judgement/01.json', JSON.stringify({ features: { api: { design: { undesignedStates: 2, evidence: 'src/api/route.ts:1' } } } }));
+  r = run(root, 'judge', '--model', 'test');
+  assert.equal(r.status, 0, r.stderr);
+  m = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/app-structure.json'), 'utf8'));
+  assert.deepEqual([m.facets.api.design.applicable, m.facets.api.design.values.undesignedStates], [undefined, 2]);
   r = run(root, 'register', '--slug', 'tiny-adopt-test', '--name', 'Tiny');
   assert.equal(r.status, 0, r.stderr);
   assert.match(fs.readFileSync(path.join(root, '.claude/lens-scan/config.md'), 'utf8'), /project_slug: tiny-adopt-test/);
@@ -129,10 +141,12 @@ test('a nested context map is read as v2; a judge sets choice facets and triage;
   write(root, 'src/app/page.tsx', "import { List } from '../list/List';\nexport default function P() { return <List />; }\n");
   write(root, 'src/list/List.tsx', "export function List() { return <ul />; }\n");
   write(root, 'src/lib/util.ts', 'export const x = 1;\n');
+  write(root, 'src/vendor/big.ts', 'export const v = 1;\n'.repeat(500));
+  write(root, '.claude/lens-scan/config.md', '---\nvendored: src/vendor/  # copied, never edited\n---\n');
   // Vibeman's shape: contexts nested in their group, camelCase keys, an ungrouped one
   write(root, 'context-map.json', JSON.stringify({ projectName: 'Nested', version: '2.0.0',
     groups: [{ name: 'App', domain: 'feature', contexts: [
-      { name: 'list', category: 'ui', businessFeature: 'Lists', filePaths: ['src/app/page.tsx', 'src/list/List.tsx'] }] }],
+      { name: 'list', category: 'ui', businessFeature: 'Lists', filePaths: ['src/app/page.tsx', 'src/list/List.tsx', 'src/vendor/big.ts'] }] }],
     ungrouped: [{ name: 'util', category: 'lib', filePaths: ['src/lib/util.ts'] }] }));
   git('add', '-A'); git('commit', '-qm', 'init');
   fs.appendFileSync(path.join(root, '.git', 'info', 'exclude'), '.ai/lens-scan/\n');
@@ -143,13 +157,15 @@ test('a nested context map is read as v2; a judge sets choice facets and triage;
   r = run(root, 'seed', '--slug', 'nested', '--name', 'Nested');
   assert.equal(r.status, 0, r.stderr);
   const inv = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/work/inventory.json'), 'utf8'));
-  assert.deepEqual(inv.contexts.map((c) => [c.name, c.group, c.files]), [['list', 'App', 2], ['util', undefined, 1]]);
+  assert.deepEqual(inv.contexts.map((c) => [c.name, c.group, c.files]), [['list', 'App', 3], ['util', undefined, 1]]);
   assert.deepEqual(inv.contexts[0].entry_points, ['src/app/page.tsx'], 'a framework entry file stands in for undeclared entry points');
 
   write(root, '.ai/lens-scan/work/product-tree.json', JSON.stringify({
     domains: [{ slug: 'app', name: 'App' }], capabilities: [{ slug: 'see', name: 'See', domain: 'app' }],
     features: [{ slug: 'list', name: 'List', summary: 's', capability: 'see', contexts: ['list', 'util'], stage: 'live' }] }));
   for (const c of ['tree', 'events', 'measure']) { r = run(root, c); assert.equal(r.status, 0, `${c}: ${r.stderr}`); }
+
+  assert.ok(JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/app-structure.json'), 'utf8')).facets.list.development.values.loc < 10, "the overlay's vendored paths are not the product's lines (1.8.0)");
 
   // an enum value outside the manifest's list, or a tier outside 0..3, is refused by name
   write(root, '.ai/lens-scan/work/judgement/01.json', JSON.stringify({ features: { list: { design: { undesignedStates: 1, a11y: 'great' } } } }));
@@ -159,11 +175,14 @@ test('a nested context map is read as v2; a judge sets choice facets and triage;
   write(root, '.ai/lens-scan/work/judgement/01.json', JSON.stringify({ features: {}, proposals: [{ feature: 'list', lens: 'design', metric: 'undesignedStates', title: 'x', expected_delta: -1, tier: 5 }] }));
   r = run(root, 'judge', '--model', 'test');
   assert.match(r.stderr, /proposal tier 5 is not 0\.\.3/);
+  write(root, '.ai/lens-scan/work/judgement/01.json', JSON.stringify({ features: {}, proposals: [{ feature: 'list', lens: 'design', metric: 'undesignedStates', title: 'x', expected_delta: -1, impact: 12 }] }));
+  r = run(root, 'judge', '--model', 'test');
+  assert.match(r.stderr, /proposal impact 12 is not an integer 1-10/);
 
   write(root, '.ai/lens-scan/work/judgement/01.json', JSON.stringify({
     features: { list: { development: { dupSites: 0 }, security: { findingsCritical: 0, findingsHigh: 0, findingsMedium: 0, findingsLow: 0, dataClass: 'internal' },
       design: { undesignedStates: 1, status: 'implemented', a11y: 'partial', specDrift: true, evidence: 'src/list/List.tsx:1 no empty state' } } },
-    proposals: [{ feature: 'list', lens: 'design', metric: 'undesignedStates', title: 'Give the list an empty state', body: 'src/list/List.tsx:1', expected_delta: -1, size: 'S', risk: 2, tier: 2, risk_class: 'ux' }] }));
+    proposals: [{ feature: 'list', lens: 'design', metric: 'undesignedStates', title: 'Give the list an empty state', body: 'src/list/List.tsx:1', expected_delta: -1, size: 'S', risk: 2, tier: 2, risk_class: 'ux', impact: 5, impact_why: 'a new user sees a blank page', confidence: 'medium', category: 'technical' }] }));
   r = run(root, 'judge', '--model', 'test');
   assert.equal(r.status, 0, r.stderr);
   const m = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/app-structure.json'), 'utf8'));
@@ -171,7 +190,10 @@ test('a nested context map is read as v2; a judge sets choice facets and triage;
   assert.deepEqual([d.status, d.a11y, d.specDrift], ['implemented', 'partial', true]);
   assert.equal(m.facets.list.security.values.dataClass, 'internal');
   const db = new (require('node:sqlite').DatabaseSync)(path.join(root, '.ai/lens-scan/scan.db'), { readOnly: true });
-  assert.deepEqual({ ...db.prepare('SELECT tier, risk_class FROM proposals').get() }, { tier: 2, risk_class: 'ux' });
+  assert.deepEqual({ ...db.prepare('SELECT tier, risk_class, impact, confidence, category FROM proposals').get() }, { tier: 2, risk_class: 'ux', impact: 5, confidence: 'medium', category: 'technical' });
+  assert.ok(db.prepare('SELECT score FROM proposals').get().score > 0, 'a judged impact gives the item a score, so allocate can rank it (1.8.0)');
+  const head = git('rev-parse', 'HEAD').trim();
+  assert.deepEqual(db.prepare('SELECT DISTINCT commit_sha s FROM measurements').all().map((x) => x.s), [head], 'every reading names its commit, judged ones too');
   db.close();
 
   r = run(root, 'register', '--slug', 'nested-adopt-test', '--name', 'Nested');
@@ -227,10 +249,11 @@ test('a partial map is caught and supplemented; judgement lenses go through judg
     domains: [{ slug: 'app', name: 'App' }], capabilities: [{ slug: 'see', name: 'See', domain: 'app' }],
     features: [
       { slug: 'list', name: 'List', summary: 's', capability: 'see', contexts: ['list', 'list-supplement', 'shell'], stage: 'live', stage_evidence: 'src/app/page.tsx:2' },
-      { slug: 'runner', name: 'Runner', summary: 's', capability: 'see', contexts: ['runner'], stage: 'in-dev', stage_evidence: 'not mounted' },
+      { slug: 'runner', name: 'Runner', summary: 's', capability: 'see', contexts: ['runner'], stage: 'deprecated', stage_evidence: 'not mounted' },
     ] }));
   for (const c of ['tree', 'events', 'measure', 'batches']) { r = run(root, c); assert.equal(r.status, 0, `${c}: ${r.stderr}`); }
   const batch = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/work/batches/01.json'), 'utf8'));
+  assert.equal(batch.commit_sha, git('rev-parse', 'HEAD').trim());
   assert.deepEqual(batch.lenses.map((l) => l.id).sort(), ['business', 'operations', 'quality']);
   assert.ok(batch.lenses.find((l) => l.id === 'quality').fields.some((f) => f.key === 'flowTests' && f.unit === 'tests'));
 
@@ -251,7 +274,9 @@ test('a partial map is caught and supplemented; judgement lenses go through judg
     proposals: [{ feature: 'list', lens: 'quality', metric: 'untestedPaths', title: 'Test the empty list', body: 'src/features/list/List.tsx:1', expected_delta: -1, size: 'XS', risk: 1, tier: 3, risk_class: 'ux' }] }));
   r = run(root, 'judge', '--model', 'test');
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /quality 2\/2/);
+  assert.match(r.stdout, /quality 1\/1/, 'a deprecated feature is judged for security only, so quality is due on one (1.8.0)');
+  assert.match(r.stderr, /development missing on 1 \(no dupSites: list\)/);
+  assert.match(r.stderr, /security missing on 2 /);
   const m = JSON.parse(fs.readFileSync(path.join(root, '.ai/lens-scan/app-structure.json'), 'utf8'));
   assert.equal(m.facets.list.quality.values.untestedPaths, 1);
   assert.equal(m.facets.list.business.values.valuePathSteps, 1);

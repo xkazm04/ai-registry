@@ -57,9 +57,8 @@ echo '{"kind":"step","phase":"product-tree","text":"Decided Design Studio","next
 }
 ```
 
-The same objects as in the tree (features are not needed here). Empty `work/product-tree.d/` first when
-you write a new tree, so a rescan never mixes an old domain in (`progress.jsonl` is never emptied: it is
-append-only). The line and the file are a progress signal: bp draws each domain as it lands, minutes
+The same objects as in the tree (features are not needed here). `adopt.mjs seed` empties `work/product-tree.d/`,
+so a rescan never mixes an old domain in (`progress.jsonl` is never emptied: it is append-only). The line and the file are a progress signal: bp draws each domain as it lands, minutes
 before the merged tree - but only if each is written when that domain is decided. Writing them all at the
 end, just before the tree, is the failure this section exists to prevent. `adopt.mjs tree` never reads
 them; `product-tree.json` stays the one input, and it must hold every domain they named. Between domains,

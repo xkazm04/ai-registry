@@ -64,7 +64,7 @@ const die = (m) => { console.error(`adopt-bp: ${m}`); process.exit(1); };
 function bpRoot(required = true) {
   const cands = [opt('bp'), process.env.ADOPT_BP_ROOT, path.join(ROOT, '..', 'bp'), path.join(HERE, '..', '..', '..', '..', 'bp')].filter(Boolean);
   for (const c of cands) if (exists(path.join(c, 'docs', 'standard', 'lenses', 'development.json'))) return path.resolve(c);
-  if (required) die(`no bp checkout found (tried ${cands.join(', ')}); pass --bp <path> or set ADOPT_BP_ROOT`);
+  if (required) die(`no bp checkout found (tried ${cands.join(', ')}); pass --bp <path> or set ADOPT_BP_ROOT. Without bp there is nothing to adopt into: measure the repo with /lens-scan, which maps contexts as features by itself`);
   return null;
 }
 const builtinLenses = (bp) => fs.readdirSync(path.join(bp, 'docs', 'standard', 'lenses')).filter((f) => f.endsWith('.json')).sort()
@@ -291,7 +291,7 @@ async function seed() {
     provenance: { ...(prev?.provenance ?? {}), source: 'context-map.json', git_commit: isGit() ? git('rev-parse', 'HEAD').trim() : undefined, context_map: cm.file, context_map_version: cm.version, skill_version: SKILL_VERSION },
     taxonomy: { ...(cm.map.taxonomy ?? {}), ...(prev?.taxonomy ?? {}) },
     groups: (cm.map.groups ?? []).map(clean),
-    contexts: dedupe(LS.structure, cm.map.contexts.map(clean)),
+    contexts: dedupe(LS.structure, cm.map.contexts.map((c) => LS.structure.v3Context(clean(c)))),
     domains: prev?.domains ?? [], capabilities: prev?.capabilities ?? [], features: prev?.features ?? [],
     milestones: prev?.milestones ?? [], kpis: prev?.kpis ?? [],
     lenses: [...lenses, ...(prev?.lenses ?? []).filter((l) => l.source === 'project')],
@@ -300,6 +300,8 @@ async function seed() {
   };
   for (const k of ['milestones', 'kpis', 'domains', 'capabilities', 'features']) if (!map[k].length) delete map[k];
   saveMap(map);
+  // the per-domain files are the last tree's progress signal: a rescan starts them empty, so an old domain never shows
+  fs.rmSync(path.join(WORK, 'product-tree.d'), { recursive: true, force: true });
   // inventory: what the product-tree pass reads instead of crawling the repo
   const hist = isGit() ? fileHistory() : new Map();
   const cache = new Map();
@@ -421,6 +423,14 @@ function refreshFacets(LS, map, db) {
   return structure;
 }
 
+/** The lens-scan overlay's `vendored:` paths: code the product may not change stays out of adoption's counts as it stays out
+ * of every later scan's, or the first re-measure moves for no reason in the code. */
+function vendoredPaths() {
+  const ov = path.join(ROOT, '.claude', 'lens-scan', 'config.md');
+  const line = exists(ov) ? (fs.readFileSync(ov, 'utf8').match(/^vendored:\s*(.+)$/m) ?? [])[1] : undefined;
+  return line ? line.replace(/\s+#.*$/, '').replace(/^[["']+|[\]"']+$/g, '').split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean) : [];
+}
+
 // =================================================================================== measure
 async function measure() {
   const LS = await lensScan();
@@ -432,7 +442,7 @@ async function measure() {
   const { id: run } = LS.store.runStart(db, { phase: 'measure', lenses: ['development', 'security', 'design'], scope: { features: feats.map((f) => f.slug), tool: 'adopt-bp' }, knownFeatures: new Set(feats.map((f) => f.slug)), model: 'static', note: `adopt-bp ${SKILL_VERSION} baseline: footprint.mjs --lens all` });
   let results;
   try {
-    results = LS.footprint.measureFeatures({ structure: map, root: ROOT, lenses: ['development', 'security', 'design'], store: LS.store, db, run });
+    results = LS.footprint.measureFeatures({ structure: map, root: ROOT, lenses: ['development', 'security', 'design'], store: LS.store, db, run, exclude: vendoredPaths() });
     LS.store.runEnd(db, { run, status: 'done' });
   } catch (e) { LS.store.runEnd(db, { run, status: 'failed', note: String(e.message).slice(0, 300) }); db.close(); throw e; }
   // non-metric development fields and design applicability live in the map only (they are not measurements)
@@ -484,12 +494,14 @@ async function batches() {
   const regFile = path.join(ROOT, '.ai', 'registry-map.json');
   const regMap = exists(regFile) ? readJson(regFile) : null;
   const cache = new Map();
+  // what the judge reads is what its readings are dated by, so the commit is fixed here and not when `judge` runs
+  const sha = LS.store.headSha(ROOT), vendored = vendoredPaths();
   const dir = path.join(WORK, 'batches');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   // biggest first, so a run cut short has judged what matters most
   const rows = feats.map((f) => {
-    const rels = [...new Set((f.contexts ?? []).flatMap((c) => expand(ctx.get(c)?.file_paths)))];
+    const rels = [...new Set((f.contexts ?? []).flatMap((c) => expand(ctx.get(c)?.file_paths)))].filter((r) => !LS.footprint.isExcluded(r, vendored));
     const files = rels.map((r) => fileFacts(r, cache)).filter((x) => x && x.code && !x.test).sort((a, b) => b.loc - a.loc);
     return { slug: f.slug, name: f.name, summary: f.summary, stage: f.stage, ui: files.some((x) => x.ui),
       entry_points: [...new Set((f.contexts ?? []).flatMap((c) => ctx.get(c)?.entry_points ?? []))].slice(0, 6),
@@ -498,7 +510,7 @@ async function batches() {
       static: { development: map.facets?.[f.slug]?.development?.values, security: map.facets?.[f.slug]?.security?.values } };
   }).sort((a, b) => (b.static.development?.loc ?? 0) - (a.static.development?.loc ?? 0));
   let i = 0;
-  for (let k = 0; k < rows.length; k += size) { i += 1; writeJson(path.join(dir, `${String(i).padStart(2, '0')}.json`), { batch: i, of: Math.ceil(rows.length / size), lenses, features: rows.slice(k, k + size) }); }
+  for (let k = 0; k < rows.length; k += size) { i += 1; writeJson(path.join(dir, `${String(i).padStart(2, '0')}.json`), { batch: i, of: Math.ceil(rows.length / size), ...(sha ? { commit_sha: sha } : {}), ...(vendored.length ? { vendored } : {}), lenses, features: rows.slice(k, k + size) }); }
   const governed = rows.filter((r) => r.standards.length).length;
   console.log(`${i} batches of <= ${size} features -> ${posix(path.relative(ROOT, dir))}/ (judge each into work/judgement/NN.json: development, security, design${lenses.length ? `, ${lenses.map((l) => l.id).join(', ')}` : ''}); ${governed}/${rows.length} features carry registry standards${regMap ? '' : ' (no .ai/registry-map.json: standardsPct stays unmeasured unless house rules apply)'}`);
 }
@@ -544,9 +556,15 @@ async function judge() {
   // every lens a judgement measures can carry coverage rows (judgement.md: one row per technique touching a lens you judged)
   const cov = Object.fromEntries(Object.keys(metrics).map((l) => [l, []])), props = [], fields = [], na = [];
   const evidenceOf = (v, k) => String((typeof v?.evidence === 'object' && v.evidence ? v.evidence[k] : v?.evidence) ?? '').slice(0, 2000) || undefined;
+  // every reading names its commit (lens-scan's rule): the one its batch was cut at, else HEAD
+  const head = LS.store.headSha(ROOT), shaOf = new Map();
   for (const file of files) {
     let j;
     try { j = readJson(path.join(dir, file)); } catch (e) { err(`${file}: not JSON (${e.message})`); continue; }
+    let batchSha;
+    try { batchSha = readJson(path.join(WORK, 'batches', file)).commit_sha; } catch { /* no batch of that number: HEAD stands in */ }
+    for (const slug of Object.keys(j.features ?? {})) shaOf.set(slug, batchSha ?? head);
+    for (const c of j.coverage ?? []) if (!shaOf.has(c.feature)) shaOf.set(c.feature, batchSha ?? head);
     for (const [slug, lenses] of Object.entries(j.features ?? {})) {
       if (!slugs.has(slug)) { err(`${file}: unknown feature "${slug}"`); continue; }
       for (const [lens, v] of Object.entries(lenses ?? {})) {
@@ -589,6 +607,10 @@ async function judge() {
       if (p.standard && p.standard !== 'none' && !STANDARD_RE.test(p.standard)) { err(`${file}: proposal standard "${p.standard}" is not '<subject>/<technique>', 'house:...' or 'none'`); continue; }
       if (p.tier !== undefined && !TIERS.includes(p.tier)) { err(`${file}: proposal tier ${JSON.stringify(p.tier)} is not 0..3 (0 stop-ship .. 3 backlog): ${p.title}`); continue; }
       if (p.risk_class !== undefined && !LS.store.RISK_CLASSES.includes(p.risk_class)) { err(`${file}: proposal risk_class ${JSON.stringify(p.risk_class)} is not ${LS.store.RISK_CLASSES.join(' | ')}: ${p.title}`); continue; }
+      if (p.impact !== undefined && !(Number.isInteger(p.impact) && p.impact >= 1 && p.impact <= 10)) { err(`${file}: proposal impact ${JSON.stringify(p.impact)} is not an integer 1-10: ${p.title}`); continue; }
+      if (p.effort !== undefined && !(Number.isInteger(p.effort) && p.effort >= 1 && p.effort <= 10)) { err(`${file}: proposal effort ${JSON.stringify(p.effort)} is not an integer 1-10: ${p.title}`); continue; }
+      if (p.confidence !== undefined && !['low', 'medium', 'high'].includes(p.confidence)) { err(`${file}: proposal confidence ${JSON.stringify(p.confidence)} is not low | medium | high: ${p.title}`); continue; }
+      if (p.category !== undefined && !['technical', 'product'].includes(p.category)) { err(`${file}: proposal category ${JSON.stringify(p.category)} is not technical | product: ${p.title}`); continue; }
       props.push(p);
     }
   }
@@ -603,7 +625,8 @@ async function judge() {
     if (!metrics[lens].length && !cov[lens].length) continue;
     const { id: run } = LS.store.runStart(db, { phase: 'measure', lenses: [lens], scope: { tool: 'adopt-bp', judgement: true }, model, note: `adopt-bp ${SKILL_VERSION} judgement baseline` });
     runs.push(run);
-    if (metrics[lens].length) { LS.store.measure(db, run, metrics[lens]); written += metrics[lens].length; }
+    const dated = (list) => list.map((m) => (shaOf.get(m.feature) ? { ...m, commit_sha: shaOf.get(m.feature) } : m));
+    if (metrics[lens].length) { LS.store.measure(db, run, dated(metrics[lens])); written += metrics[lens].length; }
     for (const c of cov[lens]) LS.store.coverage(db, { run, feature: c.feature, standard: c.standard, state: c.state, evidence: c.evidence });
     // standardsPct = conformant / (conformant + deviation) over this run's rows for the feature (lens-scan metrics.md),
     // derived only for a lens whose manifest declares the key (lenses are data): the rows are stored either way.
@@ -611,7 +634,7 @@ async function judge() {
     const per = new Map();
     for (const c of cov[lens]) { const r = per.get(c.feature) ?? { ok: 0, dev: 0 }; if (c.state === 'conformant') r.ok += 1; if (c.state === 'deviation') r.dev += 1; per.set(c.feature, r); }
     const rows = [...per].filter(([, r]) => r.ok + r.dev > 0).map(([feature, r]) => ({ feature, lens, metric: 'standardsPct', value: Math.round((r.ok / (r.ok + r.dev)) * 1000) / 10, unit: '%', method: 'judgement', evidence: `coverage: ${r.ok} conformant / ${r.dev} deviation (run ${run})` }));
-    if (derives && rows.length) { LS.store.measure(db, run, rows); derived += rows.length; }
+    if (derives && rows.length) { LS.store.measure(db, run, dated(rows)); derived += rows.length; }
     LS.store.runEnd(db, { run, status: 'done' });
   }
   let proposed = 0, skipped = 0, banded = null;
@@ -622,7 +645,9 @@ async function judge() {
     for (const p of props) {
       // lens-scan rule: never re-propose an open or declined item (same feature, lens, metric and title)
       if (open.some((x) => x.feature === p.feature && x.lens === p.lens && x.metric === p.metric && norm(x.title) === norm(p.title))) { skipped += 1; continue; }
-      LS.store.propose(db, { run, feature: p.feature, lens: p.lens, kind: 'fix', metric: p.metric, expectedDelta: p.expected_delta, standard: p.standard || 'none', size: ['XS', 'S', 'M', 'L', 'XL'].includes(p.size) ? p.size : undefined, risk: Number.isInteger(p.risk) && p.risk >= 1 && p.risk <= 10 ? p.risk : undefined, tier: p.tier, riskClass: p.risk_class, title: String(p.title).slice(0, 200), body: p.body });
+      LS.store.propose(db, { run, feature: p.feature, lens: p.lens, kind: 'fix', metric: p.metric, expectedDelta: p.expected_delta, standard: p.standard || 'none', size: ['XS', 'S', 'M', 'L', 'XL'].includes(p.size) ? p.size : undefined, risk: Number.isInteger(p.risk) && p.risk >= 1 && p.risk <= 10 ? p.risk : undefined, tier: p.tier, riskClass: p.risk_class,
+        impact: p.impact, impactWhy: p.impact_why ? String(p.impact_why).slice(0, 200) : undefined, confidence: p.confidence, effort: p.effort, category: p.category, structure: MAP,
+        title: String(p.title).slice(0, 200), body: p.body });
       LS.store.activity(db, { run, kind: 'proposed', feature: p.feature, lens: p.lens, text: String(p.title).slice(0, 200) });
       proposed += 1;
     }
@@ -631,6 +656,13 @@ async function judge() {
     if (proposed) banded = LS.store.allocate(db, { run });
     LS.store.runEnd(db, { run, status: 'done' });
   }
+  // measure marks design inapplicable when it finds no web component file; a judge who read a native or canvas screen and
+  // wrote readings has answered that, and a facet left at applicable:false would hide them
+  const isNa = new Set(na.map(([slug, lens]) => `${slug} ${lens}`));
+  for (const m of Object.values(metrics).flat()) {
+    const fc = map.facets?.[m.feature]?.[m.lens];
+    if (fc?.applicable === false && !isNa.has(`${m.feature} ${m.lens}`)) { delete fc.applicable; delete fc.reason; }
+  }
   for (const [slug, lens, reason] of na) upsertFacet(map, slug, lens, {}, { applicable: false, ...(reason ? { reason } : {}) });
   for (const [slug, lens, k, x] of fields) upsertFacet(map, slug, lens, { [k]: x });
   const out = refreshFacets(LS, map, db);
@@ -638,11 +670,15 @@ async function judge() {
   saveMap(out);
   const active = (out.features ?? []).filter((x) => x.status !== 'archived');
   const judgedIn = (lens, values) => (JL[lens] ? Object.keys(JL[lens]).some((k) => k in values) : JUDGED_KEY[lens] in values);
-  const lensCov = (lens) => active.filter((f) => { const fc = out.facets?.[f.slug]?.[lens]; return fc && (fc.applicable === false || judgedIn(lens, fc.values ?? {})); }).length;
+  // a deprecated feature is judged for security only (references/judgement.md), so the other lenses never count it as a gap
+  const due = (lens) => active.filter((f) => lens === 'security' || f.stage !== 'deprecated');
+  const missing = (lens) => due(lens).filter((f) => { const fc = out.facets?.[f.slug]?.[lens]; return !(fc && (fc.applicable === false || judgedIn(lens, fc.values ?? {}))); });
   const all = [...Object.keys(RANGES), ...Object.keys(JL)];
-  const gaps = all.map((l) => [l, lensCov(l)]).filter(([, n]) => n < active.length);
-  console.log(`coverage: ${all.map((l) => `${l} ${lensCov(l)}/${active.length}`).join(', ')}`);
-  if (gaps.length) warn(`judgement gaps: ${gaps.map(([l, n]) => `${l} missing on ${active.length - n}`).join('; ')} - judge them or mark the lens applicable:false (with a reason for a judgement lens)`);
+  const gaps = all.map((l) => [l, missing(l)]).filter(([, m]) => m.length);
+  console.log(`coverage: ${all.map((l) => `${l} ${due(l).length - missing(l).length}/${due(l).length}`).join(', ')}`);
+  const unscored = props.filter((p) => p.impact === undefined).length;
+  if (unscored) warn(`${unscored} of ${props.length} proposals name no impact: the store leaves them unscored, below every scored item`);
+  if (gaps.length) warn(`judgement gaps: ${gaps.map(([l, m]) => `${l} missing on ${m.length} (no ${JUDGED_KEY[l] ?? 'metric field'}: ${m.slice(0, 5).map((f) => f.slug).join(', ')}${m.length > 5 ? ', ...' : ''})`).join('; ')} - judge them or mark the lens applicable:false (with a reason for a judgement lens)`);
   console.log(`judgement through lens-scan store: ${written} metric rows, ${derived} standardsPct derived from ${Object.values(cov).flat().length} coverage rows, ${proposed} proposals${banded ? ` (${banded.ranked ?? '?'} ranked, ${banded.reserve ?? '?'} reserve)` : ''}${skipped ? ` (${skipped} already open or declined, not re-proposed)` : ''} -> runs ${runs.join(', ')}`);
 }
 
@@ -737,7 +773,7 @@ async function report() {
   if (exists(DB)) {
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(DB, { readOnly: true });
-    props = db.prepare('SELECT feature, lens, title, size, risk, tier, risk_class FROM proposals ORDER BY tier IS NULL, tier, created_at').all();
+    props = db.prepare('SELECT feature, lens, title, size, risk, tier, risk_class FROM proposals ORDER BY tier IS NULL, tier, score IS NULL, score DESC, created_at').all();
     runs = db.prepare('SELECT id, phase, status, model, started_at, ended_at FROM runs ORDER BY started_at').all();
     db.close();
   }

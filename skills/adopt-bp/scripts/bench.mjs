@@ -220,7 +220,7 @@ async function promote() {
     try {
       const q = (sql) => db.prepare(sql.replaceAll('$RUNS', fresh.map(() => '?').join(',') || "''")).run(...fresh);
       q('INSERT INTO main.runs SELECT * FROM seat.runs WHERE id IN ($RUNS)');
-      q('INSERT INTO main.measurements (run_id, feature, lens, metric, value, unit, method, evidence, measured_at) SELECT run_id, feature, lens, metric, value, unit, method, evidence, measured_at FROM seat.measurements WHERE run_id IN ($RUNS)');
+      q('INSERT INTO main.measurements (run_id, feature, lens, metric, value, unit, method, evidence, measured_at, commit_sha) SELECT run_id, feature, lens, metric, value, unit, method, evidence, measured_at, commit_sha FROM seat.measurements WHERE run_id IN ($RUNS)');
       q('INSERT INTO main.proposals SELECT * FROM seat.proposals WHERE run_id IN ($RUNS) AND id NOT IN (SELECT id FROM main.proposals)');
       q('INSERT INTO main.activity (run_id, at, feature, lens, kind, text) SELECT run_id, at, feature, lens, kind, text FROM seat.activity WHERE run_id IN ($RUNS)');
       q('INSERT INTO main.shots (run_id, feature, path, size, theme, harness_module, captured_at, report) SELECT run_id, feature, path, size, theme, harness_module, captured_at, report FROM seat.shots WHERE run_id IN ($RUNS)');

@@ -3,9 +3,9 @@ name: adopt-bp
 category: workflow
 memory: project
 tags: onboarding, blueprint, app-structure, lens-scan, product-tree, benchmark, providers
-description: "Onboard any codebase into the bp product blueprint. Checks which artifacts the repo already has (context map, app-structure v3 map, events, lens-scan store, registration) and produces only what is missing: a v3 map with domains, capabilities, features and evidence-based stages; an events log from git history; static metrics in the lens-scan store; LLM judgement facets for every lens a judge can measure (development, security, design and the manifest-judged business, operations, quality), proposals and coverage; then validates with bp's own validator and registers the repo so bp's project switcher shows it. Deterministic work runs in scripts/adopt.mjs; the model only names the product tree and judges code, in batches that can fan out or be benchmarked across providers with scripts/bench.mjs. Invoke with /adopt-bp [<repo path>] [--check] [--slug s --name n]."
+description: "Onboard a codebase into the bp product blueprint: check which artifacts the repo already has and produce only what is missing. Writes an app-structure v3 map with domains, capabilities, features and evidence-based stages, an events log from git history, static metrics and LLM judgement for every lens (development, security, design, business, operations, quality), proposals and coverage in the lens-scan store, then validates with bp's own validator and registers the repo so bp's project switcher shows it. Use for a repo bp has never seen, or when its product tree changed. Needs a bp checkout and the lens-scan skill; to only measure a repo, use lens-scan. Invoke with /adopt-bp [<repo path>] [--check] [--slug s --name n]."
 argument-hint: "[<repo path>] [--check] [--slug <slug>] [--name <name>] [--bp <bp checkout>]"
-version: 1.7.0
+version: 1.8.0
 ---
 
 # adopt-bp - a repo in, a blueprint out
@@ -14,8 +14,12 @@ bp (the product blueprint) draws any repo that has `<repo>/.ai/lens-scan/app-str
 (app-structure v3, spec: `<bp>/docs/standard/app-structure-v3.md`). `/adopt-bp` makes that file and
 everything beside it, for a repo bp has never seen, and leaves a rescan path for later.
 
-`S` below is this skill's directory; `node $S/scripts/adopt.mjs <cmd> --root <repo> --bp <bp>`.
-`--bp` defaults to `$ADOPT_BP_ROOT`, then a sibling `../bp`.
+Every command below is `node ${CLAUDE_SKILL_DIR}/scripts/adopt.mjs <cmd> --root <repo> --bp <bp>`, written out in full each
+time (a shell variable does not survive to the next call; the reference files write the directory as `<skill>`). `--bp`
+defaults to `$ADOPT_BP_ROOT`, then a sibling `../bp`.
+
+**No bp checkout: stop and say so.** The lens manifests, the validator and the viewer all live there. A repo that only needs
+measuring does not need this skill: `/lens-scan measure` maps the contexts as features by itself.
 
 **adopt-bp onboards; /lens-scan measures from then on.** This skill needs its sibling
 `lens-scan` in the same skills lane and writes nothing to the store itself: every run,
@@ -79,9 +83,9 @@ the tree, starting a batch, merging.
      become UNNAMED contexts per folder. Rename, describe and group those (and split one that holds two
      modules) before seed; check warns while any is UNNAMED. Dead paths alone never show this.
 1. **Seed.** `adopt.mjs seed [--slug s --name n]`: skeleton v3 map (code tree from the context map,
-   the six built-in lenses copied from bp) and `work/inventory.json` (per context: files, lines,
-   tests, entry points, first/last commit).
-2. **Phase A - product tree (you).** Follow `references/product-tree.md`. Decide the domains one at a
+   the built-in lenses copied from bp) and `work/inventory.json` (per context: files, lines,
+   tests, entry points, first/last commit). It also empties `work/product-tree.d/`.
+2. **Phase A - product tree (you).** Read [references/product-tree.md](references/product-tree.md) first. Decide the domains one at a
    time: the moment one is decided, append its `domain` line to `work/progress.jsonl` and write it with its
    capabilities to `work/product-tree.d/<NN>-<domain-slug>.json`, THEN start on the next domain. Never batch
    them and never wait for the whole tree: a domain written with the tree tells the watcher nothing early.
@@ -92,19 +96,26 @@ the tree, starting a batch, merging.
 4. **Measure.** `adopt.mjs measure`: lens-scan's `footprint.mjs --lens all` per feature
    (development: loc, files, depCount, testRatioPct; security: secretHits, unsafeSinks;
    design: rawLiterals, or `applicable: false` with no UI component file), plus the map-only
-   development fields status, lastCommit and stalled.
+   development fields status, lastCommit and stalled. When the repo carries vendored code, write
+   `vendored: <prefix>, <prefix>` into `.claude/lens-scan/config.md` first: it is left out here as
+   every later `/lens-scan` run leaves it out.
 5. **Phase B - judgement (you).** `adopt.mjs batches [--size 8]` (each feature carries the
-   registry techniques that govern it, from the repo's `.ai/registry-map.json`; each batch carries
+   registry techniques that govern it, from the repo's `.ai/registry-map.json`, so build a missing map first as
+   `## Knowledge sync` says, or `standardsPct` stays unmeasured; each batch carries
    `lenses[]`, the instructions and metric fields of every lens its manifest measures by judgement -
-   business, operations, quality and any project lens), then follow
-   `references/judgement.md` for every `work/batches/NN.json`, writing `work/judgement/NN.json`.
+   business, operations, quality and any project lens), then read
+   [references/judgement.md](references/judgement.md) and follow it for every `work/batches/NN.json`, writing `work/judgement/NN.json`.
    Fan out to subagents when your harness has them. Append a `batch` line as you dispatch each batch (or
    start it yourself), and `step` lines while the batches run. Then `adopt.mjs judge --model <your model id>`:
    one lens-scan measure run per lens (the judgement lenses included), `standardsPct` derived from that run's coverage rows
    (lens-scan's rule; no standard, no number), one propose run that never re-proposes an open or
    declined item. A judgement also sets each lens's choice fields that the manifest declares (design
-   `status`, `a11y`, `specDrift`; security `dataClass`, `review`; development `humanReviewed`) and
-   each proposal's triage (`tier` 0-3, `risk_class`); a value outside the manifest's list is refused.
+   `status`, `a11y`, `specDrift`; security `dataClass`, `review`; development `humanReviewed`), and
+   each proposal carries its triage (`tier`, `risk_class`) and its score inputs (`impact`, `confidence`,
+   `category`): without `impact` an item is unscored and sorts below every scored one. A value outside the
+   manifest's list is refused. Readings carry the commit their batch was cut at, so re-run `batches`
+   when the tree moved before you judged. **Re-open the cited lines of every tier 0 and tier 1 proposal
+   yourself before `judge`**: subagents misquote lines, and these are the ones a person acts on first.
    Performance has no judgement method (its metrics are probes and bundle stats): it stays unmeasured
    until a `/lens-scan` run with the overlay's `## Probes`; say so in the hand-back rather than guess.
 6. **Validate.** `adopt.mjs validate`: bp's validator (schema, references, facet types, events) plus
@@ -113,7 +124,8 @@ the tree, starting a batch, merging.
    workspace). Then `adopt.mjs report` writes `ADOPT.md`.
 8. **Hand back** in five lines: the check before/after, counts (domains, capabilities, features by
    stage), the three proposals that matter most (by tier, never by `risk`, which is the change's risk), what you could not measure and why, and the URL
-   `http://localhost:3000/?product=<slug>` (bp's dev server).
+   `http://localhost:3000/?product=<slug>` (bp's dev server). Open it first when that server runs: the validator
+   does not see a map the canvas draws wrong.
 
 ## Rules
 
@@ -138,59 +150,21 @@ Optional `<repo>/.claude/adopt-bp/config.md` (frontmatter only): `bp:` the bp ch
 with no UI). Absent: `overlay: defaults` - bp from `--bp`, `$ADOPT_BP_ROOT` or a sibling `../bp`;
 slug and name from the context map's project. Flags on the invocation win over the overlay.
 
-**Hand-off to /lens-scan.** adopt-bp writes the first baseline (runs, measurements, proposals,
-coverage) through the same DDL. Ongoing measurement per lens belongs to `/lens-scan` when the repo
-has it; a rescan with adopt-bp is for when the product tree itself changed.
-
-## Benchmarking providers
-
-`scripts/bench.mjs` runs this same skill in parallel seats (Claude, Codex, Grok CLIs) on throwaway
-worktrees of one repo and scores what each produced: validator pass, coverage, measured and judged
-facets, proposals, wall time and reported cost. `--phase judgement` runs only phase B on an already adopted repo (the offload shape: the product tree stays, a provider judges); an interrupted seat resumes in its worktree and keeps the batches it finished. `promote` merges a seat's new store runs into the repo's store and validates; it never deletes the store directory, so it is safe while bp has the store open. Use it to decide which provider takes the heavy
-phase B on large repos. Score with `bench.mjs score`, then verify a blind sample of claims against
-the code (12 proposals and 6 stages per seat): counts measure volume, only verification measures truth.
-
-**What the first bench measured** (pof, 147 contexts / ~3.8k files, 2026-10-12, all seats `@high`):
-
-| Seat | Wall | Reported cost | Features | Proposals | Verified true (proposals / stages) | Actionable |
-|---|---|---|---|---|---|---|
-| codex `gpt-6.1-sol` | 27 min | subscription (8.0M in, 98% cached; 33k out) | 68 | 57 | 12/12 / 5/6 | 4/12 |
-| claude `claude-sonnet-5-5` | 30 min | $29.62 | 101 | 234 | 9/12 / 5/6 | 2/12 |
-| grok `grok-4.7` | 37 min | $4.60 | 88 | 44 | 8/12 (1 false) / 4/6 | 1/12 |
-
-Guidance that follows: Codex is the default seat for a whole adoption (most precise, right feature
-size, cheapest on a subscription). Grok is the metered fallback for phase B at scale (about a sixth
-of Sonnet's cost, full lens coverage) when its proposals are verified before anyone acts on them.
-Sonnet is the most exhaustive and the noisiest: use it when coverage rows matter more than a short
-review queue. Re-bench before trusting this table on a different stack.
-
-```
-node $S/scripts/bench.mjs run   --target <repo> --seats codex:gpt-6.1-sol@high,claude:claude-sonnet-5-5@high,grok:grok-4.7@high [--bp <bp>] [--out <dir>] [--ceiling-min 120]
-node $S/scripts/bench.mjs run   --phase judgement --target <adopted repo> --seats <one or more> ...   # phase B only, from the repo's adopted state
-node $S/scripts/bench.mjs score --out <dir>
-node $S/scripts/bench.mjs promote --out <dir> --seat <seat-id> [--force]   # copy the winner into the repo, register it
-node $S/scripts/bench.mjs clean --out <dir> [--keep <seat-id>]
-```
+**Choosing a provider for phase B on a large repo:** read [references/bench.md](references/bench.md) before
+`scripts/bench.mjs`. An ordinary adoption skips it.
 
 ---
 
-<!-- clause: skill-reflection v6 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
+<!-- clause: skill-reflection v7 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
 ## Skill Reflection
 
-After the work, record only useful observations supported by this run. No lesson is
-a valid result. Reflection inherits the task's authorization; it grants no additional
-permission to edit another repository, send data, commit, or publish.
+Do this after the work. A run that went as the method describes has no lesson, and that is a
+valid result. Nothing here grants permission to edit another repository, send data, commit
+or publish.
 
-**Run log.** Unlike a lesson, this is written on every run that started work - failed and
-aborted runs included; skip read-only info modes and runs cancelled before any work. Append
-ONE line to `.ai/skill-runs.local.jsonl` at the root of the task's MAIN checkout: local,
-gitignored run output inside the task's own repository, never a write into the registry.
-A run that worked in a linked worktree logs in the main checkout that worktree belongs to
-(`git rev-parse --git-common-dir`, minus `/.git`) - a disposable worktree takes the line
-with it when it is removed. `log-run.mjs` resolves this on its own.
-The registry pulls it later (`/librarian skills` on the same machine). When a registry
-checkout is reachable (`registry.local` in `.ai/manifest.yaml`), prefer its writer, which
-stamps project, device and version for you:
+**Run log.** Every run that started work writes ONE line, failed and aborted runs included.
+Read-only info modes and runs cancelled before any work write none. When a registry checkout
+is reachable (`registry.local` in `.ai/manifest.yaml`):
 
 ```sh
 node <registry>/scripts/log-run.mjs --skill adopt-bp --outcome <o> --difficulty <1-5> \
@@ -198,57 +172,41 @@ node <registry>/scripts/log-run.mjs --skill adopt-bp --outcome <o> --difficulty 
   [--tokens-est <n>] --result "<one sentence>" --comment "<self-reflection>"
 ```
 
-Otherwise write the line yourself: `{"ts":"<ISO, UTC Z>","skill":"adopt-bp","outcome":…,
-"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
+It appends to the gitignored `.ai/skill-runs.local.jsonl` in the task's MAIN checkout, also when
+run from a linked worktree, and never writes into the registry. Without the script, append the
+line there yourself (`git rev-parse --git-common-dir`, minus `/.git`, is the main checkout):
+`{"ts":"<ISO, UTC Z>","skill":"adopt-bp","outcome":…,"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
 
-- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to
-  do) / `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
-- `difficulty` rates the task as this run met it: 1 trivial - mechanical; 2 routine - the
-  method as written; 3 demanding - real judgment calls or one detour; 4 hard - dead ends,
-  rework or an operator course-correction; 5 at the edge - partial or failed on the merits.
-- `model`/`effort` as your harness states them (`null` effort when you cannot see it).
-  `tokensEst` is the drop in the harness's remaining-token counter since this skill was
-  invoked, or `null` (with `log-run.mjs`, omit `--tokens-est`); exact figures are measured
-  later from transcripts - never guess one.
-- `result` is one line (max 240 chars). `comment` (max 2000) is the self-reflection a
-  reviewer reads: what worked, what the method made harder, where its instructions were
-  wrong, missing or ignored. No filesystem paths or email addresses.
-- Never read run logs during a run. They are evidence ABOUT this skill for its reviewer;
-  an executor that reads its own diagnosis contaminates the next measurement.
+- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to do) /
+  `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
+- `difficulty`: 1 mechanical; 2 the method as written; 3 real judgment calls or one detour;
+  4 dead ends, rework or an operator course-correction; 5 partial or failed on the merits.
+- `effort` and `tokens-est` (the drop in the harness's remaining-token counter since the skill
+  was invoked) only when your harness shows them. Never guess one.
+- `result` is at most 240 characters. `comment`, at most 2000, tells a reviewer what worked,
+  what the method made harder, and which instructions were wrong, missing or ignored. No
+  filesystem paths or email addresses in either.
+- Never read run logs during a run. They are evidence about this skill for its reviewer, and
+  reading them contaminates the next measurement.
 
-**Project learning.** Only when this run produced an observation that would change how a
-future run behaves. A run that went as the method describes writes nothing: an entry that
-restates the procedure, records "no issues", or repeats the task is a defect, not a
-deliverable. When there is such an observation and local edits are within scope, put one
-dated line in the overlay this skill's `## Project overlay` section names, under
-`## Skill improvement log`. **Write only into an overlay that already exists.** If the
-project has none, put the observation in the response instead - creating a new tracked
-file for a reflection is scope the task did not ask for, and a reader who never asked for
-the skill has to review it. If the overlay is a structured config (YAML, TOML, JSON),
-record the note as comments so the file keeps parsing, or use the response.
-Use a supplied memory contract only when its destination and writes are authorized.
-Keep project details out of the shared method.
+**Project learning.** Only an observation that would change a future run: one dated line under
+`## Skill improvement log` in the overlay that `## Project overlay` names, as a comment if that
+file is YAML, TOML or JSON. Write only into an overlay that already exists, and only when local
+edits are in scope; otherwise put it in the response. Write to a memory store only when that
+is authorized.
 
-**Method learning.** Identify the installation before editing anything. A local
-`.ai/registry-installation.local.json` receipt can identify development versus release,
-the registry revision, and selected skill versions. Verify any link's actual target;
-do not assume a skill directory is a writable registry link.
+**Method learning.** Identify the installation before editing anything. Read
+`.ai/registry-installation.local.json`. Verify any link's actual target. For a pinned release, a
+marketplace cache, a copy or an unknown installation, report a proposal and do not edit or
+relink it. For a development link, edit the registry only when that checkout is within the task's
+scope, run its gates, and commit only when authorized; otherwise report a proposal.
+- A lesson goes into `LESSONS.md` as `## <version used> - <YYYY-MM-DD> - <project>` with short
+  bullets. Label a proposal as a proposal. Passing structural checks is not field evidence.
+- Every applied change bumps the version: patch for wording, minor for a changed step, major
+  for a redesign. A lesson alone needs no bump. Stamped clauses are edited in the registry's
+  `docs/skill-clauses/` and re-stamped, never in one skill.
+- Keep project details out of the shared method.
 
-- For a pinned release, marketplace cache, ordinary copy, or unknown installation,
-  keep a proposal in the project overlay or response. Do not edit the installed method
-  or silently relink it. Adoption and rollback are explicit installation operations.
-- For a development link, edit the registry only when that checkout is already within
-  the accepted task scope. Otherwise report a proposal. Authorized changes belong in
-  the source checkout, followed by its gates; commit only when the task authorizes it.
-- Record an actual lesson in `LESSONS.md` against the version **used**:
-  `## <version-used> - <YYYY-MM-DD> - <project-name>` and concise bullets. A proposal
-  must be labeled as such; structural checks are not evidence of field effectiveness.
-- Applied skill changes require a version bump: patch for wording, minor for a step
-  refinement, major for method redesign. A lesson alone needs no bump. Shared stamped
-  clauses are edited in the registry's `docs/skill-clauses/` and regenerated with
-  `scripts/apply-skill-clauses.mjs`, never patched in individual installed skills.
-
-**Domain learning.** Follow `## Knowledge sync` when present, within the same scope
-and privacy boundaries. A method lesson and a domain knowledge lead are different
-artifacts; do not fabricate either to fill a reflection quota.
+**Domain learning** follows `## Knowledge sync` when present. Never invent a lesson or a lead to
+fill a quota.
 <!-- /clause: skill-reflection -->
