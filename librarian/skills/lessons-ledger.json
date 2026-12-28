@@ -2142,6 +2142,16 @@
           "`low`, `medium` or `high`, never a number",
           "ships with what refuses the next one"
         ]
+      },
+      "4.15.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "4.16.0",
+        "anchor": [
+          "Attended: ask for the largest one before you build anything",
+          "times how often they meet it",
+          "Claim what you can observe",
+          "What the main result depends on"
+        ]
       }
     },
     "ship-loop": {

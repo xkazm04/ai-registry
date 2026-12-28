@@ -1770,3 +1770,14 @@ Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This s
 - Confidence was given as a number and cost a second ranking run. Changed: §4 step 5 names the three words.
 - What the method did find that no plain run did: a half-made worktree that a resumed run would have worked in (977 of 6,000 files), proven on real git.
 - From another group of the same comparison: one of the two skills that beat the plain sentence did it by leaving a guard behind nearly every fix. This skill had no such rule. Changed: one sentence where a fix is built.
+
+## 4.15.0 - 2026-12-28 - pof
+
+Second blind comparison, on a context that no earlier run had worked on, against one run of the plain sentence "find and fix the
+most important problems in this area". Two judges. Plain: 14 and 17 points, $6.94. This skill: 5 and 6 points, $7.12. Both judges
+put the plain run first, about 90% sure. The run did open the product first, as 4.15.0 asks; that alone was not enough.
+
+- **It found the gap that decided the comparison and did not build it.** The area makes an answer by asking several models, and the question they got left out most of what a good answer needs. The run scored that impact 7, ranked it 12th of 18 and filed it as a product card, because product findings start at level 0. The plain run built it first. Changed: §5 "Attended: ask for the largest one before you build anything".
+- **Impact did not say how often.** Fixes for a failed seat and for a second server scored as high as faults on the default path. Changed: §4 step 5 multiplies by how often ordinary use meets it.
+- **It called its largest finding `unmeasurable`**, because nobody can measure a wiser answer. That the input was missing could be observed. Changed: §4 step 11 "Claim what you can observe".
+- Changed as well: §4 step 6 hunts first for what the main result depends on, up to the last place before use.

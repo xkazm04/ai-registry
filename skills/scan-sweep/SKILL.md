@@ -5,7 +5,7 @@ argument-hint: "[--stabilize|--develop|--optimize|--challenge|--moonshot] [--coh
 category: workflow
 contexts: tracked
 memory: project
-version: 4.15.0
+version: 4.16.0
 tags: sweep, quality, stabilization, backlog, coverage, registry, atomic-commits
 ---
 # Context Sweep
@@ -199,12 +199,19 @@ techniques that touch its concern, judges against them, and names the technique 
    instrument that takes a Before may be written and run earlier, under `<run dir>/instruments/`; it is
    committed only with the item it serves. The fix waits for the ranking. Something better met while building is
    appended to `findings.jsonl` and ranked again before it is built.
-5. **Score both sides.** `confidence` is the word `low`, `medium` or `high`, never a number. `impact` 1-10 is the gain a user or developer would notice. `risk` 1-10 is the
+5. **Score both sides.** `confidence` is the word `low`, `medium` or `high`, never a number. `impact` 1-10 is the gain a user or developer would notice,
+   times how often they meet it: 7 or more only for what ordinary use meets when nothing failed. What shows only after a
+   failure, with a second server or after a slip gets 5 at most, unless work, money or a secret is really lost there.
+   `risk` 1-10 is the
    danger of MAKING the change plus its churn, never the severity of the defect. A claim that something
    is dead or unused must carry its repo-wide zero-consumer grep. A migration the repo declares as
    fix-as-you-touch is in scope for files you already read, never in bulk.
 6. **Hunt in this order.** On a swept codebase, greps for defect shapes come back empty; stop that
    battery at the second clean result. What still hits:
+   - **What the main result depends on.** Name the one thing this context makes for its user (an answer, a page, a
+     number). List every input a good one needs, and check at the last place before use that each arrives: what the
+     prompt, query or call really holds, not what the code above it knew. Then follow the result back out: where can it
+     be cut, dropped, relabelled or left on an old page? A step that passes only an id is the first suspect.
    - **A rule or value that nothing honours.** Read comments, docstrings and docs as a spec and check
      that the code keeps each promise: "so X cannot drift", "used to ... now ...", a count stated in
      prose, a claim about another file (which may also describe a defect since fixed). A computed field,
@@ -249,7 +256,10 @@ techniques that touch its concern, judges against them, and names the technique 
     Gate: none | contract | policy-tighten | policy-loosen | irreversible | architecture | direction
     ```
 
-11. **Climb the ladder before writing `unmeasurable`.** Highest reachable rung first: **`gate`** (a test
+11. **Claim what you can observe.** A missing input, a wrong label, a lost line is the defect, and its presence before and
+    absence after is a `probe`. Whether the outcome gets better (a wiser answer, a happier user) goes into the body as not
+    proven; it does not make the finding `unmeasurable`, and it does not lower its `confidence`.
+    **Climb the ladder before writing `unmeasurable`.** Highest reachable rung first: **`gate`** (a test
     or gate that goes red then green), **`probe`** (the same figure on a small real sample, both sides),
     **`experiment`** (the same inputs run twice through a harness that ships nothing), **`simulation`**
     (three real cases from this tree or its history, walked under both). `better` = better on the
@@ -344,6 +354,10 @@ decision history. This skill reads them, never claims one. `rank.mjs --trust` wr
 - Start: `technical` 2, `product` 0. So **a product lens's finding (ux-reviewer, visual-craft, copy-auditor and
   the market lenses) is measured and handed off, not built, until its slice has earned level 2.** Say this in the
   header when the deep tier is mostly product. A human accept in Approvals opens the item at any level (`--ab-only`).
+- **Attended: ask for the largest one before you build anything.** When the open item with the highest `impact` waits for
+  a human, put it to the person now: what is wrong, the smallest slice that can be undone, what it costs, your
+  recommendation. A yes in the session is a human accept: build it first, with its proof. A round that files its largest
+  finding and builds the small ones has spent itself on the wrong half. Unattended, it leads the report.
 - The overlay's `autonomy.start.*` may only lower a start; `autonomy.frozen` pins slices at 0.
 - Door unreachable: start levels apply, and `auto_decide` is only asked.
 - `secret`, `authz` and `money` never pass level 1. A Lane C or `contract` card, and anything that leaves the
