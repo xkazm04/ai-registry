@@ -56,3 +56,11 @@ Format: `## <version used> - <YYYY-MM-DD> - <project>` followed by `- ` bullets.
   establish that failure as pre-existing"); the two runs that stashed and re-ran were praised for a
   method the skill never named. 2.4.0 folds the proof into item 3 and states the method - stash or
   scratch worktree, same command, both results quoted.
+
+## 2.5.2 - 2026-12-28 - ai-registry
+
+- Text review for 2.6.0. No field run.
+- The skill asked for a red run and gave no way to get one when the code already exists, which is the usual case for generated code. It now says how: a detached worktree at the commit before the change, with only the new test copied in.
+- `git stash` is no longer offered for that proof. All worktrees of a repository share one stash, so a parallel session can take or lose the entry.
+- A name filter that matches no test exits 0 in several runners, so both runs must show a count.
+- The redesign proposal of 2.1.0 is only partly answered: a repo with no tests gets a short branch, not the "first three tests" method it asked for. It stays open.
