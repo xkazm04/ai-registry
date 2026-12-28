@@ -9,7 +9,8 @@
 //   node siblings.mjs [--product-root <repo>] [--home <dir>]
 //     Looks for <name>/SKILL.md under <repo>/.claude/skills, <repo>/.agents/skills, <home>/.claude/skills and
 //     <home>/.agents/skills (project scope first; --home defaults to the user's home directory).
-//     -> {resolved: {<name>: {scope, version}}, missing: [...], optional_missing: [...], notes: [...]}
+//     -> {resolved: {<name>: {scope, version, dir}}, missing: [...], optional_missing: [...], notes: [...]}
+//     `dir` is where the skill was found, forward slashes: the caller runs that skill's scripts from it.
 //     exit 0 every required sibling resolves; 1 one is missing (the run stops); 2 could not run.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -43,7 +44,7 @@ export function resolveSiblings({ root = process.cwd(), home = homedir(), siblin
     const hit = scopes.find(([, dir]) => existsSync(join(dir, s.name, 'SKILL.md')));
     if (hit) {
       const file = join(hit[1], s.name, 'SKILL.md');
-      resolved[s.name] = Object.fromEntries(Object.entries({ scope: hit[0], version: versionOf(file) }).filter(([, v]) => v !== undefined));
+      resolved[s.name] = Object.fromEntries(Object.entries({ scope: hit[0], version: versionOf(file), dir: join(hit[1], s.name).replaceAll('\\', '/') }).filter(([, v]) => v !== undefined));
       if (s.name === 'passport-onboard' && hit[0].startsWith('user')) {
         notes.push('passport-onboard resolves only at user scope; that copy has drifted from the canonical one in the Personas repo before - compare versions or prefer the canonical copy');
       }
