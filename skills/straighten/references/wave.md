@@ -9,8 +9,6 @@ file; `scripts/merge-conform-runs.mjs` is the only thing that writes the map.
 What does not change: each judge keeps conform's own budget of 3-6 pairs. A wave adds
 judges, never pairs per judge. `n` is capped at 8; ask for more and the run says it used 8.
 
-The sections below are numbered as SKILL.md Phase 3's wave steps.
-
 ## 1. Preconditions - per project, before any worker starts
 
 - The map is **committed**: `git -C <checkout> status --porcelain -- .ai/registry-map.json`
