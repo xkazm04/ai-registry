@@ -134,7 +134,8 @@ scored on the two hand-labelled songs.
 ## Proposal: correct the record of `shift-apply-gravitone-music-structure`
 
 This was a proposal. The operator accepted it on 2026-12-28 ("fix both"), and the old record now carries the correction.
-The fix is built on a gravitone branch and waits for a listen. It also found the bar lines one beat late on the second song.
+The fix was built on a gravitone branch and not merged: the operator keeps the song as it was, because the round was about
+the picture cuts and not the audio. It also found the bar lines one beat late on the second song.
 
 The November run reported "window pass on both" songs. Its test passes a window whose last piece ends within one beat
 of any reference phrase end, section start or the stop. The reference list itself contains phrase ends that lie in the
