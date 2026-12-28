@@ -3,7 +3,7 @@ name: maintain
 description: "Time-budgeted, resumable upkeep of code that grew fast. Keeps a behavior-preserving change only when a recorded before/after shows it lowered a real cost (fewer places to change, a repaired defect with a test that failed first, a dependency gone, a measured slow path), and undoes its own batch otherwise. Picks work by what the code costs, such as files that keep getting fixed, not by what looks untidy, and keeps a journal, a queue and per-context coverage so the next run continues. Use after a burst of rapid development, or to spend N minutes on code health: run | status | queue | reflect, with --minutes, --max-batches, --dry-run. Not for a quick bug sweep of one area (explorer), every context through every lens (scan-sweep), anything a user would notice as new (friend for one area, perfect for many), or a structural migration (architect)."
 category: workflow
 memory: project
-version: 1.2.0
+version: 1.3.0
 tags: maintenance, refactoring, quality, regression, context-coverage
 argument-hint: "[run|status|queue|reflect] [context] [--minutes N] [--max-batches N] [--dry-run]"
 contexts: tracked
@@ -75,12 +75,15 @@ report proposed notes instead of writing logs, rebuilding maps or editing overla
    an exclusive claim (`flag: wx` or equivalent) under stateDir with run id and scope. An existing claim
    is not abandoned merely because it is old: verify ownership or skip that scope. Read-only commands
    need no claim. Release this run's claim at handoff.
-2. **Baseline and choose.** Run the relevant baseline before editing. Take a queued evidenced defect
+2. **Baseline and choose.** Run the relevant baseline before editing. When a person uses the context (a
+   page, a command), also use it once the way its owner does, the default path first, on a private port
+   with throwaway data; if it cannot be started, trace that path in the code. A defect on the default path
+   comes before any clean-up. Otherwise take a queued evidenced defect
    first, then unfinished verified work, then a stale or never-inspected context. To rank contexts, and
    files inside one, ask history what costs the most:
 
    ```sh
-   git log --since="90 days ago" -i -E --grep='^(fix|revert|hotfix)' --name-only --format= -- <scope> | sort | uniq -c | sort -rn | head -20
+   git --literal-pathspecs log --since="90 days ago" -i -E --grep='^(fix|revert|hotfix)' --name-only --format= -- <scope> | sort | uniq -c | sort -rn | head -20
    ```
 
    The obvious pick is the longest or ugliest file. It is usually the wrong one: a long file nobody
@@ -99,7 +102,8 @@ report proposed notes instead of writing logs, rebuilding maps or editing overla
    independently; a large migration becomes ordered slices. Permission to maintain covers ordinary
    internal refactoring, not new product direction, destructive data changes or external actions.
 4. **Implement and prove.** Make the smallest coherent repair. Before a risky extraction, pin important
-   uncovered behavior with a test. A test for a repaired defect must fail on the old code. Take the
+   uncovered behavior with a test. A test for a repaired defect must fail on the old code. When the same
+   fault can be written again elsewhere, add what refuses it: a type, a lint rule or a test over every site. Take the
    measure again **the same way on the same input**, run the focused checks and required gates, and
    review the whole diff and its callers. Preserve API contracts, ordering, failure behavior,
    accessibility, security floors and generated-file ownership. Never weaken checks, mute diagnostics,

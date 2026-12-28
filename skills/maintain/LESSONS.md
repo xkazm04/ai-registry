@@ -21,3 +21,13 @@ connected repository (7 batches, all committed).
 - The measure and its value go into the journal before the edit, and are taken again the same way after.
 - Provenance moved to `references/disciplines.md`. The body grew slightly and stays under 3k tokens
   without the shared clauses.
+
+## 1.2.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill: 4 and 4 points, $5.98, no new defect.
+
+- **Clean, safe and of little value to the user.** Three of its four batches were a memory leak nobody met, dead code and a stale problem record: 829 lines removed for 4 points. It fixed the everyday fault too, but more thinly than the others. The product was started once, at call 85 of 91. Changed: step 2 of the run loop uses the context first and puts the default path before clean-up.
+- The history command needs `git --literal-pathspecs` when a path holds `[brackets]`; otherwise they are read as a pattern. Changed: the command in step 2.
+- From another group of the same comparison: one of the two skills that beat the plain sentence did it by leaving a guard behind nearly every fix. This skill had no such rule. Changed: one sentence where a fix is built.
