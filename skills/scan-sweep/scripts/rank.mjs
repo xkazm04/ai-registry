@@ -29,7 +29,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { basename } from 'node:path';
 import { scanScore, sizeToEffort } from './score.mjs';
 import { levelFor, isEntry } from './door.mjs';
-import { clampCategory } from './filing.mjs';
+import { clampCategory, lensCategories } from './filing.mjs';
 
 const present = (v) => v !== undefined && v !== null && v !== '';
 // Scored first by score desc; unscored after every scored finding (the contract); stable otherwise.
@@ -155,7 +155,11 @@ function main(argv) {
   const table = lensTable(ranked, { tokens: kv(opt('--tokens')) });
   const skipped = (opt('--skipped') ?? '').split(',').filter(Boolean);
   const nRanked = ranked.filter((f) => f.band === 'ranked').length;
-  const summary = { cap, ranked: nRanked, reserve: ranked.length - nRanked, over_cap: Math.max(0, nRanked - cap), unscored: ranked.filter((f) => !present(f.score)).length, clamped: ranked.filter((f) => f.category_clamped).length, lenses: table, skipped, ...(siblings.length ? { duplicates } : {}) };
+  // A key that is not in references/lenses.md has no category (so level 0) and earns no coverage: say so instead of
+  // letting a mistyped lens read as a round with nothing to build. An operator's ad-hoc lens is legal, so only a warning.
+  const known = lensCategories();
+  const unknown = known.size ? table.map((r) => r.lens).filter((l) => !known.has(l)) : [];
+  const summary = { cap, ranked: nRanked, reserve: ranked.length - nRanked, over_cap: Math.max(0, nRanked - cap), unscored: ranked.filter((f) => !present(f.score)).length, clamped: ranked.filter((f) => f.category_clamped).length, lenses: table, skipped, unknown_lenses: unknown, ...(siblings.length ? { duplicates } : {}) };
   if (has('--json')) { console.log(JSON.stringify(summary, null, 2)); return 0; }
   const withTokens = table.some((r) => present(r.tokens));
   console.log(`| lens | ranked | reserve | MVP | MVP score |${withTokens ? ' tokens |' : ''}`);
@@ -163,6 +167,7 @@ function main(argv) {
   for (const r of table) console.log(`| ${r.lens} | ${r.ranked} | ${r.reserve} | ${r.mvp_title ?? '-'} | ${present(r.mvp_score) ? r.mvp_score : 'unscored'} |${withTokens ? ` ${present(r.tokens) ? r.tokens : '-'} |` : ''}`);
   console.log(`\n${nRanked} ranked (cap ${cap}${summary.over_cap ? `, +${summary.over_cap} MVPs over it` : ''}), ${summary.reserve} reserve${summary.unscored ? `, ${summary.unscored} unscored` : ''}${summary.clamped ? `, ${summary.clamped} clamped technical -> product` : ''}`);
   console.log(`skipped: ${skipped.length ? skipped.join(', ') : 'none'}`);
+  if (unknown.length) console.log(`unknown lens (not in references/lenses.md, so no category, level 0, no coverage): ${unknown.join(', ')}`);
   if (duplicates.length) {
     console.log(`${duplicates.length} duplicate of a sibling round: ${duplicates.map((d) => `"${d.title}" ~ ${d.dup_of}`).join('; ')}`);
   }

@@ -1,10 +1,8 @@
 # The evidence ladder - how a finding earns its route
 
-Read from `SKILL.md` §4.11 and §5. This file is the long form: what each rung
-is, when it is reachable, what the verdict is read from, and what the figure
-looks like per strategy and lens. The ladder is borrowed from `/intake`'s
-Phase 7.5 apply modes (`code` > `experiment` > `simulation` > `task`), renamed
-for a sweep that already stands in the tree it measures.
+Read before you write `unmeasurable`, or when a fix changes a contract or a
+policy (`SKILL.md` §4.11, §5): what each rung is, when it is reachable, what the
+verdict is read from, and what the figure looks like per lens.
 
 ## The rungs
 
@@ -22,14 +20,26 @@ routed on a story.
 A simulation with three cases from the real tree beats a probe against a toy.
 A simulation with invented cases is an opinion and routes as `unmeasurable`.
 
-**Build the instrument when it is S.** The rule that turns this ladder from a
-vocabulary into a method: when the only thing between a claim and its `gate`
-or `probe` figure is an S-sized instrument - a test file, a fixture, a
-counter, a timing wrapper, a script that enumerates the population - build it
-as its own S fix, commit it, then measure. The instrument is a finding in its
-own right (a missing test IS a defect under `test-strategist`) and it
-converts a human decision into a machine one. Measured 2026-08-29: two of
-three `unmeasurable` results in one round were avoidable this way.
+**Build the instrument when it is S.** When the only thing between a claim and
+its `gate` or `probe` figure is an S-sized instrument - a test file, a fixture,
+a counter, a timing wrapper, a script that enumerates the population - build it
+first, then measure. It stays uncommitted until its item is ranked (§4.4). A
+missing test is a finding of its own, and it turns a human decision into a
+machine one. Ask whether a claim is untestable or only un-instrumented: the
+first is a judgement, the second is work not done yet.
+
+**Where the seed goes.**
+
+- A parity finding whose two implementations agree today has no red on this
+  tree. The question is whether both doors reach the SHARED rule: seed the
+  shared implementation, never the call site, and watch the test on the second
+  door go red.
+- A pin on an unwritten assumption (a graph depth, a detector's blind spot) may
+  change no source at all. Before / After is `unpinned` / `pinned`, and the seed
+  proves it. Use a seed that is one ordinary line someone could plausibly write.
+- A gate script with no override for its input: seed the real input, run
+  `git show HEAD:<script>` from a scratch path for the Before, the edited script
+  for the After, then restore.
 
 **Re-measure at build.** The probe routes the item; the gate on the real
 change lands it. §7.1 requires the After to be taken again on the actual
@@ -51,42 +61,7 @@ positive for the snapshot's `fp`.
 | security-auditor, observability-auditor | a check present on N of M doors; an error swallowed on N paths | `gate` for tighten; loosen escalates regardless |
 | risk-assessor | single points of failure counted; a failover exercised on a copy | `experiment` or `simulation` |
 
-### `--develop`
-
-The figure for a new capability is a **behaviour test the sweep writes
-first**, from the finding's own Flow section: Before = `0 of N cases pass`,
-After = `N of N`. That is `gate`, and it is reachable for almost every S or M
-feature inside scope. The card also says WHICH scope line the capability
-serves; a capability that serves none is a `direction` and escalates.
-
-| Lens | The measurable | Escalates when |
-| --- | --- | --- |
-| feature-scout | the N cases in the Flow, as a test | the feature is outside the context's declared scope (`direction`), or L |
-| onboarding-designer | steps to first success counted on a walked path; empty states handled vs reachable | never on its own - a state test is a gate |
-| integration-planner | calls that fail the contract today vs after; consumers enumerated | the contract is another repository's (veto 2) |
-| ux-reviewer | flow steps, dead ends, states | never on its own |
-| growth-hacker, monetization-advisor, business-strategist | a funnel step, a plan tier, a pricing rule - measured only when the repo already emits the number | `direction` almost always; `irreversible` when it changes what is paid for |
-| innovation-catalyst | a benchmark the repo already has, run on both sides | `architecture` almost always; the card should say so rather than pretend a figure |
-
-Under v2.x every card from this tier was `unmeasurable` on arrival and the
-strategy had no auto-build path. The test-first figure is what gives it one,
-and the `direction` escalation is what keeps the human where `/intake` also
-kept them: on capabilities the owner never declared.
-
-### `--optimize`
-
-| Lens | The measurable | Not-better when |
-| --- | --- | --- |
-| tech-debt-tracker | duplicated sites, workaround count, lines behind an abstraction vs at its call sites | the count is the same on both sides (pure churn) |
-| dependency-auditor | the audit line, the version delta, the gate green after the bump | the bump changes nothing the repo reaches |
-| devops-optimizer | pipeline duration, step count, cache hit, a flaky job's failure rate over the last N runs | no run history exists and none can be taken |
-| documentation-auditor | a rule the doc states checked against the code it describes - `parity-auditor`'s figure applied to prose | the doc and code already agree |
-| mobile-specialist | a reproduced viewport at a named width; touch targets under the threshold counted | the surface has no mobile route |
-| observability-auditor | errors swallowed on N of M paths; audit rows written on N of M mutations | tighten builds; what gets LOGGED more is `policy-tighten`, what gets logged LESS is `policy-loosen` |
-
-"Cleaner", "more maintainable", "safer" with no count is `not-better`, never
-`unmeasurable`. The `unmeasurable` drawer is where this strategy's whole
-output went under v2.x, and none of it came back as `better`.
+`--develop` and `--optimize` have their own figure tables, in `develop.md` and `optimize.md`.
 
 ## The contract checklist
 
@@ -117,10 +92,7 @@ A contract another repository consumes fails (a) by construction and is veto
 
 ## The self-correction
 
-The snapshot carries `auto=<accepted>/<rejected>/<escalated>` and `fp=<n>`.
-`scripts/coverage.mjs --next` sums `fp` over the repo's last five rounds and
-prints `strict:` when three or more have accumulated without three clean
-rounds since; under strict, auto-accept requires Method `gate`, and `probe`
-routes to the deck with its figures. The threshold moves on evidence in both
-directions, the way `/intake`'s admission threshold does, so a run that
-accepts too much tightens itself before an operator has to notice.
+The snapshot carries `fp=<n>`. `scripts/coverage.mjs --next` sums it over the
+repo's last five rounds and prints `strict:` at three or more without three
+clean rounds since. Under strict, Lane A requires Method `gate`, every slice
+reads one level lower, and a `probe` item is handed off with its figures.
