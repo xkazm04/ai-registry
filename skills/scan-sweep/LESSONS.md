@@ -1758,3 +1758,15 @@ builder brief, and the peer-session section.
 - **`references/lenses.md` diverged from its old source.** Twenty lenses were one generic sentence plus three generic examples; each is now the question that finds the defect. Keys, `Group:`, `Category:` and `Match:` are untouched. An old generator can rebuild this file from the app's lens list (see 2.3.0): running it would undo this.
 - `rank.mjs` now names a lens key that is not in `lenses.md` (it silently got level 0 and no coverage). One test added.
 - Owed: the first real rounds under 4.14.0 should say whether anything they needed was in a reference they were not told to open, and whether product-heavy rounds read as honest or as weak.
+
+## 4.14.0 - 2026-12-28 - pof
+
+Blind comparison on one context, same commit and same working rules: four skills against two runs of the plain sentence
+"find and fix the most important problems in this area". Two judges who did not know the makers scored real, working changes.
+Plain: 15 and 13 points, 10 and 10 points, at $7.15 and $4.90 list price. This skill: 11 and 10 points, $7.91, no new defect.
+
+- **Both plain runs opened the product in a browser before their first commit; this run never started it.** Four of its five fixes were the ones a plain run also found. What put the best plain run ahead was a stale picture, hand-ins with missing files and a page that said nothing about progress, all on the default path. Changed: §4 step 2 uses the product before reading.
+- **The fix of highest value was met while building, after the ranking had closed.** It was added and ranked again, which the text did not foresee. Changed: §4 step 4.
+- Confidence was given as a number and cost a second ranking run. Changed: §4 step 5 names the three words.
+- What the method did find that no plain run did: a half-made worktree that a resumed run would have worked in (977 of 6,000 files), proven on real git.
+- From another group of the same comparison: one of the two skills that beat the plain sentence did it by leaving a guard behind nearly every fix. This skill had no such rule. Changed: one sentence where a fix is built.

@@ -5,7 +5,7 @@ argument-hint: "[--stabilize|--develop|--optimize|--challenge|--moonshot] [--coh
 category: workflow
 contexts: tracked
 memory: project
-version: 4.14.0
+version: 4.15.0
 tags: sweep, quality, stabilization, backlog, coverage, registry, atomic-commits
 ---
 # Context Sweep
@@ -173,7 +173,13 @@ techniques that touch its concern, judges against them, and names the technique 
      changed, not the code. What a linter lists line by line is not restated as findings.
    - A gate that can reach the network or spend money must refuse that from inside the test tree.
    - A gate that cannot see this context's language verifies nothing here. Say that; do not report it green.
-2. **Read the context and collect evidence.** Form no verdicts while reading.
+2. **Use the product, then read the context.** When a person uses this context (a page, a command, a file it
+   writes), start the product the repo's own way, on a private port with throwaway data, and do the two or three
+   things its owner comes here to do. Take the default path first. Before opening source, write down what was
+   wrong, missing, stale, slow or unclear: each is a candidate like any other. If it cannot be started after two tries,
+   put `product: not run (<why>)` in the header and trace the default path in the code, from the click to the
+   effect and back to the screen. Then read and collect evidence. Form no verdicts while reading. For every
+   finding note whether the default path reaches it: that is most of `impact`.
 3. **Walk the package sequentially.** No lens and no tier has a cap: write down every verified finding.
    Zero from one lens is a valid result. **An anchor is `<path>:<line>` with the path as
    `git ls-files` prints it**, in findings, evidence, commit bodies and the report alike.
@@ -191,8 +197,9 @@ techniques that touch its concern, judges against them, and names the technique 
    `band: reserve`, which is written to `.claude/scan-sweep/reserve/<context>.jsonl` and handed off, never
    dropped. **Nothing is built before `rank.mjs` has run**, and only `band: ranked` lines are built. An
    instrument that takes a Before may be written and run earlier, under `<run dir>/instruments/`; it is
-   committed only with the item it serves. The fix waits for the ranking.
-5. **Score both sides.** `impact` 1-10 is the gain a user or developer would notice. `risk` 1-10 is the
+   committed only with the item it serves. The fix waits for the ranking. Something better met while building is
+   appended to `findings.jsonl` and ranked again before it is built.
+5. **Score both sides.** `confidence` is the word `low`, `medium` or `high`, never a number. `impact` 1-10 is the gain a user or developer would notice. `risk` 1-10 is the
    danger of MAKING the change plus its churn, never the severity of the defect. A claim that something
    is dead or unused must carry its repo-wide zero-consumer grep. A migration the repo declares as
    fix-as-you-touch is in scope for files you already read, never in bulk.
@@ -423,6 +430,8 @@ Carried items first, then by reward. One finding at a time, never pushed.
    two apart. Seed each surface alone. When the fix extracts a function, seed the CALL SITE and keep one case that
    goes through it: a test of the function alone passes while the caller ignores it.
    To see red on old code, put back the one source file (`git show HEAD:<file>`), keep the new test, run, restore.
+   **A fault that is one of a shape ships with what refuses the next one**: a type, a lint rule or a test over every
+   site, in the same commit. Without one, say in the body that nothing holds it.
 7. **A source-scanning check strips comments before it matches**, with a scanner that knows strings; prose about a
    rule satisfies a naive matcher. Write any text with a backslash or `${` using the file tool, never a heredoc or `-e`.
 8. **Caches, toolchains and scratch worktrees go to the OS temp directory.** Before the round's last commit,
