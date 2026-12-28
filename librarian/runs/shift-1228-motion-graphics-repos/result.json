@@ -1,0 +1,50 @@
+{
+  "schema": "rkb-run-result/1",
+  "run_id": "shift-1228-motion-graphics-repos",
+  "skill": "shift",
+  "skill_version": "0.7.0",
+  "mode": "source",
+  "domain": "media-generation",
+  "started_at": "2026-12-28T00:20:26Z",
+  "ended_at": "2026-12-28T01:44:55.244Z",
+  "exit": 0,
+  "counts": {
+    "dispatched": 0,
+    "landed": 0,
+    "declined": 0,
+    "idled": 2,
+    "contended": 0,
+    "held": 0
+  },
+  "subjects": [
+    {
+      "id": "media-generation/video-assembly",
+      "at": "2026-12-28",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    },
+    {
+      "id": "media-generation/music-video-production",
+      "at": "2026-12-28",
+      "engine": "shift",
+      "outcome": "idled",
+      "points_before": null,
+      "points_after": null
+    }
+  ],
+  "verdicts": [],
+  "files": [
+    "librarian/sources/2026-12-28-motion-graphics-repos.md",
+    "librarian/sources/index.md",
+    ".claude/skills/intake/SCORECARD.md",
+    "librarian/harvest/backlog.jsonl",
+    "librarian/runs/shift-1228-motion-graphics-repos/result.json"
+  ],
+  "commits": [],
+  "pr": null,
+  "declined": [],
+  "failure_signature": null,
+  "notes": "0 accepted (bar +3, highest +2), 5 leads, 3 catches, 2 untriaged. Three rows queued, two of them until the verdict on shift-replica-1228-ad-r24. That replica is banked as measuring; no result was read."
+}
