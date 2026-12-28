@@ -60,8 +60,8 @@ when the repo has a uat/ overlay.
 - <lens name> -> dim <n> (<what it inspects>)
 - scope: <N contexts / routes; use context-map.json to target files>
 
-## History (optional, for the reader - not read by the loop)
-- <when the loop first ran here, which milestones, adoption date of the skill>
+## Skill improvement log
+- <date> - <what a future run should do differently here>
 ```
 
 ## Notes on the keys
