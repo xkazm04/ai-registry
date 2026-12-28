@@ -106,7 +106,7 @@
       "name": "conform",
       "source": "./skills/conform",
       "description": "Judge this repository's code against the registry standards that govern it, and keep the verdicts. Use to answer 'where does this repo fall short of the standard', before a hardening pass, after a registry subject changed, or when a context is about to be rewritten. Sorts the pairs in .ai/registry-map.json into verdicts that still stand and the few that need a judge, reads the governing golden…",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "category": "ai-native",
       "tags": [
         "conformance",
@@ -167,7 +167,7 @@
       "name": "cx",
       "source": "./skills/cx",
       "description": "Use when a prototype or app already exists and the job is to make its user experience good, or to finish it. Walks the running product one user journey at a time: reaches each screen by the user's own steps, performs its main action, reads the stop against the user's goal and the project's design doc, and proposes at most 6 graded improvements, each with what was observed and the heuristic it…",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "category": "workflow",
       "tags": [
         "cx",
@@ -226,7 +226,7 @@
       "name": "explorer",
       "source": "./skills/explorer",
       "description": "Short quality pass over ONE area of a codebase, 20-40 minutes: finds defects that live between files (a guard missing on one of several sibling routes, a test title its assertion contradicts, a comment crediting a gate that does not check it, a flag nobody reads), builds the small fixes at once and asks only about the larger ones. scripts/pick.mjs picks the (context, lens) pair neither explorer…",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "category": "workflow"
     },
     {
@@ -247,7 +247,7 @@
       "name": "friend",
       "source": "./skills/friend",
       "description": "Steady product momentum in ONE area of a codebase. Each cycle proposes 5 ranked directions a user of the product would notice, each with its files, its outcome and a check that fails today; builds the picked one in a worktree as atomic commits; reports; proposes 5 more. Directions are seeded from the area's registry deviations, filtered by what was already refused, and shaped by which earlier…",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "category": "workflow"
     },
     {
@@ -318,7 +318,7 @@
       "name": "lens-scan",
       "source": "./skills/lens-scan",
       "description": "Measure a product feature by feature through one lens or all of them in one read (development, security, design, performance, or any lens whose manifest declares a scan block), keep the numbers in a store inside the repo, propose backlog items that each name the metric they move and by how much, and build only what a person approved, or the store's earned trust ladder allows, into a pack branch…",
-      "version": "1.18.0",
+      "version": "1.19.0",
       "category": "workflow",
       "tags": [
         "measure",
@@ -358,7 +358,7 @@
       "name": "maintain",
       "source": "./skills/maintain",
       "description": "Time-budgeted, resumable upkeep of code that grew fast. Keeps a behavior-preserving change only when a recorded before/after shows it lowered a real cost (fewer places to change, a repaired defect with a test that failed first, a dependency gone, a measured slow path), and undoes its own batch otherwise. Picks work by what the code costs, such as files that keep getting fixed, not by what looks…",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "workflow",
       "tags": [
         "maintenance",
@@ -386,7 +386,7 @@
       "name": "native-copy",
       "source": "./skills/native-copy",
       "description": "Write, check or fix a product's ENGLISH copy: i18n source strings, hardcoded JSX text, MDX pages. Use when user-facing English is added, edited or reviewed, when a page needs copy, or when English reads translated or generated. Gates spelling variant, dashes and case against a declared contract, and reviews wording against cited EN-* rules. English only: every other language belongs to…",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "category": "workflow",
       "tags": [
         "english",
@@ -424,7 +424,7 @@
       "name": "perfect",
       "source": "./skills/perfect",
       "description": "Session-after-session product perfection loop with a memory. Use to keep raising one product's quality across many sessions. The Director (the main session) walks the repo's context map, proposes up to 5 challenged, high-value directions per context (features, design elevations, significant optimizations), gates them with the user until the pool is full, then runs Sonnet builder subagents on ONE…",
-      "version": "2.12.0",
+      "version": "2.13.0",
       "category": "workflow",
       "tags": [
         "loop",
@@ -460,7 +460,7 @@
       "name": "scan-sweep",
       "source": "./skills/scan-sweep",
       "description": "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every…",
-      "version": "4.14.0",
+      "version": "4.15.0",
       "category": "workflow",
       "tags": [
         "sweep",
@@ -493,7 +493,7 @@
       "name": "spark",
       "source": "./skills/spark",
       "description": "Turn one vague product idea (a \"sparkle\") into a grounded, buildable design, then orchestrate the build. Use when the operator has an idea rather than a spec. Finds the contexts and files the idea touches, tests the claims it rests on, scouts the code before asking anything, and sizes the dialog to the idea - a small idea gets a numbered list of decisions to veto, a large one gets waves of…",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "category": "workflow"
     },
     {

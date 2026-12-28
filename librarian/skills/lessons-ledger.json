@@ -376,6 +376,11 @@
         "state": "promoted",
         "version": "1.8.3",
         "anchor": "There is no whole-repo form"
+      },
+      "1.9.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.10.0",
+        "anchor": "lists everything that relied on it, reads that also write included"
       }
     },
     "consult": {
@@ -760,6 +765,15 @@
           "A data writer is not a stop.",
           "judge and cite against the authority"
         ]
+      },
+      "1.7.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.8.0",
+        "anchor": [
+          "The largest gap is row 1, before any fault.",
+          "Do any repeated action or hand-over twice in a row",
+          "that one place, read as at most 3 stops"
+        ]
       }
     },
     "daybreak": {
@@ -1014,6 +1028,16 @@
           "use `git commit -F <file>`",
           "Append the consults line now, before any commit"
         ]
+      },
+      "2.7.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "2.8.0",
+        "anchor": [
+          "Use the area before you read it.",
+          "every reader of it, repo-wide",
+          "A behaviour you watched in the running product",
+          "the item includes what refuses it"
+        ]
       }
     },
     "flake-register": {
@@ -1086,6 +1110,11 @@
           "Review the set as one diff",
           "the app will not run there until the links are back"
         ]
+      },
+      "1.9.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.10.0",
+        "anchor": "a title left behind was not refused"
       }
     },
     "hackathon": {
@@ -1398,6 +1427,15 @@
           "Write no facet here",
           "The store keeps the `focus:` segment"
         ]
+      },
+      "1.18.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.19.0",
+        "anchor": [
+          "Use the feature before you read it.",
+          "lists every reader of it in the body",
+          "read its current documentation"
+        ]
       }
     },
     "leonardo": {
@@ -1431,6 +1469,15 @@
           "**the same way on the same input**",
           "finishing one batch does not cover a context",
           "Git-ignoring a file does not hide it from the project's linter"
+        ]
+      },
+      "1.2.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.3.0",
+        "anchor": [
+          "comes before any clean-up",
+          "git --literal-pathspecs log",
+          "add what refuses it"
         ]
       }
     },
@@ -1499,6 +1546,14 @@
         "anchor": [
           "Name keys, not topics: search the claim across the other locales",
           "counted in no finding, agreement, repair or escalation total"
+        ]
+      },
+      "1.5.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.6.0",
+        "anchor": [
+          "find what the owner already chose, before you count or edit",
+          "it outranks the counts"
         ]
       }
     },
@@ -1753,6 +1808,14 @@
           "merge the base **into** the wave branch",
           "if the pre-commit hook fails only on files outside your write set",
           "You commit a shared registry only once the lots are quiet"
+        ]
+      },
+      "2.12.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "2.13.0",
+        "anchor": [
+          "Rank by the person's main loop.",
+          "It pays at the amount of data the product holds today"
         ]
       }
     },
@@ -2035,6 +2098,16 @@
           "`remainder` carries its own",
           "not one node per lens"
         ]
+      },
+      "4.14.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "4.15.0",
+        "anchor": [
+          "Use the product, then read the context.",
+          "ranked again before it is built",
+          "`low`, `medium` or `high`, never a number",
+          "ships with what refuses the next one"
+        ]
       }
     },
     "ship-loop": {
@@ -2250,6 +2323,11 @@
           "exhaustive switch or label map",
           "commit the wire types AND compilable stubs with final signatures first"
         ]
+      },
+      "1.8.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": "Shape a bold option before you drop it."
       }
     },
     "straighten": {
