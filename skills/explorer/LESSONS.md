@@ -374,3 +374,29 @@ recorded findings landed on this skill. Applied in 2.4.0.
   names carry `&`, so the message now goes through a file and `git commit -F`. The consult
   line has to exist before the first commit: the repo's consult-check hook recorded a miss on
   the first one.
+
+## 2.6.2 - 2026-12-28 - ai-registry
+
+Text review with no field run of the new version. The probe commands were run read-only against seven
+connected repositories, counting hits; no candidate from them was verified or fixed.
+
+- **Two probes could not see files directly in the area.** `test-title-vs-assertion` and
+  `literal-attribute` used a plain pathspec `<area>/**/*.x`, which skips the top level of `<area>`. In
+  one real area it matched 0 of 28 test files and 0 of 44 components. With `:(glob)` it matches all of
+  them. Inside `:(glob)` a `[id]` directory is a character class and again matches nothing, so the
+  catalog names both traps and requires a known positive before an empty result counts.
+- **`comment-cites-gate` was mostly noise.** 173 of its 199 hits in one repository were "module under
+  test" and "under node". Dropping the bare `under` and adding `pinned by` and `caught by` left 175 hits,
+  nearly all real citations in two samples; in six other repositories the count fell by 38 to 89 percent.
+- **Every probe now says what to throw out.** `derived-flag`, `hand-maintained-list` and
+  `own-gates-vs-ci` had no command and now have one; `test-title-vs-assertion` has a Rust and Python form.
+- **The `perf` lens had no probe**, so a run could record it as covered on the always-run set alone.
+  Added `io-in-loop` (not yet used in a run), and a premise row: a cost claim needs a count or a timing
+  taken before the edit.
+- **Every item names its proof**, a check that is red now and green after, often the probe itself. An
+  item with none is one the gates cannot settle, so it is `m`.
+- **Contradictions removed.** The opening menus were both "ask" and "no arguments means Enter for both":
+  a missing input now takes its default unasked. `consults.jsonl` was called gitignored; six connected
+  repositories track it.
+- The body lost about 40 percent of its own text. Overlay keys and menus moved to
+  `references/overlay.md`, the red-gate table to `references/red-gate.md`.
