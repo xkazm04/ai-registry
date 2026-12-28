@@ -226,10 +226,10 @@
     },
     {
       "name": "contest",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "workflow",
       "path": "skills/contest/SKILL.md",
-      "contentHash": "sha256-n1:13dfa881a99c249f",
+      "contentHash": "sha256-n1:c9974b7ee018e08b",
       "adopters": [],
       "invokes30d": 0,
       "reportedInvokes": 0,

@@ -3,7 +3,7 @@ name: contest
 description: "Blind design contest between CLI agent seats (Claude Code, Codex CLI, Grok CLI, Antigravity agy, Muse). Each participant you name - engine:model@effort - builds three genuinely different prototype variants of one idea in its own workspace; a cross-family panel scores every variant blind on seven dimensions (wow, clarity at scale, wayfinding, interaction, craft, concept, utility); the host adds a visual pass in a browser; an optional reveal round lets every seat see the whole field, keep one of its own variants and master it with a comparison matrix; a router page links every blinded variant across the vault's contests; the owner declares the winner or sends a shortlist into a refinement round with their review; the winner and the design philosophies behind it land in an Obsidian vault, a promotion is held to fidelity and code-quality contracts (port-quality.md); a wrap step keeps every variant as notes and screenshots and the winner's source. Built for UI prototypes with a wow factor, usable for any solution design. Invoke with /contest \"<idea>\" [--participants <specs>] for a full round (the UI roster sonnet-5.5@max + opus-5.5@xhigh when none are named), /contest --landing \"<idea>\" for a graphically dominant landing or representative page decided by the owner without a panel, /contest --ideas \"<idea>\" for a researched board of ideas per seat, each row drawn through Codex image_gen, or /contest init|run|collect|judge|reveal|router|verdict|refine|wrap|status <id> to drive one step."
 category: workflow
 memory: vault
-version: 1.15.0
+version: 1.16.0
 tags: contest, prototyping, ui, landing, multi-model, blind-judging, vault
 argument-hint: "\"<idea>\" [--landing] [--participants engine:model@effort,...] | init|run|collect|judge|reveal|router|verdict|refine|wrap|status <id>"
 ---
@@ -491,6 +491,9 @@ procedure, and the drifts it has already caught, are in **`references/promotion.
    expressed it - a stylesheet when it is gradients and pseudo-elements, not the nearest tokens.
 3. `style-contract.py check <harness> roles.json contract.json` until **0 deviations**. A structural
    deviation is fixed in the selector and said out loud; a tolerance is never widened to pass.
+   Colours are compared as the pixels they paint, so two spellings of one colour are no deviation. A
+   part the owner decided to leave out carries `"dropped": "<reason>"` on its role and is named on every
+   run. `--state` and `--init` reach a port behind a sign-in or one that needs the winner's own data.
 4. **Drive every interaction the owner named** in a browser and assert on what the product writes.
    A still frame cannot tell a selected row from one with a caret in it.
 5. `scripts/side-by-side.py` for the eyes, then the **live product**, whose containers impose
