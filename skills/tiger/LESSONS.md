@@ -212,3 +212,13 @@ operator's sign-off first.
 - **The seats' checkout path holds only date and slug,** so a second repository's same-day run of an area with the same name would have been read as this one. The script now refuses a checkout at another commit.
 - **Folded in from two or more runs:** builder worktrees cut from the wrong base, colliding migration numbers, dossier facts nobody had re-read, a smaller model swapped in for a missing seat, several areas hunted at once.
 - **Open question for the owner:** in five runs since 2026-11-03 the judge's own family led 5 of 6, 5 of 5, 10 of 10, 21 of 23 and 21 of 25 scope items. The other lab mostly adds agreement, not leads. `agree` now shows this before approval; whether it is seat quality or judge bias needs one run judged by the other lab.
+
+## 3.7.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `tiger`, `friend`, `perfect` and the plain sentence "make this page better: build the
+most valuable improvement". Two judges who did not know the makers. This skill, with two seats of one vendor: 10 and 10 points, ranked first by both, about $29 (session $12.29, seats $16.71).
+
+- **All four main items came from the seats' proposals, not from the caller**, and the strongest one was the one both seats reached alone. The premise check removed one false proposal and trimmed two.
+- It costs four times the plain run. Worth it for the area a product lives on, not for an ordinary page.
+- Two small defects in its largest item: focus taken from a text box, and a late reply that moved on after the user had.
+- Not a test of the cross-vendor claim: the project's rules allowed one vendor's tools only.

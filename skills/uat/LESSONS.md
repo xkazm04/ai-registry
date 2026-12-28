@@ -122,3 +122,13 @@ Text review only, no field run. Applied as 1.12.0. The driver and the checker we
 - **The driver could pass on nothing** (1.11.0's vacuous checks). It now exits 3 when no `expect()` ran or a `precondition()` failed, and it throws on an un-awaited check, an error status, and a name that matches two controls. `CDP_URL` attaches to a desktop app.
 - Folded in: the contested-finding rule, grading both commit and working tree, counting the shelves after several Characters share an account, reading the generated document itself, and a live look at `L1-fail` blockers without certifying them.
 - The body went from 16.4k to 4.9k tokens; each level and mode loads its own file.
+
+## 1.12.0 - 2026-12-28 - pof
+
+Blind comparison on one page, same commit: `cx`, `uat` with its findings fixed, and the plain sentence "improve the user experience
+of this page". Two judges who did not know the makers. The plain run was first for both (13 and 10 points, $5.01). This skill: 11 and 9 points, no new defect, $8.95; second for one judge, third for the other.
+
+- **Reading the page as three different users found a false alarm nobody else saw**: with no act plan, the order of writing decided the order of acts, and 31 quests were called unreachable that were not.
+- It removed three claims the page could not support ("nothing is wrong", "no later quest depends on this").
+- One person did the walking and the refuting, on a loaded machine. Two of thirteen findings fell to it, so the step earns its place even without a second agent.
+- `--assemble` refuses to run again after a fix. A second run folder beside the first one was the clean way on.

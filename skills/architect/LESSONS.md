@@ -423,3 +423,12 @@ Text review of this file and the logged runs. No field run of 1.12.0 yet.
   before the link. The link now goes first.
 - The overlay's theme-to-subject row is a hint in the text too, after three lessons said so.
 - Vehicle names differed between the menu, the mini-ADR and the final summary. They now match.
+
+## 1.12.0 - 2026-12-28 - pof
+
+Blind comparison on one database and API area, same commit: `architect`, `conform` with its deviations repaired, and the plain
+sentence "improve the architecture of the database and API foundation". Two judges who did not know the makers. This skill: 10 and 9 points, ranked first by both (60% and 65% sure), $12.07 against $6.71 for the plain run.
+
+- **What won was that nearly every fix came with a guard**: two lint rules and a test that calls every handler with a broken request and a broken database. The plain run fixed as much, in over twice the changed lines, and one of its fixes had nothing to stop the next offender.
+- The cap of 8 findings met 13 real ones; five were built and eight queued, and nothing of value was lost by it.
+- Triage by drop reason had nothing to do when the answers were given in advance.
