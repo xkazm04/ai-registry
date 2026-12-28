@@ -303,3 +303,15 @@ of this page". Two judges who did not know the makers. The plain run was first f
 - **Nine correct small repairs, and the screen stayed as hard to read as before.** Every item on the board was an unnamed mark; only the plain run put names beside them and turned a filter into a list to walk, and both judges ranked that above any number of small fixes. Changed: Phase 4 asks for the largest gap first.
 - **Doing the hand-over twice in a row found the best pure bug of the group**: the second subject went out with the first one's sentence. A single walk would have passed it. Changed: Phase 6 asks for it.
 - There was no way to ask for one named place, and no word on what to do when the sample data has nothing wrong. Changed: Modes and Phase 6.
+
+## 1.8.0 - 2026-12-28 - pof
+
+Two judges who did not know the makers, one page, same commit, against the plain sentence "improve the user experience of this page".
+A page no earlier run had worked on. This skill: 13 and 9 points, one small new defect, $6.41, ranked first by both (75% and 70% sure). Plain: 12 and 9 points,
+two small new defects, $4.76. One version earlier, on another page, the plain run had won.
+
+- **What decided it was "do every hand-over twice"**: the second message to an agent carried the first subject's numbers under the second subject's record. The plain run did not find it. The rule stood in the build phase, after the read. Changed: it stands before Phase 4, with "word for word" and "by each way to start it".
+- **The run started the product at call 20 of 93 and looked at it 11 times.** The version before had begun with the code.
+- **Both runs missed the page's own question**, what is out of balance in one test: everything was readable and nothing stood out. Changed: Phase 4 asks for that question by name.
+- "A new capability is deferred" pulled against "the largest gap first" for a comparison of data the page already held. Changed: the last section says what is not a new capability.
+- The mode for one named place pointed at `diff`, whose opening line and ranking need a ref. Changed: the mode's own row.

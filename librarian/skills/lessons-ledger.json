@@ -771,8 +771,18 @@
         "version": "1.8.0",
         "anchor": [
           "The largest gap is row 1, before any fault.",
-          "Do any repeated action or hand-over twice in a row",
+          "Do every action and hand-over that a user repeats twice in a row",
           "that one place, read as at most 3 stops"
+        ]
+      },
+      "1.8.0 - 2026-12-28 - pof": {
+        "state": "promoted",
+        "version": "1.9.0",
+        "anchor": [
+          "Do every action and hand-over that a user repeats twice in a row",
+          "Say the question the user opens this screen with",
+          "There is no ref: open with",
+          "not a new capability: it is the read"
         ]
       }
     },
