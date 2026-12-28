@@ -45,6 +45,7 @@ The ADR was written previously and may be stale (codebase has moved on). Before 
 - **Re-measure the acceptance criteria against the tree**, not against the backlog line. A later session may have shipped the main step under a different commit prefix; only the criteria catch that.
 - Read `git log --since=<ADR date>` on the touched files to spot conflicts and work done elsewhere.
 - Classify the result (the same four classes § Status mode uses): **still-valid**, **re-sized** (reach or effort band moved — give old -> new; a size change is what the user is actually deciding), **done-elsewhere** (criteria met; name the commit), **stale** (anchors gone or the proposed shape is now wrong).
+- **If the ADR carries an open question, read its governing subject (Phase 1b step 0) before you design around it.** The standard may already answer it, or show that the question is the wrong one.
 - If anything material has changed, **stop and present the delta to the user**. Ask whether to proceed, reshape, or abandon. Do not re-execute a step someone else already shipped.
 
 If nothing material has changed, fill in any sketchy parts of the Rollout section and proceed.
@@ -55,7 +56,7 @@ Load [the execute reference](execute.md) and run 7a (isolation) through 7h norma
 
 ### 9e. Findings a resume discovers
 
-Executing a decision routinely uncovers a new one. Do not fold it into the current ADR and do not leave it as prose: write it through Phase 8 ([backlog entries](backlog-entries.md): stub ADR + backlog entry) with `Source: resume of [[Architect/decisions/<adr>]]` in place of a source scan, and count it in coverage.md as both a drain and a fill — otherwise the drift signal in § Notes on use (scans fill, resumes drain) reads a resume that discovered work as pure drain.
+Executing a decision routinely uncovers a new one. Do not fold it into the current ADR and do not leave it as prose: write it through Phase 8 ([backlog entries](backlog-entries.md): stub ADR + backlog entry) with `Source: resume of [[Architect/decisions/<adr>]]` in place of a source scan, and count it in coverage.md as both a drain and a fill — otherwise the signal in § Scan or resume (scans fill, resumes drain) reads a resume that discovered work as pure drain.
 
 ## Status mode (read-only)
 

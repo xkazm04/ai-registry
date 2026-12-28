@@ -53,7 +53,7 @@ Triage:
 
 ### 10d. Pattern promotion
 
-Same logic as `/research` and `/explorer`: read all `Lessons/*-architect.md`, look for repeated drop reasons. After 3+ observations, propose adding to `$VAULT/Patterns/architect-preferences.md`.
+Read all `Lessons/*-architect.md` and look for repeated drop reasons. After 3+ observations, propose adding to `$VAULT/Patterns/architect-preferences.md`.
 
 ### 10e. Architecture-digest update check
 
@@ -154,7 +154,7 @@ Architect run complete.
   Sub-agents:     {N} angles ({M} run in main session)
   Findings:       {weak} weak / {strong} strong / {swap} swap / {sb} struct-bug / {eg} enforcement-gap
   Proven negatives: {P}
-  Gates probed:   {G} -> fires {F} / silent {S} / partial {P} / unprobed {U}
+  Gates probed:   {G} -> fires {F} / silent {S} / partial {N of M} / unprobed {U}
 
   Triage outcome:
     Executed:     {K} -> ADR [[...]], commits {shas}, branch {branch}
@@ -164,7 +164,7 @@ Architect run complete.
 
   Strong patterns:
     Identified:   {N} new this run
-    Codified:     {C} -> vehicles {[lint-rule|docs-stack|docs-claude|test-guard]}, commits {shas}
+    Codified:     {C} -> vehicles {[lint-rule|docs-arch|docs-rules|test-guard|registry]}, commits {shas}
     Noted:        {M} -> strong-patterns.md
     Aging surfaced: {A} (from prior runs >=60d old)
     Aging actioned: {codified: K, snoozed: S, dropped: D}
@@ -189,5 +189,5 @@ Architect run complete.
     4. /architect status     - refresh every pending ADR (read-only)
     5. done
     {if a worktree was created: also note "merge worktree-architect-{slug}, then
-     remove the worktree (.claude/worktrees/architect-{slug}) and delete the branch"}
+     clean up {worktree_root}/architect-{slug} as execute 7a says: dependency link first"}
 ```
