@@ -392,3 +392,11 @@ Text review of this file and 246 logged runs. No field run of 1.9.0 yet.
   three attempts each. It is now written only on request, from a template a test validates.
 - **Watch next:** whether runs trust `NO WORK` and stop, and whether `context-moved` hides a deviation
   that a neighbouring file has fixed.
+
+## 1.9.0 - 2026-12-28 - pof
+
+Blind comparison on one database and API area, same commit: `architect`, `conform` with its deviations repaired, and the plain
+sentence "improve the architecture of the database and API foundation". Two judges who did not know the makers. This skill: 8 and 9 points, $7.81, ranked third by both.
+
+- **It found the best single change of the group**: one line that flushes every commit to disk, straight from a technique. The other two runs had listed it as not built.
+- **Its largest repair broke reads.** A damaged database became read-only, but reading a plan also sweeps expired clicks, so that plan stopped opening; with no good copy to restore there was no way out. Changed: step 4 asks for everything that relied on what a repair refuses.

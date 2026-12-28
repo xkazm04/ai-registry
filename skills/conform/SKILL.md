@@ -3,7 +3,7 @@ name: conform
 description: "Judge this repository's code against the registry standards that govern it, and keep the verdicts. Use to answer 'where does this repo fall short of the standard', before a hardening pass, after a registry subject changed, or when a context is about to be rewritten. Sorts the pairs in .ai/registry-map.json into verdicts that still stand and the few that need a judge, reads the governing golden path before the code, and writes conformant / deviation / not-applicable back with file:line evidence. Not for choosing how to build something new: that is /consult. Invoke with /conform [context-or-path] [--subject <slug>] [--stale] [--budget <n>]."
 category: ai-native
 memory: project
-version: 1.9.0
+version: 1.10.0
 tags: conformance, deviations, registry, audit, backlog
 argument-hint: "[context-or-path] [--subject <slug>] [--stale] [--budget <n>]"
 ---
@@ -196,6 +196,10 @@ If the task forbids commits, say the map edit is uncommitted.
 
 Then put each deviation where this repo tracks work, with its subject slug and anchor. A
 deviation that lives only in a JSON file is one nobody will fix.
+
+**When the task also repairs them:** a repair that refuses or withholds something (a read-only state, a
+stricter flag, a closed door) first lists everything that relied on it, reads that also write included,
+and gives the user a way out of the refused state. Then re-judge the pair.
 
 ### 5. Report demand back to the registry
 
