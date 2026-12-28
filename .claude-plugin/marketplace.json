@@ -460,7 +460,7 @@
       "name": "scan-sweep",
       "source": "./skills/scan-sweep",
       "description": "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every…",
-      "version": "4.15.0",
+      "version": "4.16.0",
       "category": "workflow",
       "tags": [
         "sweep",

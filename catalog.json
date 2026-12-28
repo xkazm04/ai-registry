@@ -833,10 +833,10 @@
     },
     {
       "name": "scan-sweep",
-      "version": "4.15.0",
+      "version": "4.16.0",
       "category": "workflow",
       "path": "skills/scan-sweep/SKILL.md",
-      "contentHash": "sha256-n1:f31b6bfefef9dccb",
+      "contentHash": "sha256-n1:11242be5313633e6",
       "adopters": [
         "ascent@plugin:1.0.0",
         "kp@plugin:1.0.0",
@@ -845,9 +845,9 @@
       ],
       "invokes30d": 0,
       "reportedInvokes": 15,
-      "lessons": 72,
+      "lessons": 73,
       "lessonsPath": "skills/scan-sweep/LESSONS.md",
-      "lessonsHash": "sha256-n1:7817a73414c0f936",
+      "lessonsHash": "sha256-n1:ddec0cd40dda8e3d",
       "usageContributors": [],
       "usageStaleContributors": [
         "wolf"
@@ -1232,7 +1232,7 @@
     "skills": 45,
     "practices": 8,
     "memory": 10,
-    "lessons": 473
+    "lessons": 474
   },
   "bundles": [
     {
