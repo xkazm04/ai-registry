@@ -277,6 +277,17 @@ export function boardMarkdown({ title, generated, groups, ideas, reveal = null }
  *   shortstat, files: [path], filesTotal, gates: [{ cmd, ok, exit, timed_out, tail }], demo, hacklog,
  *   shots: [relPath], dirty }]
  */
+/** What git and the clock say about an entry, one plain line each. */
+export function factLines(f) {
+  if (!f) return [];
+  const b = f.baseline;
+  return [
+    b ? `Baseline ${b.sha} landed ${b.minutes} min in (${b.allowedMin} allowed)${b.onTime ? '' : ' - LATE'}` : 'No commit starts with "baseline:"',
+    f.clock_used === null || f.clock_used === undefined ? null : `Used ${Math.round(f.clock_used * 100)}% of the clock${f.stopped ? `; stopped because ${f.stopped}` : ''}`,
+    f.local_only?.length ? `Needs local files no branch carries: ${f.local_only.join(', ')}` : null,
+  ].filter(Boolean);
+}
+
 export function judgingHtml({ title, generated, base, entries }) {
   const sessionsTable = (ss) => (ss.length
     ? `<table><thead><tr><th>#</th><th>Kind</th><th>Outcome</th><th>Wall</th><th>Started</th><th>Commit after</th></tr></thead><tbody>${ss.map((s) => `<tr><td>${s.n}</td><td>${escapeHtml(s.kind)}</td><td>${escapeHtml(s.outcome ?? 'running')}</td><td>${s.wall_s != null ? `${Math.round(s.wall_s / 60)} min` : '-'}</td><td>${escapeHtml(String(s.started ?? '').slice(11, 16))}</td><td><code>${escapeHtml(s.sha_after ?? '-')}</code></td></tr>`).join('')}</tbody></table>`
@@ -290,6 +301,7 @@ export function judgingHtml({ title, generated, base, entries }) {
 <p>${escapeHtml(e.pitch)}</p>
 ${e.pack ? `<details><summary>Fusion brief (${escapeHtml(e.pack.focus)})</summary><div>${markdownToHtml(e.pack.brief)}</div>${e.pack.note ? `<p><strong>Owner's note:</strong> ${escapeHtml(e.pack.note)}</p>` : ''}</details>` : ''}
 <p><strong>Run it:</strong> worktree <code>${escapeHtml(e.worktree)}</code>, port <code>${escapeHtml(e.port)}</code>${e.dirty ? ` - <span class="fail">${e.dirty} uncommitted file(s)</span>` : ''}</p>
+${factLines(e.facts).length ? `<ul>${factLines(e.facts).map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>` : ''}
 <h3>Demo</h3>
 <div class="demo">${e.demo ? markdownToHtml(e.demo) : '<p>No DEMO.md was written.</p>'}</div>
 ${e.shots.length ? `<h3>Screenshots</h3><div class="shots">${e.shots.map((s) => `<a href="${escapeHtml(s)}"><img src="${escapeHtml(s)}" alt="${escapeHtml(s)}" loading="lazy"></a>`).join('')}</div>` : ''}
@@ -318,7 +330,7 @@ export function judgingMarkdown({ title, generated, base, entries }) {
   for (const e of entries) {
     out.push(`## ${e.entry} - ${e.title}`, '', `- Builder: ${e.builder}`, `- ${e.pack ? `Pack (${e.pack.focus}) fusing` : 'Idea:'} ${e.ideas ? e.ideas.join(', ') : e.idea}`, `- Branch: \`${e.branch}\``, `- Worktree: \`${e.worktree}\`, port ${e.port}`,
       `- Sessions: ${e.sessions.map((s) => `${s.n} ${s.kind} ${s.outcome ?? 'running'}`).join('; ') || 'none'}`,
-      `- Change: ${e.shortstat || 'none'}`, `- Commits: ${e.commits.length}`);
+      `- Change: ${e.shortstat || 'none'}`, `- Commits: ${e.commits.length}`, ...factLines(e.facts).map((l) => `- ${l}`));
     if (e.dirty) out.push(`- Uncommitted files: ${e.dirty}`);
     out.push('', e.pitch, '', '### Gates', '');
     if (e.gates === null) out.push('Skipped.');

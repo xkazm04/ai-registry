@@ -1,8 +1,8 @@
 // config.mjs - the per-repo overlay (.claude/hackathon/config.md) and how it meets the CLI.
 //
-// WHY a hand parser: the overlay is a markdown file a person edits, read by a builtins-only
-// script, and it only ever holds scalars, quoted strings and `[a, b]` lists in its frontmatter.
-// A YAML dependency would be the only one in the skill. The precedence is fixed: a CLI option
+// WHY a hand parser (contest's lib/overlay.mjs, shared): the overlay is a markdown file a person
+// edits, read by a builtins-only script, and it only ever holds scalars, quoted strings and `[a, b]`
+// lists in its frontmatter. A YAML dependency would be the only one. The precedence is fixed: a CLI option
 // beats the overlay, the overlay beats the default, and `init` prints which one each value came
 // from so a surprising clock or seat list is traceable to its source.
 //
@@ -10,66 +10,12 @@
 // `exists` predicate.
 import path from 'node:path';
 import { EFFORTS, parseParticipants } from '../../../contest/scripts/lib/participants.mjs';
+import { parseFrontmatter, sections } from '../../../contest/scripts/lib/overlay.mjs';
 
 export const DEFAULT_IDEATORS = 'claude:claude-opus-5-5@high,claude:claude-sonnet-5-5@high';
 
-const unquote = (s) => {
-  const t = s.trim();
-  if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) return t.slice(1, -1);
-  return t;
-};
-
-/** One frontmatter value: "quoted", 'quoted', [a, "b"], or a bare scalar (kept as a string). */
-export function parseScalar(raw) {
-  const t = String(raw).trim();
-  if (t.startsWith('[') && t.endsWith(']')) {
-    const inner = t.slice(1, -1).trim();
-    if (!inner) return [];
-    const items = [];
-    let cur = '';
-    let q = null;
-    for (const ch of inner) {
-      if (q) { cur += ch; if (ch === q) q = null; continue; }
-      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
-      if (ch === ',') { items.push(unquote(cur)); cur = ''; continue; }
-      cur += ch;
-    }
-    items.push(unquote(cur));
-    return items.filter((x) => x !== '');
-  }
-  return unquote(t);
-}
-
-/** `---\nkey: value\n---\nbody` -> { data, body }. A file without frontmatter is all body. */
-export function parseFrontmatter(text) {
-  const src = String(text ?? '').replace(/\r\n/g, '\n').replace(/^\uFEFF/, '');
-  const m = src.match(/^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/);
-  if (!m) return { data: {}, body: src };
-  const data = {};
-  for (const line of m[1].split('\n')) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-    const kv = line.match(/^([A-Za-z_][A-Za-z0-9_-]*)\s*:\s*(.*)$/);
-    if (!kv) continue;
-    // A trailing ` # comment` outside quotes and brackets is dropped.
-    let v = kv[2];
-    const hash = v.search(/\s#/);
-    if (hash !== -1 && !/^["'[]/.test(v.trim())) v = v.slice(0, hash);
-    data[kv[1]] = parseScalar(v);
-  }
-  return { data, body: src.slice(m[0].length) };
-}
-
-/** `## Heading` sections of a markdown body, keyed by lower-cased heading. */
-export function sections(body) {
-  const out = {};
-  let key = null;
-  for (const line of String(body).split('\n')) {
-    const h = line.match(/^##\s+(.+?)\s*$/);
-    if (h) { key = h[1].toLowerCase(); out[key] = []; continue; }
-    if (key) out[key].push(line);
-  }
-  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n').trim()]));
-}
+// The file format is contest's (overlay.mjs there), so both skills read an overlay the same way.
+export { parseFrontmatter };
 
 /** Bullets that carry one backticked command each; a bullet without one is reported, not run. */
 export function commandBullets(text) {

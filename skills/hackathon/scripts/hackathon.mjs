@@ -47,11 +47,12 @@ import { slugify } from '../../contest/scripts/lib/vault.mjs';
 import { parseOverlay, resolveConfig, DEFAULTS } from './lib/config.mjs';
 import { planSessionWhy, MIN_SESSION_MS, isoLocal, hhmm, stamp, humanDuration, sessionLine } from './lib/clock.mjs';
 import { validateIdeasDoc, recoverFromFinal, buildBoard, groupIdeas, leaks } from './lib/ideas.mjs';
-import { renderTemplate, demoteHeadings, ideaMarkdown, boardHtml, boardMarkdown, judgingHtml, judgingMarkdown } from './lib/render.mjs';
+import { renderTemplate, demoteHeadings, ideaMarkdown, boardHtml, boardMarkdown, factLines, judgingHtml, judgingMarkdown } from './lib/render.mjs';
 import { seatContributions, upsertSeatLedger, renderSeatsMd, upsertIndexRow, renderHackathonNote } from './lib/ledger.mjs';
 import { validatePacks, packMarkdown, shortlistLabels, sharedIdeas, entryIdeaLabel, pickAdvice } from './lib/packs.mjs';
 import { withFileLock } from './lib/lock.mjs';
 import { ramCheck, reaperNote, effectiveSpec, RAM_PER_ENTRY_GB } from './lib/preflight.mjs';
+import { baselineFact, clockUsed, localCandidates } from './lib/facts.mjs';
 import { parseFusion, fusionBase, verdictLabel, wrapPlan } from './lib/verdict.mjs';
 import { git, gitOrThrow, ensureExcluded, isRegistered, dirtyFiles, removeWorktree, treeSize } from './lib/git.mjs';
 import { DEFAULT_KEY_ENV, DEFAULT_UNTIL, deadlineFor, fundingRecord, keySpend, billingFor, fundingOutcome, shouldSwitch, switchReason } from './lib/funding.mjs';
@@ -815,7 +816,8 @@ async function runEntry(dir, eid, mode, concurrent = 1) {
       if (!plan) {
         const status = /clock|10 min|declared|nothing left/.test(reason) ? 'done' : 'stopped';
         update(dir, (x) => { x.entries[eid].status = status; x.entries[eid].stop_reason = reason; x.entries[eid].finished = isoLocal(Date.now()); });
-        log(`${eid}: ${status} - ${reason}`);
+        const left = deadline - Date.now();
+        log(`${eid}: ${status} - ${reason}${/declared|nothing left/.test(reason) && left > MIN_SESSION_MS ? ` - ${humanDuration(left)} of the clock left unused; --only ${eid} --reopen gives it another session` : ''}`);
         return;
       }
       const n = e.sessions.length + 1;
@@ -962,6 +964,16 @@ function status() {
 }
 
 // ---------------------------------------------------------------- collect
+/** Files the DEMO names (or the seat left in .hackathon/) that exist but git ignores: no branch carries them. */
+function localOnly(wt, demo) {
+  const hk = path.join(wt, '.hackathon');
+  const own = fs.existsSync(hk) ? fs.readdirSync(hk) : [];
+  const found = localCandidates(demo, own).filter((p) => fs.existsSync(path.join(wt, p)));
+  if (!found.length) return [];
+  const r = git(wt, ['check-ignore', '--stdin'], { input: `${found.join('\n')}\n` });
+  return r.out ? r.out.split(/\r?\n/) : [];
+}
+
 function collect() {
   const { s, dir } = load();
   const ids = Object.keys(s.entries);
@@ -1001,19 +1013,28 @@ function collect() {
     const visual = path.join(dir, 'visual');
     const shots = fs.existsSync(visual) ? fs.readdirSync(visual).filter((f) => f.startsWith(`${eid}-`) && /\.png$/i.test(f)).sort().map((f) => `visual/${f}`) : [];
     const dirty = exists ? (dirtyFiles(e.worktree) ?? []).length : 0;
+    const demo = readIf(path.join(edir, 'DEMO.md'));
+    const times = { started: e.started ? Date.parse(e.started) : null, deadline: e.deadline ? Date.parse(e.deadline) : null };
+    const stamped = git(s.repo, ['log', '--format=%ct %h %s', `${s.base}..${e.branch}`]);
+    const facts = {
+      baseline: baselineFact(stamped.ok && stamped.out ? stamped.out.split(/\r?\n/) : [], { ...times, baselineFrac: s.baseline_frac }),
+      clock_used: clockUsed(e.sessions, times), stopped: e.stop_reason ?? null,
+      local_only: exists ? localOnly(e.worktree, demo) : [],
+    };
     const row = {
-      entry: eid, idea: e.idea, ideas: e.ideas ?? null, pack: e.pack ?? null, title: e.ideas ? `Pack: ${e.title}` : e.title, builder: e.spec,
+      entry: eid, facts, idea: e.idea, ideas: e.ideas ?? null, pack: e.pack ?? null, title: e.ideas ? `Pack: ${e.title}` : e.title, builder: e.spec,
       // A pack's pitch is the opening paragraph of its fusion brief; the whole brief rides in a fold.
       pitch: e.pack ? e.pack.brief.split(/\n\s*\n/)[0].replace(/\s+/g, ' ').slice(0, 500) : originalIdea(s, dir, e.idea)?.pitch ?? '', worktree: e.worktree, port: e.port,
       branch: e.branch, sessions: e.sessions, commits, shortstat: shortstat.ok ? shortstat.out : `(diff failed: ${shortstat.err})`,
       files: fileList.slice(0, 40), filesTotal: fileList.length, gates, shots, dirty,
-      demo: readIf(path.join(edir, 'DEMO.md')), hacklog: readIf(path.join(edir, 'HACKLOG.md')),
+      demo, hacklog: readIf(path.join(edir, 'HACKLOG.md')),
     };
     writeJson(path.join(edir, 'collect.json'), { ...row, demo: undefined, hacklog: undefined, gates_at: gatesFrom, collected: isoLocal(Date.now()) });
     rows.push(row);
     const gateSummary = gates === null ? 'skipped' : `${gates.length ? `${gates.filter((g) => g.ok).length}/${gates.length} pass` : 'none declared'}${skipGates ? ` (from ${String(gatesFrom).slice(11, 16)})` : ''}`;
     update(dir, (x) => { x.entries[eid].collected = { at: isoLocal(Date.now()), shortstat: row.shortstat, commits: commits.length, files: fileList.length, gates: gateSummary, dirty }; });
     console.log(`${eid} "${e.title}": ${commits.length} commit(s), ${row.shortstat || 'no change'}, gates ${gateSummary}, DEMO.md ${row.demo ? 'yes' : 'MISSING'}, ${shots.length} screenshot(s)${dirty ? `, ${dirty} UNCOMMITTED file(s)` : ''}`);
+    for (const l of factLines(facts)) console.log(`  ${l}`);
   }
   const generated = isoLocal(Date.now());
   fs.writeFileSync(path.join(dir, 'judging.html'), judgingHtml({ title: s.title, generated, base: s.base, entries: rows }));
