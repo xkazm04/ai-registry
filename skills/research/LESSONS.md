@@ -221,3 +221,15 @@ bumped independently (that run 1.1→1.2, this one 1.2→1.3).
 ## 1.10.0 - 2026-09-09 - ai-registry
 
 - Context audit: conditional branch instructions were loaded with every invocation. Moved the branch unchanged to an explicitly triggered reference and verified reconstruction of the original body. This proves preservation of text, not unchanged model behavior.
+
+## 1.12.1 - 2026-12-28 - ai-registry
+
+Text review only, no field run. Applied as 1.13.0. It says the text is consistent and the script works, not that runs improved.
+
+- **The isolated-index proposal (1.4) is now one command**, `scripts/scoped-commit.mjs`. The text review found a second fault in the hand-typed ritual: committing from a private index leaves the shared index at the old content, so the commit shows there as a staged reversal that a sibling's next commit would apply. The script moves those entries forward; its tests fail when that step is removed.
+- **The re-presentation proposal (1.0) is applied** in Phase 8: a finding whose scope, severity or shape changes is reprinted and asked again.
+- **The peer-codebase profile is in the yield table.** Three sources across four runs (1.6.0, 1.7.1, 1.8.0 twice) reported the same shape, and two of them deferred the edit to the next run.
+- **Contradictions removed.** Phase 7 printed before the duplicate check in Phase 9; the summary printed before the two phases that change it; Phase 13 told the run to commit work Phase 8 had already committed; the opening question was asked even when the invocation named the source.
+- **Dead or stale text removed:** a pointer to an `ITERATION-LOG.md` that never moved into the lane, an undefined shell array in the vault bootstrap, a hard-coded model in the commit footer, two commands belonging to one project.
+- **Added where the text asked for nothing:** a check seen failing before the edit, value order with built-but-unwired work first, the dropped ideas listed with reasons, and a rule for delegated runs that have nobody to ask.
+- The body went from 23.7k to 7.8k tokens. Ledger, catalog buckets, unusual execution shapes, source commands and note templates load only when their phase needs them.
