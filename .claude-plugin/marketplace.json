@@ -13,8 +13,8 @@
     {
       "name": "adopt-bp",
       "source": "./skills/adopt-bp",
-      "description": "Onboard any codebase into the bp product blueprint. Checks which artifacts the repo already has (context map, app-structure v3 map, events, lens-scan store, registration) and produces only what is missing: a v3 map with domains, capabilities, features and evidence-based stages; an events log from git history; static metrics in the lens-scan store; LLM judgement facets for every lens a judge can…",
-      "version": "1.7.0",
+      "description": "Onboard a codebase into the bp product blueprint: check which artifacts the repo already has and produce only what is missing. Writes an app-structure v3 map with domains, capabilities, features and evidence-based stages, an events log from git history, static metrics and LLM judgement for every lens (development, security, design, business, operations, quality), proposals and coverage in the…",
+      "version": "1.8.0",
       "category": "workflow",
       "tags": [
         "onboarding",
@@ -30,7 +30,7 @@
       "name": "agent-guidance-bootstrap",
       "source": "./skills/agent-guidance-bootstrap",
       "description": "Create or refresh a repo's AGENTS.md so an agent joining the codebase gets commands, architecture and constraints without guessing. Use on a repo with no agent guidance, or when the existing file has gone stale.",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "category": "ai-native",
       "tags": [
         "agents-md",
@@ -42,15 +42,15 @@
     {
       "name": "architect",
       "source": "./skills/architect",
-      "description": "Heavy structural codebase scan - surfaces weak patterns to upgrade and strong patterns to codify, and proves whether the repo's own gates (lint rules, hooks, CI checks, type rules, test guards, ratchets) still fire, producing ADR-style decisions with a durable cross-session backlog. The highest-risk / highest-payoff scan in the suite; walks the context map area by area. Modes: scan (one theme…",
-      "version": "1.11.0",
+      "description": "Scan a codebase for structural patterns: weak ones to upgrade, strong ones to codify, and gates that no longer fire. Use for a rare, deliberate architecture session on one theme (error handling, state, types, build) or one area, or to work down its decision backlog. Every surviving finding ends as an ADR, a lint rule / CI gate / test guard, a rollout plan or a shrink-only ratchet, never as prose.…",
+      "version": "1.12.0",
       "category": "workflow"
     },
     {
       "name": "ci-bootstrap",
       "source": "./skills/ci-bootstrap",
       "description": "Give a project its first real CI gate, built only from commands the repo already declares, and ratcheted so it goes green on day one. Use when a repo has no CI, has CI that has never passed, or has CI nobody trusts.",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "category": "ci-cd",
       "tags": [
         "bootstrap",
@@ -63,8 +63,8 @@
     {
       "name": "ci-gate-check",
       "source": "./skills/ci-gate-check",
-      "description": "Run the exact checks CI enforces before you push, so a red pipeline is never how you find out. Use before every push, before opening a PR, and after an agent finishes a batch of edits.",
-      "version": "1.7.2",
+      "description": "Run the exact checks CI enforces before you push, so a red pipeline is never how you find out. Use before every push, before opening a PR, and after an agent finishes a batch of edits. Judges the whole repository gate once and ends in one VERDICT line; whether a single change has a test that can fail is test-before-commit.",
+      "version": "1.8.0",
       "category": "ci-cd",
       "tags": [
         "pre-push",
@@ -78,7 +78,7 @@
       "name": "ci-triage",
       "source": "./skills/ci-triage",
       "description": "Turn a red build into a located first cause and a scoped fix proposal, without scrolling the whole log or weakening the check. Use when CI fails and you need the actual reason.",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "category": "ci-cd",
       "tags": [
         "triage",
@@ -91,8 +91,8 @@
     {
       "name": "cloud-dispatch",
       "source": "./skills/cloud-dispatch",
-      "description": "Spend the Claude Code cloud-session credit as a parallel engine beside local agents. Ships a self-contained brief to a `claude --cloud` session that clones the GitHub origin, works on branch claude/cloud-<id> and returns one pull request with a RESULT.md for local review. Two ways in: explicit dispatch (a plan by default, --go to launch) and overflow - fan-out skills queue cloud_ok briefs before…",
-      "version": "1.2.1",
+      "description": "Send a self-contained brief to a worker outside this session and get one branch and one pull request back for local review. Default engine: a `claude --cloud` session on Anthropic's machines, which works on branch claude/cloud-<id> and leaves a RESULT.md. It draws the same plan limits as local work (the bonus credit ended 2026-11-04), so use it when this machine is the bottleneck, not the quota.…",
+      "version": "1.3.0",
       "category": "workflow",
       "tags": [
         "cloud",
@@ -105,8 +105,8 @@
     {
       "name": "conform",
       "source": "./skills/conform",
-      "description": "Evaluate this repository against the registry standards that govern it, one context at a time, and keep the verdicts. Reads .ai/registry-map.json (the generated join between this repo's contexts and the registry's subjects), picks the highest-value unevaluated or stale pairs, reads the governing golden path and techniques against the context's real code, and writes back conformant / deviation /…",
-      "version": "1.8.4",
+      "description": "Judge this repository's code against the registry standards that govern it, and keep the verdicts. Use to answer 'where does this repo fall short of the standard', before a hardening pass, after a registry subject changed, or when a context is about to be rewritten. Sorts the pairs in .ai/registry-map.json into verdicts that still stand and the few that need a judge, reads the governing golden…",
+      "version": "1.9.0",
       "category": "ai-native",
       "tags": [
         "conformance",
@@ -119,8 +119,8 @@
     {
       "name": "consult",
       "source": "./skills/consult",
-      "description": "Consult the ai-registry's knowledge bundles before a product, architecture or domain decision: resolve the registry (local checkout or GitHub), pick the bundle(s) this repo consumes, match the task against subjects and techniques by their use_when triggers, read the golden path + the techniques that apply, apply them, and log the consult so the signals lane can count demand. Use before designing…",
-      "version": "1.7.0",
+      "description": "Read the registry's standard before you decide how to design or build something: an architecture or pattern choice, a prompt or rubric, a product call. Finds the governing subject, reads its golden path and the techniques that fit, applies the rules, and names where this repo deviates. Not for judging code that already exists: that is /conform. Invoke with /consult <the decision> [--bundle…",
+      "version": "1.8.0",
       "category": "ai-native",
       "tags": [
         "knowledge",
@@ -133,8 +133,8 @@
     {
       "name": "contest",
       "source": "./skills/contest",
-      "description": "Blind design contest between CLI agent seats (Claude Code, Codex CLI, Grok CLI, Antigravity agy, Muse). Each participant you name - engine:model@effort - builds three genuinely different prototype variants of one idea in its own workspace; a cross-family panel scores every variant blind on seven dimensions (wow, clarity at scale, wayfinding, interaction, craft, concept, utility); the host adds a…",
-      "version": "1.15.0",
+      "description": "Design contest between CLI agent seats (claude, codex, grok, agy, muse): each builds several genuinely different variants of one idea in its own workspace, blinded, and the owner picks. Use when the problem is open and the owner wants range - a new surface, metaphor, landing page, architecture or concept with no agreed shape - not to polish a design already chosen, or to find what to build in a…",
+      "version": "1.17.0",
       "category": "workflow",
       "tags": [
         "contest",
@@ -149,8 +149,8 @@
     {
       "name": "council",
       "source": "./skills/council",
-      "description": "Strict, evidence-first triage of ONE already-built feature or ONE architecture redesign, ending at a human gate the method itself may never pass. Bounded members each answer a single question - worth to the user, workmanship, prior art, resilience, running cost, undo cost - reading only an evidence pack built from the tree, never the implementer's own account and never another member's answer.…",
-      "version": "0.5.2",
+      "description": "Strict, evidence-first triage of ONE finished feature or ONE architecture redesign, ending at a human gate it never passes itself. Use when an autonomous builder reports a major piece of work finished and a person is about to be asked to accept it. Not for a diff review, unfinished work or deciding what to build: one reviewer with a good brief is cheaper and better there. The skill builds the…",
+      "version": "0.6.0",
       "category": "workflow",
       "tags": [
         "triage",
@@ -166,8 +166,8 @@
     {
       "name": "cx",
       "source": "./skills/cx",
-      "description": "Use when a prototype or app already exists and the job is to make its user experience good, or to finish it. Walks the product's user journeys screen by screen with a CX/UX lens: at each stop a short overview of the screen as the user meets it, 3-6 specific improvements graded by impact and effort, each naming its heuristic and the project's design doc, the user's own read and expectation for…",
-      "version": "1.6.1",
+      "description": "Use when a prototype or app already exists and the job is to make its user experience good, or to finish it. Walks the running product one user journey at a time: reaches each screen by the user's own steps, performs its main action, reads the stop against the user's goal and the project's design doc, and proposes at most 6 graded improvements, each with what was observed and the heuristic it…",
+      "version": "1.7.0",
       "category": "workflow",
       "tags": [
         "cx",
@@ -186,8 +186,8 @@
     {
       "name": "daybreak",
       "source": "./skills/daybreak",
-      "description": "Spend a ChatGPT/Codex plan on daily fleet hardening under Claude review. Use for a recurring stabilize or optimize pass across the connected projects, when Codex tokens are plentiful and Codex builders alone are not trusted. After one handshake with the operator (projects, strategy, hours, RAM, push consent, focus), Codex gpt-6.1-sol at medium effort surveys each context read-only; the Director…",
-      "version": "1.5.2",
+      "description": "Spend a ChatGPT/Codex plan on daily fleet hardening under Claude review. Use for a recurring stabilize or optimize pass across the connected projects, when Codex tokens are plentiful and Codex builders alone are not trusted. After one handshake with the operator (projects, strategy, hours, RAM, push consent, focus), Codex surveys each context read-only; the Director triages the findings and…",
+      "version": "1.6.0",
       "category": "workflow",
       "tags": [
         "codex",
@@ -203,14 +203,14 @@
       "name": "demo-film",
       "source": "./skills/demo-film",
       "description": "Make a voice-first demo film or product video of a working app, compiled by Remotion from one film script - real app footage on one lane, motion graphics (a typed plate library plus 1-3 bespoke hero compositions) on another, ElevenLabs narration measured before anything is recorded, and cue-spotted ElevenLabs music beneath. Use when asked for a demo film, product video, launch or explainer video…",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "category": "workflow"
     },
     {
       "name": "dojo",
       "source": "./skills/dojo",
-      "description": "Autonomous infinite training loop for media-generation craft: each cycle reflects prior human verdicts into the consuming repo's prompt surfaces, scans the registry for the weakest knowledge dimension, researches one candidate technique, generates seed-matched A/B pairs with the LOCAL image/video stack, machine-judges them pairwise, and parks the cycle for human gating in the app's Foundry ->…",
-      "version": "1.5.1",
+      "description": "Training loop for media-generation prompt recipes in a repo that has a gate surface for them: each cycle lands earlier human verdicts in the repo's prompt surfaces, picks the weakest knowledge dimension, takes one candidate technique, generates seed-matched A/B pairs with the stack the overlay declares, machine-judges them blind, and parks the cycle for a person to gate in the app. Verdicts are…",
+      "version": "1.6.0",
       "category": "ai-native",
       "tags": [
         "training",
@@ -225,15 +225,15 @@
     {
       "name": "explorer",
       "source": "./skills/explorer",
-      "description": "Short, interactive, joins-first probe sweep of one codebase area. Picks a (context, lens) pair that neither explorer nor scan-sweep has run yet (scripts/pick.mjs reads the context map, explorer's coverage ledger and scan-sweep's history), runs a catalog of one-command cross-layer probes before sampling any file (a gate matrix over a route family, the repo's own idiom where it was not applied, a…",
-      "version": "2.6.2",
+      "description": "Short quality pass over ONE area of a codebase, 20-40 minutes: finds defects that live between files (a guard missing on one of several sibling routes, a test title its assertion contradicts, a comment crediting a gate that does not check it, a flag nobody reads), builds the small fixes at once and asks only about the larger ones. scripts/pick.mjs picks the (context, lens) pair neither explorer…",
+      "version": "2.7.0",
       "category": "workflow"
     },
     {
       "name": "flake-register",
       "source": "./skills/flake-register",
       "description": "Quarantine an intermittently failing test as tracked debt - owner, cause, expiry - instead of deleting it or leaving it to rot. Use before muting or skipping any test, and on a schedule to review the register.",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "category": "testing",
       "tags": [
         "flaky",
@@ -246,15 +246,15 @@
     {
       "name": "friend",
       "source": "./skills/friend",
-      "description": "Use when the operator wants steady product momentum in ONE area of a codebase: an endless single-area companion loop that scans the area, proposes 5 development directions seeded from evidence (the area's registry-map deviation pairs and their golden-path techniques, the directions ledger, sibling passes and backlogs, and which earlier friend branches were merged), executes the picked one in a…",
-      "version": "1.8.0",
+      "description": "Steady product momentum in ONE area of a codebase. Each cycle proposes 5 ranked directions a user of the product would notice, each with its files, its outcome and a check that fails today; builds the picked one in a worktree as atomic commits; reports; proposes 5 more. Directions are seeded from the area's registry deviations, filtered by what was already refused, and shaped by which earlier…",
+      "version": "1.9.0",
       "category": "workflow"
     },
     {
       "name": "hackathon",
       "source": "./skills/hackathon",
-      "description": "Time-boxed, owner-judged hackathon between CLI agent seats (Claude Code, Codex, Grok, Antigravity agy, Muse) on a BROAD track in a real repository. Use when the owner knows the area but not the feature - 'make audio usable for non-musicians' rather than 'build this panel' - and wants several minds to find the projects and race to build them against a wall clock. The host frames the track with the…",
-      "version": "1.2.1",
+      "description": "Time-boxed, owner-judged hackathon between CLI agent seats (claude, codex, grok, agy, muse) on a BROAD track in a real repository. Use when the owner knows the area but not the feature - 'make audio usable for non-musicians', not 'build this panel' - and wants several minds to find the projects and race to build them against a clock. The host frames the track and scouts a dossier; ideator seats…",
+      "version": "1.3.0",
       "category": "workflow",
       "tags": [
         "hackathon",
@@ -270,15 +270,15 @@
     {
       "name": "i18n-translate",
       "source": "./skills/i18n-translate",
-      "description": "Copywriting-grade, context-aware localization for any managed app - a transcreation loop (draft -> typed MQM estimate -> gated refine) with an engineering guardrail. Portable across i18n stacks via a per-repo contract artifact; keeps a glossary, per-locale style guides, and gold exemplar pairs in the target repo so run N+1 stays consistent with run N. Invoke with /i18n-translate <mode> [locale]…",
-      "version": "1.7.0",
+      "description": "Translate a product's locale files from its source language into other languages, or review and repair the translations it has. Use to add a language, to fill missing or still-untranslated values after source strings change, or when a translation reads machine-made. Keeps a glossary, style guides and format rules in the repo so runs stay consistent. Never edits the source copy: English wording…",
+      "version": "1.8.0",
       "category": "workflow"
     },
     {
       "name": "illustrate",
       "source": "./skills/illustrate",
       "description": "Take an existing web component that explains a concept with conventional web design (a card grid, a bulleted feature list, a static diagram, decorative art) and give it an illustration layer that carries the claim: read what the section is trying to prove, think divergently about how to abstract it graphically, then prototype three directional illustration variants inside the component behind a…",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "category": "workflow",
       "tags": [
         "illustration",
@@ -293,8 +293,8 @@
     {
       "name": "kit",
       "source": "./skills/kit",
-      "description": "Revitalize and unify the design of a web app: measure style divergence per module, gate a foundation (type scale, muting, colour roles) with the owner, stop new slips with ratchets and agent law, run a contest for a COMPOSITION KIT (the shared building blocks one level above buttons), port the finalists onto one real page so the owner chooses on the product, promote the winner at 0 measured…",
-      "version": "0.3.2",
+      "description": "Unify the visual design of a web app whose modules each look like a different app, or whose design system exists on paper but not in the code. Measures style divergence per module, gets a COMPOSITION KIT chosen by the owner on a real page (the shared building blocks one level above buttons), then rebuilds the app module by module from it, with before/after pairs, ratchets against new slips and a…",
+      "version": "0.4.0",
       "category": "workflow",
       "tags": [
         "design-system",
@@ -310,15 +310,15 @@
     {
       "name": "kpi-sim",
       "source": "./skills/kpi-sim",
-      "description": "KPI Simulation - measure a project's KPIs locally, simulate user behavior with UAT-style Characters, and predict real-world targets from web benchmarks, writing a result.json the Personas app ingests into its KPI module (env-tagged simulated series + proposal-gated adjustments). Engine doctrine mirrors src/features/teams/sub_kpis/kpiSimPrompt.ts - the app dispatches the same contract into managed…",
-      "version": "1.4.0",
+      "description": "KPI simulation for a repo managed by the Personas app: check every KPI's stored measurement against the real tree, simulate user behavior with UAT-style Characters, and propose real-world targets from cited benchmarks. Use when a KPI dashboard shows values nobody trusts, KPIs with no working measurement, or targets with no source. Needs kpi-sim/snapshot.json, which only the app writes. Produces a…",
+      "version": "1.5.0",
       "category": "testing"
     },
     {
       "name": "lens-scan",
       "source": "./skills/lens-scan",
-      "description": "Measure a product feature by feature through one lens or all of them in one read - development, security, design, or any lens whose manifest declares a scan block (judgement, or composed script / conform / judgement steps) - and record hard numbers over time in a local store inside the repo, then propose backlog items scored by the shared scan-finding/1 contract that each name the metric they…",
-      "version": "1.17.0",
+      "description": "Measure a product feature by feature through one lens or all of them in one read (development, security, design, performance, or any lens whose manifest declares a scan block), keep the numbers in a store inside the repo, propose backlog items that each name the metric they move and by how much, and build only what a person approved, or the store's earned trust ladder allows, into a pack branch…",
+      "version": "1.18.0",
       "category": "workflow",
       "tags": [
         "measure",
@@ -335,14 +335,14 @@
       "name": "leonardo",
       "source": "./skills/leonardo",
       "description": "Generate images with OpenAI GPT Image 2.5 (Sunburst for detail, Flare for speed) or Leonardo AI (fallback), remove backgrounds, analyze with Gemini vision, and write SVG. For brand assets, UI illustrations, backgrounds, and icons.",
-      "version": "1.5.4",
+      "version": "1.6.0",
       "category": "other"
     },
     {
       "name": "llm-bench",
       "source": "./skills/llm-bench",
-      "description": "Compare models head-to-head on ONE declared LLM use case of a connected project, and return a rating table a human can act on. Picks the project and the use case from tracklight's use-case registry (registering them if the project has none), fans the identical task across an arm per model - hosted Nebius open-weight models, an OpenAI-compatible endpoint, and the local Claude Code CLI - mirrors…",
-      "version": "0.2.1",
+      "description": "Compare models head-to-head on ONE real LLM call site of a project and return a rating table a person can act on. Runs the identical prompt across one arm per model (hosted open-weight endpoints, any OpenAI-compatible endpoint, the local Claude Code CLI), several times each, judges the outputs on grounding, calibration, actionability and stated assumptions, and reports speed and cost as context.…",
+      "version": "0.3.0",
       "category": "ai-native",
       "tags": [
         "llm",
@@ -357,8 +357,8 @@
     {
       "name": "maintain",
       "source": "./skills/maintain",
-      "description": "Run resumable maintenance after rapid development: reduce demonstrated code debt through small verified refactors, defect repairs, tests, dependency upkeep, and documentation corrections. Use for sustained codebase maintenance; product ideation and redesign belong to other workflows.",
-      "version": "1.1.1",
+      "description": "Time-budgeted, resumable upkeep of code that grew fast. Keeps a behavior-preserving change only when a recorded before/after shows it lowered a real cost (fewer places to change, a repaired defect with a test that failed first, a dependency gone, a measured slow path), and undoes its own batch otherwise. Picks work by what the code costs, such as files that keep getting fixed, not by what looks…",
+      "version": "1.2.0",
       "category": "workflow",
       "tags": [
         "maintenance",
@@ -371,22 +371,22 @@
     {
       "name": "motionize",
       "source": "./skills/motionize",
-      "description": "Upgrade a generic UI icon or loading/empty state into a traced, motion-animated SVG. Generates flat trace-friendly art (via /leonardo tools), validates with Qwen vision, vectorizes to a clean multi-path SVG, and emits a motion reveal component driven by the shared motion-preset library (draw, staggered-draw, fade-pop, float, pulse, hover-response, success-settle). For icon + loading-state visual…",
-      "version": "1.4.2",
+      "description": "Upgrade a generic UI icon or loading/empty state into a traced, motion-animated SVG. Generates flat trace-friendly art (via /leonardo tools), validates it, vectorizes to a clean multi-path SVG, and emits a motion reveal component driven by the shared motion-preset library (draw, staggered-draw, fade-pop, float, pulse, hover-response, success-settle). For icon + loading-state visual upgrades - NOT…",
+      "version": "1.5.0",
       "category": "other"
     },
     {
       "name": "mvp",
       "source": "./skills/mvp",
-      "description": "Launch-readiness orchestrator for taking a dev project (typically NextJS) from \"advanced WIP\" to first market release. Assesses 21 checklist items across 7 chronological phases (Define -> Rails -> Automate -> Harden -> Polish -> Market -> Launch gate), reports an honest scorecard, then walks each phase with batched select decisions and executes accepted work with subagents. Delegates infra to…",
-      "version": "1.3.1",
+      "description": "Launch-readiness verdict and work loop for taking one dev project (typically Next.js) from advanced work in progress to its first release. Use when the question is whether a stranger can find it, use it, and what happens next. Asks what kind of launch this is, assesses 21 checklist items across 7 phases (Define, Rails, Automate, Harden, Polish, Market, Launch gate), opens with a go / no-go answer…",
+      "version": "1.4.0",
       "category": "workflow"
     },
     {
       "name": "native-copy",
       "source": "./skills/native-copy",
-      "description": "Write, check and review native-quality ENGLISH web copy where it lives: i18n JSON catalogs, TS dictionary modules, hardcoded JSX text, MDX. Records the product's declared English (US/UK spelling, dash system, quotes, case per element) in a copy contract counted against the real strings, gates changed copy with a zero-dependency checker whose every finding cites a registry EN-* rule ID (baseline…",
-      "version": "1.4.3",
+      "description": "Write, check or fix a product's ENGLISH copy: i18n source strings, hardcoded JSX text, MDX pages. Use when user-facing English is added, edited or reviewed, when a page needs copy, or when English reads translated or generated. Gates spelling variant, dashes and case against a declared contract, and reviews wording against cited EN-* rules. English only: every other language belongs to…",
+      "version": "1.5.0",
       "category": "workflow",
       "tags": [
         "english",
@@ -400,15 +400,15 @@
     {
       "name": "npm-updates",
       "source": "./skills/npm-updates",
-      "description": "Fetch npm package updates, analyze new features, and identify improvement opportunities for this app. Use when the user wants to explore what's new in dependencies or plan next development directions.",
-      "version": "1.3.1",
+      "description": "Review available npm package updates and find where a new release would replace or fix code this app already has. Use when the user wants to know what is new in the dependencies, plan upgrades, or look for improvements they enable.",
+      "version": "1.4.0",
       "category": "workflow"
     },
     {
       "name": "onboarding",
       "source": "./skills/onboarding",
       "description": "Take a fresh clone of an app repo to a running, honestly-labelled install in one conversation: probe runtime deps, ask which connector capabilities the operator wants, collect keys into .env.local without ever echoing a secret, verify by booting the app, and hand back a capability matrix with three honest states per group (works / degraded with a stated fallback / hidden). Runs on generic…",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "category": "workflow",
       "tags": [
         "onboarding",
@@ -423,8 +423,8 @@
     {
       "name": "perfect",
       "source": "./skills/perfect",
-      "description": "Session-after-session product perfection loop. The strongest available model at xhigh reasoning (currently Sonnet 5.5) directs - it walks the repo's context map context-by-context, proposes up to 5 challenged, high-value directions per context (features, design elevations, significant optimizations), gates them with the user until the pool is full, then orchestrates Sonnet-class builder subagents…",
-      "version": "2.11.0",
+      "description": "Session-after-session product perfection loop with a memory. Use to keep raising one product's quality across many sessions. The Director (the main session) walks the repo's context map, proposes up to 5 challenged, high-value directions per context (features, design elevations, significant optimizations), gates them with the user until the pool is full, then runs Sonnet builder subagents on ONE…",
+      "version": "2.12.0",
       "category": "workflow",
       "tags": [
         "loop",
@@ -438,29 +438,29 @@
     {
       "name": "project-populate",
       "source": "./skills/project-populate",
-      "description": "Populate a newly managed repository with the data Personas needs to maintain and develop it - a context map, a feature (use-case) inventory, a triaged KPI set, and optionally simulated KPI data for a product that has not shipped yet. Contexts and features are assigned autonomously; KPIs are negotiated with the operator wave by wave. Scopeable - run all four lanes or just the ones you name.…",
-      "version": "1.5.2",
+      "description": "Fill a repository's records in the Personas app by driving its scan lanes over the local bridge: a context map, a feature (use-case) inventory, a KPI set triaged with the operator, and optionally simulated KPI data before launch. Use when a project was just registered in Personas, when its context map is missing, stale or covers only part of the code, or to continue a KPI sweep. Needs the app…",
+      "version": "1.6.0",
       "category": "workflow"
     },
     {
       "name": "promote",
       "source": "./skills/promote",
-      "description": "Promote a specific, already-existing pattern in this repo into the Personas workspace knowledge library - the grounded CLI equivalent of the \"New practice\" button in Dev Tools -> Workspaces -> Knowledge Library. Unlike /practice-harvest (a broad <=15-item sweep the agent chooses), /promote is targeted at ONE pattern the operator names, reads the real code, and writes the evidence. Emits the same…",
-      "version": "1.3.1",
+      "description": "Take ONE pattern that is already proven in this repository and put it where other projects can use it: the shared registry's knowledge lane, through its leads ledger. Use when the operator points at a piece of code or a habit and says it should be reusable, recorded, or shared with the other repos. Counts where the pattern holds and where it does not, looks for the case that breaks it, checks…",
+      "version": "2.0.0",
       "category": "ai-native"
     },
     {
       "name": "research",
       "source": "./skills/research",
-      "description": "Extract actionable improvements for a project from external sources (video, blog, article, raw text). Scores ideas against the codebase, buckets into Code / Template / Credential, and persists findings to an Obsidian memory vault.",
-      "version": "1.12.1",
+      "description": "Use when someone hands over an outside source - a video, article, spec, listicle, peer or competitor repository, named product, or pasted text - and asks what THIS repository should take from it or how it compares. Scores each idea against code read in the session, reports what the repository already does beside the real gaps, executes the accepted findings, and keeps accepted, declined and…",
+      "version": "1.13.0",
       "category": "ai-native"
     },
     {
       "name": "scan-sweep",
       "source": "./skills/scan-sweep",
-      "description": "Long-running quality sweep that walks a repository context by context, reads each area's code once, judges it through every scan lens, and lands what it can PROVE itself with atomic commits. With no arguments it runs the STABILIZE loop - bug hunting, UI perfection, performance - picking the least-covered context each round and keeping a per-context lens-coverage ledger so a codebase gets swept…",
-      "version": "4.13.0",
+      "description": "Standing quality loop over a whole repository: walks the context map one area at a time, reads each area once, judges it through every scan lens, and lands what it can PROVE as atomic commits. Use for a hardening milestone, an even bug / UI / performance sweep, or to work down a scan backlog. No arguments = STABILIZE, least-covered context first, with a per-context lens-coverage ledger. Every…",
+      "version": "4.14.0",
       "category": "workflow",
       "tags": [
         "sweep",
@@ -475,8 +475,8 @@
     {
       "name": "ship-loop",
       "source": "./skills/ship-loop",
-      "description": "Milestone-driven ship-readiness loop for any app repo, resumable across sessions. Boots by profiling the stack, running the verification gate once, and fanning out read-only audit lenses into a 9-dimension scorecard plus an append-only numbered backlog; when the repo's overlay declares value journeys, a value ledger (one readiness light per journey) sits above the scorecard, every item carries a…",
-      "version": "2.4.1",
+      "description": "Milestone-driven ship-readiness loop for any app repo, resumable across sessions. Use when a product needs many sessions of work toward a stated ship bar and each session must continue where the last one stopped. Boots by profiling the stack, running the verification gate once and fanning out read-only audit lenses into a 9-dimension scorecard and an append-only numbered backlog; when the repo's…",
+      "version": "2.5.0",
       "category": "workflow",
       "tags": [
         "loop",
@@ -492,15 +492,15 @@
     {
       "name": "spark",
       "source": "./skills/spark",
-      "description": "Turn a vague product idea (a \"sparkle\") into a complete, grounded design through waves of select/multi-select questions - then orchestrate the build. Targets exactly which contexts/files the idea touches, scouts them before asking anything, converges the design across four perspectives (functional, UX, UI, performance/architecture), and executes via builder subagents in a worktree under Director…",
-      "version": "1.7.2",
+      "description": "Turn one vague product idea (a \"sparkle\") into a grounded, buildable design, then orchestrate the build. Use when the operator has an idea rather than a spec. Finds the contexts and files the idea touches, tests the claims it rests on, scouts the code before asking anything, and sizes the dialog to the idea - a small idea gets a numbered list of decisions to veto, a large one gets waves of…",
+      "version": "1.8.0",
       "category": "workflow"
     },
     {
       "name": "straighten",
       "source": "./skills/straighten",
-      "description": "Drain the fleet's version debt against the registry in one sitting. Run from the registry checkout when a bundle landing, a context-map rebuild, a rename or an uncommitted converge rebuild has left registry maps behind: classify every checked-out project's .ai/registry-map.json (modified but equal to a rebuild from HEAD: generator-dirty, committed; verdicts differ: somebody's work, never…",
-      "version": "1.3.2",
+      "description": "Drain the fleet's version debt against the registry in one sitting. Run from the registry checkout when a bundle landing, a context-map rebuild, a rename or an uncommitted converge rebuild has left registry maps behind. Classifies every checked-out project's .ai/registry-map.json so that somebody's uncommitted verdicts are never touched, rebuilds the rest, prints one debt table across the fleet…",
+      "version": "1.4.0",
       "category": "ai-native",
       "tags": [
         "registry-map",
@@ -514,8 +514,8 @@
     {
       "name": "takeover-app",
       "source": "./skills/takeover-app",
-      "description": "Take over an unknown or vibecoded fullstack app and bring it under control toward production readiness: a phased, gated sequencer over the registry's existing skills. Recon the stack, boot it, map it, score readiness, scan it through the built-in lenses plus four takeover lenses (API and LLM call hygiene, security depth, backend performance, money and privacy) with an Opus judge, import the Azure…",
-      "version": "1.1.1",
+      "description": "Take over an unknown or vibecoded fullstack app and bring it under control toward production readiness. Use when you inherit a codebase you did not write and must quickly know what is dangerous, what is slow, and what to fix first. A phased sequencer over existing registry skills: recon, boot, map, readiness, a lens scan with four added takeover lenses (API and LLM calls, security depth, backend…",
+      "version": "1.2.0",
       "category": "workflow",
       "tags": [
         "takeover",
@@ -531,8 +531,8 @@
     {
       "name": "test-before-commit",
       "source": "./skills/test-before-commit",
-      "description": "Prove a change works before it is committed by writing or extending a test that fails first and then passes. Use whenever you change behaviour, fix a bug, or accept AI-generated code.",
-      "version": "2.5.2",
+      "description": "Prove a change works before it is committed by writing or extending a test that fails first and then passes. Use whenever you change behaviour, fix a bug, or accept AI-generated code. Covers one change and the tests beside it; running the full repository gate before a push is ci-gate-check.",
+      "version": "2.6.0",
       "category": "testing",
       "tags": [
         "verification",
@@ -544,8 +544,8 @@
     {
       "name": "tiger",
       "source": "./skills/tiger",
-      "description": "Hunt a codebase's most valuable feature area and evolve it with a cross-vendor council. Use when you want the product's strongest part made markedly more valuable - not swept for defects - and a person to choose what gets built. tiger ranks feature areas by value evidence (context-map groups and the use cases they serve, git heat, product docs, the bp product tree), writes a territory dossier for…",
-      "version": "3.6.0",
+      "description": "Find a product's most valuable feature area and decide, with a council of CLI model seats from two labs, what to build there next. Use when the strongest part should become markedly more valuable and a person will choose what gets built - not for a defect sweep (scan-sweep), product-wide ideation (perfect) or competing UI prototypes (contest). Ranks areas by value evidence and writes a dossier…",
+      "version": "3.7.0",
       "category": "workflow",
       "tags": [
         "value",
@@ -561,15 +561,15 @@
     {
       "name": "uat",
       "source": "./skills/uat",
-      "description": "Simulated User Acceptance Testing driven by Characters (representative users with jobs-to-be-done), not feature/code coverage. A capable LLM verifies each user journey in two chronological certification levels - L1 theoretical (over a code-derived surface model, cheap + mass-parallel) then L2 empirical (real browser against the live app, serial) - plus, for a journey whose core is a conversation…",
-      "version": "1.11.2",
+      "description": "Use to find out whether a real user could finish their job with this product and would want to, rather than whether the code does what it was told. Characters (durable users kept in the repo, each with scored criteria) walk journeys at two levels: L1 over the code, cheap and parallel, then L2 in the running app. LC covers journeys whose core is a conversation an AI agent holds with the user.…",
+      "version": "1.12.0",
       "category": "testing"
     },
     {
       "name": "value-ledger",
       "source": "./skills/value-ledger",
-      "description": "Model a product's value per user journey from its UAT Characters - time and money saved against the LLM-less way, risk avoided (mis-hires, wrong decisions, compliance exposure), and segment gates - normalized to a reference journey so the output ranks work by user value instead of by what a code scan found. Sits UPSTREAM of code-derived KPIs - a KPI worth adopting is one derived from a journey's…",
-      "version": "0.3.1",
+      "description": "Rank a product's work by what it is worth to the user instead of by what a code scan found. Models value per user journey from the UAT Characters a repo already has: time and money saved against doing the job without the product, plus risk avoided, with buying gates kept separate. Use when a backlog needs an order, when choosing which journey to invest in next, or when KPIs are being proposed…",
+      "version": "0.4.0",
       "category": "workflow",
       "tags": [
         "value",
