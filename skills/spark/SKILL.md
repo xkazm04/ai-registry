@@ -5,7 +5,7 @@ memory: vault
 category: workflow
 description: Turn one vague product idea (a "sparkle") into a grounded, buildable design, then orchestrate the build. Use when the operator has an idea rather than a spec. Finds the contexts and files the idea touches, tests the claims it rests on, scouts the code before asking anything, and sizes the dialog to the idea - a small idea gets a numbered list of decisions to veto, a large one gets waves of select/multi-select questions across function, UX, UI and architecture. Builds through subagents in a worktree under Director review, and has a stated path for runs where nobody can answer. State lives in a memory vault (a linked Obsidian folder, or <repo>/.spark/); repo specifics come from .claude/spark/config.md, and the loop runs on defaults without it. For a standing improvement loop use /perfect. Invoke with `/spark <idea...>` or `/spark resume <slug> | status | reflect`.
 argument-hint: "<idea...> | resume <slug> | status | reflect"
-version: 1.8.0
+version: 1.9.0
 model: sonnet
 ---
 
@@ -103,11 +103,12 @@ An item the operator would be surprised to learn you decided is open. Do not rel
 
 **Question craft**
 1. Every option is real, scouted and buildable, and its description names the trade-off. Recommendation first, marked "(Recommended)". **Write the condition into the option text**, so an override arrives with its mitigation agreed. An override does not cancel the risk you named: carry it into the brief as a guard.
-2. **Offer the full version.** One option is the largest version the scouts showed to be buildable, with its cost. When every option is a safe cut, the real answer comes back through "Other". When options differ only in taste, offer to build all of them behind a switch.
-3. **Decide, do not ask, what convention answers.** Strings, tokens, shared components, error handling and loading states are never questions.
-4. **An answer may be a DOCTRINE rather than an option pick.** Treat it as a course correction: re-scope, and re-scout if it raises a new code question. An empty multi-select is not an answer; confirm it once.
-5. **A mid-wave stop means the options were too narrow, not that the question was wrong.** Widen them with what the interruption revealed, then re-ask.
-6. **Two answers that contradict each other get a synthesis, not a re-ask.** Propose the design that keeps both intents, once.
+2. **Shape a bold option before you drop it.** "Too much in one press" is a reason to design the safe form: it names every item it will touch, leaves unticked what is normally the person's own call, and can be undone. Drop it only when that form fails too.
+3. **Offer the full version.** One option is the largest version the scouts showed to be buildable, with its cost. When every option is a safe cut, the real answer comes back through "Other". When options differ only in taste, offer to build all of them behind a switch.
+4. **Decide, do not ask, what convention answers.** Strings, tokens, shared components, error handling and loading states are never questions.
+5. **An answer may be a DOCTRINE rather than an option pick.** Treat it as a course correction: re-scope, and re-scout if it raises a new code question. An empty multi-select is not an answer; confirm it once.
+6. **A mid-wave stop means the options were too narrow, not that the question was wrong.** Widen them with what the interruption revealed, then re-ask.
+7. **Two answers that contradict each other get a synthesis, not a re-ask.** Propose the design that keeps both intents, once.
 
 ## Phase 4 - The brief and the go-gate
 

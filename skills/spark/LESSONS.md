@@ -265,3 +265,12 @@ Phase 4's `### Work packages` schema should carry a doc-ownership field alongsid
 - The most repeated scout miss (14 comments) is another reader, writer or pinned copy of what the design edits. The scout rules moved to `references/scout-brief.md`, which the scouts read themselves, with that item and the gates a new file will trip.
 - The registry read before the waves was skipped in at least 5 runs. It sat in the middle of Phase 2; it is now the first thing the Director does while the scouts run.
 - "Visual verification is never a blocking phase" contradicted "UI work gets observed". A spark whose deliverable is visible, or that changes routes, is now looked at before it ships; with no browser it ships labelled `not observed`.
+
+## 1.8.0 - 2026-12-28 - pof
+
+Blind comparison on one request in the owner's words, same commit: this skill against the plain sentence. Two judges who did not
+know the makers: 8 and 7 points for this skill ($7.47), 12 and 10 for the plain run ($7.32).
+
+- **It considered the change the judges valued most, and dropped it**: handing many open questions to the agent in one step was "too many of your decisions in one press". The plain run built it with a list that names each question and leaves the owner's own ones unticked. Changed: Phase 3 shapes the safe form before a bold option is dropped.
+- **It was the safer of the two.** The plain run could hide a question asked a second time; this one tested the exact state. Both judges would have merged this one if nothing could be fixed first, and the plain one after a one-line fix.
+- The project's overlay said interface checks cannot run in a worktree. That was no longer true, and the overlay line cost time.
