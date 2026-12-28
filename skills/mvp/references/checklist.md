@@ -142,7 +142,10 @@ endpoints in prod. **Delegate: security-review when available.**
 *Probes:* grep client bundles/env usage for leaked secrets (`NEXT_PUBLIC_`
 misuse), middleware/headers config, `npm audit` summary, debug/test routes. A header
 or CSP change is met only after a page of the running build loaded without a blocked
-resource.
+resource. **For an app people run themselves**, compare every privacy promise in its README
+with what it does: start it the documented way, then ask for one page and one API route
+through the machine's network address, without a login. Whatever answers there is open to
+everyone on the same network, and that is a blocker when the README calls it private.
 *Paths:* A: full review + fix criticals · B: criticals-only sweep.
 
 **design-system** — Token-based, consistent, responsive, base a11y.
@@ -173,7 +176,9 @@ default landing; then an actual walkthrough (UAT-character style; the live app i
 can be driven, else the journey read from code and reported as "read, not walked").
 For a tool people install: run the documented quickstart word for word, from an empty
 directory outside the repo, and go on until the core loop has produced its first real
-result. An install that succeeds is not a first run that works.
+result. An install that succeeds is not a first run that works. Search the tracked files for the
+author's home folder and user name: a hit in anything read at run time fails on every other
+computer. The README names the runtime version the install needs.
 *Paths:* A: build/repair the first-run path to feature #1 · B: guided-tour
 overlay on existing UI.
 

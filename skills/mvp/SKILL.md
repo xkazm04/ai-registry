@@ -4,7 +4,7 @@ category: workflow
 memory: project
 description: "Launch-readiness verdict and work loop for taking one dev project (typically Next.js) from advanced work in progress to its first release. Use when the question is whether a stranger can find it, use it, and what happens next. Asks what kind of launch this is, assesses 21 checklist items across 7 phases (Define, Rails, Automate, Harden, Polish, Market, Launch gate), opens with a go / no-go answer and the ranked blockers, then walks each phase with batched select decisions and builds accepted work with subagents. Delegates infra to passport-onboard, artifacts to project-populate and security to security-review. State lives in a public-safe mvp-passport.json at the target repo root. For many sessions of work toward a ship bar use ship-loop. Invoke with /mvp [project-root]."
 argument-hint: "[project-root]"
-version: 1.4.0
+version: 1.5.0
 ---
 
 # /mvp - first-release readiness
@@ -58,7 +58,9 @@ Some repos hold an older `.claude/mvp/calibration.md`. Read it too when it exist
    self-hosted* / *demo or submission* / *internal*. The shape decides which items apply and
    what they mean. For a library, a CLI or a self-hosted tool, "landing" is the README and the
    package page, "auth" is the life of an API key, and "prod URL" is a clean install.
-3. **Spawn 4 read-only assessors in parallel**, one per cluster:
+3. **Spawn 4 read-only assessors in parallel**, one per cluster. When the user wants only the most
+   important item done, assess in this session instead: walk the first day of a stranger from the README
+   to killer feature #1, note every stop, and probe the rest only as far as the ranking needs.
    - **Product and market**: P0 (value-case, monetization), P5 (landing, seo, legal, analytics)
    - **Rails and automation**: P1 (artifacts, milestone, notes, fleet), P2 (cicd, deploy, observability)
    - **Engineering floor**: P3 (code-quality, auth, security, design-system, i18n). Only this one runs the repo's gates.
