@@ -1,106 +1,82 @@
 ---
 name: npm-updates
-description: Fetch npm package updates, analyze new features, and identify improvement opportunities for this app. Use when the user wants to explore what's new in dependencies or plan next development directions.
+description: "Review available npm package updates and find where a new release would replace or fix code this app already has. Use when the user wants to know what is new in the dependencies, plan upgrades, or look for improvements they enable."
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Bash(npm outdated*), Bash(npm view*), Bash(npm info*), WebSearch, WebFetch
-argument-hint: [category?]
-version: 1.3.1
+argument-hint: "[category?]"
+version: 1.4.0
 category: workflow
 memory: none
 ---
 
-# NPM Package Updates & Improvement Opportunities
+# NPM package updates and what they are worth here
 
-Analyze npm dependency updates and identify new features that could improve this app.
+A changelog summary is easy to get and rarely useful. This skill keeps a new feature only when it can
+point at the code in this repository that the feature would replace, simplify or fix.
 
-If `$ARGUMENTS` is provided, filter analysis to that category only (e.g. "ai", "ui", "framework", "data", "testing").
+If `$ARGUMENTS` is given, limit the analysis to that category of package (for example "ai", "ui",
+"framework", "data", "testing").
 
-## Steps
+## 1. Scan
 
-### 1. Scan for outdated packages
+Run `npm outdated --json` in the project root (in each workspace, if there are workspaces). Use the
+matching command when the lockfile belongs to pnpm or yarn.
 
-Run `npm outdated --json` in the project root to get a structured list of packages with available updates. Parse the JSON output to identify:
-- **Major updates** (breaking changes, new APIs)
-- **Minor updates** (new features, non-breaking)
-- **Patch updates** (bug fixes only)
+- **It exits 1 when anything is outdated.** Read the JSON, not the exit status. Empty output with
+  exit 0 means up to date.
+- An entry with no `current` is not installed, so the report would describe a tree nobody runs. Ask
+  for an install first.
+- `wanted` is what the declared range allows; `latest` may be a major beyond it. Report both.
 
-Focus analysis on major and minor updates. Patches can be listed but don't need deep analysis.
+## 2. Choose what to research
 
-### 2. Categorize packages by role
+Rank packages by how much of this app touches them: grep the import sites and count files. The
+biggest version jump is the obvious pick and often the wrong one. A package imported nowhere is a
+finding of its own (a candidate for removal), not something to research.
 
-Group the outdated packages by their role in the app:
-- **Framework & Runtime**: next, react, react-dom, typescript
-- **AI & SDK**: @anthropic-ai/sdk, @anthropic-ai/claude-agent-sdk, @github/copilot-sdk, @modelcontextprotocol/sdk
-- **Data & State**: better-sqlite3, zustand, @tanstack/react-query, @supabase/supabase-js
-- **UI & Visualization**: @xyflow/react, recharts, framer-motion, lucide-react, @monaco-editor/react, @dnd-kit/*, @uiw/react-md-editor
-- **Cloud & Infrastructure**: @aws-sdk/*
-- **Testing & Dev**: vitest, eslint, tailwindcss, playwright-core
-- **Utilities**: uuid, clsx, glob, chokidar, d3, ts-morph, sonner
+Research major and minor updates from the top of that ranking. List patches without analysis, except
+security fixes.
 
-### 3. Research significant updates
+## 3. Read the release notes themselves
 
-For each package with a major or minor version bump:
-- Use WebSearch to find the changelog or release notes (search: `<package-name> release notes <latest-version>`)
-- Identify new features, deprecated APIs, and breaking changes
-- Note any security fixes
+For each chosen package, find its repository (`npm view <package> repository.url`) and read the
+release notes or changelog for **every** version between `current` and `latest`, not only the newest.
+Record new features, deprecated and removed APIs, and security fixes, each with the version that
+introduced it. If the notes cannot be found, say so; do not fill in from memory.
 
-### 4. Map opportunities to app features
+## 4. Tie each one to code
 
-Cross-reference new package features with the app's architecture:
-- **Conductor Pipeline** (`src/app/features/Manager/lib/conductor/`): Could AI SDK updates improve the pipeline stages?
-- **CLI Sessions** (`src/lib/claude-terminal/`, `src/components/cli/`): New Copilot SDK or Claude SDK features?
-- **Task Runner** (`src/app/features/TaskRunner/`): Better state management, UI improvements?
-- **Canvas/Flow** (`@xyflow/react`): New node types, interaction patterns?
-- **Observability** (`src/app/db/repositories/`): Better query patterns, perf improvements?
-- **External Requirements** (`src/lib/supabase/`): Supabase SDK improvements?
-- **MCP Server** (`src/mcp-server/`): MCP SDK protocol updates?
+- **Opportunity**: names the `file:line` here that the new API would replace, simplify or fix, and
+  what gets better. No such line means it is not an opportunity: list it under "new, not used here".
+- **Breaking change**: names the call sites here that it breaks, or says that grep found none.
 
-### 5. Present findings
+## 5. Report
 
-Output a structured report:
+1. A table: package, current, wanted, latest, files importing it, update type.
+2. Opportunities ranked by value to this app: the version and feature, the `file:line`, the effect,
+   the effort (low, medium, high).
+3. Breaking changes, with their call sites.
+4. New, not used here: one line each, so the reader sees what was set aside.
+5. Suggested order: patches, then minors with an opportunity, then majors, one major at a time.
 
-**Package Update Summary** as a markdown table with columns: Package, Current, Latest, Update Type, Priority.
+## 6. Ask what to pursue
 
-**Improvement Opportunities** ranked by impact, each with:
-- Which packages enable it
-- What's new (specific APIs/features)
-- How it improves vibeman concretely
-- Effort estimate (Low / Medium / High)
-- Key files that would change
-
-**Recommended Update Order:**
-1. Safe patches (low risk, do first)
-2. Minor updates with useful features
-3. Major updates requiring migration
-
-**Breaking Changes to Watch** - list any breaking changes requiring migration work.
-
-### 6. Ask what to pursue
-
-After presenting the report, ask the user which improvement opportunities they want to pursue. Offer to:
-- Create a detailed implementation plan for chosen opportunities
-- Run the safe patch updates immediately
-- Research specific package changes in more detail
+Ask which opportunities to take up. Offer an implementation plan, the patch updates, or more research
+on one package. Change nothing before the answer. When updates are applied, run the project's gate
+before and after, so that a failure which was already there is not blamed on the update.
 
 ---
 
-<!-- clause: skill-reflection v6 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
+<!-- clause: skill-reflection v7 - stamped by scripts/apply-skill-clauses.mjs from docs/skill-clauses/skill-reflection.md; edit the template, then re-stamp -->
 ## Skill Reflection
 
-After the work, record only useful observations supported by this run. No lesson is
-a valid result. Reflection inherits the task's authorization; it grants no additional
-permission to edit another repository, send data, commit, or publish.
+Do this after the work. A run that went as the method describes has no lesson, and that is a
+valid result. Nothing here grants permission to edit another repository, send data, commit
+or publish.
 
-**Run log.** Unlike a lesson, this is written on every run that started work - failed and
-aborted runs included; skip read-only info modes and runs cancelled before any work. Append
-ONE line to `.ai/skill-runs.local.jsonl` at the root of the task's MAIN checkout: local,
-gitignored run output inside the task's own repository, never a write into the registry.
-A run that worked in a linked worktree logs in the main checkout that worktree belongs to
-(`git rev-parse --git-common-dir`, minus `/.git`) - a disposable worktree takes the line
-with it when it is removed. `log-run.mjs` resolves this on its own.
-The registry pulls it later (`/librarian skills` on the same machine). When a registry
-checkout is reachable (`registry.local` in `.ai/manifest.yaml`), prefer its writer, which
-stamps project, device and version for you:
+**Run log.** Every run that started work writes ONE line, failed and aborted runs included.
+Read-only info modes and runs cancelled before any work write none. When a registry checkout
+is reachable (`registry.local` in `.ai/manifest.yaml`):
 
 ```sh
 node <registry>/scripts/log-run.mjs --skill npm-updates --outcome <o> --difficulty <1-5> \
@@ -108,57 +84,41 @@ node <registry>/scripts/log-run.mjs --skill npm-updates --outcome <o> --difficul
   [--tokens-est <n>] --result "<one sentence>" --comment "<self-reflection>"
 ```
 
-Otherwise write the line yourself: `{"ts":"<ISO, UTC Z>","skill":"npm-updates","outcome":…,
-"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
+It appends to the gitignored `.ai/skill-runs.local.jsonl` in the task's MAIN checkout, also when
+run from a linked worktree, and never writes into the registry. Without the script, append the
+line there yourself (`git rev-parse --git-common-dir`, minus `/.git`, is the main checkout):
+`{"ts":"<ISO, UTC Z>","skill":"npm-updates","outcome":…,"difficulty":…,"provider":…,"model":…,"effort":…|null,"tokensEst":…|null,"result":…,"comment":…}`.
 
-- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to
-  do) / `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
-- `difficulty` rates the task as this run met it: 1 trivial - mechanical; 2 routine - the
-  method as written; 3 demanding - real judgment calls or one detour; 4 hard - dead ends,
-  rework or an operator course-correction; 5 at the edge - partial or failed on the merits.
-- `model`/`effort` as your harness states them (`null` effort when you cannot see it).
-  `tokensEst` is the drop in the harness's remaining-token counter since this skill was
-  invoked, or `null` (with `log-run.mjs`, omit `--tokens-est`); exact figures are measured
-  later from transcripts - never guess one.
-- `result` is one line (max 240 chars). `comment` (max 2000) is the self-reflection a
-  reviewer reads: what worked, what the method made harder, where its instructions were
-  wrong, missing or ignored. No filesystem paths or email addresses.
-- Never read run logs during a run. They are evidence ABOUT this skill for its reviewer;
-  an executor that reads its own diagnosis contaminates the next measurement.
+- `outcome`: `shipped` (the goal landed) / `partial` / `no-op` (ran correctly, nothing to do) /
+  `parked` (designed or staged, deliberately not landed) / `failed` / `aborted`.
+- `difficulty`: 1 mechanical; 2 the method as written; 3 real judgment calls or one detour;
+  4 dead ends, rework or an operator course-correction; 5 partial or failed on the merits.
+- `effort` and `tokens-est` (the drop in the harness's remaining-token counter since the skill
+  was invoked) only when your harness shows them. Never guess one.
+- `result` is at most 240 characters. `comment`, at most 2000, tells a reviewer what worked,
+  what the method made harder, and which instructions were wrong, missing or ignored. No
+  filesystem paths or email addresses in either.
+- Never read run logs during a run. They are evidence about this skill for its reviewer, and
+  reading them contaminates the next measurement.
 
-**Project learning.** Only when this run produced an observation that would change how a
-future run behaves. A run that went as the method describes writes nothing: an entry that
-restates the procedure, records "no issues", or repeats the task is a defect, not a
-deliverable. When there is such an observation and local edits are within scope, put one
-dated line in the overlay this skill's `## Project overlay` section names, under
-`## Skill improvement log`. **Write only into an overlay that already exists.** If the
-project has none, put the observation in the response instead - creating a new tracked
-file for a reflection is scope the task did not ask for, and a reader who never asked for
-the skill has to review it. If the overlay is a structured config (YAML, TOML, JSON),
-record the note as comments so the file keeps parsing, or use the response.
-Use a supplied memory contract only when its destination and writes are authorized.
-Keep project details out of the shared method.
+**Project learning.** Only an observation that would change a future run: one dated line under
+`## Skill improvement log` in the overlay that `## Project overlay` names, as a comment if that
+file is YAML, TOML or JSON. Write only into an overlay that already exists, and only when local
+edits are in scope; otherwise put it in the response. Write to a memory store only when that
+is authorized.
 
-**Method learning.** Identify the installation before editing anything. A local
-`.ai/registry-installation.local.json` receipt can identify development versus release,
-the registry revision, and selected skill versions. Verify any link's actual target;
-do not assume a skill directory is a writable registry link.
+**Method learning.** Identify the installation before editing anything. Read
+`.ai/registry-installation.local.json`. Verify any link's actual target. For a pinned release, a
+marketplace cache, a copy or an unknown installation, report a proposal and do not edit or
+relink it. For a development link, edit the registry only when that checkout is within the task's
+scope, run its gates, and commit only when authorized; otherwise report a proposal.
+- A lesson goes into `LESSONS.md` as `## <version used> - <YYYY-MM-DD> - <project>` with short
+  bullets. Label a proposal as a proposal. Passing structural checks is not field evidence.
+- Every applied change bumps the version: patch for wording, minor for a changed step, major
+  for a redesign. A lesson alone needs no bump. Stamped clauses are edited in the registry's
+  `docs/skill-clauses/` and re-stamped, never in one skill.
+- Keep project details out of the shared method.
 
-- For a pinned release, marketplace cache, ordinary copy, or unknown installation,
-  keep a proposal in the project overlay or response. Do not edit the installed method
-  or silently relink it. Adoption and rollback are explicit installation operations.
-- For a development link, edit the registry only when that checkout is already within
-  the accepted task scope. Otherwise report a proposal. Authorized changes belong in
-  the source checkout, followed by its gates; commit only when the task authorizes it.
-- Record an actual lesson in `LESSONS.md` against the version **used**:
-  `## <version-used> - <YYYY-MM-DD> - <project-name>` and concise bullets. A proposal
-  must be labeled as such; structural checks are not evidence of field effectiveness.
-- Applied skill changes require a version bump: patch for wording, minor for a step
-  refinement, major for method redesign. A lesson alone needs no bump. Shared stamped
-  clauses are edited in the registry's `docs/skill-clauses/` and regenerated with
-  `scripts/apply-skill-clauses.mjs`, never patched in individual installed skills.
-
-**Domain learning.** Follow `## Knowledge sync` when present, within the same scope
-and privacy boundaries. A method lesson and a domain knowledge lead are different
-artifacts; do not fabricate either to fill a reflection quota.
+**Domain learning** follows `## Knowledge sync` when present. Never invent a lesson or a lead to
+fill a quota.
 <!-- /clause: skill-reflection -->
