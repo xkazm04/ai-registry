@@ -43,6 +43,12 @@ one with a commit lock (see the concurrency-guards path's
 [cross-process exclusion](../../../../backend-platform/work-execution/concurrency-guards/techniques/cross-process-exclusion.md)
 for the reclaim and takeover rules, which apply to this lock unchanged).
 
+Serialized does not mean one piece at a time. Where the waiting pieces belong to one
+plan, what is ready can go through as one integration, each piece its own commit and
+the last state tested once, halved when it fails. How large a group may be and which
+pieces go alone is
+[ready-work-joins-together](../../../continuous-integration/swarm-development/techniques/ready-work-joins-together.md).
+
 ## Read the claim from the record, not from the report
 
 What a session says it changed is a claim. The door reads the branch's commits

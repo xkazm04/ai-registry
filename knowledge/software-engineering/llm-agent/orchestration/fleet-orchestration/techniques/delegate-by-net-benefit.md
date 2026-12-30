@@ -67,6 +67,15 @@ These forbid *parallel* delegation outright, whatever the benefit:
    taking the items serially, or isolated workspaces. Splitting the same shared
    tree more finely is not a repair.
 
+**One arrangement has since been measured that passes both vetoes on conditions.** A
+crew cut from one plan can stand in one working copy made for it, when no member
+commits, the edit tool refuses a passage that changed since it was read, the names
+the parts use of each other are fixed in writing before the start, and one more turn
+goes over the whole at the end. The vetoes stay as written for workers that do not
+know of each other, for members that commit, and for a contract that is not written
+down. The conditions and what the arrangement costs are in
+[crew-in-one-copy](../../../../engineering-process/continuous-integration/swarm-development/techniques/crew-in-one-copy.md).
+
 A veto does not forbid delegating a step *serially*. Whether one worker should
 carry a dependent step is still a net-benefit question.
 
@@ -81,6 +90,10 @@ carry a dependent step is still a net-benefit question.
    Delegate. Otherwise do it here.
 
 ## When not to use it
+
+Whether a whole signed goal is divided among several agents, and into what, is asked of
+the plan's shape in
+[plan-shape-before-fan-out](../../../../engineering-process/continuous-integration/swarm-development/techniques/plan-shape-before-fan-out.md).
 
 A program that dispatches jobs with no context of its own, such as a queue
 consumer or a build farm, has no "do it here" option, and this is not its

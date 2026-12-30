@@ -185,6 +185,21 @@ long feature packages, and call that the cheaper trade; that
 arrangement pays the shared tree's commit-time costs without the conditions
 that made them worth paying.
 
+### One worktree for a crew
+
+Both regimes above count sessions that arrive independently. Agents cut from **one
+plan** are one package with several hands, and there is a third arrangement for them:
+the crew takes one worktree and its members share it. The bright line still holds for
+the crew as a unit, so its half-done states stay private. Inside, the costs recorded
+for the shared tree do not arise, because they were paid at the commit and at the
+shared head, and no member commits or moves the head: the copy becomes one commit
+after a last turn has gone over the whole. This also answers the first exclusion in
+the list above for the crew's own members. Feature work whose files must change
+together can be shared among them when the names they use of each other are written
+down before the start. When a copy each is still right, and what the arrangement
+needs from the editing tool, is
+[crew-in-one-copy](../../../continuous-integration/swarm-development/techniques/crew-in-one-copy.md).
+
 ### Failure modes, side by side
 
 | | Worktrees | Shared tree |

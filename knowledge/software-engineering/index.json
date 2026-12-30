@@ -3,9 +3,9 @@
   "generated_by": "scripts/build-index.mjs",
   "bundle": "software-engineering",
   "source": "knowledge/software-engineering/ (frontmatter only)",
-  "subjects": 248,
-  "techniques": 2034,
-  "applications": 1530,
+  "subjects": 249,
+  "techniques": 2043,
+  "applications": 1536,
   "laws": 16,
   "categories": [
    "ui-surfaces",
@@ -20,7 +20,7 @@
    "secret-custody-and-issuance"
   ],
   "layout": "nested",
-  "use_when_coverage": "2034/2034",
+  "use_when_coverage": "2043/2043",
   "excludes": "evidence, counter_evidence, deviations — consumer-side (docs/rkb-profile.md §5)"
  },
  "subjects": {
@@ -8130,9 +8130,9 @@
    "subcategory": "codebase-stewardship",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/codebase-stewardship/concurrent-vcs/concurrent-vcs.md",
-   "digest": "sha256-b2:de557423d4cf3016",
-   "revision": 9,
-   "changedAt": "2026-10-15",
+   "digest": "sha256-b2:6c1521adfffae988",
+   "revision": 10,
+   "changedAt": "2026-12-30",
    "techniques": [
     {
      "slug": "commit-time-claim-guard",
@@ -17394,9 +17394,9 @@
    "subcategory": "orchestration",
    "status": "forged",
    "file": "knowledge/software-engineering/llm-agent/orchestration/fleet-orchestration/fleet-orchestration.md",
-   "digest": "sha256-b2:571162970ab74420",
-   "revision": 29,
-   "changedAt": "2026-11-08",
+   "digest": "sha256-b2:2b1c201db8b61e1a",
+   "revision": 30,
+   "changedAt": "2026-12-30",
    "techniques": [
     {
      "slug": "absent-status-passthrough",
@@ -21668,9 +21668,9 @@
    "subcategory": "continuous-integration",
    "status": "forged",
    "file": "knowledge/software-engineering/engineering-process/continuous-integration/machine-paced-delivery/machine-paced-delivery.md",
-   "digest": "sha256-b2:7c45f5d81cc35bf6",
-   "revision": 9,
-   "changedAt": "2026-09-03",
+   "digest": "sha256-b2:1b5548d8378eb0e6",
+   "revision": 10,
+   "changedAt": "2026-12-30",
    "techniques": [
     {
      "slug": "agent-readable-build-outcomes",
@@ -38260,6 +38260,199 @@
     }
    ]
   },
+  "swarm-development": {
+   "category": "engineering-process",
+   "subcategory": "continuous-integration",
+   "status": "forged",
+   "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/swarm-development.md",
+   "digest": "sha256-b2:ee78133ba1e64cea",
+   "revision": 1,
+   "changedAt": "2026-12-30",
+   "techniques": [
+    {
+     "slug": "background-priority-over-reserved-cores",
+     "status": "forged",
+     "laws": [
+      "limits-are-derived",
+      "count-carries-predicate",
+      "gate-sees-target"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "agents make the person's own computer slow",
+      "deciding how many agents one computer can carry",
+      "processor cores are to be set aside for the person",
+      "timing tests fail while a swarm is working"
+     ]
+    },
+    {
+     "slug": "closing-turn-for-the-whole",
+     "status": "forged",
+     "laws": [
+      "deletion-is-not-repair",
+      "claimant-does-not-adjudicate"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "every part is green and the result does not feel like one thing",
+      "two agents wrote the same helper",
+      "a project rule broke and it lies in nobody's part",
+      "an agent is asked to tidy up after others"
+     ]
+    },
+    {
+     "slug": "crew-in-one-copy",
+     "status": "forged",
+     "laws": [
+      "gate-sees-target",
+      "creation-names-reaper",
+      "one-validation-door"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "one goal should be done sooner than one agent can do it",
+      "joining the agents' branches takes longer than their work",
+      "parts of one feature need each other's names while they are being written",
+      "choosing between a worktree for each agent and one for all of them"
+     ]
+    },
+    {
+     "slug": "narrow-writes-on-a-shared-record",
+     "status": "forged",
+     "laws": [
+      "one-validation-door",
+      "gate-sees-target",
+      "failure-not-empty-success"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "several agents change one store of records at the same time",
+      "agents work better on plain files than through the product's tools",
+      "a rename reached the linked places and missed the ones in running text",
+      "one agent's update undid another's"
+     ]
+    },
+    {
+     "slug": "one-reading-by-a-stranger",
+     "status": "forged",
+     "laws": [
+      "claimant-does-not-adjudicate",
+      "silent-state-is-ungoverned",
+      "limits-are-derived"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "deciding whether another agent should write the tests first",
+      "a reviewer agent sends the same piece back again and again",
+      "an agent's work passes all its own tests",
+      "a good part was thrown away because it was sent back too often"
+     ]
+    },
+    {
+     "slug": "only-new-failures-count",
+     "status": "forged",
+     "laws": [
+      "failure-not-empty-success",
+      "count-carries-predicate",
+      "gate-sees-target",
+      "unknown-is-not-a-value"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an agent keeps being sent to mend a test it never touched",
+      "a check was red before the agents began",
+      "tests fail only while other agents are working",
+      "every try comes back with its tests do not pass",
+      "a suite turned red overnight and nobody changed anything"
+     ]
+    },
+    {
+     "slug": "plan-shape-before-fan-out",
+     "status": "forged",
+     "laws": [
+      "limits-are-derived",
+      "silent-state-is-ungoverned"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "a planner has cut one feature into core storage routes and pages",
+      "a goal looks too large for one agent",
+      "a long list of small independent fixes seems made for many agents",
+      "a plan is about to be signed for several agents"
+     ]
+    },
+    {
+     "slug": "ready-work-joins-together",
+     "status": "forged",
+     "laws": [
+      "one-validation-door",
+      "failure-not-empty-success",
+      "limits-are-derived"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "finished pieces wait in line to be merged and tested",
+      "adding agents did not make the swarm faster",
+      "each join copies all packages and runs every test again",
+      "checking each portion before signing takes as long as the work"
+     ]
+    },
+    {
+     "slug": "refusal-is-a-report",
+     "status": "forged",
+     "laws": [
+      "silent-state-is-ungoverned",
+      "verdict-survives-boundary",
+      "failure-not-empty-success"
+     ],
+     "shared_with": [],
+     "use_when": [
+      "an agent ended without changing anything",
+      "the same mend has been tried three times by fresh agents",
+      "a mender may not touch the file that holds the cause",
+      "a person is asked to decide and is not told what the agents found"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "stack": "process",
+     "technique": "background-priority-over-reserved-cores",
+     "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/applications/process--background-priority-over-reserved-cores.md",
+     "verified_on": "2026-12-30"
+    },
+    {
+     "stack": "process",
+     "technique": "crew-in-one-copy",
+     "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/applications/process--crew-in-one-copy.md",
+     "verified_on": "2026-12-30"
+    },
+    {
+     "stack": "process",
+     "technique": "narrow-writes-on-a-shared-record",
+     "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/applications/process--narrow-writes-on-a-shared-record.md",
+     "verified_on": "2026-12-30"
+    },
+    {
+     "stack": "process",
+     "technique": "one-reading-by-a-stranger",
+     "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/applications/process--one-reading-by-a-stranger.md",
+     "verified_on": "2026-12-30"
+    },
+    {
+     "stack": "process",
+     "technique": "plan-shape-before-fan-out",
+     "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/applications/process--plan-shape-before-fan-out.md",
+     "verified_on": "2026-12-30"
+    },
+    {
+     "stack": "python",
+     "technique": "ready-work-joins-together",
+     "file": "knowledge/software-engineering/engineering-process/continuous-integration/swarm-development/applications/python--ready-work-joins-together.md",
+     "verified_on": "2026-12-30"
+    }
+   ]
+  },
   "sync-replication": {
    "category": "backend-platform",
    "subcategory": "data-layer",
@@ -44499,6 +44692,10 @@
     "supply-chain/update-automation-review",
     "supply-chain/vendored-fork-ledger",
     "supply-chain/verification-scope",
+    "swarm-development/background-priority-over-reserved-cores",
+    "swarm-development/crew-in-one-copy",
+    "swarm-development/narrow-writes-on-a-shared-record",
+    "swarm-development/only-new-failures-count",
     "sync-replication/projection-security",
     "sync-replication/topology-declaration",
     "telemetry-pii-redaction/emit-site-inventory",
@@ -45169,6 +45366,10 @@
     "supply-chain/secret-scanning-architecture",
     "supply-chain/update-automation-review",
     "supply-chain/verification-scope",
+    "swarm-development/narrow-writes-on-a-shared-record",
+    "swarm-development/only-new-failures-count",
+    "swarm-development/ready-work-joins-together",
+    "swarm-development/refusal-is-a-report",
     "sync-replication/change-tracking-and-cursors",
     "sync-replication/conflict-detection-and-policy",
     "sync-replication/sync-observability",
@@ -45371,6 +45572,7 @@
     "status-vocabulary/vocabulary-evolution-checklist",
     "subprocess-lifecycle/host-resource-protection",
     "supply-chain/dependency-policy-gates",
+    "swarm-development/closing-turn-for-the-whole",
     "sync-replication/sync-observability",
     "templates-scaffolding/integrity-and-provenance",
     "test-harness/flake-lifecycle",
@@ -45850,6 +46052,8 @@
     "supply-chain/one-version-decays-to-a-floor",
     "supply-chain/review-attestation-ledger",
     "supply-chain/toolchain-floor-drift",
+    "swarm-development/background-priority-over-reserved-cores",
+    "swarm-development/only-new-failures-count",
     "sync-replication/in-flight-is-per-connection",
     "sync-replication/sync-observability",
     "table/client-server-split",
@@ -46198,6 +46402,7 @@
     "supply-chain/license-reach-follows-integration-form",
     "supply-chain/reading-is-not-running",
     "supply-chain/review-attestation-ledger",
+    "swarm-development/only-new-failures-count",
     "talking-avatar/face-signal-across-surfaces",
     "talking-avatar/paced-realtime-measurement",
     "talking-avatar/per-sentence-face-sidecar",
@@ -46459,6 +46664,9 @@
     "structured-output/schema-validation-and-repair",
     "subprocess-lifecycle/agent-editable-children-get-no-secrets",
     "subprocess-lifecycle/spawn-contract",
+    "swarm-development/crew-in-one-copy",
+    "swarm-development/narrow-writes-on-a-shared-record",
+    "swarm-development/ready-work-joins-together",
     "sync-replication/projection-security",
     "table/one-door-for-range-writes",
     "telemetry-pii-redaction/emit-site-inventory",
@@ -47077,6 +47285,7 @@
     "subprocess-lifecycle/termination-and-reaping",
     "supply-chain/archive-extraction-safety",
     "supply-chain/vendored-fork-ledger",
+    "swarm-development/crew-in-one-copy",
     "sync-replication/tombstone-propagation",
     "talking-avatar/face-signal-across-surfaces",
     "talking-avatar/per-sentence-face-sidecar",
@@ -47943,6 +48152,10 @@
     "structured-output/constrained-decoding-is-a-shared-budget",
     "structured-output/enumerable-domain-decoding",
     "subscription-billing-periods/boundary-stitch-on-timezone-change",
+    "swarm-development/background-priority-over-reserved-cores",
+    "swarm-development/one-reading-by-a-stranger",
+    "swarm-development/plan-shape-before-fan-out",
+    "swarm-development/ready-work-joins-together",
     "table/compressed-scroll-space",
     "talking-avatar/paced-realtime-measurement",
     "untrusted-extension-host/host-api-import-budget",
@@ -48063,6 +48276,7 @@
     "subscription-billing-periods/hourly-pass-with-derived-idempotency",
     "subscription-proration/proration-follows-recurrence-not-price",
     "supply-chain/signature-preserving-patching",
+    "swarm-development/refusal-is-a-report",
     "test-input-generation/model-based-oracle",
     "transactions-over-a-replicated-log/same-value-still-conflicts",
     "transactions-over-a-replicated-log/snapshot-read-plus-verify-log",
@@ -48325,7 +48539,9 @@
     "readiness-passports/audit-the-live-system-not-the-plan",
     "remote-capability-probing/verified-behaviour-ledger",
     "status-vocabulary/claim-rests-on-its-source",
-    "subprocess-lifecycle/agent-editable-children-get-no-secrets"
+    "subprocess-lifecycle/agent-editable-children-get-no-secrets",
+    "swarm-development/closing-turn-for-the-whole",
+    "swarm-development/one-reading-by-a-stranger"
    ]
   },
   "silent-state-is-ungoverned": {
@@ -48385,6 +48601,9 @@
     "retry-backoff/wrapper-option-names-its-half",
     "session-continuation/compaction-checkpoint",
     "subscription-proration/upgrade-immediate-downgrade-deferred",
+    "swarm-development/one-reading-by-a-stranger",
+    "swarm-development/plan-shape-before-fan-out",
+    "swarm-development/refusal-is-a-report",
     "tenant-scoped-agent-runtime/written-inventory-of-what-stays-global",
     "test-harness/context-starved-executor"
    ]

@@ -494,7 +494,8 @@
             "runner-fleet",
             "machine-paced-delivery",
             "deployment-contract",
-            "earned-autonomy-tiers"
+            "earned-autonomy-tiers",
+            "swarm-development"
           ]
         }
       ]

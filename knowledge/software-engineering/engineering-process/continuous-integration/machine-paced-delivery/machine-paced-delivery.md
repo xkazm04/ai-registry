@@ -233,6 +233,8 @@ whether a single decision can be made well; what stays here is the *rate* at whi
 decisions are demanded, and whether that rate is one a person can meet. The
 handoff from a detected problem to a working fix belongs to
 [remediation-handoff](../../../llm-agent/orchestration/remediation-handoff/remediation-handoff.md).
+How several agents make one change out of one signed goal, before anything arrives at a gate,
+belongs to [swarm-development](../swarm-development/swarm-development.md).
 What is here is the delivery system's obligations *to* a machine author, and its obligations to
 the humans who remain accountable for what that author produces.
 
